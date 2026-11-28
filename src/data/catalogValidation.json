@@ -16570,5 +16570,17 @@
     "authorizationServers": [
       "https://mcp.agentphone.ai"
     ]
+  },
+  {
+    "serverId": "leftunsaid",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-28T23:59:44.728Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://leftunsaid.app/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://leftunsaid.app/mcp",
+    "protocolVersion": "2025-11-25"
   }
 ]

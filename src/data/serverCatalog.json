@@ -59061,5 +59061,30 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-28",
     "logoLicenseNote": "Locally generated monogram for AgentPhone. This monogram is not an official mark."
+  },
+  {
+    "id": "leftunsaid",
+    "name": "Left Unsaid MCP",
+    "url": "https://leftunsaid.app/mcp",
+    "browserAccess": "proxy-required",
+    "description": "The read-only get_site_info tool returns public information and navigation links for Left Unsaid, a social web app for anonymous or nickname-based posting, nearby conversations, and interest groups. The server requires no authentication. Submitted on behalf of founder David Bykerk.",
+    "category": "Reference",
+    "tags": [
+      "reference",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://leftunsaid.app/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/leftunsaid.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-28",
+    "logoLicenseNote": "Locally generated LU monogram for a community submission; it is not an official Left Unsaid MCP mark.",
+    "homepageUrl": "https://leftunsaid.app/"
   }
 ]
