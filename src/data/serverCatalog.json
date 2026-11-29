@@ -15731,6 +15731,7 @@
       "kind": "publisher",
       "url": "https://excessionlabs.ai/cve-intelligence/"
     },
+    "relevance": 46,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -61928,5 +61929,1281 @@
     "logoRetrievedAt": "2026-11-29",
     "logoLicenseNote": "Locally generated TL monogram for a community submission; it is not an official The Letter Pilot mark.",
     "homepageUrl": "https://theletterpilot.com/mcp"
+  },
+  {
+    "id": "draw-io",
+    "name": "draw.io",
+    "url": "https://mcp.draw.io/mcp",
+    "description": "Create and edit draw.io diagrams such as flowcharts, architecture diagrams, and process maps. No sign-in is needed to list tools.",
+    "category": "Design",
+    "tags": [
+      "diagrams",
+      "flowcharts"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.drawio.com/mcp/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "1e939172-4d08-4d05-99b0-19bc4a39d636",
+        "url": "https://claude.ai/directory/1e939172-4d08-4d05-99b0-19bc4a39d636"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6abea666ca5081919375ed8d1d38da95",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6abea666ca5081919375ed8d1d38da95"
+      }
+    ],
+    "relevance": 99,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/draw-io.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://www.drawio.com/mcp/"
+  },
+  {
+    "id": "teamwork",
+    "name": "Teamwork",
+    "url": "https://mcp.ai.teamwork.com/",
+    "description": "Access Teamwork.com projects and tasks from an MCP client. Listing tools requires authentication.",
+    "category": "Project Management",
+    "tags": [
+      "projects",
+      "tasks",
+      "collaboration"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://support.teamwork.com/projects/TeamworkAI/use-ai-assistants-teamwork-mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "f840054f-1289-48a0-9cb1-69078ab8b19d",
+        "url": "https://claude.ai/directory/f840054f-1289-48a0-9cb1-69078ab8b19d"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-11-29",
+      "evidenceUrl": "https://support.teamwork.com/projects/TeamworkAI/use-ai-assistants-teamwork-mcp"
+    },
+    "exactEndpointOnly": true,
+    "caveats": [
+      "Anonymous initialization succeeded, and tools/list returned HTTP 401."
+    ],
+    "logoUrl": "/server-logos/teamwork.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://support.teamwork.com/projects/TeamworkAI/use-ai-assistants-teamwork-mcp"
+  },
+  {
+    "id": "sonicjobs-jobs-and-careers",
+    "name": "SonicJobs Jobs and Careers",
+    "url": "https://jobs-and-careers-gpt-app.sonicapply.com/mcp",
+    "description": "Search for job opportunities with the SonicJobs connector. Anonymous discovery listed one tool.",
+    "category": "Search",
+    "tags": [
+      "jobs",
+      "careers"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/b2742b5d-157b-4b61-9978-1c92f6e85300"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "b2742b5d-157b-4b61-9978-1c92f6e85300",
+        "url": "https://claude.ai/directory/b2742b5d-157b-4b61-9978-1c92f6e85300"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "The verified endpoint is on the client-branded jobs-and-careers-gpt-app.sonicapply.com hostname."
+    ],
+    "logoUrl": "/server-logos/sonicjobs-jobs-and-careers.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "seats-aero",
+    "name": "Seats.aero",
+    "url": "https://seats.aero/mcp",
+    "description": "Search public award flight availability without signing in. OAuth unlocks eligible Seats.aero Pro account tools.",
+    "category": "Search",
+    "tags": [
+      "travel",
+      "flights",
+      "award-travel"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://developers.seats.aero/reference/mcp-overview"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "0bc88b30-7d09-4a08-bae9-9902839899cd",
+        "url": "https://claude.ai/directory/0bc88b30-7d09-4a08-bae9-9902839899cd"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6abd7068ec308191b5acfff558a51e2c",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6abd7068ec308191b5acfff558a51e2c"
+      }
+    ],
+    "relevance": 96,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/seats-aero.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://developers.seats.aero/reference/mcp-overview",
+    "alternativeAuthTypes": [
+      "oauth"
+    ]
+  },
+  {
+    "id": "termalin",
+    "name": "Termalin",
+    "url": "https://termal.in/mcp",
+    "description": "Manage remote hosts, SSH sessions, and file transfers with Termalin. The primary endpoint requires OAuth.",
+    "category": "Developer Tools",
+    "tags": [
+      "terminal",
+      "workspaces"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://termal.in/docs/mcp-tools/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "443e0edf-95f2-427b-a047-98939d97f18b",
+        "url": "https://claude.ai/directory/443e0edf-95f2-427b-a047-98939d97f18b"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6aa2c81fc7c48191a06e101858e41837",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aa2c81fc7c48191a06e101858e41837"
+      }
+    ],
+    "relevance": 84,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-11-29",
+      "evidenceUrl": "https://termal.in/docs/mcp-tools/"
+    },
+    "alternativeEndpoints": [
+      {
+        "url": "https://termal.in/api/v1/mcp",
+        "authType": "api-key",
+        "description": "Publisher-documented API-key route that listed 41 tools anonymously."
+      }
+    ],
+    "caveats": [
+      "The primary returned HTTP 401. The publisher-documented /api/v1/mcp route listed 41 tools."
+    ],
+    "logoUrl": "/server-logos/termalin.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://termal.in/docs/mcp-tools/"
+  },
+  {
+    "id": "statz-football",
+    "name": "Statz Football",
+    "url": "https://statz.ai/mcp",
+    "description": "Look up football statistics through the Statz Football connector.",
+    "category": "Analytics",
+    "tags": [
+      "football",
+      "sports",
+      "statistics"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://statz.ai/chatgpt-claude"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "2d9a6fcb-540d-40cb-be3a-4d6b42f34f79",
+        "url": "https://claude.ai/directory/2d9a6fcb-540d-40cb-be3a-4d6b42f34f79"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6abf6fc1daac8191964ec64527b84372",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6abf6fc1daac8191964ec64527b84372"
+      }
+    ],
+    "relevance": 82,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "The endpoint listed ten tools. Statz NFL is a separate catalog entry with its own endpoint."
+    ],
+    "logoUrl": "/server-logos/statz-football.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://statz.ai/chatgpt-claude"
+  },
+  {
+    "id": "bob-tools",
+    "name": "Bob Tools",
+    "url": "https://api.bob.tools/mcp",
+    "description": "Browse files, work with tables and records, and build apps in BoB Tools. The tool list is available without signing in.",
+    "category": "Productivity",
+    "tags": [
+      "records",
+      "data"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://bob.tools/mcp/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "22073f6d-3483-4cbb-80eb-f8956ee64b72",
+        "url": "https://claude.ai/directory/22073f6d-3483-4cbb-80eb-f8956ee64b72"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b05d2225b4c8191a93b74c1a9db8ebb",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b05d2225b4c8191a93b74c1a9db8ebb"
+      }
+    ],
+    "relevance": 81,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://api.bob.tools/mcp-openai",
+        "description": "OpenAI route that lists query_records and 12 other tools."
+      }
+    ],
+    "caveats": [
+      "Each endpoint listed 13 tools. The primary lists bob_records and the alternative lists query_records."
+    ],
+    "logoUrl": "/server-logos/bob-tools.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://bob.tools/mcp/"
+  },
+  {
+    "id": "tarotap",
+    "name": "Tarotap",
+    "url": "https://tarotap.com/api/mcp",
+    "description": "Access tarot tools from Tarotap in an MCP client.",
+    "category": "Reference",
+    "tags": [
+      "tarot",
+      "cards"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a50cc5595c48191ad4c2651fac1da50"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "4074ac3a-a9aa-4902-ae94-c819fa7929aa",
+        "url": "https://claude.ai/directory/4074ac3a-a9aa-4902-ae94-c819fa7929aa"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a50cc5595c48191ad4c2651fac1da50",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a50cc5595c48191ad4c2651fac1da50"
+      }
+    ],
+    "relevance": 80,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://tarotap.com/api/mcp/claude",
+        "description": "Claude-specific route that listed the same two tools as the primary."
+      }
+    ],
+    "caveats": [
+      "The primary and Claude-specific alternative listed the same two tools."
+    ],
+    "logoUrl": "/server-logos/tarotap.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "govbot-disaster-history",
+    "name": "GovBot Disaster History",
+    "url": "https://disasters.govbot.ai/mcp",
+    "description": "Search flood events, disaster declarations, public assistance projects, and flood insurance claims.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "disasters",
+      "history"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://disasters.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "0ecedaf3-048a-4b9d-8799-d279bfa2bfaa",
+        "url": "https://claude.ai/directory/0ecedaf3-048a-4b9d-8799-d279bfa2bfaa"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6adfb0f02cf081919b8c4f7a3018bbe3",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adfb0f02cf081919b8c4f7a3018bbe3"
+      }
+    ],
+    "relevance": 71,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://disasters-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Disaster History."
+      }
+    ],
+    "logoUrl": "/server-logos/govbot-disaster-history.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://disasters.govbot.ai/"
+  },
+  {
+    "id": "govbot-weather-water-floods",
+    "name": "GovBot Weather, Water, and Floods",
+    "url": "https://water.govbot.ai/mcp",
+    "description": "Look up weather forecasts, active alerts, rainfall estimates, river gauges, and county flood studies.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "weather",
+      "water",
+      "floods"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://water.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "d2755c84-be4d-4074-95f9-ef9f3c347e42",
+        "url": "https://claude.ai/directory/d2755c84-be4d-4074-95f9-ef9f3c347e42"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0737f750b08191addc29cc4ee0bcd3",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0737f750b08191addc29cc4ee0bcd3"
+      }
+    ],
+    "relevance": 69,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://water-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Weather, Water, and Floods."
+      }
+    ],
+    "logoUrl": "/server-logos/govbot-weather-water-floods.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://water.govbot.ai/"
+  },
+  {
+    "id": "govbot-county-hazards",
+    "name": "GovBot County Hazards",
+    "url": "https://counties.govbot.ai/mcp",
+    "description": "Find county hazard and resilience profiles, flood studies, and flood insurance program status.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "counties",
+      "hazards"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://counties.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "1b9c9b7f-1a43-4716-855e-12ec137e1902",
+        "url": "https://claude.ai/directory/1b9c9b7f-1a43-4716-855e-12ec137e1902"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6adca3ffba5c8191bcfcd8e7eda68dd8",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adca3ffba5c8191bcfcd8e7eda68dd8"
+      }
+    ],
+    "relevance": 69,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://county.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot County Hazards."
+      }
+    ],
+    "logoUrl": "/server-logos/govbot-county-hazards.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://counties.govbot.ai/"
+  },
+  {
+    "id": "govbot-earthquakes-landslides",
+    "name": "GovBot Earthquakes and Landslides",
+    "url": "https://earthquakes.govbot.ai/mcp",
+    "description": "Search earthquake and landslide records near a point and summarize earthquake activity for an area.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "earthquakes",
+      "landslides",
+      "geology"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://earthquakes.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "4a373df6-715f-4e9a-94a6-ffe072ec5d61",
+        "url": "https://claude.ai/directory/4a373df6-715f-4e9a-94a6-ffe072ec5d61"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae115c746488191a80f72f3067eebf3",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae115c746488191a80f72f3067eebf3"
+      }
+    ],
+    "relevance": 68,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://earthquakes-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Earthquakes and Landslides."
+      }
+    ],
+    "logoUrl": "/server-logos/govbot-earthquakes-landslides.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://earthquakes.govbot.ai/"
+  },
+  {
+    "id": "govbot-structure-inventory",
+    "name": "GovBot Structure Inventory",
+    "url": "https://structures.govbot.ai/mcp",
+    "description": "Summarize structure records by location or census geography and retrieve sample records.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "structures",
+      "buildings"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://structures.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "9ab17079-e793-4da6-837e-6367b506421b",
+        "url": "https://claude.ai/directory/9ab17079-e793-4da6-837e-6367b506421b"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b01abf6cfcc819198f070a126848bac",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b01abf6cfcc819198f070a126848bac"
+      }
+    ],
+    "relevance": 67,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://structures-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Structure Inventory."
+      }
+    ],
+    "logoUrl": "/server-logos/govbot-structure-inventory.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://structures.govbot.ai/"
+  },
+  {
+    "id": "govbot-data-catalogs-stats",
+    "name": "GovBot Data Catalogs and Statistics",
+    "url": "https://stats.govbot.ai/mcp",
+    "description": "Search Data.gov and query public datasets from FEMA, the Census Bureau, and the Bureau of Labor Statistics.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "data",
+      "statistics"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://stats.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "61a23ee9-ac2d-4f2e-a1fe-4e6c8542ba92",
+        "url": "https://claude.ai/directory/61a23ee9-ac2d-4f2e-a1fe-4e6c8542ba92"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b02fce337288191b3b40c8260ed7e04",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b02fce337288191b3b40c8260ed7e04"
+      }
+    ],
+    "relevance": 64,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://stats-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Data Catalogs and Statistics."
+      }
+    ],
+    "logoUrl": "/server-logos/govbot-data-catalogs-stats.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://stats.govbot.ai/"
+  },
+  {
+    "id": "govbot-product-recalls",
+    "name": "GovBot Product Recalls",
+    "url": "https://recalls.govbot.ai/mcp",
+    "description": "Search food, drug, device, and vehicle recalls, and look up vehicle information by VIN.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "products",
+      "recalls"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://recalls.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "53f265d6-50e2-4a67-a844-3b3990c6cca1",
+        "url": "https://claude.ai/directory/53f265d6-50e2-4a67-a844-3b3990c6cca1"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6aff4dee302c81918f96cd4304d97123",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aff4dee302c81918f96cd4304d97123"
+      }
+    ],
+    "relevance": 62,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://recalls-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Product Recalls."
+      }
+    ],
+    "logoUrl": "/server-logos/govbot-product-recalls.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://recalls.govbot.ai/"
+  },
+  {
+    "id": "govbot-organization-records",
+    "name": "GovBot Organization Records",
+    "url": "https://records.govbot.ai/mcp",
+    "description": "Look up organizations, SEC filings, federal awards, and enforcement records.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "organizations",
+      "records"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://records.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "9ab7afee-5c43-4ec6-8db3-e00f940feec0",
+        "url": "https://claude.ai/directory/9ab7afee-5c43-4ec6-8db3-e00f940feec0"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ad61362bd808191b63e7cad4bab48b3",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ad61362bd808191b63e7cad4bab48b3"
+      }
+    ],
+    "relevance": 61,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://records-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Organization Records."
+      }
+    ],
+    "caveats": [
+      "The primary reports govbot-records and the alternative reports govbot-records-openai. Both list the same 5 tool names."
+    ],
+    "logoUrl": "/server-logos/govbot-organization-records.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://records.govbot.ai/"
+  },
+  {
+    "id": "govbot-bills-regulations",
+    "name": "GovBot Bills and Regulations",
+    "url": "https://legislation.govbot.ai/mcp",
+    "description": "Find congressional bills, federal regulations, Federal Register notices, and rulemaking documents.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "legislation",
+      "regulation"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://legislation.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "df69d764-d681-486e-852d-de784aa805dd",
+        "url": "https://claude.ai/directory/df69d764-d681-486e-852d-de784aa805dd"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b02ee470f288191b5376a86dfb00330",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b02ee470f288191b5376a86dfb00330"
+      }
+    ],
+    "relevance": 60,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://legislation-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Bills and Regulations."
+      }
+    ],
+    "logoUrl": "/server-logos/govbot-bills-regulations.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://legislation.govbot.ai/"
+  },
+  {
+    "id": "govbot-tides-terrain",
+    "name": "GovBot Tides and Terrain",
+    "url": "https://tides.govbot.ai/mcp",
+    "description": "Find tide stations, observed and predicted water levels, ground elevations, and watersheds.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "tides",
+      "terrain"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://tides.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "0da2040d-55e1-47a2-9484-39f82c483092",
+        "url": "https://claude.ai/directory/0da2040d-55e1-47a2-9484-39f82c483092"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae1438b79f8819199c65e70d49f6479",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae1438b79f8819199c65e70d49f6479"
+      }
+    ],
+    "relevance": 60,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://tides-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Tides and Terrain."
+      }
+    ],
+    "caveats": [
+      "The primary reports govbot-tides-elevation-watersheds and the alternative reports govbot-tides-terrain. Both list the same 6 tool names."
+    ],
+    "logoUrl": "/server-logos/govbot-tides-terrain.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://tides.govbot.ai/"
+  },
+  {
+    "id": "govbot-community-designations",
+    "name": "GovBot Community Designations",
+    "url": "https://designations.govbot.ai/mcp",
+    "description": "Look up public community designations by point, address, or census tract.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "communities",
+      "designations"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://designations.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "03bb8500-6447-48d8-8680-3704c6920b46",
+        "url": "https://claude.ai/directory/03bb8500-6447-48d8-8680-3704c6920b46"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b007d2a7c1c8191a13b1f06a9dd7313",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b007d2a7c1c8191a13b1f06a9dd7313"
+      }
+    ],
+    "relevance": 56,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://designations-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Community Designations."
+      }
+    ],
+    "logoUrl": "/server-logos/govbot-community-designations.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://designations.govbot.ai/"
+  },
+  {
+    "id": "govbot-soils",
+    "name": "GovBot Soils",
+    "url": "https://soils.govbot.ai/mcp",
+    "description": "Look up soil map units, survey areas, soil properties, and farmland classifications.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "soils",
+      "geography"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://soils.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "bb899417-bb73-45a3-ba5b-01e7af1ef717",
+        "url": "https://claude.ai/directory/bb899417-bb73-45a3-ba5b-01e7af1ef717"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae38f077be881919deeb5b8a99e4e79",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae38f077be881919deeb5b8a99e4e79"
+      }
+    ],
+    "relevance": 56,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://soils-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Soils."
+      }
+    ],
+    "logoUrl": "/server-logos/govbot-soils.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://soils.govbot.ai/"
+  },
+  {
+    "id": "govbot-energy-infrastructure",
+    "name": "GovBot Energy Infrastructure",
+    "url": "https://energy.govbot.ai/mcp",
+    "description": "Find power plants, fuel facilities, and pipelines, and summarize generating capacity.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "energy",
+      "infrastructure"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://energy.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "a22e6d0d-ce26-4644-a692-984cee025bc9",
+        "url": "https://claude.ai/directory/a22e6d0d-ce26-4644-a692-984cee025bc9"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae1d1696bd081918cb8e03725560889",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae1d1696bd081918cb8e03725560889"
+      }
+    ],
+    "relevance": 56,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://energy-api.govbot.ai/mcp",
+        "description": "Also lists find_transmission_lines_in_area."
+      }
+    ],
+    "caveats": [
+      "The primary listed five tools. The alternative also lists find_transmission_lines_in_area."
+    ],
+    "logoUrl": "/server-logos/govbot-energy-infrastructure.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://energy.govbot.ai/"
+  },
+  {
+    "id": "govbot-environmental-context",
+    "name": "GovBot Environmental Context",
+    "url": "https://environment.govbot.ai/mcp",
+    "description": "Find wetlands, critical habitat, and nearby EPA-regulated facilities and compliance records.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "environment",
+      "geography"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://environment.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "dfad5bc6-9a95-4d62-aeae-4042327ccd82",
+        "url": "https://claude.ai/directory/dfad5bc6-9a95-4d62-aeae-4042327ccd82"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae38fae555081919ed1144c87379648",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae38fae555081919ed1144c87379648"
+      }
+    ],
+    "relevance": 55,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://environment-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Environmental Context."
+      }
+    ],
+    "caveats": [
+      "The primary reports govbot-environmental-site-context and the alternative reports govbot-environmental-context. Both list the same 6 tool names."
+    ],
+    "logoUrl": "/server-logos/govbot-environmental-context.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://environment.govbot.ai/"
+  },
+  {
+    "id": "govbot-mitigation-plans",
+    "name": "GovBot Mitigation Plans",
+    "url": "https://plans.govbot.ai/mcp",
+    "description": "Find hazard mitigation plans and search their actions, profiles, and source data.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "hazards",
+      "mitigation"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://plans.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "fe6242c0-5aef-4bec-aad6-973c0b317539",
+        "url": "https://claude.ai/directory/fe6242c0-5aef-4bec-aad6-973c0b317539"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6adde5d38ed08191bb518470c8065a86",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adde5d38ed08191bb518470c8065a86"
+      }
+    ],
+    "relevance": 55,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://plans-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Mitigation Plans."
+      }
+    ],
+    "logoUrl": "/server-logos/govbot-mitigation-plans.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://plans.govbot.ai/"
+  },
+  {
+    "id": "govbot-public-lands-wildfire",
+    "name": "GovBot Public Lands and Wildfire",
+    "url": "https://lands.govbot.ai/mcp",
+    "description": "Find land managers, protected areas, and active wildfire perimeters.",
+    "category": "Reference",
+    "tags": [
+      "govbot",
+      "public-data",
+      "public-lands",
+      "wildfire"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://lands.govbot.ai/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "840f9261-ecc4-4395-a64c-cbdf213a110c",
+        "url": "https://claude.ai/directory/840f9261-ecc4-4395-a64c-cbdf213a110c"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae3903a01488191bcf41f050b91c2c9",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae3903a01488191bcf41f050b91c2c9"
+      }
+    ],
+    "relevance": 53,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://lands-api.govbot.ai/mcp",
+        "description": "Alternate MCP endpoint for GovBot Public Lands and Wildfire."
+      }
+    ],
+    "logoUrl": "/server-logos/govbot-public-lands-wildfire.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://lands.govbot.ai/"
+  },
+  {
+    "id": "iplugin-2048",
+    "name": "iPlugin 2048",
+    "url": "https://iplugin.dev/2048/mcp",
+    "description": "Play 2048 through the iPlugin MCP server.",
+    "category": "Reference",
+    "tags": [
+      "games",
+      "iplugin",
+      "2048"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://iplugin.dev/2048.html"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae0ad5c4b988191890de787c696814a",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae0ad5c4b988191890de787c696814a"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Anonymous discovery listed seven tools."
+    ],
+    "logoUrl": "/server-logos/iplugin-2048.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://iplugin.dev/2048.html"
+  },
+  {
+    "id": "iplugin-checkers",
+    "name": "iPlugin Checkers",
+    "url": "https://iplugin.dev/checkers/mcp",
+    "description": "Play Checkers through the iPlugin MCP server.",
+    "category": "Reference",
+    "tags": [
+      "games",
+      "iplugin",
+      "checkers"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://iplugin.dev/checkers.html"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6adda915c2c08191b86a9faad4b25e5b",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adda915c2c08191b86a9faad4b25e5b"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Anonymous discovery listed seven tools."
+    ],
+    "logoUrl": "/server-logos/iplugin-checkers.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://iplugin.dev/checkers.html"
+  },
+  {
+    "id": "iplugin-chess",
+    "name": "iPlugin Chess",
+    "url": "https://iplugin.dev/chess/mcp",
+    "description": "Play Chess through the iPlugin MCP server.",
+    "category": "Reference",
+    "tags": [
+      "games",
+      "iplugin",
+      "chess"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://iplugin.dev/chess.html"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6adb1e238e2c81919a6d695b22605499",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adb1e238e2c81919a6d695b22605499"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Anonymous discovery listed seven tools."
+    ],
+    "logoUrl": "/server-logos/iplugin-chess.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://iplugin.dev/chess.html"
+  },
+  {
+    "id": "iplugin-gomoku",
+    "name": "iPlugin Gomoku",
+    "url": "https://iplugin.dev/gomoku/mcp",
+    "description": "Play Gomoku through the iPlugin MCP server.",
+    "category": "Reference",
+    "tags": [
+      "games",
+      "iplugin",
+      "gomoku"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://iplugin.dev/gomoku.html"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6adab427991c81918e55c7fe9d9a629c",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adab427991c81918e55c7fe9d9a629c"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Anonymous discovery listed seven tools."
+    ],
+    "logoUrl": "/server-logos/iplugin-gomoku.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://iplugin.dev/gomoku.html"
+  },
+  {
+    "id": "iplugin-junqi",
+    "name": "iPlugin Junqi",
+    "url": "https://iplugin.dev/junqi/mcp",
+    "description": "Play Junqi through the iPlugin MCP server.",
+    "category": "Reference",
+    "tags": [
+      "games",
+      "iplugin",
+      "junqi"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://iplugin.dev/junqi.html"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6addd60e9f50819198f626d29df87476",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6addd60e9f50819198f626d29df87476"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Anonymous discovery listed seven tools."
+    ],
+    "logoUrl": "/server-logos/iplugin-junqi.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://iplugin.dev/junqi.html"
+  },
+  {
+    "id": "iplugin-weiqi",
+    "name": "iPlugin Weiqi",
+    "url": "https://iplugin.dev/weiqi/mcp",
+    "description": "Play Weiqi through the iPlugin MCP server.",
+    "category": "Reference",
+    "tags": [
+      "games",
+      "iplugin",
+      "weiqi"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://iplugin.dev/weiqi.html"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6addfd15be588191bd2fbb97cd6cd297",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6addfd15be588191bd2fbb97cd6cd297"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Anonymous discovery listed seven tools."
+    ],
+    "logoUrl": "/server-logos/iplugin-weiqi.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "homepageUrl": "https://iplugin.dev/weiqi.html"
   }
 ]

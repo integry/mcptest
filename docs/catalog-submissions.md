@@ -925,3 +925,75 @@ Descriptions and caveats state only what these publisher references document. Pr
 ### Queued for later batches
 
 The batch 29 and batch 30 queues are unchanged. Earlier queued additions and corrections, including the queued Zoho CRM hold, stay outside this batch.
+
+## Batch 33 import
+
+The catalog grew from 1,278 to 1,308 records against `c2d06e66`. Matching each supplied directory ID first and then the normalized primary and alternate endpoints found no existing record for the 30 candidates. The additions carry 24 Claude listings, 28 ChatGPT listings and 19 alternative endpoints. SonicJobs Jobs and Careers uses its Claude listing for provenance and Tarotap uses its ChatGPT listing. The other 28 entries use publisher sources. [Tracking issue #788](https://github.com/integry/mcptest/issues/788)
+
+### Endpoint validation
+
+The catalog validator reported all 30 primary URLs online over Streamable HTTP and retained 28 capability inventories. Separate exact-URL probes sent `initialize` with protocol version `2025-11-25`, then `notifications/initialized` and `tools/list` with the negotiated protocol version and session ID when provided. The probes covered all 19 alternatives. They listed tools without running any tool.
+
+| Record | Primary observation | Alternative observation |
+| --- | --- | --- |
+| `teamwork` | Anonymous initialization succeeded. `tools/list` returned HTTP 401. | |
+| `termalin` | Exact initialization with version `2025-11-25` returned an OAuth HTTP 401. The repository validator negotiated MCP `2026-07-28` anonymously without retaining a tool inventory. | The publisher's API-key route `/api/v1/mcp` listed 41 tools anonymously. |
+| `sonicjobs-jobs-and-careers` | The verified endpoint is the client-branded hostname. It listed one tool. | |
+| `statz-football` | Ten tools. `statz-nfl` has its own catalog entry and endpoint. | |
+| `bob-tools` | 13 tools, including `bob_records`. | 13 tools, including `query_records`. |
+| `tarotap` | Two tools. | The Claude route lists the same two tools. |
+| `govbot-energy-infrastructure` | Five tools. | Six tools, including `find_transmission_lines_in_area`. |
+| `govbot-organization-records` | Server name `govbot-records`. | Server name `govbot-records-openai`. Both list the same five tool names. |
+| `govbot-tides-terrain` | Server name `govbot-tides-elevation-watersheds`. | Server name `govbot-tides-terrain`. Both list the same six tool names. |
+| `govbot-environmental-context` | Server name `govbot-environmental-site-context`. | Server name `govbot-environmental-context`. Both list the same six tool names. |
+| Six `iplugin-*` records | Seven tools each. | |
+
+### Existing records
+
+The issue supplies a score of 46 for `excessionlabs`. That is one relevance change and zero attribution changes to existing records. The ProPR API returned HTTP 401 for TODO `1093db61-60e4-470d-99e6-4dc330f82329`. The public Claude marketplace data has a different ranking population and did not reproduce the issue's 135 endpoint matches or 689 stored-identity matches. The remaining attribution and relevance reconciliation awaits the November 29 snapshot and prior mappings. Existing sources, listings and other scores were preserved, including the existing unset scores. [ProPR TODO API](https://api.gitfix.dev/api/repos/todos/1093db61-60e4-470d-99e6-4dc330f82329) · [Claude connector index](https://claude.com/marketplace/connectors-plugins)
+
+Run this from the repository root to reproduce the addition list, retained tool counts and existing-record changes. Run `npm run validate-catalog -- --only <id>` to re-probe an individual primary and `npm run validate-catalog-assets` to validate the logo and provenance fields.
+
+```bash
+node <<'JS'
+const assert = require('node:assert/strict')
+const { execFileSync } = require('node:child_process')
+const before = JSON.parse(execFileSync(
+  'git', ['show', 'c2d06e66:src/data/serverCatalog.json'], { maxBuffer: 8 * 1024 * 1024 },
+))
+const after = require('./src/data/serverCatalog.json')
+const validation = new Map(require('./src/data/catalogValidation.json').map(row => [row.serverId, row]))
+const capabilities = require('./src/data/catalogCapabilities.json')
+const previous = new Map(before.map(row => [row.id, row]))
+const current = new Map(after.map(row => [row.id, row]))
+const added = after.filter(row => !previous.has(row.id))
+const attribution = []
+const relevance = []
+
+assert.equal(current.size, after.length)
+for (const old of before) {
+  const row = current.get(old.id)
+  assert.ok(row, old.id)
+  assert.deepEqual(row.listingSource, old.listingSource, row.id)
+  if (JSON.stringify(old.directoryListings) !== JSON.stringify(row.directoryListings)) {
+    attribution.push(row.id)
+  }
+  if (old.relevance !== row.relevance) {
+    relevance.push([row.id, old.relevance ?? '(unset)', row.relevance ?? '(unset)'])
+  }
+}
+console.log({ additions: added.length, attributionChanges: attribution.length, relevanceChanges: relevance.length })
+console.log({ attribution, relevance })
+for (const row of added) {
+  const result = validation.get(row.id)
+  assert.equal(result?.status, 'online', row.id)
+  assert.equal(result.validatedUrl, row.url, row.id)
+  console.log([
+    row.id, row.url, row.relevance, result.authType,
+    capabilities[row.id]?.tools.observedCount ?? '(no inventory)',
+    ...row.directoryListings.map(listing => listing.id),
+    ...(row.alternativeEndpoints ?? []).map(endpoint => endpoint.url),
+  ].join('\t'))
+}
+JS
+```
