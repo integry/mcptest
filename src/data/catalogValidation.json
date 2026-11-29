@@ -17190,7 +17190,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateful",
-    "checkedAt": "2026-11-29T00:14:02.283Z",
+    "checkedAt": "2026-11-29T14:08:51.495Z",
     "message": "Negotiated stateful MCP 2025-11-25 at https://www.airesearchplus.com/mcp_cv_builder; detected transport streamable-http; authentication none",
     "validatedUrl": "https://www.airesearchplus.com/mcp_cv_builder",
     "protocolVersion": "2025-11-25"
@@ -17214,7 +17214,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateful",
-    "checkedAt": "2026-11-29T00:14:05.438Z",
+    "checkedAt": "2026-11-29T14:09:03.393Z",
     "message": "Negotiated stateful MCP 2025-11-25 at https://www.airesearchplus.com/mcp_video_prompt; detected transport streamable-http; authentication none",
     "validatedUrl": "https://www.airesearchplus.com/mcp_video_prompt",
     "protocolVersion": "2025-11-25"
@@ -17226,7 +17226,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateful",
-    "checkedAt": "2026-11-29T00:14:03.821Z",
+    "checkedAt": "2026-11-29T14:08:59.564Z",
     "message": "Negotiated stateful MCP 2025-11-25 at https://www.airesearchplus.com/mcp_social_media_planner; detected transport streamable-http; authentication none",
     "validatedUrl": "https://www.airesearchplus.com/mcp_social_media_planner",
     "protocolVersion": "2025-11-25"
@@ -17322,7 +17322,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateful",
-    "checkedAt": "2026-11-29T00:14:10.416Z",
+    "checkedAt": "2026-11-29T14:08:55.463Z",
     "message": "Negotiated stateful MCP 2025-11-25 at https://www.airesearchplus.com/mcp_cover_letter_generator; detected transport streamable-http; authentication none",
     "validatedUrl": "https://www.airesearchplus.com/mcp_cover_letter_generator",
     "protocolVersion": "2025-11-25"

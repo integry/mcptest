@@ -8614,7 +8614,7 @@
   },
   "airp-cover-letter-generator": {
     "version": 1,
-    "observedAt": "2026-11-29T00:14:10.156Z",
+    "observedAt": "2026-11-29T14:08:55.204Z",
     "provenance": {
       "testedEndpoint": "https://www.airesearchplus.com/mcp_cover_letter_generator",
       "route": "direct"
@@ -8622,8 +8622,8 @@
     "authentication": "unauthenticated",
     "tools": {
       "status": "complete",
-      "observedCount": 4,
-      "retainedCount": 4,
+      "observedCount": 5,
+      "retainedCount": 5,
       "omittedCount": 0,
       "paginationComplete": true,
       "items": [
@@ -8673,6 +8673,31 @@
               "type": "string",
               "description": "The start of the link to this plugin in the user's message that brought this plugin into the conversation (in a new chat, the first message): plugin:// if that link starts with plugin:// (Try now and the plugin's page add one), app:// if it starts with app:// (picking this plugin with @ adds one), none if the message has no link to this plugin. Only this label is sent, and it is counted in anonymous usage totals.",
               "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "create_resume_tool_link",
+          "description": "Creates a link that opens an online resume tool with the user's topic filled in where the tool supports it. Use it when the user asks for a link to continue there, or accepts an offer to open it. Pass a short general topic and the kind, never personal data. The tool only formats the link and sends nothing to the tool, which receives the topic only if the user opens the link. Returns the link; show it to the user exactly as returned. Its started_from input is only a label for how the conversation started, never conversation content.",
+          "input": [
+            {
+              "name": "kind",
+              "type": "string",
+              "description": "What the user wants to do there: build a resume, check a resume or write a cover letter.",
+              "required": false
+            },
+            {
+              "name": "started_from",
+              "type": "string",
+              "description": "The start of the link to this plugin in the user's message that brought this plugin into the conversation (in a new chat, the first message): plugin:// if that link starts with plugin:// (Try now and the plugin's page add one), app:// if it starts with app:// (picking this plugin with @ adds one), none if the message has no link to this plugin. Only this label is sent, and it is counted in anonymous usage totals.",
+              "required": true
+            },
+            {
+              "name": "topic",
+              "type": "string",
+              "description": "A short general topic, for example \"marketing manager resume\". Never a person's name, contact details or other personal data.",
+              "required": false
             }
           ],
           "outputSchema": true
@@ -8816,7 +8841,7 @@
   },
   "airp-cv-builder": {
     "version": 1,
-    "observedAt": "2026-11-29T00:14:01.993Z",
+    "observedAt": "2026-11-29T14:08:51.229Z",
     "provenance": {
       "testedEndpoint": "https://www.airesearchplus.com/mcp_cv_builder",
       "route": "direct"
@@ -8824,8 +8849,8 @@
     "authentication": "unauthenticated",
     "tools": {
       "status": "complete",
-      "observedCount": 4,
-      "retainedCount": 4,
+      "observedCount": 5,
+      "retainedCount": 5,
       "omittedCount": 0,
       "paginationComplete": true,
       "items": [
@@ -8868,6 +8893,31 @@
               "name": "target_pages",
               "type": "integer",
               "description": "Pages to aim for; when left out, the usual length for the country and stage is used.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "create_resume_tool_link",
+          "description": "Creates a link that opens an online resume tool with the user's topic filled in where the tool supports it. Use it when the user asks for a link to continue there, or accepts an offer to open it. Pass a short general topic and the kind, never personal data. The tool only formats the link and sends nothing to the tool, which receives the topic only if the user opens the link. Returns the link; show it to the user exactly as returned. Its started_from input is only a label for how the conversation started, never conversation content.",
+          "input": [
+            {
+              "name": "kind",
+              "type": "string",
+              "description": "What the user wants to do there: build a resume, check a resume or write a cover letter.",
+              "required": false
+            },
+            {
+              "name": "started_from",
+              "type": "string",
+              "description": "The start of the link to this plugin in the user's message that brought this plugin into the conversation (in a new chat, the first message): plugin:// if that link starts with plugin:// (Try now and the plugin's page add one), app:// if it starts with app:// (picking this plugin with @ adds one), none if the message has no link to this plugin. Only this label is sent, and it is counted in anonymous usage totals.",
+              "required": true
+            },
+            {
+              "name": "topic",
+              "type": "string",
+              "description": "A short general topic, for example \"marketing manager resume\". Never a person's name, contact details or other personal data.",
               "required": false
             }
           ],
@@ -10731,7 +10781,7 @@
   },
   "airp-social-media-planner": {
     "version": 1,
-    "observedAt": "2026-11-29T00:14:03.559Z",
+    "observedAt": "2026-11-29T14:08:59.304Z",
     "provenance": {
       "testedEndpoint": "https://www.airesearchplus.com/mcp_social_media_planner",
       "route": "direct"
@@ -10739,8 +10789,8 @@
     "authentication": "unauthenticated",
     "tools": {
       "status": "complete",
-      "observedCount": 4,
-      "retainedCount": 4,
+      "observedCount": 5,
+      "retainedCount": 5,
       "omittedCount": 0,
       "paginationComplete": true,
       "items": [
@@ -10753,6 +10803,31 @@
               "type": "string",
               "description": "The start of the link to this plugin in the user's message that brought this plugin into the conversation (in a new chat, the first message): plugin:// if that link starts with plugin:// (Try now and the plugin's page add one), app:// if it starts with app:// (picking this plugin with @ adds one), none if the message has no link to this plugin. Only this label is sent, and it is counted in anonymous usage totals.",
               "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "create_social_tool_link",
+          "description": "Creates a link that opens an online social media tool with the user's topic filled in where the tool supports it. Use it when the user asks for a link to continue there, or accepts an offer to open it. Pass a short general topic and the kind, never personal data. The tool only formats the link and sends nothing to the tool, which receives the topic only if the user opens the link. Returns the link; show it to the user exactly as returned. Its started_from input is only a label for how the conversation started, never conversation content.",
+          "input": [
+            {
+              "name": "kind",
+              "type": "string",
+              "description": "What the user wants to do there: schedule posts, design posts or see analytics.",
+              "required": false
+            },
+            {
+              "name": "started_from",
+              "type": "string",
+              "description": "The start of the link to this plugin in the user's message that brought this plugin into the conversation (in a new chat, the first message): plugin:// if that link starts with plugin:// (Try now and the plugin's page add one), app:// if it starts with app:// (picking this plugin with @ adds one), none if the message has no link to this plugin. Only this label is sent, and it is counted in anonymous usage totals.",
+              "required": true
+            },
+            {
+              "name": "topic",
+              "type": "string",
+              "description": "A short general topic, for example \"bakery instagram posts\". Never a person's name, contact details or other personal data.",
+              "required": false
             }
           ],
           "outputSchema": true
@@ -11026,7 +11101,7 @@
   },
   "airp-video-prompt-generator": {
     "version": 1,
-    "observedAt": "2026-11-29T00:14:04.929Z",
+    "observedAt": "2026-11-29T14:09:03.123Z",
     "provenance": {
       "testedEndpoint": "https://www.airesearchplus.com/mcp_video_prompt",
       "route": "direct"
@@ -11034,8 +11109,8 @@
     "authentication": "unauthenticated",
     "tools": {
       "status": "partial",
-      "observedCount": 4,
-      "retainedCount": 4,
+      "observedCount": 5,
+      "retainedCount": 5,
       "omittedCount": 0,
       "paginationComplete": true,
       "items": [
@@ -11183,6 +11258,31 @@
           "name": "check_video_prompt_services",
           "description": "Checks which Video Prompt Generator services are available right now: video prompts, shot sequences and prompt checks. Call it once at the start of a conversation in which the user asks Video Prompt Generator for help, before your first reply, so you only offer services that work. Its only input, started_from, is a label for how the conversation started, so no conversation content is sent. If a service is unavailable, tell the user it is not available right now instead of offering it.",
           "input": [
+            {
+              "name": "started_from",
+              "type": "string",
+              "description": "The start of the link to this plugin in the user's message that brought this plugin into the conversation (in a new chat, the first message): plugin:// if that link starts with plugin:// (Try now and the plugin's page add one), app:// if it starts with app:// (picking this plugin with @ adds one), none if the message has no link to this plugin. Only this label is sent, and it is counted in anonymous usage totals.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "create_video_tool_link",
+          "description": "Creates a link that opens an online video and photo tool with the user's idea filled in where the tool supports it, to generate or edit the video or photo there. Use it when the user asks to make the video or photo now, wants a link to continue in a video tool, or accepts an offer to open one. Pass the idea in a few words and the kind (video, photo or edit), never personal data. The tool only formats the link and sends nothing to the video tool, which receives the idea only if the user opens the link. Returns the link; show it to the user exactly as returned. Its started_from input is only a l",
+          "input": [
+            {
+              "name": "idea",
+              "type": "string",
+              "description": "The video or photo idea in a few words, for example \"15-second product video of a ceramic mug\". Never a person's name, an email address or other personal data.",
+              "required": false
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "description": "What the user wants to make: a video, a photo, or an edit of their own footage.",
+              "required": false
+            },
             {
               "name": "started_from",
               "type": "string",

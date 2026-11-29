@@ -1369,17 +1369,20 @@
     }
   },
   "airp-cover-letter-generator": {
-    "observedAt": "2026-11-29T00:14:10.156Z",
+    "observedAt": "2026-11-29T14:08:55.204Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 4,
-      "retainedCount": 4,
+      "observedCount": 5,
+      "retainedCount": 5,
       "items": [
         {
           "name": "check_cover_letter"
         },
         {
           "name": "check_cover_letter_generator_services"
+        },
+        {
+          "name": "create_resume_tool_link"
         },
         {
           "name": "make_cover_letter_template"
@@ -1401,17 +1404,20 @@
     }
   },
   "airp-cv-builder": {
-    "observedAt": "2026-11-29T00:14:01.993Z",
+    "observedAt": "2026-11-29T14:08:51.229Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 4,
-      "retainedCount": 4,
+      "observedCount": 5,
+      "retainedCount": 5,
       "items": [
         {
           "name": "check_cv_builder_services"
         },
         {
           "name": "check_cv_length"
+        },
+        {
+          "name": "create_resume_tool_link"
         },
         {
           "name": "format_cv_entries"
@@ -1834,14 +1840,17 @@
     }
   },
   "airp-social-media-planner": {
-    "observedAt": "2026-11-29T00:14:03.559Z",
+    "observedAt": "2026-11-29T14:08:59.304Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 4,
-      "retainedCount": 4,
+      "observedCount": 5,
+      "retainedCount": 5,
       "items": [
         {
           "name": "check_social_media_planner_services"
+        },
+        {
+          "name": "create_social_tool_link"
         },
         {
           "name": "make_content_calendar"
@@ -1895,11 +1904,11 @@
     }
   },
   "airp-video-prompt-generator": {
-    "observedAt": "2026-11-29T00:14:04.929Z",
+    "observedAt": "2026-11-29T14:09:03.123Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 4,
-      "retainedCount": 4,
+      "observedCount": 5,
+      "retainedCount": 5,
       "items": [
         {
           "name": "build_video_prompt"
@@ -1909,6 +1918,9 @@
         },
         {
           "name": "check_video_prompt_services"
+        },
+        {
+          "name": "create_video_tool_link"
         },
         {
           "name": "plan_prompt_sequence"
