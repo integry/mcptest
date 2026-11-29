@@ -60874,6 +60874,1005 @@
     "logoLicenseNote": "Locally generated monogram for Atlar. This monogram is not an official mark."
   },
   {
+    "id": "airp-mobile-app-builder",
+    "name": "Mobile App Builder",
+    "url": "https://www.airesearchplus.com/mcp_resume",
+    "description": "Checks available app-building services and generates a link that opens an external builder with a mobile or web app brief. MCP discovery requires no credentials.",
+    "category": "Developer Tools",
+    "tags": [
+      "airp",
+      "mobile-apps",
+      "app-builder",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_resume"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6aba497ee93c81919592399bfa4c4609",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aba497ee93c81919592399bfa4c4609"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-mobile-app-builder.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Mobile App Builder. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-website-builder",
+    "name": "Website Builder",
+    "url": "https://www.airesearchplus.com/mcp_website_maker",
+    "description": "Generates a link that opens an external website builder with a site brief. MCP discovery requires no credentials.",
+    "category": "Developer Tools",
+    "tags": [
+      "airp",
+      "websites",
+      "website-builder",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_website_maker"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ac4d9a4b16c81919b4d9ffec195ba1e",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac4d9a4b16c81919b4d9ffec195ba1e"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-website-builder.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Website Builder. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-presentation-builder",
+    "name": "Presentation Builder",
+    "url": "https://www.airesearchplus.com/mcp_presentation",
+    "description": "Analyzes data for slides, checks available presentation services and generates a link to a slide-design service. MCP discovery requires no credentials.",
+    "category": "Productivity",
+    "tags": [
+      "airp",
+      "presentations",
+      "slides",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_presentation"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ac4a82caf208191be225f7788200fdf",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac4a82caf208191be225f7788200fdf"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-presentation-builder.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Presentation Builder. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-video-image",
+    "name": "AI Video and Image by AIRP",
+    "url": "https://www.airesearchplus.com/wp-json/airp-video/v1/mcp_video",
+    "description": "Checks available media services and creates prefilled links for image, video and advertising projects. MCP discovery requires no credentials.",
+    "category": "Design",
+    "tags": [
+      "airp",
+      "video",
+      "images",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/wp-json/airp-video/v1"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ad72d79824881918e12da6a8652354c",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ad72d79824881918e12da6a8652354c"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-video-image.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for AI Video and Image by AIRP. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-resume",
+    "name": "Resume",
+    "url": "https://www.airesearchplus.com/wp-json/airp-resume2/v1/mcp_resume2",
+    "description": "Checks available resume services and eligibility for resume optimization, and generates a link to the optimization partner. MCP discovery requires no credentials.",
+    "category": "Productivity",
+    "tags": [
+      "airp",
+      "resumes",
+      "job-search",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/wp-json/airp-resume2/v1"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ad86ad787748191beb488801a97b142",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ad86ad787748191beb488801a97b142"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-resume.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Resume. This monogram is not an official mark.",
+    "alternativeEndpoints": [
+      {
+        "url": "https://www.airesearchplus.com/mcp_resume2",
+        "authType": "none",
+        "description": "ChatGPT-listed alias. Anonymous discovery returned the same three resume tools as the primary endpoint."
+      }
+    ]
+  },
+  {
+    "id": "airp-website-design",
+    "name": "Website Design",
+    "url": "https://www.airesearchplus.com/mcp_website_design",
+    "description": "Generates a website-builder link from a site design brief. MCP discovery requires no credentials.",
+    "category": "Design",
+    "tags": [
+      "airp",
+      "websites",
+      "web-design",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_website_design"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae7b07dda6481919d73c10f0319a70c",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae7b07dda6481919d73c10f0319a70c"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-website-design.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Website Design. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-make-a-game",
+    "name": "Make a Game",
+    "url": "https://www.airesearchplus.com/mcp_company_website",
+    "description": "Generates an external builder link from a brief for a browser or mobile game. MCP discovery requires no credentials.",
+    "category": "Developer Tools",
+    "tags": [
+      "airp",
+      "games",
+      "game-development",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_company_website"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae7b72eb0b88191839c97e05d397db0",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae7b72eb0b88191839c97e05d397db0"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-make-a-game.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Make a Game. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-coder",
+    "name": "Coder: Websites, Apps & Agents",
+    "url": "https://www.airesearchplus.com/mcp_coder",
+    "description": "Generates a builder link with a brief for a website, app or AI agent. MCP discovery requires no credentials.",
+    "category": "Developer Tools",
+    "tags": [
+      "airp",
+      "websites",
+      "app-builder",
+      "agents",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_coder"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae5b3dffa0c819198d59962078f4f5b",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae5b3dffa0c819198d59962078f4f5b"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-coder.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Coder: Websites, Apps & Agents. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-website-and-app-builder",
+    "name": "Website & App Builder by AIRP",
+    "url": "https://www.airesearchplus.com/wp-json/airp-website/v1/mcp",
+    "description": "Generates a builder link with a brief for a website, app, online store, chatbot or AI agent. MCP discovery requires no credentials.",
+    "category": "Developer Tools",
+    "tags": [
+      "airp",
+      "websites",
+      "app-builder",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/wp-json/airp-website/v1/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ad73455f29c819197840b66c851c240",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ad73455f29c819197840b66c851c240"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-website-and-app-builder.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Website & App Builder by AIRP. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-seo-tools",
+    "name": "SEO Tools",
+    "url": "https://www.airesearchplus.com/mcp_seo_tools",
+    "description": "Generates a link to a partner SEO report for live search data. MCP discovery requires no credentials.",
+    "category": "Analytics",
+    "tags": [
+      "airp",
+      "seo",
+      "websites",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_seo_tools"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae7b7524e988191b7fa81c5636e056b",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae7b7524e988191b7fa81c5636e056b"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-seo-tools.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for SEO Tools. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-app-builder",
+    "name": "App Builder",
+    "url": "https://www.airesearchplus.com/mcp_app_builder",
+    "description": "Generates a builder link from a plan for a web or mobile app. MCP discovery requires no credentials.",
+    "category": "Developer Tools",
+    "tags": [
+      "airp",
+      "apps",
+      "app-builder",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_app_builder"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae249752da48191b2bfcef9fa277fea",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae249752da48191b2bfcef9fa277fea"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-app-builder.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for App Builder. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-web-app-builder",
+    "name": "Web App Builder",
+    "url": "https://www.airesearchplus.com/mcp_app_development",
+    "description": "Generates a builder link from a web app development brief. MCP discovery requires no credentials.",
+    "category": "Developer Tools",
+    "tags": [
+      "airp",
+      "web-apps",
+      "app-builder",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_app_development"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae7b07111788191bad35c26e2c32d6a",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae7b07111788191bad35c26e2c32d6a"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-web-app-builder.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Web App Builder. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-mobile-app-maker",
+    "name": "Mobile App Maker",
+    "url": "https://www.airesearchplus.com/mcp_mobile_app_maker",
+    "description": "Generates a builder link with a brief for an iPhone, Android or web app. MCP discovery requires no credentials.",
+    "category": "Developer Tools",
+    "tags": [
+      "airp",
+      "mobile-apps",
+      "app-builder",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_mobile_app_maker"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae29034db4081919ee233473c33b7fb",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae29034db4081919ee233473c33b7fb"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-mobile-app-maker.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Mobile App Maker. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-make-app",
+    "name": "Make App",
+    "url": "https://www.airesearchplus.com/mcp_make_app",
+    "description": "Generates a prefilled link to a no-code builder for a mobile or web app. MCP discovery requires no credentials.",
+    "category": "Developer Tools",
+    "tags": [
+      "airp",
+      "apps",
+      "app-builder",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_make_app"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae7b0789bf88191ba2c18fb9d1a85d2",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae7b0789bf88191ba2c18fb9d1a85d2"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-make-app.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Make App. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-horoscope-today",
+    "name": "Horoscope Today",
+    "url": "https://www.airesearchplus.com/mcp_seo_checker",
+    "description": "Provides horoscopes, zodiac signs, compatibility readings, birth charts and moon and sky information. MCP discovery requires no credentials.",
+    "category": "Reference",
+    "tags": [
+      "airp",
+      "astrology",
+      "horoscopes",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_seo_checker"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae7ecb608a0819187ad6b5aa124891a",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae7ecb608a0819187ad6b5aa124891a"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-horoscope-today.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Horoscope Today. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-name-ideas-generator",
+    "name": "Name Ideas Generator",
+    "url": "https://www.airesearchplus.com/mcp_name_ideas_generator",
+    "description": "Rates candidate names for qualities such as ease of pronunciation and spelling. MCP discovery requires no credentials.",
+    "category": "Design",
+    "tags": [
+      "airp",
+      "naming",
+      "branding",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_name_ideas_generator"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af63afe2d388191be2154a1939597bf",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af63afe2d388191be2154a1939597bf"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-name-ideas-generator.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Name Ideas Generator. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-cv-builder",
+    "name": "CV Builder",
+    "url": "https://www.airesearchplus.com/mcp_cv_builder",
+    "description": "Plans CV structure, formats entries and checks a draft against length and formatting guidelines. MCP discovery requires no credentials.",
+    "category": "Productivity",
+    "tags": [
+      "airp",
+      "resumes",
+      "job-search",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_cv_builder"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b02c49b708c81919dab65871c953414",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b02c49b708c81919dab65871c953414"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-cv-builder.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for CV Builder. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-sales-coach",
+    "name": "Sales Coach",
+    "url": "https://www.airesearchplus.com/mcp_sales_coach",
+    "description": "Scores sales call transcripts, calculates activity targets and analyzes sales pipelines. MCP discovery requires no credentials.",
+    "category": "CRM",
+    "tags": [
+      "airp",
+      "sales",
+      "coaching",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_sales_coach"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6afad5d7005c819184ebb5fb55f1d894",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6afad5d7005c819184ebb5fb55f1d894"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-sales-coach.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Sales Coach. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-video-prompt-generator",
+    "name": "Video Prompt Generator",
+    "url": "https://www.airesearchplus.com/mcp_video_prompt",
+    "description": "Builds and reviews prompts for video generators and plans timed sequences of clips. MCP discovery requires no credentials.",
+    "category": "Design",
+    "tags": [
+      "airp",
+      "video",
+      "prompts",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_video_prompt"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6afdece12e488191a4c431fb2baf36f3",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6afdece12e488191a4c431fb2baf36f3"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-video-prompt-generator.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Video Prompt Generator. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-social-media-planner",
+    "name": "Social Media Planner",
+    "url": "https://www.airesearchplus.com/mcp_social_media_planner",
+    "description": "Creates content calendars, platform-specific post variants and hashtag sets. MCP discovery requires no credentials.",
+    "category": "Productivity",
+    "tags": [
+      "airp",
+      "social-media",
+      "content-planning",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_social_media_planner"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b005d54e4508191a4ee0d9f609623ed",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b005d54e4508191a4ee0d9f609623ed"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-social-media-planner.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Social Media Planner. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-pitch-deck",
+    "name": "Pitch Deck",
+    "url": "https://www.airesearchplus.com/mcp_pitch_deck",
+    "description": "Outlines investor presentations, estimates market size, plans the use of funds and generates a presentation-builder link. MCP discovery requires no credentials.",
+    "category": "Productivity",
+    "tags": [
+      "airp",
+      "presentations",
+      "pitch-decks",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_pitch_deck"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b02c5ea0e748191bc10dcce6f27d8bf",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b02c5ea0e748191bc10dcce6f27d8bf"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-pitch-deck.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Pitch Deck. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-ai-app-builder",
+    "name": "AI App Builder",
+    "url": "https://www.airesearchplus.com/mcp_ai_app_builder",
+    "description": "Plans AI features, screens and prompts, estimates usage costs and generates a builder link. MCP discovery requires no credentials.",
+    "category": "Developer Tools",
+    "tags": [
+      "airp",
+      "apps",
+      "app-builder",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_ai_app_builder"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6afef83208448191924528cf54b217dc",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6afef83208448191924528cf54b217dc"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-ai-app-builder.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for AI App Builder. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-app-generator",
+    "name": "App Generator",
+    "url": "https://www.airesearchplus.com/mcp_app_generator2",
+    "description": "Drafts app specifications, scores features, recommends a technology stack and generates a builder link. MCP discovery requires no credentials.",
+    "category": "Developer Tools",
+    "tags": [
+      "airp",
+      "apps",
+      "app-builder",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_app_generator2"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b016efc0d1c819196a9db25692405b8",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b016efc0d1c819196a9db25692405b8"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-app-generator.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for App Generator. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-course-builder",
+    "name": "Course Builder",
+    "url": "https://www.airesearchplus.com/mcp_course_builder",
+    "description": "Plans course content, pricing and launch tasks and generates a link to build the course website. MCP discovery requires no credentials.",
+    "category": "Productivity",
+    "tags": [
+      "airp",
+      "education",
+      "course-planning",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_course_builder"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b016a4b8cd8819193837d0321a09327",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b016a4b8cd8819193837d0321a09327"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-course-builder.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Course Builder. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-wedding-planner",
+    "name": "Wedding Planner",
+    "url": "https://www.airesearchplus.com/mcp_wedding_planner",
+    "description": "Plans wedding budgets, timelines and seating, and generates a wedding website-builder link. MCP discovery requires no credentials.",
+    "category": "Productivity",
+    "tags": [
+      "airp",
+      "weddings",
+      "event-planning",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_wedding_planner"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b005779a8648191a807b2661b37ffbe",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b005779a8648191a807b2661b37ffbe"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-wedding-planner.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Wedding Planner. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-site-audit",
+    "name": "Site Audit",
+    "url": "https://www.airesearchplus.com/mcp_site_audit",
+    "description": "Analyzes crawl exports, redirect maps and internal links and generates a link to an external SEO report. MCP discovery requires no credentials.",
+    "category": "Analytics",
+    "tags": [
+      "airp",
+      "seo",
+      "site-audit",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_site_audit"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6afad456b6488191ac8f5b99a3f925f2",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6afad456b6488191ac8f5b99a3f925f2"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-site-audit.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Site Audit. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-code-generator",
+    "name": "Code Generator",
+    "url": "https://www.airesearchplus.com/mcp_code_generator",
+    "description": "Generates data types, cron expressions and regular expressions, and creates a link to an external app builder. MCP discovery requires no credentials.",
+    "category": "Developer Tools",
+    "tags": [
+      "airp",
+      "code-generation",
+      "code",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_code_generator"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6afefbac47648191bb8ced4b82ffcabb",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6afefbac47648191bb8ced4b82ffcabb"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-code-generator.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Code Generator. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-cover-letter-generator",
+    "name": "Cover Letter Generator",
+    "url": "https://www.airesearchplus.com/mcp_cover_letter_generator",
+    "description": "Plans cover letters, checks drafts and creates templates for different application scenarios. MCP discovery requires no credentials.",
+    "category": "Productivity",
+    "tags": [
+      "airp",
+      "cover-letters",
+      "job-search",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_cover_letter_generator"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b02c7b8c9248191b8504ad41920e1e1",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b02c7b8c9248191b8504ad41920e1e1"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-cover-letter-generator.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Cover Letter Generator. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-ats-resume-checker",
+    "name": "ATS Resume Checker",
+    "url": "https://www.airesearchplus.com/mcp_ats_resume_checker",
+    "description": "Checks resumes for applicant tracking systems, matches keywords against a job posting and suggests improvements to bullets. MCP discovery requires no credentials.",
+    "category": "Productivity",
+    "tags": [
+      "airp",
+      "resumes",
+      "job-search",
+      "ats",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_ats_resume_checker"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0056b41c088191ba4aec5b1ca627f8",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0056b41c088191ba4aec5b1ca627f8"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-ats-resume-checker.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for ATS Resume Checker. This monogram is not an official mark."
+  },
+  {
+    "id": "airp-game-development-forgelune",
+    "name": "Game Development Forgelune",
+    "url": "https://www.airesearchplus.com/mcp_game_development",
+    "description": "Plans game development, estimates project scope, designs playtests and creates a game-builder link. MCP discovery requires no credentials.",
+    "category": "Developer Tools",
+    "tags": [
+      "airp",
+      "games",
+      "game-development",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airesearchplus.com/mcp_game_development"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b01689cec2c8191849d79b772350a99",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b01689cec2c8191849d79b772350a99"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/airp-game-development-forgelune.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-29",
+    "logoLicenseNote": "Locally generated monogram for Game Development Forgelune. This monogram is not an official mark."
+  },
+  {
     "id": "leftunsaid",
     "name": "Left Unsaid MCP",
     "url": "https://leftunsaid.app/mcp",

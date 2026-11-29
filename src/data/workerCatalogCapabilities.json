@@ -1120,6 +1120,967 @@
       "items": []
     }
   },
+  "airp-ai-app-builder": {
+    "observedAt": "2026-11-29T00:14:04.809Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "check_ai_app_builder_services"
+        },
+        {
+          "name": "create_app_build_link"
+        },
+        {
+          "name": "estimate_ai_costs"
+        },
+        {
+          "name": "make_prompt_template"
+        },
+        {
+          "name": "plan_ai_app"
+        },
+        {
+          "name": "plan_app_screens"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "app-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-app-builder": {
+    "observedAt": "2026-11-29T00:13:57.508Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "create_app_build_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "app-builder-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-app-generator": {
+    "observedAt": "2026-11-29T00:14:06.273Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "check_app_generator_services"
+        },
+        {
+          "name": "create_app_build_link"
+        },
+        {
+          "name": "make_app_spec"
+        },
+        {
+          "name": "pick_app_stack"
+        },
+        {
+          "name": "score_app_features"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "app-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-ats-resume-checker": {
+    "observedAt": "2026-11-29T12:09:21.691Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "check_ats_resume_checker_services"
+        },
+        {
+          "name": "check_resume_ats"
+        },
+        {
+          "name": "create_resume_tool_link"
+        },
+        {
+          "name": "improve_resume_bullets"
+        },
+        {
+          "name": "match_resume_keywords"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-code-generator": {
+    "observedAt": "2026-11-29T00:14:07.912Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "check_code_generator_services"
+        },
+        {
+          "name": "create_build_link"
+        },
+        {
+          "name": "make_cron_expression"
+        },
+        {
+          "name": "make_data_types"
+        },
+        {
+          "name": "make_regex"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "app-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-coder": {
+    "observedAt": "2026-11-29T00:13:55.939Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "create_build_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "coder-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-course-builder": {
+    "observedAt": "2026-11-29T00:14:06.441Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "check_course_builder_services"
+        },
+        {
+          "name": "create_website_build_link"
+        },
+        {
+          "name": "plan_course"
+        },
+        {
+          "name": "plan_course_launch"
+        },
+        {
+          "name": "price_course"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "course-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-cover-letter-generator": {
+    "observedAt": "2026-11-29T14:08:55.204Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "check_cover_letter"
+        },
+        {
+          "name": "check_cover_letter_generator_services"
+        },
+        {
+          "name": "create_resume_tool_link"
+        },
+        {
+          "name": "make_cover_letter_template"
+        },
+        {
+          "name": "plan_cover_letter"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-cv-builder": {
+    "observedAt": "2026-11-29T14:08:51.229Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "check_cv_builder_services"
+        },
+        {
+          "name": "check_cv_length"
+        },
+        {
+          "name": "create_resume_tool_link"
+        },
+        {
+          "name": "format_cv_entries"
+        },
+        {
+          "name": "plan_cv_structure"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-game-development-forgelune": {
+    "observedAt": "2026-11-29T00:14:10.826Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "check_game_development_services"
+        },
+        {
+          "name": "create_game_build_link"
+        },
+        {
+          "name": "estimate_game_scope"
+        },
+        {
+          "name": "make_playtest_plan"
+        },
+        {
+          "name": "plan_game_dev"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "game-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-horoscope-today": {
+    "observedAt": "2026-11-29T00:14:02.651Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "check_horoscope_today_services"
+        },
+        {
+          "name": "get_birth_chart"
+        },
+        {
+          "name": "get_compatibility"
+        },
+        {
+          "name": "get_horoscope"
+        },
+        {
+          "name": "get_moon_and_sky"
+        },
+        {
+          "name": "get_zodiac_sign"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "horoscope-today-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-make-a-game": {
+    "observedAt": "2026-11-29T00:13:55.688Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "create_game_build_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-make-app": {
+    "observedAt": "2026-11-29T00:14:01.181Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "create_app_build_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "make-app-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-mobile-app-builder": {
+    "observedAt": "2026-11-29T00:13:53.692Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "check_app_builder_services"
+        },
+        {
+          "name": "create_app_build_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "app-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-mobile-app-maker": {
+    "observedAt": "2026-11-29T00:14:00.131Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "create_app_build_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "mobile-app-maker-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-name-ideas-generator": {
+    "observedAt": "2026-11-29T00:14:01.627Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "check_name_ideas_services"
+        },
+        {
+          "name": "rate_name_ideas"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-pitch-deck": {
+    "observedAt": "2026-11-29T00:14:04.508Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "check_pitch_deck_services"
+        },
+        {
+          "name": "create_presentation_link"
+        },
+        {
+          "name": "plan_pitch_deck"
+        },
+        {
+          "name": "plan_use_of_funds"
+        },
+        {
+          "name": "size_market"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-presentation-builder": {
+    "observedAt": "2026-11-29T00:13:53.255Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "analyze_data_for_slides"
+        },
+        {
+          "name": "check_presentation_services"
+        },
+        {
+          "name": "create_designed_slides_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "presentation-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-resume": {
+    "observedAt": "2026-11-29T00:13:54.015Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "check_resume_optimizer"
+        },
+        {
+          "name": "check_resume_services"
+        },
+        {
+          "name": "create_resume_optimizer_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-sales-coach": {
+    "observedAt": "2026-11-29T00:14:03.040Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "analyze_pipeline"
+        },
+        {
+          "name": "calculate_sales_targets"
+        },
+        {
+          "name": "check_sales_coach_services"
+        },
+        {
+          "name": "score_sales_call"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-seo-tools": {
+    "observedAt": "2026-11-29T00:13:57.457Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "create_seo_report_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-site-audit": {
+    "observedAt": "2026-11-29T00:14:06.968Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "analyze_internal_links"
+        },
+        {
+          "name": "audit_crawl_export"
+        },
+        {
+          "name": "check_redirect_map"
+        },
+        {
+          "name": "check_site_audit_services"
+        },
+        {
+          "name": "create_seo_report_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-social-media-planner": {
+    "observedAt": "2026-11-29T14:08:59.304Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "check_social_media_planner_services"
+        },
+        {
+          "name": "create_social_tool_link"
+        },
+        {
+          "name": "make_content_calendar"
+        },
+        {
+          "name": "make_post_variants"
+        },
+        {
+          "name": "plan_hashtags"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-video-image": {
+    "observedAt": "2026-11-29T00:13:54.532Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "Ad_Video_Link_Create"
+        },
+        {
+          "name": "check_video_services"
+        },
+        {
+          "name": "Media_Link_Create"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-video-prompt-generator": {
+    "observedAt": "2026-11-29T14:09:03.123Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "build_video_prompt"
+        },
+        {
+          "name": "check_video_prompt"
+        },
+        {
+          "name": "check_video_prompt_services"
+        },
+        {
+          "name": "create_video_tool_link"
+        },
+        {
+          "name": "plan_prompt_sequence"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-web-app-builder": {
+    "observedAt": "2026-11-29T00:13:59.423Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "create_app_build_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "app-development-app-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-website-and-app-builder": {
+    "observedAt": "2026-11-29T00:13:57.410Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "create_app_builder_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "website-app-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-website-builder": {
+    "observedAt": "2026-11-29T00:13:52.812Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "create_website_build_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "website-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-website-design": {
+    "observedAt": "2026-11-29T00:13:56.579Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "create_website_build_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "website-design-quick-form"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "airp-wedding-planner": {
+    "observedAt": "2026-11-29T00:14:07.461Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "check_wedding_planner_services"
+        },
+        {
+          "name": "create_website_build_link"
+        },
+        {
+          "name": "make_wedding_timeline"
+        },
+        {
+          "name": "plan_seating"
+        },
+        {
+          "name": "plan_wedding_budget"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "aiwyn-tax": {
     "observedAt": "2026-11-23T18:16:38.379Z",
     "authentication": "unauthenticated",
