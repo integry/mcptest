@@ -17002,5 +17002,20 @@
     "message": "Negotiated stateful MCP 2025-11-25 at https://leftunsaid.app/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://leftunsaid.app/mcp",
     "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "theletterpilot",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T00:24:55.140Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://theletterpilot.com/api/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://theletterpilot.com/api/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://theletterpilot.com"
+    ]
   }
 ]

@@ -26076,6 +26076,56 @@
       "items": []
     }
   },
+  "theletterpilot": {
+    "observedAt": "2026-11-29T00:24:54.869Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 10,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "tlp_list_mailing_assets"
+        },
+        {
+          "name": "tlp_list_mailings"
+        },
+        {
+          "name": "tlp_mailing_attention"
+        },
+        {
+          "name": "tlp_mailing_records"
+        },
+        {
+          "name": "tlp_mailing_status"
+        },
+        {
+          "name": "tlp_prepare_bulk"
+        },
+        {
+          "name": "tlp_prepare_letter"
+        },
+        {
+          "name": "tlp_prepare_mailing"
+        },
+        {
+          "name": "tlp_prepare_replacement"
+        },
+        {
+          "name": "tlp_quote"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "themesniffer": {
     "observedAt": "2026-11-23T18:19:58.387Z",
     "authentication": "unauthenticated",
