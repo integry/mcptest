@@ -7926,7 +7926,7 @@
   },
   "airp-ats-resume-checker": {
     "version": 1,
-    "observedAt": "2026-11-29T00:14:08.980Z",
+    "observedAt": "2026-11-29T12:09:21.691Z",
     "provenance": {
       "testedEndpoint": "https://www.airesearchplus.com/mcp_ats_resume_checker",
       "route": "direct"
@@ -7934,8 +7934,8 @@
     "authentication": "unauthenticated",
     "tools": {
       "status": "complete",
-      "observedCount": 4,
-      "retainedCount": 4,
+      "observedCount": 5,
+      "retainedCount": 5,
       "omittedCount": 0,
       "paginationComplete": true,
       "items": [
@@ -7966,6 +7966,31 @@
               "name": "target_role",
               "type": "string",
               "description": "The job title the user is applying for, for example \"Marketing Manager\".",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "create_resume_tool_link",
+          "description": "Creates a link that opens an online resume tool with the user's topic filled in where the tool supports it. Use it when the user asks for a link to continue there, or accepts an offer to open it. Pass a short general topic and the kind, never personal data. The tool only formats the link and sends nothing to the tool, which receives the topic only if the user opens the link. Returns the link; show it to the user exactly as returned. Its started_from input is only a label for how the conversation started, never conversation content.",
+          "input": [
+            {
+              "name": "kind",
+              "type": "string",
+              "description": "What the user wants to do there: build a resume, check a resume or write a cover letter.",
+              "required": false
+            },
+            {
+              "name": "started_from",
+              "type": "string",
+              "description": "The start of the link to this plugin in the user's message that brought this plugin into the conversation (in a new chat, the first message): plugin:// if that link starts with plugin:// (Try now and the plugin's page add one), app:// if it starts with app:// (picking this plugin with @ adds one), none if the message has no link to this plugin. Only this label is sent, and it is counted in anonymous usage totals.",
+              "required": true
+            },
+            {
+              "name": "topic",
+              "type": "string",
+              "description": "A short general topic, for example \"marketing manager resume\". Never a person's name, contact details or other personal data.",
               "required": false
             }
           ],

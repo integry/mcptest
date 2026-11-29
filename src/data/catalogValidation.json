@@ -17334,7 +17334,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateful",
-    "checkedAt": "2026-11-29T00:14:09.232Z",
+    "checkedAt": "2026-11-29T12:09:21.961Z",
     "message": "Negotiated stateful MCP 2025-11-25 at https://www.airesearchplus.com/mcp_ats_resume_checker; detected transport streamable-http; authentication none",
     "validatedUrl": "https://www.airesearchplus.com/mcp_ats_resume_checker",
     "protocolVersion": "2025-11-25"

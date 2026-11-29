@@ -1229,17 +1229,20 @@
     }
   },
   "airp-ats-resume-checker": {
-    "observedAt": "2026-11-29T00:14:08.980Z",
+    "observedAt": "2026-11-29T12:09:21.691Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 4,
-      "retainedCount": 4,
+      "observedCount": 5,
+      "retainedCount": 5,
       "items": [
         {
           "name": "check_ats_resume_checker_services"
         },
         {
           "name": "check_resume_ats"
+        },
+        {
+          "name": "create_resume_tool_link"
         },
         {
           "name": "improve_resume_bullets"
