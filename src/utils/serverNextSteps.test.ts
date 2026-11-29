@@ -15,8 +15,9 @@ describe('server landing next steps', () => {
     expect(selectSimilarServers(server, [server, ...items]).map(s => s.id)).toEqual(['b', 'c', 'a', 'd']);
     expect(items.map(s => s.id)).toEqual(['a', 'b', 'c', 'd']);
   });
-  it('selects two to four distinct fact-based guides and valid canonical paths for every catalog server', () => {
-    for (const server of catalog) {
+  it.each(catalog)(
+    'checks guide selection, canonical test path, and rendered next steps for $id',
+    (server) => {
       const guides = selectServerGuides(server);
       expect(guides.length).toBeGreaterThanOrEqual(2);
       expect(guides.length).toBeLessThanOrEqual(4);
@@ -24,8 +25,8 @@ describe('server landing next steps', () => {
       const path = new URL(serverActionPaths(server).test, 'https://mcptest.io');
       expect(parseServerUrl(path.pathname, path.search, path.hash)).not.toBeNull();
       expect(renderServerNextSteps(server, catalog)).not.toContain('<script');
-    }
-  });
+    },
+  );
   it('prioritizes OAuth and legacy SSE evidence', () => {
     const guides = selectServerGuides({ ...catalog[0], authType: 'oauth', transport: 'legacy-sse' });
     expect(guides.map(g => g.path)).toContain('/learn/oauth-for-mcp-explained');
