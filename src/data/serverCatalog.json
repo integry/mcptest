@@ -60878,7 +60878,7 @@
     "name": "The Letter Pilot",
     "url": "https://theletterpilot.com/api/mcp",
     "browserAccess": "proxy-required",
-    "description": "Guests can estimate USPS First-Class or Certified Mail costs, check U.S. addresses, and prepare single-letter drafts for private review. Bulk mailing and access to mailing records require a Letter Pilot account connected via OAuth. Mailing requires customer review and payment.",
+    "description": "Guests can estimate USPS First-Class or Certified Mail costs and prepare single-letter drafts for private review. Bulk mailing and access to mailing records require a Letter Pilot account connected via OAuth. Mailing requires customer review and payment.",
     "category": "Productivity",
     "tags": [
       "productivity",
