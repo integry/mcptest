@@ -145508,6 +145508,316 @@
       "items": []
     }
   },
+  "theletterpilot": {
+    "version": 1,
+    "observedAt": "2026-11-29T00:24:54.869Z",
+    "provenance": {
+      "testedEndpoint": "https://theletterpilot.com/api/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 10,
+      "retainedCount": 10,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "tlp_list_mailing_assets",
+          "description": "Find saved address groups and original documents in the connected Letter Pilot account. Filter by name and optionally document month. If multiple matches could be the document or group the customer meant, ask them which one to use. Returns names and private selection references, not addresses or file contents.",
+          "input": [
+            {
+              "name": "document_month",
+              "type": "string",
+              "description": "Optional calendar month of the saved PDF creation date, YYYY-MM.",
+              "required": false
+            },
+            {
+              "name": "document_query",
+              "type": "string",
+              "description": "Optional name or phrase in the saved original PDF title.",
+              "required": false
+            },
+            {
+              "name": "group_query",
+              "type": "string",
+              "description": "Optional name or phrase in the saved recipient group.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "tlp_list_mailings",
+          "description": "List recent mailings in the connected Letter Pilot account with order or batch reference, recorded status, and private details link. Page by date as needed. For exact USPS tracking or receipt links, look up a selected order or batch with tlp_mailing_records.",
+          "input": [
+            {
+              "name": "before",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "tlp_mailing_attention",
+          "description": "Check recent mailings in the connected account for recorded return or undeliverable statuses. Report the order and recipient or copy number when identified, available reason, and how many orders were checked. A missing or pending scan is not a return. This tool reads existing records.",
+          "input": [
+            {
+              "name": "before",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "tlp_mailing_records",
+          "description": "Look up an order or batch in the connected account. Return recorded status, available USPS tracking, and sign-in-protected website links for payment receipts and mailing documents. Electronic Return Receipts are shown when issued and available in the mailing details.",
+          "input": [
+            {
+              "name": "before",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "reference",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "tlp_mailing_status",
+          "description": "Return the payment and mailing status and available USPS tracking for a letter prepared by this integration. Use only the private status_reference returned for this customer’s mailing. A paid or printing status does not mean the letter has been mailed.",
+          "input": [
+            {
+              "name": "status_reference",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "tlp_prepare_bulk",
+          "description": "Prepare one finished letter for many US recipients in the signed-in account. Use a customer-confirmed address group and original saved document or a recipient CSV and finished PDF the customer selected. Validate the batch and show potential duplicates, missing fields, recipient count and an estimate when possible. Share only the private website review link with the customer. They review the final document, recipient list and price on The Letter Pilot before approving payment or mailing. Reuse a request ID only when retrying the exact same batch.",
+          "input": [
+            {
+              "name": "check_only",
+              "type": "boolean",
+              "description": "Set true to validate and estimate the batch without saving a draft.",
+              "required": false
+            },
+            {
+              "name": "document_id",
+              "type": "string",
+              "description": "The confirmed saved original PDF ID. Use with group_id.",
+              "required": false
+            },
+            {
+              "name": "group_id",
+              "type": "string",
+              "description": "The confirmed saved recipient group ID. Use with document_id.",
+              "required": false
+            },
+            {
+              "name": "letter_pdf",
+              "type": "object",
+              "description": "One customer-selected finished PDF to print for each recipient. Use with recipient_csv.",
+              "required": false
+            },
+            {
+              "name": "postal_check",
+              "type": "boolean",
+              "description": "Set true to check postal address records, including missing units, when requested. The tool reports how many rows it could check.",
+              "required": false
+            },
+            {
+              "name": "recipient_csv",
+              "type": "object",
+              "description": "One customer-selected CSV spreadsheet with recipient addresses. Use with letter_pdf.",
+              "required": false
+            },
+            {
+              "name": "request_id",
+              "type": "string",
+              "description": "Use a new random ID for a new bulk draft. Reuse it only for identical retries.",
+              "required": true
+            },
+            {
+              "name": "service",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "tlp_prepare_letter",
+          "description": "Prepare one domestic US Letter mailing with the customer's approved recipient, return address and finished letter. Provide exact finished text or a customer-selected PDF attachment and a unique UUID request_id. Reuse the request ID only to retry the same mailing. The customer opens the private link to review and authorize any payment and mailing on The Letter Pilot. Keep payment credentials on the website.",
+          "input": [
+            {
+              "name": "file",
+              "type": "object",
+              "description": "One PDF transferred by the supported ChatGPT file attachment flow. Supply exactly one of letter_text or file.",
+              "required": false
+            },
+            {
+              "name": "letter_text",
+              "type": "string",
+              "description": "The finished, customer-approved letter text. Supply exactly one of letter_text or file.",
+              "required": false
+            },
+            {
+              "name": "recipient",
+              "type": "object",
+              "required": true
+            },
+            {
+              "name": "request_id",
+              "type": "string",
+              "description": "Use a new random UUID for each distinct letter. Reuse the same UUID only when retrying identical inputs.",
+              "required": true
+            },
+            {
+              "name": "return_address",
+              "type": "object",
+              "required": true
+            },
+            {
+              "name": "service",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "tlp_prepare_mailing",
+          "description": "Get an expiring link the customer opens on The Letter Pilot. With their approval after sign-in, the site saves an unpaid Quick Send draft. Enter documents, addresses, and payment details only on the site. Provide only the service and page count.",
+          "input": [
+            {
+              "name": "page_count",
+              "type": "integer",
+              "required": true
+            },
+            {
+              "name": "service",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "tlp_prepare_replacement",
+          "description": "Prepare one unpaid replacement for an order in the connected account. Confirm the corrected recipient address and, for a batch, the original recipient number. Reuse the archived original letter when available, or ask the customer to select its original PDF from their account. The private review requires sign-in and the customer approves payment and mailing on The Letter Pilot.",
+          "input": [
+            {
+              "name": "corrected_recipient",
+              "type": "object",
+              "required": true
+            },
+            {
+              "name": "order_reference",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "original_document_id",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "recipient_number",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "request_id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "return_address",
+              "type": "object",
+              "required": false
+            },
+            {
+              "name": "service",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "tlp_quote",
+          "description": "Get a USD estimate and a link to continue on The Letter Pilot for one domestic First-Class, Certified, or Priority Mail letter. Supports 1–20 US Letter pages printed black-and-white and single-sided. Provide only the service and page count.",
+          "input": [
+            {
+              "name": "page_count",
+              "type": "integer",
+              "required": true
+            },
+            {
+              "name": "service",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "themesniffer": {
     "version": 1,
     "observedAt": "2026-11-23T18:19:58.387Z",
