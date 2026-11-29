@@ -15706,6 +15706,29 @@
       ]
     }
   },
+  "leftunsaid": {
+    "observedAt": "2026-11-28T23:59:44.512Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "get_site_info"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "legalscout": {
     "observedAt": "2026-11-23T18:19:54.904Z",
     "authentication": "unauthenticated",

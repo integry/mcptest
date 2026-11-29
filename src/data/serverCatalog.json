@@ -60874,6 +60874,31 @@
     "logoLicenseNote": "Locally generated monogram for Atlar. This monogram is not an official mark."
   },
   {
+    "id": "leftunsaid",
+    "name": "Left Unsaid MCP",
+    "url": "https://leftunsaid.app/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Left Unsaid MCP provides one read-only tool, get_site_info, that returns public information and navigation links for Left Unsaid, an app for anonymous or nickname-based posting, nearby conversations, and interest groups. The server requires no authentication.",
+    "category": "Reference",
+    "tags": [
+      "reference",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://leftunsaid.app/.well-known/mcp.json"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/leftunsaid.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-28",
+    "logoLicenseNote": "Locally generated LU monogram for a community submission; it is not an official Left Unsaid MCP mark.",
+    "homepageUrl": "https://leftunsaid.app/"
+  },
+  {
     "id": "theletterpilot",
     "name": "The Letter Pilot",
     "url": "https://theletterpilot.com/api/mcp",
