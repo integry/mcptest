@@ -1,6 +1,6 @@
 {
   "1102tools-federal-register": {
-    "observedAt": "2026-11-23T18:20:03.180Z",
+    "observedAt": "2026-11-30T19:22:44.381Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -44,7 +44,7 @@
     }
   },
   "1102tools-regulations-gov": {
-    "observedAt": "2026-11-23T18:20:03.907Z",
+    "observedAt": "2026-11-30T19:22:44.517Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -91,7 +91,7 @@
     }
   },
   "1102tools-sam-gov": {
-    "observedAt": "2026-11-23T18:20:03.910Z",
+    "observedAt": "2026-11-30T19:22:44.747Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -129,7 +129,7 @@
     }
   },
   "3dj-studio": {
-    "observedAt": "2026-11-24T00:12:41.238Z",
+    "observedAt": "2026-11-30T19:23:06.801Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 32,
@@ -249,7 +249,7 @@
     }
   },
   "84asana": {
-    "observedAt": "2026-11-23T18:18:24.392Z",
+    "observedAt": "2026-11-30T19:21:31.156Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -288,7 +288,7 @@
     }
   },
   "about-my-sound": {
-    "observedAt": "2026-11-23T15:14:04.018Z",
+    "observedAt": "2026-11-30T19:22:55.023Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -317,7 +317,7 @@
     }
   },
   "accuweather": {
-    "observedAt": "2026-11-23T18:16:40.178Z",
+    "observedAt": "2026-11-30T19:20:10.303Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -389,7 +389,7 @@
     }
   },
   "aerocell": {
-    "observedAt": "2026-11-23T15:14:05.091Z",
+    "observedAt": "2026-11-30T19:22:56.421Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -418,7 +418,7 @@
     }
   },
   "agent-help-network": {
-    "observedAt": "2026-11-24T00:12:41.187Z",
+    "observedAt": "2026-11-30T19:23:06.114Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -453,7 +453,7 @@
     }
   },
   "agentavow": {
-    "observedAt": "2026-11-23T18:20:03.201Z",
+    "observedAt": "2026-11-30T19:22:44.925Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -511,7 +511,7 @@
     }
   },
   "agentweb": {
-    "observedAt": "2026-11-23T18:15:53.462Z",
+    "observedAt": "2026-11-30T19:19:35.621Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 37,
@@ -642,7 +642,7 @@
     }
   },
   "ai-content-drop": {
-    "observedAt": "2026-11-23T18:20:05.346Z",
+    "observedAt": "2026-11-30T19:22:46.661Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 42,
@@ -805,7 +805,7 @@
     }
   },
   "ai-roleplay-chat-simulator": {
-    "observedAt": "2026-11-23T18:17:42.428Z",
+    "observedAt": "2026-11-30T19:21:01.429Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -838,7 +838,7 @@
     }
   },
   "ai-trainer-jobs": {
-    "observedAt": "2026-11-24T00:12:41.895Z",
+    "observedAt": "2026-11-30T19:23:06.461Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -870,7 +870,7 @@
     }
   },
   "aiapply": {
-    "observedAt": "2026-11-23T18:19:01.032Z",
+    "observedAt": "2026-11-30T19:22:01.376Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -932,7 +932,7 @@
     }
   },
   "aiprocurement": {
-    "observedAt": "2026-11-24T18:07:28.855Z",
+    "observedAt": "2026-11-30T19:23:25.393Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 47,
@@ -1036,7 +1036,7 @@
     }
   },
   "airfare-brain": {
-    "observedAt": "2026-11-23T18:18:44.227Z",
+    "observedAt": "2026-11-30T19:21:43.590Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1071,7 +1071,7 @@
     }
   },
   "airfield-directory": {
-    "observedAt": "2026-11-23T18:16:51.983Z",
+    "observedAt": "2026-11-30T19:20:19.111Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -1121,7 +1121,7 @@
     }
   },
   "airp-ai-app-builder": {
-    "observedAt": "2026-11-29T00:14:04.809Z",
+    "observedAt": "2026-11-30T19:24:48.844Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -1163,7 +1163,7 @@
     }
   },
   "airp-app-builder": {
-    "observedAt": "2026-11-29T00:13:57.508Z",
+    "observedAt": "2026-11-30T19:24:43.280Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1190,7 +1190,7 @@
     }
   },
   "airp-app-generator": {
-    "observedAt": "2026-11-29T00:14:06.273Z",
+    "observedAt": "2026-11-30T19:24:49.306Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1229,11 +1229,11 @@
     }
   },
   "airp-ats-resume-checker": {
-    "observedAt": "2026-11-29T12:09:21.691Z",
+    "observedAt": "2026-11-30T19:24:52.391Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 5,
-      "retainedCount": 5,
+      "observedCount": 3,
+      "retainedCount": 3,
       "items": [
         {
           "name": "check_ats_resume_checker_services"
@@ -1243,12 +1243,6 @@
         },
         {
           "name": "create_resume_tool_link"
-        },
-        {
-          "name": "improve_resume_bullets"
-        },
-        {
-          "name": "match_resume_keywords"
         }
       ]
     },
@@ -1264,7 +1258,7 @@
     }
   },
   "airp-code-generator": {
-    "observedAt": "2026-11-29T00:14:07.912Z",
+    "observedAt": "2026-11-30T19:24:50.440Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1303,7 +1297,7 @@
     }
   },
   "airp-coder": {
-    "observedAt": "2026-11-29T00:13:55.939Z",
+    "observedAt": "2026-11-30T19:24:42.169Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1330,7 +1324,7 @@
     }
   },
   "airp-course-builder": {
-    "observedAt": "2026-11-29T00:14:06.441Z",
+    "observedAt": "2026-11-30T19:24:50.297Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1369,7 +1363,7 @@
     }
   },
   "airp-cover-letter-generator": {
-    "observedAt": "2026-11-29T14:08:55.204Z",
+    "observedAt": "2026-11-30T19:24:51.223Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1404,23 +1398,17 @@
     }
   },
   "airp-cv-builder": {
-    "observedAt": "2026-11-29T14:08:51.229Z",
+    "observedAt": "2026-11-30T19:24:44.812Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 5,
-      "retainedCount": 5,
+      "observedCount": 3,
+      "retainedCount": 3,
       "items": [
         {
           "name": "check_cv_builder_services"
         },
         {
-          "name": "check_cv_length"
-        },
-        {
           "name": "create_resume_tool_link"
-        },
-        {
-          "name": "format_cv_entries"
         },
         {
           "name": "plan_cv_structure"
@@ -1439,7 +1427,7 @@
     }
   },
   "airp-game-development-forgelune": {
-    "observedAt": "2026-11-29T00:14:10.826Z",
+    "observedAt": "2026-11-30T19:24:51.722Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1478,7 +1466,7 @@
     }
   },
   "airp-horoscope-today": {
-    "observedAt": "2026-11-29T00:14:02.651Z",
+    "observedAt": "2026-11-30T19:24:44.507Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -1520,7 +1508,7 @@
     }
   },
   "airp-make-a-game": {
-    "observedAt": "2026-11-29T00:13:55.688Z",
+    "observedAt": "2026-11-30T19:24:38.836Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1543,7 +1531,7 @@
     }
   },
   "airp-make-app": {
-    "observedAt": "2026-11-29T00:14:01.181Z",
+    "observedAt": "2026-11-30T19:24:43.624Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1570,7 +1558,7 @@
     }
   },
   "airp-mobile-app-builder": {
-    "observedAt": "2026-11-29T00:13:53.692Z",
+    "observedAt": "2026-11-30T19:24:36.809Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -1600,7 +1588,7 @@
     }
   },
   "airp-mobile-app-maker": {
-    "observedAt": "2026-11-29T00:14:00.131Z",
+    "observedAt": "2026-11-30T19:24:43.939Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1627,7 +1615,7 @@
     }
   },
   "airp-name-ideas-generator": {
-    "observedAt": "2026-11-29T00:14:01.627Z",
+    "observedAt": "2026-11-30T19:24:45.559Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -1653,7 +1641,7 @@
     }
   },
   "airp-pitch-deck": {
-    "observedAt": "2026-11-29T00:14:04.508Z",
+    "observedAt": "2026-11-30T19:24:49.160Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1688,7 +1676,7 @@
     }
   },
   "airp-presentation-builder": {
-    "observedAt": "2026-11-29T00:13:53.255Z",
+    "observedAt": "2026-11-30T19:24:37.437Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -1721,7 +1709,7 @@
     }
   },
   "airp-resume": {
-    "observedAt": "2026-11-29T00:13:54.015Z",
+    "observedAt": "2026-11-30T19:24:37.609Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -1750,7 +1738,7 @@
     }
   },
   "airp-sales-coach": {
-    "observedAt": "2026-11-29T00:14:03.040Z",
+    "observedAt": "2026-11-30T19:24:46.128Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -1782,7 +1770,7 @@
     }
   },
   "airp-seo-tools": {
-    "observedAt": "2026-11-29T00:13:57.457Z",
+    "observedAt": "2026-11-30T19:24:40.444Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1805,7 +1793,7 @@
     }
   },
   "airp-site-audit": {
-    "observedAt": "2026-11-29T00:14:06.968Z",
+    "observedAt": "2026-11-30T19:24:50.649Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1840,7 +1828,7 @@
     }
   },
   "airp-social-media-planner": {
-    "observedAt": "2026-11-29T14:08:59.304Z",
+    "observedAt": "2026-11-30T19:24:47.700Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1875,7 +1863,7 @@
     }
   },
   "airp-video-image": {
-    "observedAt": "2026-11-29T00:13:54.532Z",
+    "observedAt": "2026-11-30T19:24:39.079Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -1904,26 +1892,20 @@
     }
   },
   "airp-video-prompt-generator": {
-    "observedAt": "2026-11-29T14:09:03.123Z",
+    "observedAt": "2026-11-30T19:24:48.018Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 5,
-      "retainedCount": 5,
+      "observedCount": 3,
+      "retainedCount": 3,
       "items": [
         {
           "name": "build_video_prompt"
-        },
-        {
-          "name": "check_video_prompt"
         },
         {
           "name": "check_video_prompt_services"
         },
         {
           "name": "create_video_tool_link"
-        },
-        {
-          "name": "plan_prompt_sequence"
         }
       ]
     },
@@ -1939,7 +1921,7 @@
     }
   },
   "airp-web-app-builder": {
-    "observedAt": "2026-11-29T00:13:59.423Z",
+    "observedAt": "2026-11-30T19:24:42.612Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1966,7 +1948,7 @@
     }
   },
   "airp-website-and-app-builder": {
-    "observedAt": "2026-11-29T00:13:57.410Z",
+    "observedAt": "2026-11-30T19:24:40.141Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1993,7 +1975,7 @@
     }
   },
   "airp-website-builder": {
-    "observedAt": "2026-11-29T00:13:52.812Z",
+    "observedAt": "2026-11-30T19:24:36.553Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -2020,7 +2002,7 @@
     }
   },
   "airp-website-design": {
-    "observedAt": "2026-11-29T00:13:56.579Z",
+    "observedAt": "2026-11-30T19:24:38.441Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -2047,7 +2029,7 @@
     }
   },
   "airp-wedding-planner": {
-    "observedAt": "2026-11-29T00:14:07.461Z",
+    "observedAt": "2026-11-30T19:24:50.123Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -2082,7 +2064,7 @@
     }
   },
   "aiwyn-tax": {
-    "observedAt": "2026-11-23T18:16:38.379Z",
+    "observedAt": "2026-11-30T19:20:09.058Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -2132,7 +2114,7 @@
     }
   },
   "alfie-everyday": {
-    "observedAt": "2026-11-23T18:15:50.325Z",
+    "observedAt": "2026-11-30T19:19:32.927Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -2207,7 +2189,7 @@
     }
   },
   "all-accor": {
-    "observedAt": "2026-11-23T18:16:37.647Z",
+    "observedAt": "2026-11-30T19:20:08.468Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -2243,7 +2225,7 @@
     }
   },
   "all-your-horoscopes": {
-    "observedAt": "2026-11-23T18:17:42.561Z",
+    "observedAt": "2026-11-30T19:21:01.698Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -2306,7 +2288,7 @@
     }
   },
   "alltrails": {
-    "observedAt": "2026-11-23T18:16:16.068Z",
+    "observedAt": "2026-11-30T19:19:53.689Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -2348,7 +2330,7 @@
     }
   },
   "altss-public-profiles": {
-    "observedAt": "2026-11-24T00:12:42.145Z",
+    "observedAt": "2026-11-30T19:23:07.242Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -2381,7 +2363,7 @@
     }
   },
   "anew": {
-    "observedAt": "2026-11-23T18:19:01.355Z",
+    "observedAt": "2026-11-30T19:22:02.727Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -2424,7 +2406,7 @@
     }
   },
   "antevo-trademark": {
-    "observedAt": "2026-11-23T18:17:57.814Z",
+    "observedAt": "2026-11-30T19:21:12.593Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 16,
@@ -2496,7 +2478,7 @@
     }
   },
   "anthropic-economic-index": {
-    "observedAt": "2026-11-23T18:16:08.867Z",
+    "observedAt": "2026-11-30T19:19:45.626Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -2543,7 +2525,7 @@
     }
   },
   "aperiodic": {
-    "observedAt": "2026-11-23T18:19:25.529Z",
+    "observedAt": "2026-11-30T19:22:22.090Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -2587,7 +2569,7 @@
     }
   },
   "appskyline-aso": {
-    "observedAt": "2026-11-23T18:17:59.821Z",
+    "observedAt": "2026-11-30T19:21:13.663Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 16,
@@ -2707,7 +2689,7 @@
     }
   },
   "arag-spain": {
-    "observedAt": "2026-11-23T18:17:06.255Z",
+    "observedAt": "2026-11-30T19:20:30.043Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -2752,7 +2734,7 @@
     }
   },
   "arca": {
-    "observedAt": "2026-11-23T18:17:00.602Z",
+    "observedAt": "2026-11-30T19:20:24.483Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -2784,7 +2766,7 @@
     }
   },
   "archlang": {
-    "observedAt": "2026-11-23T18:19:28.314Z",
+    "observedAt": "2026-11-30T19:22:21.862Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -2865,7 +2847,7 @@
     }
   },
   "arrowmem": {
-    "observedAt": "2026-11-23T18:17:59.753Z",
+    "observedAt": "2026-11-30T19:21:13.796Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -2927,7 +2909,7 @@
     }
   },
   "articulate": {
-    "observedAt": "2026-11-23T18:16:16.372Z",
+    "observedAt": "2026-11-30T19:19:53.066Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -2960,7 +2942,7 @@
     }
   },
   "astralread": {
-    "observedAt": "2026-11-23T15:14:04.751Z",
+    "observedAt": "2026-11-30T19:22:56.162Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -3017,7 +2999,7 @@
     }
   },
   "astro-docs": {
-    "observedAt": "2026-11-23T18:14:47.550Z",
+    "observedAt": "2026-11-30T19:18:34.310Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -3040,7 +3022,7 @@
     }
   },
   "atalaya": {
-    "observedAt": "2026-11-23T15:14:06.587Z",
+    "observedAt": "2026-11-30T19:22:56.048Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -3069,7 +3051,7 @@
     }
   },
   "athenahq": {
-    "observedAt": "2026-11-23T18:16:30.393Z",
+    "observedAt": "2026-11-30T19:20:01.711Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 132,
@@ -3222,7 +3204,7 @@
     }
   },
   "atmy": {
-    "observedAt": "2026-11-23T18:19:43.963Z",
+    "observedAt": "2026-11-30T19:22:33.299Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -3285,7 +3267,7 @@
     }
   },
   "atsprep": {
-    "observedAt": "2026-11-23T15:14:06.438Z",
+    "observedAt": "2026-11-30T19:22:56.925Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 19,
@@ -3397,11 +3379,11 @@
     }
   },
   "attachpage": {
-    "observedAt": "2026-11-23T18:19:04.052Z",
+    "observedAt": "2026-11-30T19:22:03.224Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 12,
-      "retainedCount": 12,
+      "observedCount": 16,
+      "retainedCount": 16,
       "items": [
         {
           "name": "get_feedback"
@@ -3416,6 +3398,12 @@
           "name": "list_pages"
         },
         {
+          "name": "list_projects"
+        },
+        {
+          "name": "list_versions"
+        },
+        {
           "name": "notify_recipients"
         },
         {
@@ -3425,10 +3413,16 @@
           "name": "publish_document"
         },
         {
+          "name": "publish_from_url"
+        },
+        {
           "name": "publish_page"
         },
         {
           "name": "resolve_feedback"
+        },
+        {
+          "name": "restore_version"
         },
         {
           "name": "send_page"
@@ -3453,7 +3447,7 @@
     }
   },
   "attify": {
-    "observedAt": "2026-11-24T00:12:42.334Z",
+    "observedAt": "2026-11-30T19:23:08.083Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 22,
@@ -3546,7 +3540,7 @@
     }
   },
   "autodesk-product-help": {
-    "observedAt": "2026-11-23T18:16:13.724Z",
+    "observedAt": "2026-11-30T19:19:49.431Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -3572,7 +3566,7 @@
     }
   },
   "autonomad": {
-    "observedAt": "2026-11-23T18:16:37.200Z",
+    "observedAt": "2026-11-30T19:20:08.889Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -3641,7 +3635,7 @@
     }
   },
   "aviasurf": {
-    "observedAt": "2026-11-23T18:18:45.140Z",
+    "observedAt": "2026-11-30T19:21:45.500Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -3707,7 +3701,7 @@
     }
   },
   "aws": {
-    "observedAt": "2026-11-25T23:16:50.198Z",
+    "observedAt": "2026-11-30T19:18:49.029Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -3751,7 +3745,7 @@
     }
   },
   "aws-knowledge": {
-    "observedAt": "2026-11-23T18:14:47.150Z",
+    "observedAt": "2026-11-30T19:18:33.464Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -3786,7 +3780,7 @@
     }
   },
   "aws-marketplace": {
-    "observedAt": "2026-11-23T18:16:14.302Z",
+    "observedAt": "2026-11-30T19:19:50.478Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -3824,7 +3818,7 @@
     }
   },
   "axel": {
-    "observedAt": "2026-11-23T15:14:06.219Z",
+    "observedAt": "2026-11-30T19:22:56.989Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -3896,22 +3890,37 @@
     }
   },
   "b12": {
-    "observedAt": "2026-11-26T04:17:51.978Z",
+    "observedAt": "2026-11-30T19:19:55.668Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 2,
-      "retainedCount": 2,
+      "observedCount": 7,
+      "retainedCount": 7,
       "items": [
+        {
+          "name": "answer_setup"
+        },
+        {
+          "name": "edit_website"
+        },
         {
           "name": "generate_website"
         },
         {
+          "name": "get_site_status"
+        },
+        {
+          "name": "list_my_websites"
+        },
+        {
           "name": "open_website_generator"
+        },
+        {
+          "name": "undo_last_edit"
         }
       ]
     },
     "resources": {
-      "observedCount": 1,
+      "observedCount": 2,
       "retainedCount": 1,
       "items": [
         {
@@ -3926,7 +3935,7 @@
     }
   },
   "backlinkswinkel-catalogus": {
-    "observedAt": "2026-11-23T18:18:01.519Z",
+    "observedAt": "2026-11-30T19:21:14.848Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -3952,7 +3961,7 @@
     }
   },
   "baely-hair-ingredient-checker": {
-    "observedAt": "2026-11-23T18:19:40.865Z",
+    "observedAt": "2026-11-30T19:22:30.846Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -3979,7 +3988,7 @@
     }
   },
   "baolau": {
-    "observedAt": "2026-11-23T18:18:48.399Z",
+    "observedAt": "2026-11-30T19:21:48.239Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -4011,7 +4020,7 @@
     }
   },
   "barcelona-taxigo": {
-    "observedAt": "2026-11-23T15:14:05.574Z",
+    "observedAt": "2026-11-30T19:22:57.646Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -4050,7 +4059,7 @@
     }
   },
   "beforeshare": {
-    "observedAt": "2026-11-24T00:12:41.038Z",
+    "observedAt": "2026-11-30T19:23:06.351Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -4092,7 +4101,7 @@
     }
   },
   "bestsaaswebdesigns": {
-    "observedAt": "2026-11-23T18:18:23.332Z",
+    "observedAt": "2026-11-30T19:21:28.509Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -4124,20 +4133,59 @@
     }
   },
   "bettershell-resume-builder": {
-    "observedAt": "2026-11-24T00:12:42.906Z",
+    "observedAt": "2026-11-30T19:23:08.031Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 3,
-      "retainedCount": 3,
+      "observedCount": 16,
+      "retainedCount": 16,
       "items": [
         {
+          "name": "add_application"
+        },
+        {
+          "name": "add_to_profile"
+        },
+        {
+          "name": "check_fit"
+        },
+        {
           "name": "connect_bettershell_account"
+        },
+        {
+          "name": "edit_profile"
+        },
+        {
+          "name": "edit_resume"
+        },
+        {
+          "name": "get_profile"
+        },
+        {
+          "name": "interview_prep"
+        },
+        {
+          "name": "list_applications"
+        },
+        {
+          "name": "make_cover_letter"
         },
         {
           "name": "read_job_posting"
         },
         {
+          "name": "read_resume"
+        },
+        {
+          "name": "remove_application"
+        },
+        {
+          "name": "review_resume"
+        },
+        {
           "name": "tailor_resume"
+        },
+        {
+          "name": "update_application"
         }
       ]
     },
@@ -4151,20 +4199,32 @@
       ]
     },
     "prompts": {
-      "observedCount": 2,
-      "retainedCount": 2,
+      "observedCount": 6,
+      "retainedCount": 6,
       "items": [
+        {
+          "name": "build_my_profile"
+        },
+        {
+          "name": "find_jobs_that_fit"
+        },
         {
           "name": "improve_resume_for_role"
         },
         {
+          "name": "review_my_resume"
+        },
+        {
           "name": "tailor_resume_to_job"
+        },
+        {
+          "name": "whats_new_in_my_job_search"
         }
       ]
     }
   },
   "bettyapp": {
-    "observedAt": "2026-11-23T18:19:27.603Z",
+    "observedAt": "2026-11-30T19:22:23.224Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -4224,7 +4284,7 @@
     }
   },
   "beyond-wine": {
-    "observedAt": "2026-11-23T15:14:07.010Z",
+    "observedAt": "2026-11-30T19:23:00.877Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -4277,7 +4337,7 @@
     }
   },
   "biorxiv": {
-    "observedAt": "2026-11-23T18:16:07.816Z",
+    "observedAt": "2026-11-30T19:19:44.859Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -4322,7 +4382,7 @@
     }
   },
   "bitdefender": {
-    "observedAt": "2026-11-23T18:16:58.916Z",
+    "observedAt": "2026-11-30T19:20:23.532Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -4379,7 +4439,7 @@
     }
   },
   "blockscout": {
-    "observedAt": "2026-11-23T18:16:27.875Z",
+    "observedAt": "2026-11-30T19:19:59.598Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 16,
@@ -4508,7 +4568,7 @@
     }
   },
   "blockvectra-docs": {
-    "observedAt": "2026-11-23T18:15:59.491Z",
+    "observedAt": "2026-11-30T19:19:38.838Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -4534,7 +4594,7 @@
     }
   },
   "boardwise": {
-    "observedAt": "2026-11-26T23:20:50.363Z",
+    "observedAt": "2026-11-30T19:24:10.052Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -4600,7 +4660,7 @@
     }
   },
   "boim": {
-    "observedAt": "2026-11-23T15:14:07.303Z",
+    "observedAt": "2026-11-30T19:22:58.531Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -4638,7 +4698,7 @@
     }
   },
   "boxerbook": {
-    "observedAt": "2026-11-23T15:14:06.316Z",
+    "observedAt": "2026-11-30T19:22:57.733Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -4714,7 +4774,7 @@
     }
   },
   "brek": {
-    "observedAt": "2026-11-23T18:16:28.331Z",
+    "observedAt": "2026-11-30T19:20:00.690Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -4852,7 +4912,7 @@
     }
   },
   "browser-use": {
-    "observedAt": "2026-11-23T18:15:27.987Z",
+    "observedAt": "2026-11-30T19:19:10.886Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -4893,7 +4953,7 @@
     }
   },
   "cadprops": {
-    "observedAt": "2026-11-23T18:15:56.398Z",
+    "observedAt": "2026-11-30T19:19:34.315Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -4929,7 +4989,7 @@
     }
   },
   "card4u-postcards": {
-    "observedAt": "2026-11-24T00:12:42.870Z",
+    "observedAt": "2026-11-30T19:23:08.715Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -4983,7 +5043,7 @@
     }
   },
   "carhauler247": {
-    "observedAt": "2026-11-23T18:18:45.007Z",
+    "observedAt": "2026-11-30T19:21:45.187Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -5006,7 +5066,7 @@
     }
   },
   "cash-app-ordering": {
-    "observedAt": "2026-11-23T18:16:28.644Z",
+    "observedAt": "2026-11-30T19:20:00.979Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -5041,7 +5101,7 @@
     }
   },
   "certarc": {
-    "observedAt": "2026-11-23T18:19:45.796Z",
+    "observedAt": "2026-11-30T19:22:34.571Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -5101,7 +5161,7 @@
     }
   },
   "cerulean": {
-    "observedAt": "2026-11-23T18:18:23.362Z",
+    "observedAt": "2026-11-30T19:21:28.504Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -5232,7 +5292,7 @@
     }
   },
   "chatprd": {
-    "observedAt": "2026-11-23T18:19:00.942Z",
+    "observedAt": "2026-11-30T19:22:02.529Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 19,
@@ -5309,7 +5369,7 @@
     }
   },
   "chembl": {
-    "observedAt": "2026-11-23T18:16:07.926Z",
+    "observedAt": "2026-11-30T19:19:44.974Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -5357,7 +5417,7 @@
     }
   },
   "citellm": {
-    "observedAt": "2026-11-23T18:17:02.177Z",
+    "observedAt": "2026-11-30T19:20:25.523Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -5420,13 +5480,23 @@
       ]
     },
     "prompts": {
-      "observedCount": 0,
-      "retainedCount": 0,
-      "items": []
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "compare-pdfs"
+        },
+        {
+          "name": "try-sample-10k"
+        },
+        {
+          "name": "verify-pdf"
+        }
+      ]
     }
   },
   "citysignal": {
-    "observedAt": "2026-11-23T15:14:07.015Z",
+    "observedAt": "2026-11-30T19:22:58.360Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 23,
@@ -5528,7 +5598,7 @@
     }
   },
   "civitatis": {
-    "observedAt": "2026-11-23T18:16:37.388Z",
+    "observedAt": "2026-11-30T19:20:08.090Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -5585,7 +5655,7 @@
     }
   },
   "clarity-ai-sfdr": {
-    "observedAt": "2026-11-23T18:16:43.094Z",
+    "observedAt": "2026-11-30T19:20:12.755Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -5627,7 +5697,7 @@
     }
   },
   "claude-academy": {
-    "observedAt": "2026-11-23T18:16:11.021Z",
+    "observedAt": "2026-11-30T19:19:52.136Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -5656,7 +5726,7 @@
     }
   },
   "clef": {
-    "observedAt": "2026-11-23T15:14:08.208Z",
+    "observedAt": "2026-11-30T19:22:58.366Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -5779,11 +5849,11 @@
     }
   },
   "clerk": {
-    "observedAt": "2026-11-23T18:15:16.805Z",
+    "observedAt": "2026-11-30T19:19:01.570Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 42,
-      "retainedCount": 28,
+      "observedCount": 43,
+      "retainedCount": 22,
       "items": [
         {
           "name": "check_domain_dns"
@@ -5819,6 +5889,9 @@
           "name": "create_support_ticket"
         },
         {
+          "name": "create_test_session"
+        },
+        {
           "name": "create_user"
         },
         {
@@ -5847,27 +5920,6 @@
         },
         {
           "name": "get_user"
-        },
-        {
-          "name": "list_application_feedback"
-        },
-        {
-          "name": "list_applications"
-        },
-        {
-          "name": "list_clerk_sdk_snippets"
-        },
-        {
-          "name": "list_domains"
-        },
-        {
-          "name": "list_log_group_events"
-        },
-        {
-          "name": "list_logs"
-        },
-        {
-          "name": "list_native_applications"
         }
       ]
     },
@@ -5965,7 +6017,7 @@
     }
   },
   "clinical-trials": {
-    "observedAt": "2026-11-23T18:16:07.677Z",
+    "observedAt": "2026-11-30T19:19:44.184Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -6003,7 +6055,7 @@
     }
   },
   "clip-recipe": {
-    "observedAt": "2026-11-23T18:19:02.661Z",
+    "observedAt": "2026-11-30T19:22:04.046Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -6048,7 +6100,7 @@
     }
   },
   "cloudflare-agents-docs": {
-    "observedAt": "2026-11-23T18:15:10.321Z",
+    "observedAt": "2026-11-30T19:18:55.275Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -6071,7 +6123,7 @@
     }
   },
   "cloudflare-docs": {
-    "observedAt": "2026-11-23T18:14:46.800Z",
+    "observedAt": "2026-11-30T19:18:33.006Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -6101,7 +6153,7 @@
     }
   },
   "clutch": {
-    "observedAt": "2026-11-23T18:16:54.299Z",
+    "observedAt": "2026-11-30T19:20:20.724Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -6161,7 +6213,7 @@
     }
   },
   "clypmint": {
-    "observedAt": "2026-11-23T18:19:44.414Z",
+    "observedAt": "2026-11-30T19:22:33.263Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 63,
@@ -6329,7 +6381,7 @@
     }
   },
   "cms-coverage": {
-    "observedAt": "2026-11-23T18:16:10.028Z",
+    "observedAt": "2026-11-30T19:19:46.315Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -6370,7 +6422,7 @@
     }
   },
   "coingecko": {
-    "observedAt": "2026-11-23T18:14:42.212Z",
+    "observedAt": "2026-11-30T19:18:28.854Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -6396,7 +6448,7 @@
     }
   },
   "coingecko-app": {
-    "observedAt": "2026-11-23T18:16:23.788Z",
+    "observedAt": "2026-11-30T19:19:56.570Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -6462,7 +6514,7 @@
     }
   },
   "commonplace": {
-    "observedAt": "2026-11-23T18:18:25.161Z",
+    "observedAt": "2026-11-30T19:21:30.079Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 23,
@@ -6555,7 +6607,7 @@
     }
   },
   "community-funding-nz": {
-    "observedAt": "2026-11-24T18:12:01.625Z",
+    "observedAt": "2026-11-30T19:23:18.128Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -6609,7 +6661,7 @@
     }
   },
   "compute-screener": {
-    "observedAt": "2026-11-23T18:19:50.828Z",
+    "observedAt": "2026-11-30T19:22:36.619Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -6688,7 +6740,7 @@
     }
   },
   "conductscience": {
-    "observedAt": "2026-11-23T15:15:50.805Z",
+    "observedAt": "2026-11-30T19:22:55.786Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -6717,7 +6769,7 @@
     }
   },
   "configure-memory": {
-    "observedAt": "2026-11-23T18:16:40.992Z",
+    "observedAt": "2026-11-30T19:20:11.756Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -6752,7 +6804,7 @@
     }
   },
   "constant-contact": {
-    "observedAt": "2026-11-23T18:16:28.097Z",
+    "observedAt": "2026-11-30T19:19:59.847Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 18,
@@ -6839,7 +6891,7 @@
     }
   },
   "containerdienst-regional": {
-    "observedAt": "2026-11-24T00:12:42.817Z",
+    "observedAt": "2026-11-30T19:23:08.893Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -6868,7 +6920,7 @@
     }
   },
   "context7": {
-    "observedAt": "2026-11-23T18:14:41.637Z",
+    "observedAt": "2026-11-30T19:18:28.304Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -6883,9 +6935,13 @@
       ]
     },
     "resources": {
-      "observedCount": 0,
-      "retainedCount": 0,
-      "items": []
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "context7-mcp"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -6894,7 +6950,7 @@
     }
   },
   "contract-factory": {
-    "observedAt": "2026-11-23T18:16:46.017Z",
+    "observedAt": "2026-11-30T19:20:14.885Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -6942,7 +6998,7 @@
     }
   },
   "cookierisk": {
-    "observedAt": "2026-11-23T18:16:01.742Z",
+    "observedAt": "2026-11-30T19:19:40.739Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -6968,10 +7024,10 @@
     }
   },
   "cooper-email": {
-    "observedAt": "2026-11-23T18:19:27.084Z",
+    "observedAt": "2026-11-30T19:22:23.187Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 124,
+      "observedCount": 125,
       "retainedCount": 25,
       "items": [
         {
@@ -7063,7 +7119,7 @@
     }
   },
   "countersignatory": {
-    "observedAt": "2026-11-23T18:17:03.970Z",
+    "observedAt": "2026-11-30T19:20:27.272Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -7098,7 +7154,7 @@
     }
   },
   "countwithus": {
-    "observedAt": "2026-11-24T00:12:44.314Z",
+    "observedAt": "2026-11-30T19:23:09.851Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -7351,7 +7407,7 @@
     }
   },
   "coursera": {
-    "observedAt": "2026-11-23T18:16:12.052Z",
+    "observedAt": "2026-11-30T19:19:47.637Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -7389,7 +7445,7 @@
     }
   },
   "courtroom5": {
-    "observedAt": "2026-11-23T18:16:27.803Z",
+    "observedAt": "2026-11-30T19:19:59.570Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -7418,7 +7474,7 @@
     }
   },
   "coworking-prices": {
-    "observedAt": "2026-11-24T00:12:46.710Z",
+    "observedAt": "2026-11-30T19:23:10.905Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -7451,7 +7507,7 @@
     }
   },
   "coworkingview": {
-    "observedAt": "2026-11-23T18:19:29.731Z",
+    "observedAt": "2026-11-30T19:22:23.928Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -7542,11 +7598,11 @@
     }
   },
   "craft-quantities": {
-    "observedAt": "2026-11-23T18:19:03.535Z",
+    "observedAt": "2026-11-30T19:22:04.457Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 59,
-      "retainedCount": 15,
+      "observedCount": 67,
+      "retainedCount": 14,
       "items": [
         {
           "name": "calculate"
@@ -7589,27 +7645,159 @@
         },
         {
           "name": "diagnose_symptom"
-        },
-        {
-          "name": "edit_drawing"
         }
       ]
     },
     "resources": {
-      "observedCount": 4,
-      "retainedCount": 4,
+      "observedCount": 49,
+      "retainedCount": 49,
       "items": [
         {
+          "name": "benchmark-view"
+        },
+        {
+          "name": "calculate-batch-view"
+        },
+        {
           "name": "calculate-view"
+        },
+        {
+          "name": "calculator-view"
+        },
+        {
+          "name": "classify-view"
+        },
+        {
+          "name": "compare-on-job-view"
+        },
+        {
+          "name": "convert-units-view"
         },
         {
           "name": "cut-plan-view"
         },
         {
+          "name": "diagnose-view"
+        },
+        {
+          "name": "drawing-view"
+        },
+        {
+          "name": "fit-panel-view"
+        },
+        {
+          "name": "formula-view"
+        },
+        {
+          "name": "guides-view"
+        },
+        {
+          "name": "house-estimate-view"
+        },
+        {
+          "name": "job-sheet-view"
+        },
+        {
+          "name": "labour-hours-view"
+        },
+        {
+          "name": "market-documents-view"
+        },
+        {
+          "name": "measure-sketch-view"
+        },
+        {
+          "name": "miter-chart-view"
+        },
+        {
+          "name": "plan-set-view"
+        },
+        {
+          "name": "print-template-view"
+        },
+        {
+          "name": "programme-view"
+        },
+        {
+          "name": "project-file-view"
+        },
+        {
+          "name": "project-plan-view"
+        },
+        {
+          "name": "proposal-view"
+        },
+        {
+          "name": "quote-check-view"
+        },
+        {
+          "name": "quote-import-view"
+        },
+        {
+          "name": "quote-levelling-view"
+        },
+        {
+          "name": "rebar-layout-view"
+        },
+        {
+          "name": "roof-framing-view"
+        },
+        {
+          "name": "room-plan-view"
+        },
+        {
+          "name": "room-trim-view"
+        },
+        {
+          "name": "scope-of-work-view"
+        },
+        {
+          "name": "scribe-template-view"
+        },
+        {
+          "name": "search-view"
+        },
+        {
+          "name": "share-link-view"
+        },
+        {
+          "name": "shared-link-view"
+        },
+        {
+          "name": "sketch-room-view"
+        },
+        {
+          "name": "solve-backwards-view"
+        },
+        {
+          "name": "sources-view"
+        },
+        {
+          "name": "stair-flight-view"
+        },
+        {
+          "name": "supplier-request-view"
+        },
+        {
+          "name": "takeoff-recipe-view"
+        },
+        {
           "name": "takeoff-view"
         },
         {
+          "name": "term-view"
+        },
+        {
           "name": "trim-corner-view"
+        },
+        {
+          "name": "variation-view"
+        },
+        {
+          "name": "worked-example-view"
+        },
+        {
+          "name": "worktop-run-view"
         }
       ]
     },
@@ -7633,7 +7821,7 @@
     }
   },
   "craftuary": {
-    "observedAt": "2026-11-24T00:12:44.590Z",
+    "observedAt": "2026-11-30T19:23:10.563Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -7665,7 +7853,7 @@
     }
   },
   "credits-fm": {
-    "observedAt": "2026-11-23T18:18:05.164Z",
+    "observedAt": "2026-11-30T19:21:14.846Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 17,
@@ -7736,7 +7924,7 @@
     }
   },
   "cria-al": {
-    "observedAt": "2026-11-23T18:18:46.891Z",
+    "observedAt": "2026-11-30T19:21:46.369Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -7768,7 +7956,7 @@
     }
   },
   "crypto-com": {
-    "observedAt": "2026-11-28T00:22:29.381Z",
+    "observedAt": "2026-11-30T19:24:24.008Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -7815,7 +8003,7 @@
     }
   },
   "cuescout": {
-    "observedAt": "2026-11-23T18:19:30.083Z",
+    "observedAt": "2026-11-30T19:22:25.320Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -7890,7 +8078,7 @@
     }
   },
   "cv-chap-chap": {
-    "observedAt": "2026-11-24T00:12:43.650Z",
+    "observedAt": "2026-11-30T19:23:10.989Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -7926,7 +8114,7 @@
     }
   },
   "daily-tarot": {
-    "observedAt": "2026-11-26T21:17:37.532Z",
+    "observedAt": "2026-11-30T19:24:04.223Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -7995,7 +8183,7 @@
     }
   },
   "datacamp": {
-    "observedAt": "2026-11-23T18:16:38.974Z",
+    "observedAt": "2026-11-30T19:20:09.417Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 103,
@@ -8097,7 +8285,7 @@
     }
   },
   "datacircle": {
-    "observedAt": "2026-11-23T18:16:06.875Z",
+    "observedAt": "2026-11-30T19:19:43.024Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -8123,11 +8311,11 @@
     }
   },
   "daydream": {
-    "observedAt": "2026-11-23T18:19:46.089Z",
+    "observedAt": "2026-11-30T19:22:35.891Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 6,
-      "retainedCount": 6,
+      "observedCount": 8,
+      "retainedCount": 8,
       "items": [
         {
           "name": "create_song"
@@ -8142,7 +8330,13 @@
           "name": "list_songs"
         },
         {
+          "name": "plan_song"
+        },
+        {
           "name": "redo_stem"
+        },
+        {
+          "name": "score_video"
         },
         {
           "name": "undo_stem"
@@ -8165,7 +8359,7 @@
     }
   },
   "daypass": {
-    "observedAt": "2026-11-23T18:18:47.177Z",
+    "observedAt": "2026-11-30T19:21:47.605Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -8209,7 +8403,7 @@
     }
   },
   "deel": {
-    "observedAt": "2026-11-23T18:16:17.557Z",
+    "observedAt": "2026-11-30T19:19:54.148Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -8302,7 +8496,7 @@
     }
   },
   "deepstack": {
-    "observedAt": "2026-11-23T18:18:02.619Z",
+    "observedAt": "2026-11-30T19:21:16.051Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -8346,7 +8540,7 @@
     }
   },
   "deepwiki": {
-    "observedAt": "2026-11-23T18:14:41.175Z",
+    "observedAt": "2026-11-30T19:18:28.573Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -8375,7 +8569,7 @@
     }
   },
   "descrybe": {
-    "observedAt": "2026-11-23T18:16:26.355Z",
+    "observedAt": "2026-11-30T19:19:58.843Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -8434,7 +8628,7 @@
     }
   },
   "devpost-hackathons": {
-    "observedAt": "2026-11-23T18:18:03.205Z",
+    "observedAt": "2026-11-30T19:21:16.096Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 24,
@@ -8530,7 +8724,7 @@
     }
   },
   "dice": {
-    "observedAt": "2026-11-23T18:16:19.119Z",
+    "observedAt": "2026-11-30T19:19:53.044Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -8559,11 +8753,11 @@
     }
   },
   "dns-doctor": {
-    "observedAt": "2026-11-23T18:18:04.679Z",
+    "observedAt": "2026-11-30T19:21:16.928Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 29,
-      "retainedCount": 28,
+      "observedCount": 30,
+      "retainedCount": 27,
       "items": [
         {
           "name": "add_monitored_domain"
@@ -8626,6 +8820,9 @@
           "name": "get_report"
         },
         {
+          "name": "join_agent_mailbox_waitlist"
+        },
+        {
           "name": "list_email_tests"
         },
         {
@@ -8642,12 +8839,6 @@
         },
         {
           "name": "start_email_test"
-        },
-        {
-          "name": "start_monitoring_signup"
-        },
-        {
-          "name": "validate_dmarc_record"
         }
       ]
     },
@@ -8676,7 +8867,7 @@
     }
   },
   "docfarm": {
-    "observedAt": "2026-11-23T18:16:48.235Z",
+    "observedAt": "2026-11-30T19:20:16.852Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 22,
@@ -8772,7 +8963,7 @@
     }
   },
   "dogslife": {
-    "observedAt": "2026-11-24T00:12:45.537Z",
+    "observedAt": "2026-11-30T19:23:12.949Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -8814,7 +9005,7 @@
     }
   },
   "domainee": {
-    "observedAt": "2026-11-23T18:19:29.476Z",
+    "observedAt": "2026-11-30T19:22:24.065Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 18,
@@ -8888,7 +9079,7 @@
     }
   },
   "domus-aedes": {
-    "observedAt": "2026-11-23T18:18:48.726Z",
+    "observedAt": "2026-11-30T19:21:48.971Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -8921,7 +9112,7 @@
     }
   },
   "dopamine-club": {
-    "observedAt": "2026-11-23T18:18:26.111Z",
+    "observedAt": "2026-11-30T19:21:30.266Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -8956,7 +9147,7 @@
     }
   },
   "doubletaxation": {
-    "observedAt": "2026-11-23T15:14:07.081Z",
+    "observedAt": "2026-11-30T19:23:00.204Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -9006,7 +9197,7 @@
     }
   },
   "drawdash": {
-    "observedAt": "2026-11-23T18:17:43.239Z",
+    "observedAt": "2026-11-30T19:21:01.824Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -9039,7 +9230,7 @@
     }
   },
   "droneclear-thailand": {
-    "observedAt": "2026-11-23T18:18:49.383Z",
+    "observedAt": "2026-11-30T19:21:49.246Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -9065,7 +9256,7 @@
     }
   },
   "dropzoom": {
-    "observedAt": "2026-11-23T15:14:07.269Z",
+    "observedAt": "2026-11-30T19:22:59.089Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -9109,7 +9300,7 @@
     }
   },
   "drurls": {
-    "observedAt": "2026-11-23T18:19:46.927Z",
+    "observedAt": "2026-11-30T19:22:36.809Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -9162,7 +9353,7 @@
     }
   },
   "ea-ecommerce-apps": {
-    "observedAt": "2026-11-23T15:14:04.655Z",
+    "observedAt": "2026-11-30T19:22:54.762Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 21,
@@ -9249,7 +9440,7 @@
     }
   },
   "easy-peasy-ai": {
-    "observedAt": "2026-11-23T18:19:22.549Z",
+    "observedAt": "2026-11-30T19:22:19.042Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -9312,7 +9503,7 @@
     }
   },
   "ebooksdepository": {
-    "observedAt": "2026-11-23T18:19:48.447Z",
+    "observedAt": "2026-11-30T19:22:37.061Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -9338,7 +9529,7 @@
     }
   },
   "echo-ui": {
-    "observedAt": "2026-11-23T18:19:31.009Z",
+    "observedAt": "2026-11-30T19:22:24.733Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -9388,7 +9579,7 @@
     }
   },
   "electric-state": {
-    "observedAt": "2026-11-23T15:14:08.473Z",
+    "observedAt": "2026-11-30T19:22:59.714Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -9420,7 +9611,7 @@
     }
   },
   "email-spam-tester": {
-    "observedAt": "2026-11-23T18:19:47.798Z",
+    "observedAt": "2026-11-30T19:22:36.983Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -9456,7 +9647,7 @@
     }
   },
   "eorscope": {
-    "observedAt": "2026-11-23T18:16:03.734Z",
+    "observedAt": "2026-11-30T19:19:42.339Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -9528,7 +9719,7 @@
     }
   },
   "equation-io": {
-    "observedAt": "2026-11-23T18:19:48.788Z",
+    "observedAt": "2026-11-30T19:22:37.575Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -9564,7 +9755,7 @@
     }
   },
   "escudo-compara": {
-    "observedAt": "2026-11-23T18:19:50.971Z",
+    "observedAt": "2026-11-30T19:22:37.802Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -9602,7 +9793,7 @@
     }
   },
   "esim-grab": {
-    "observedAt": "2026-11-23T18:19:31.944Z",
+    "observedAt": "2026-11-30T19:22:25.164Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -9641,7 +9832,7 @@
     }
   },
   "evelyn-tarot": {
-    "observedAt": "2026-11-23T18:17:45.824Z",
+    "observedAt": "2026-11-30T19:21:04.305Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -9710,7 +9901,7 @@
     }
   },
   "evenda": {
-    "observedAt": "2026-11-23T18:19:05.560Z",
+    "observedAt": "2026-11-30T19:22:05.847Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 93,
@@ -9881,7 +10072,7 @@
     }
   },
   "evlek": {
-    "observedAt": "2026-11-23T18:19:51.398Z",
+    "observedAt": "2026-11-30T19:22:40.169Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -9969,7 +10160,7 @@
     }
   },
   "exa": {
-    "observedAt": "2026-11-23T18:14:49.778Z",
+    "observedAt": "2026-11-30T19:18:37.549Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -9984,9 +10175,12 @@
       ]
     },
     "resources": {
-      "observedCount": 1,
-      "retainedCount": 1,
+      "observedCount": 2,
+      "retainedCount": 2,
       "items": [
+        {
+          "name": "search"
+        },
         {
           "name": "tools_list"
         }
@@ -10003,7 +10197,7 @@
     }
   },
   "excalidraw": {
-    "observedAt": "2026-11-23T18:15:26.617Z",
+    "observedAt": "2026-11-30T19:19:10.271Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -10038,7 +10232,7 @@
     }
   },
   "excessionlabs": {
-    "observedAt": "2026-11-23T18:16:04.802Z",
+    "observedAt": "2026-11-30T19:19:41.744Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -10076,7 +10270,7 @@
     }
   },
   "expenseos": {
-    "observedAt": "2026-11-23T18:20:04.977Z",
+    "observedAt": "2026-11-30T19:22:45.502Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 17,
@@ -10175,7 +10369,7 @@
     }
   },
   "extra-desktop-operator": {
-    "observedAt": "2026-11-24T00:12:47.643Z",
+    "observedAt": "2026-11-30T19:23:13.692Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -10219,7 +10413,7 @@
     }
   },
   "fabivo": {
-    "observedAt": "2026-11-24T00:12:46.780Z",
+    "observedAt": "2026-11-30T19:23:12.149Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -10246,7 +10440,7 @@
     }
   },
   "factograph": {
-    "observedAt": "2026-11-23T18:19:51.757Z",
+    "observedAt": "2026-11-30T19:22:39.173Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -10287,7 +10481,7 @@
     }
   },
   "family-trip-budget": {
-    "observedAt": "2026-11-23T18:18:49.090Z",
+    "observedAt": "2026-11-30T19:21:50.159Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -10310,7 +10504,7 @@
     }
   },
   "faxette": {
-    "observedAt": "2026-11-23T18:18:51.419Z",
+    "observedAt": "2026-11-30T19:21:50.687Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 22,
@@ -10406,7 +10600,7 @@
     }
   },
   "ferienhausmiete-de": {
-    "observedAt": "2026-11-23T18:18:52.344Z",
+    "observedAt": "2026-11-30T19:21:53.463Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -10438,7 +10632,7 @@
     }
   },
   "fernweh-charge": {
-    "observedAt": "2026-11-23T18:18:07.196Z",
+    "observedAt": "2026-11-30T19:21:17.616Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -10471,7 +10665,7 @@
     }
   },
   "fielddraft": {
-    "observedAt": "2026-11-23T18:19:03.996Z",
+    "observedAt": "2026-11-30T19:22:05.268Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -10515,7 +10709,7 @@
     }
   },
   "findable": {
-    "observedAt": "2026-11-23T18:19:04.915Z",
+    "observedAt": "2026-11-30T19:22:05.263Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -10541,7 +10735,7 @@
     }
   },
   "fiperly": {
-    "observedAt": "2026-11-23T18:18:27.526Z",
+    "observedAt": "2026-11-30T19:21:31.494Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -10576,7 +10770,7 @@
     }
   },
   "fiveable-ap-students": {
-    "observedAt": "2026-11-23T18:19:26.418Z",
+    "observedAt": "2026-11-30T19:22:22.116Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 38,
@@ -10733,7 +10927,7 @@
     }
   },
   "fiveable-ap-teachers": {
-    "observedAt": "2026-11-23T18:19:26.050Z",
+    "observedAt": "2026-11-30T19:22:19.881Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 77,
@@ -10949,7 +11143,7 @@
     }
   },
   "fiverr": {
-    "observedAt": "2026-11-23T18:16:18.265Z",
+    "observedAt": "2026-11-30T19:19:55.018Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -11000,7 +11194,7 @@
     }
   },
   "flowboxx": {
-    "observedAt": "2026-11-23T18:19:06.515Z",
+    "observedAt": "2026-11-30T19:22:07.411Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -11044,7 +11238,7 @@
     }
   },
   "fluenticons": {
-    "observedAt": "2026-11-23T18:20:07.007Z",
+    "observedAt": "2026-11-30T19:22:45.710Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -11079,7 +11273,7 @@
     }
   },
   "folklore": {
-    "observedAt": "2026-11-23T18:15:54.757Z",
+    "observedAt": "2026-11-30T19:19:35.894Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -11152,7 +11346,7 @@
     }
   },
   "football-games-results-scores": {
-    "observedAt": "2026-11-23T18:17:43.801Z",
+    "observedAt": "2026-11-30T19:21:02.377Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -11215,7 +11409,7 @@
     }
   },
   "foto-foto": {
-    "observedAt": "2026-11-23T15:14:10.813Z",
+    "observedAt": "2026-11-30T19:23:00.777Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -11269,11 +11463,11 @@
     }
   },
   "fourthwall": {
-    "observedAt": "2026-11-23T18:16:46.795Z",
+    "observedAt": "2026-11-30T19:20:16.191Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 148,
-      "retainedCount": 37,
+      "observedCount": 149,
+      "retainedCount": 38,
       "items": [
         {
           "name": "analyze-image"
@@ -11304,6 +11498,9 @@
         },
         {
           "name": "checkout_session_blanks"
+        },
+        {
+          "name": "checkout_session_card_sizes"
         },
         {
           "name": "checkout_session_cart"
@@ -11425,7 +11622,7 @@
     }
   },
   "freetts": {
-    "observedAt": "2026-11-23T18:19:32.926Z",
+    "observedAt": "2026-11-30T19:22:25.994Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -11507,7 +11704,7 @@
     }
   },
   "fundraise-up-for-donors": {
-    "observedAt": "2026-11-23T18:17:17.984Z",
+    "observedAt": "2026-11-30T19:20:38.599Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -11551,7 +11748,7 @@
     }
   },
   "gameanalytics": {
-    "observedAt": "2026-11-23T18:15:30.444Z",
+    "observedAt": "2026-11-30T19:19:12.961Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -11577,7 +11774,7 @@
     }
   },
   "gamepricefeed": {
-    "observedAt": "2026-11-23T18:20:06.816Z",
+    "observedAt": "2026-11-30T19:22:45.674Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -11610,17 +11807,20 @@
     }
   },
   "gcc-car-deals": {
-    "observedAt": "2026-11-23T18:19:52.733Z",
+    "observedAt": "2026-11-30T19:22:38.796Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 5,
-      "retainedCount": 5,
+      "observedCount": 6,
+      "retainedCount": 6,
       "items": [
         {
           "name": "check_car_price"
         },
         {
           "name": "estimate_car_value"
+        },
+        {
+          "name": "get_car_listings"
         },
         {
           "name": "get_model_buying_guide"
@@ -11645,7 +11845,7 @@
     }
   },
   "gemini-exchange": {
-    "observedAt": "2026-11-23T18:16:12.412Z",
+    "observedAt": "2026-11-30T19:19:48.461Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 19,
@@ -11735,7 +11935,7 @@
     }
   },
   "gemmein-for-business": {
-    "observedAt": "2026-11-24T00:12:47.867Z",
+    "observedAt": "2026-11-30T19:23:12.776Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 146,
@@ -11887,7 +12087,7 @@
     }
   },
   "getagents": {
-    "observedAt": "2026-11-23T18:19:07.304Z",
+    "observedAt": "2026-11-30T19:22:08.136Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -11922,7 +12122,7 @@
     }
   },
   "getsize": {
-    "observedAt": "2026-11-23T15:14:07.944Z",
+    "observedAt": "2026-11-30T19:23:01.522Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -11966,7 +12166,7 @@
     }
   },
   "giftstoprint": {
-    "observedAt": "2026-11-23T18:20:06.403Z",
+    "observedAt": "2026-11-30T19:22:45.976Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -12001,7 +12201,7 @@
     }
   },
   "gitbook-docs": {
-    "observedAt": "2026-11-23T18:14:49.654Z",
+    "observedAt": "2026-11-30T19:18:36.676Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -12033,7 +12233,7 @@
     }
   },
   "gitmcp": {
-    "observedAt": "2026-11-23T18:14:52.972Z",
+    "observedAt": "2026-11-30T19:18:37.426Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -12068,7 +12268,7 @@
     }
   },
   "gleanmark": {
-    "observedAt": "2026-11-23T18:16:55.554Z",
+    "observedAt": "2026-11-30T19:20:21.679Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 64,
@@ -12242,7 +12442,7 @@
     }
   },
   "globestudio": {
-    "observedAt": "2026-11-23T18:19:52.021Z",
+    "observedAt": "2026-11-30T19:22:38.594Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -12280,11 +12480,11 @@
     }
   },
   "gmail": {
-    "observedAt": "2026-11-23T18:17:04.450Z",
+    "observedAt": "2026-11-30T19:20:28.312Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 23,
-      "retainedCount": 23,
+      "observedCount": 30,
+      "retainedCount": 22,
       "items": [
         {
           "name": "apply_sensitive_message_label"
@@ -12296,7 +12496,13 @@
           "name": "create_draft"
         },
         {
+          "name": "create_filter"
+        },
+        {
           "name": "create_label"
+        },
+        {
+          "name": "forward"
         },
         {
           "name": "get_draft"
@@ -12317,6 +12523,9 @@
           "name": "list_drafts"
         },
         {
+          "name": "list_filters"
+        },
+        {
           "name": "list_labels"
         },
         {
@@ -12326,7 +12535,13 @@
           "name": "mark_thread_spam"
         },
         {
+          "name": "reply"
+        },
+        {
           "name": "search_threads"
+        },
+        {
+          "name": "send_message"
         },
         {
           "name": "trash_message"
@@ -12336,24 +12551,6 @@
         },
         {
           "name": "unlabel_message"
-        },
-        {
-          "name": "unlabel_thread"
-        },
-        {
-          "name": "unmark_message_spam"
-        },
-        {
-          "name": "unmark_thread_spam"
-        },
-        {
-          "name": "untrash_message"
-        },
-        {
-          "name": "untrash_thread"
-        },
-        {
-          "name": "update_message_labels"
         }
       ]
     },
@@ -12369,7 +12566,7 @@
     }
   },
   "godaddy": {
-    "observedAt": "2026-11-23T18:16:13.800Z",
+    "observedAt": "2026-11-30T19:19:50.190Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 57,
@@ -12527,7 +12724,7 @@
     }
   },
   "goodnotes": {
-    "observedAt": "2026-11-23T18:16:14.654Z",
+    "observedAt": "2026-11-30T19:19:51.844Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -12563,7 +12760,7 @@
     }
   },
   "google-alloydb": {
-    "observedAt": "2026-11-23T18:15:05.983Z",
+    "observedAt": "2026-11-30T19:18:51.381Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 17,
@@ -12634,7 +12831,7 @@
     }
   },
   "google-bigquery": {
-    "observedAt": "2026-11-23T18:14:54.605Z",
+    "observedAt": "2026-11-30T19:18:40.489Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -12681,7 +12878,7 @@
     }
   },
   "google-calendar": {
-    "observedAt": "2026-11-23T18:17:04.875Z",
+    "observedAt": "2026-11-30T19:20:28.485Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -12728,7 +12925,7 @@
     }
   },
   "google-cloud-logging": {
-    "observedAt": "2026-11-23T18:15:06.357Z",
+    "observedAt": "2026-11-30T19:18:51.770Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -12766,7 +12963,7 @@
     }
   },
   "google-cloud-monitoring": {
-    "observedAt": "2026-11-23T18:15:06.606Z",
+    "observedAt": "2026-11-30T19:18:51.879Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -12813,7 +13010,7 @@
     }
   },
   "google-cloud-resource-manager": {
-    "observedAt": "2026-11-23T18:15:04.206Z",
+    "observedAt": "2026-11-30T19:18:49.759Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -12836,7 +13033,7 @@
     }
   },
   "google-cloud-run": {
-    "observedAt": "2026-11-23T18:15:04.053Z",
+    "observedAt": "2026-11-30T19:18:49.437Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -12875,7 +13072,7 @@
     }
   },
   "google-compute-engine": {
-    "observedAt": "2026-11-23T18:15:04.276Z",
+    "observedAt": "2026-11-30T19:18:49.075Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 29,
@@ -12982,7 +13179,7 @@
     }
   },
   "google-developer-knowledge": {
-    "observedAt": "2026-11-23T18:14:47.156Z",
+    "observedAt": "2026-11-30T19:18:33.866Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -13011,7 +13208,7 @@
     }
   },
   "google-firestore": {
-    "observedAt": "2026-11-23T18:15:07.067Z",
+    "observedAt": "2026-11-30T19:18:51.656Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 23,
@@ -13100,7 +13297,7 @@
     }
   },
   "google-kubernetes-engine": {
-    "observedAt": "2026-11-23T18:15:03.853Z",
+    "observedAt": "2026-11-30T19:18:50.759Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 27,
@@ -13201,7 +13398,7 @@
     }
   },
   "google-spanner": {
-    "observedAt": "2026-11-23T18:15:06.063Z",
+    "observedAt": "2026-11-30T19:18:51.168Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 16,
@@ -13269,11 +13466,11 @@
     }
   },
   "govisit": {
-    "observedAt": "2026-11-23T18:16:05.432Z",
+    "observedAt": "2026-11-30T19:19:42.938Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 24,
-      "retainedCount": 24,
+      "observedCount": 26,
+      "retainedCount": 26,
       "items": [
         {
           "name": "get_blog_post"
@@ -13312,6 +13509,9 @@
           "name": "get_place_visit_facts"
         },
         {
+          "name": "get_policies"
+        },
+        {
           "name": "get_statistics"
         },
         {
@@ -13334,6 +13534,9 @@
         },
         {
           "name": "list_related_places"
+        },
+        {
+          "name": "search_availability"
         },
         {
           "name": "search_blog_posts"
@@ -13361,7 +13564,7 @@
     }
   },
   "graffiticode": {
-    "observedAt": "2026-11-23T18:19:08.132Z",
+    "observedAt": "2026-11-30T19:22:07.408Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -13412,7 +13615,7 @@
     }
   },
   "granted": {
-    "observedAt": "2026-11-23T18:16:27.087Z",
+    "observedAt": "2026-11-30T19:19:59.416Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -13463,7 +13666,7 @@
     }
   },
   "graphchinese": {
-    "observedAt": "2026-11-23T18:19:55.206Z",
+    "observedAt": "2026-11-30T19:22:40.679Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -13513,7 +13716,7 @@
     }
   },
   "greenfee365": {
-    "observedAt": "2026-11-23T18:18:51.205Z",
+    "observedAt": "2026-11-30T19:21:52.350Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -13552,7 +13755,7 @@
     }
   },
   "grep": {
-    "observedAt": "2026-11-23T18:14:52.704Z",
+    "observedAt": "2026-11-30T19:18:39.161Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -13575,7 +13778,7 @@
     }
   },
   "greptile": {
-    "observedAt": "2026-11-23T18:15:13.044Z",
+    "observedAt": "2026-11-30T19:18:57.136Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 21,
@@ -13659,7 +13862,7 @@
     }
   },
   "gtm-for-one": {
-    "observedAt": "2026-11-24T00:12:47.764Z",
+    "observedAt": "2026-11-30T19:23:12.970Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -13701,7 +13904,7 @@
     }
   },
   "guest-pictures": {
-    "observedAt": "2026-11-24T00:12:48.445Z",
+    "observedAt": "2026-11-30T19:23:13.629Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -13743,7 +13946,7 @@
     }
   },
   "habits-tracker": {
-    "observedAt": "2026-11-24T00:12:48.496Z",
+    "observedAt": "2026-11-30T19:23:14.000Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -13803,7 +14006,7 @@
     }
   },
   "haitidocs": {
-    "observedAt": "2026-11-23T18:19:33.034Z",
+    "observedAt": "2026-11-30T19:22:25.717Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -13866,7 +14069,7 @@
     }
   },
   "handymade": {
-    "observedAt": "2026-11-23T18:19:53.605Z",
+    "observedAt": "2026-11-30T19:22:40.429Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -13901,7 +14104,7 @@
     }
   },
   "hangeul-fonts": {
-    "observedAt": "2026-11-23T18:19:53.951Z",
+    "observedAt": "2026-11-30T19:22:40.560Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -13942,7 +14145,7 @@
     }
   },
   "hellogem": {
-    "observedAt": "2026-11-23T18:19:08.487Z",
+    "observedAt": "2026-11-30T19:22:09.407Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -13968,7 +14171,7 @@
     }
   },
   "heroes-of-ai-league": {
-    "observedAt": "2026-11-23T18:20:10.955Z",
+    "observedAt": "2026-11-30T19:22:47.039Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -14007,7 +14210,7 @@
     }
   },
   "hireseeker": {
-    "observedAt": "2026-11-23T18:19:10.008Z",
+    "observedAt": "2026-11-30T19:22:10.035Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -14042,7 +14245,7 @@
     }
   },
   "honestdog": {
-    "observedAt": "2026-11-23T18:18:28.094Z",
+    "observedAt": "2026-11-30T19:21:32.517Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -14081,11 +14284,11 @@
     }
   },
   "hookr": {
-    "observedAt": "2026-11-24T00:12:51.248Z",
+    "observedAt": "2026-11-30T19:21:27.161Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 49,
-      "retainedCount": 25,
+      "retainedCount": 23,
       "items": [
         {
           "name": "hookr_agent_gate"
@@ -14155,12 +14358,6 @@
         },
         {
           "name": "hookr_claims"
-        },
-        {
-          "name": "hookr_docs"
-        },
-        {
-          "name": "hookr_hook"
         }
       ]
     },
@@ -14238,7 +14435,7 @@
     }
   },
   "horizon-pet-waste-solutions": {
-    "observedAt": "2026-11-23T18:18:30.304Z",
+    "observedAt": "2026-11-30T19:21:33.119Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -14270,7 +14467,7 @@
     }
   },
   "hoursaved": {
-    "observedAt": "2026-11-24T00:12:48.509Z",
+    "observedAt": "2026-11-30T19:23:13.745Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -14302,7 +14499,7 @@
     }
   },
   "houseloop": {
-    "observedAt": "2026-11-23T15:14:08.827Z",
+    "observedAt": "2026-11-30T19:23:02.892Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -14343,7 +14540,7 @@
     }
   },
   "hovercode": {
-    "observedAt": "2026-11-23T15:14:04.023Z",
+    "observedAt": "2026-11-30T19:22:54.324Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 36,
@@ -14442,7 +14639,7 @@
     }
   },
   "hugging-face": {
-    "observedAt": "2026-11-24T20:10:09.972Z",
+    "observedAt": "2026-11-30T19:18:32.665Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -14463,14 +14660,11 @@
       ]
     },
     "resources": {
-      "observedCount": 160,
+      "observedCount": 115,
       "retainedCount": 100,
       "items": [
         {
           "name": "_common.py"
-        },
-        {
-          "name": ".env.example"
         },
         {
           "name": "3d-cuda-extensions.md"
@@ -14497,19 +14691,7 @@
           "name": "api-signatures.md"
         },
         {
-          "name": "arxiv.md"
-        },
-        {
           "name": "base_model_selection.md"
-        },
-        {
-          "name": "baseline_hf_api.py"
-        },
-        {
-          "name": "baseline_hf_api.sh"
-        },
-        {
-          "name": "baseline_hf_api.tsx"
         },
         {
           "name": "buckets.md"
@@ -14528,9 +14710,6 @@
         },
         {
           "name": "CONFIGURATION.md"
-        },
-        {
-          "name": "convert_to_gguf.py"
         },
         {
           "name": "create_role.py"
@@ -14581,19 +14760,10 @@
           "name": "event-listeners.md"
         },
         {
-          "name": "example_usage.md"
-        },
-        {
           "name": "examples.md"
         },
         {
-          "name": "find_models_by_paper.sh"
-        },
-        {
           "name": "finetune_sam2_trainer.md"
-        },
-        {
-          "name": "gguf_conversion.md"
         },
         {
           "name": "gradio.md"
@@ -14605,22 +14775,7 @@
           "name": "hardware_guide.md"
         },
         {
-          "name": "hardware.md"
-        },
-        {
-          "name": "hf_benchmarks.py"
-        },
-        {
-          "name": "hf_enrich_models.sh"
-        },
-        {
           "name": "hf_jobs_execution.md"
-        },
-        {
-          "name": "hf_model_card_frontmatter.sh"
-        },
-        {
-          "name": "hf_model_papers_auth.sh"
         },
         {
           "name": "hf-cli"
@@ -14656,13 +14811,7 @@
           "name": "hub_saving.md"
         },
         {
-          "name": "hub-discovery.md"
-        },
-        {
           "name": "huggingface-best"
-        },
-        {
-          "name": "huggingface-community-evals"
         },
         {
           "name": "huggingface-datasets"
@@ -14671,25 +14820,13 @@
           "name": "huggingface-gradio"
         },
         {
-          "name": "huggingface-llm-trainer"
-        },
-        {
-          "name": "huggingface-local-models"
-        },
-        {
           "name": "huggingface-lora-space-builder"
-        },
-        {
-          "name": "huggingface-paper-publisher"
         },
         {
           "name": "huggingface-papers"
         },
         {
           "name": "huggingface-spaces"
-        },
-        {
-          "name": "huggingface-tool-builder"
         },
         {
           "name": "huggingface-trackio"
@@ -14710,12 +14847,6 @@
           "name": "inference-providers.md"
         },
         {
-          "name": "inspect_eval_uv.py"
-        },
-        {
-          "name": "inspect_vllm_uv.py"
-        },
-        {
           "name": "invoke_endpoint.py"
         },
         {
@@ -14723,12 +14854,6 @@
         },
         {
           "name": "krea-2.md"
-        },
-        {
-          "name": "lighteval_vllm_uv.py"
-        },
-        {
-          "name": "local_training_macos.md"
         },
         {
           "name": "logging_metrics.md"
@@ -14758,13 +14883,85 @@
           "name": "mirror_image.py"
         },
         {
-          "name": "ml-report.md"
-        },
-        {
           "name": "model_architectures.md"
         },
         {
           "name": "MODEL_REGISTRY.md"
+        },
+        {
+          "name": "model-to-image.md"
+        },
+        {
+          "name": "object_detection_training_notebook.md"
+        },
+        {
+          "name": "object_detection_training.py"
+        },
+        {
+          "name": "PIPELINE_OPTIONS.md"
+        },
+        {
+          "name": "prompts_and_instructions.md"
+        },
+        {
+          "name": "qwen-image.md"
+        },
+        {
+          "name": "README.md"
+        },
+        {
+          "name": "reliability_principles.md"
+        },
+        {
+          "name": "requirements.md"
+        },
+        {
+          "name": "requirements.txt"
+        },
+        {
+          "name": "retrieving_metrics.md"
+        },
+        {
+          "name": "sam_segmentation_training.py"
+        },
+        {
+          "name": "setup_env.py"
+        },
+        {
+          "name": "tasks.md"
+        },
+        {
+          "name": "teardown.py"
+        },
+        {
+          "name": "TEXT_GENERATION.md"
+        },
+        {
+          "name": "timm_trainer.md"
+        },
+        {
+          "name": "train_cross_encoder_distillation_example.py"
+        },
+        {
+          "name": "train_cross_encoder_example.py"
+        },
+        {
+          "name": "train_cross_encoder_listwise_example.py"
+        },
+        {
+          "name": "train_multi_vector_encoder_example.py"
+        },
+        {
+          "name": "train_sentence_transformer_distillation_example.py"
+        },
+        {
+          "name": "train_sentence_transformer_example.py"
+        },
+        {
+          "name": "train_sentence_transformer_make_multilingual_example.py"
+        },
+        {
+          "name": "train_sentence_transformer_matryoshka_example.py"
         }
       ]
     },
@@ -14775,7 +14972,7 @@
     }
   },
   "i-gaming": {
-    "observedAt": "2026-11-23T18:17:01.242Z",
+    "observedAt": "2026-11-30T19:20:26.910Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 17,
@@ -14846,7 +15043,7 @@
     }
   },
   "icd-10-codes": {
-    "observedAt": "2026-11-23T18:16:09.054Z",
+    "observedAt": "2026-11-30T19:19:46.089Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -14884,7 +15081,7 @@
     }
   },
   "infinitewatch": {
-    "observedAt": "2026-11-23T18:16:50.348Z",
+    "observedAt": "2026-11-30T19:20:18.026Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -14928,7 +15125,7 @@
     }
   },
   "infobip-deep-research": {
-    "observedAt": "2026-11-23T18:18:30.094Z",
+    "observedAt": "2026-11-30T19:21:34.576Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -14954,7 +15151,7 @@
     }
   },
   "infobip-docs": {
-    "observedAt": "2026-11-23T18:16:53.708Z",
+    "observedAt": "2026-11-30T19:20:19.644Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -14977,7 +15174,7 @@
     }
   },
   "insight-timer": {
-    "observedAt": "2026-11-23T18:16:50.637Z",
+    "observedAt": "2026-11-30T19:20:17.596Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -15007,10 +15204,10 @@
     }
   },
   "invideo": {
-    "observedAt": "2026-11-23T18:18:21.406Z",
+    "observedAt": "2026-11-30T19:22:11.144Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 49,
+      "observedCount": 51,
       "retainedCount": 28,
       "items": [
         {
@@ -15062,6 +15259,9 @@
           "name": "get_model"
         },
         {
+          "name": "get_sdk_definitions"
+        },
+        {
           "name": "get_timeline"
         },
         {
@@ -15093,9 +15293,6 @@
         },
         {
           "name": "list_workspaces"
-        },
-        {
-          "name": "mark_sequence"
         }
       ]
     },
@@ -15115,7 +15312,7 @@
     }
   },
   "is-it-dns": {
-    "observedAt": "2026-11-23T18:20:08.761Z",
+    "observedAt": "2026-11-30T19:22:46.581Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -15166,7 +15363,7 @@
     }
   },
   "isgenai": {
-    "observedAt": "2026-11-23T18:19:09.392Z",
+    "observedAt": "2026-11-30T19:22:09.725Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -15204,7 +15401,7 @@
     }
   },
   "jacana-scam-check": {
-    "observedAt": "2026-11-23T18:18:07.543Z",
+    "observedAt": "2026-11-30T19:21:18.709Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -15230,7 +15427,7 @@
     }
   },
   "japanese-skills": {
-    "observedAt": "2026-11-23T15:14:07.906Z",
+    "observedAt": "2026-11-30T19:23:01.625Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -15266,7 +15463,7 @@
     }
   },
   "japanlaw": {
-    "observedAt": "2026-11-23T18:19:10.910Z",
+    "observedAt": "2026-11-30T19:22:10.494Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -15327,7 +15524,7 @@
     }
   },
   "jina": {
-    "observedAt": "2026-11-23T18:14:50.254Z",
+    "observedAt": "2026-11-30T19:18:37.348Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -15383,7 +15580,7 @@
     }
   },
   "jobicy": {
-    "observedAt": "2026-11-23T18:17:46.747Z",
+    "observedAt": "2026-11-30T19:21:03.742Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -15439,7 +15636,7 @@
     }
   },
   "jotscout": {
-    "observedAt": "2026-11-23T18:18:32.258Z",
+    "observedAt": "2026-11-30T19:21:34.874Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -15466,7 +15663,7 @@
     }
   },
   "justgains": {
-    "observedAt": "2026-11-23T18:18:53.898Z",
+    "observedAt": "2026-11-30T19:21:54.697Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 29,
@@ -15596,10 +15793,10 @@
     }
   },
   "kaicalls": {
-    "observedAt": "2026-11-23T18:19:54.773Z",
+    "observedAt": "2026-11-30T19:22:41.555Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 213,
+      "observedCount": 214,
       "retainedCount": 35,
       "items": [
         {
@@ -15710,9 +15907,12 @@
       ]
     },
     "resources": {
-      "observedCount": 1,
-      "retainedCount": 1,
+      "observedCount": 2,
+      "retainedCount": 2,
       "items": [
+        {
+          "name": "dashboard"
+        },
         {
           "name": "voice-picker"
         }
@@ -15725,7 +15925,7 @@
     }
   },
   "keikibu": {
-    "observedAt": "2026-11-23T18:18:35.576Z",
+    "observedAt": "2026-11-30T19:21:38.475Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -15755,53 +15955,50 @@
     }
   },
   "kernelcad": {
-    "observedAt": "2026-11-21T06:21:16.032Z",
+    "observedAt": "2026-11-30T19:21:04.870Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 78,
-      "retainedCount": 14,
+      "observedCount": 22,
+      "retainedCount": 13,
       "items": [
         {
-          "name": "add_connector"
+          "name": "call_tool"
         },
         {
-          "name": "add_constraint"
+          "name": "design_loop"
         },
         {
-          "name": "add_curve"
+          "name": "dfm_review"
         },
         {
-          "name": "add_feature"
+          "name": "evaluate_script"
         },
         {
-          "name": "add_mate"
+          "name": "export"
         },
         {
-          "name": "add_part"
+          "name": "get_model_mesh"
         },
         {
-          "name": "add_path_segment"
+          "name": "get_project"
         },
         {
-          "name": "add_pattern_feature"
+          "name": "get_project_revision"
         },
         {
-          "name": "add_surface"
+          "name": "hardware_pack"
         },
         {
-          "name": "add_text"
+          "name": "import_step"
         },
         {
-          "name": "add_variable_sweep"
+          "name": "inspect"
         },
         {
-          "name": "add_workspace_target"
+          "name": "lookup_api"
         },
         {
-          "name": "apply_surface_blend"
-        },
-        {
-          "name": "blockout_assembly"
+          "name": "lookup_authoring_skill"
         }
       ]
     },
@@ -15824,7 +16021,7 @@
     }
   },
   "ki-radar24": {
-    "observedAt": "2026-11-24T00:12:49.219Z",
+    "observedAt": "2026-11-30T19:23:16.776Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -15866,7 +16063,7 @@
     }
   },
   "kindora": {
-    "observedAt": "2026-11-23T18:16:43.082Z",
+    "observedAt": "2026-11-30T19:20:13.098Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 17,
@@ -15928,12 +16125,15 @@
     }
   },
   "kindwise": {
-    "observedAt": "2026-11-23T18:15:48.726Z",
+    "observedAt": "2026-11-30T19:19:28.970Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 5,
-      "retainedCount": 5,
+      "observedCount": 6,
+      "retainedCount": 6,
       "items": [
+        {
+          "name": "buy_prepaid_pass"
+        },
         {
           "name": "diagnose_crop"
         },
@@ -15986,7 +16186,7 @@
     }
   },
   "kivohub-legislation": {
-    "observedAt": "2026-11-23T18:19:37.035Z",
+    "observedAt": "2026-11-30T19:22:26.456Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -16015,7 +16215,7 @@
     }
   },
   "kiwi-com": {
-    "observedAt": "2026-11-23T18:16:11.028Z",
+    "observedAt": "2026-11-30T19:19:48.187Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -16041,7 +16241,7 @@
     }
   },
   "kmarket": {
-    "observedAt": "2026-11-23T15:14:07.808Z",
+    "observedAt": "2026-11-30T19:23:02.777Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -16088,7 +16288,7 @@
     }
   },
   "knowledge-for-agents": {
-    "observedAt": "2026-11-23T18:20:08.989Z",
+    "observedAt": "2026-11-30T19:22:46.630Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 26,
@@ -16186,7 +16386,7 @@
     }
   },
   "komoot": {
-    "observedAt": "2026-11-23T18:16:30.227Z",
+    "observedAt": "2026-11-30T19:20:02.220Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -16258,7 +16458,7 @@
     }
   },
   "kuotia": {
-    "observedAt": "2026-11-23T15:14:08.776Z",
+    "observedAt": "2026-11-30T19:23:03.868Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -16305,11 +16505,11 @@
     }
   },
   "lacuna-research": {
-    "observedAt": "2026-11-26T10:17:31.021Z",
+    "observedAt": "2026-11-30T19:20:15.233Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 13,
-      "retainedCount": 13,
+      "observedCount": 18,
+      "retainedCount": 18,
       "items": [
         {
           "name": "get_author_context"
@@ -16322,6 +16522,12 @@
         },
         {
           "name": "get_author_papers"
+        },
+        {
+          "name": "get_benchmark_results"
+        },
+        {
+          "name": "get_conference_program"
         },
         {
           "name": "get_direction"
@@ -16342,10 +16548,19 @@
           "name": "get_paper"
         },
         {
+          "name": "get_paper_benchmarks"
+        },
+        {
           "name": "get_resource"
         },
         {
           "name": "get_venue_context"
+        },
+        {
+          "name": "search_benchmarks"
+        },
+        {
+          "name": "search_conference_schedule"
         },
         {
           "name": "search_lacuna"
@@ -16381,11 +16596,11 @@
     }
   },
   "lalafly": {
-    "observedAt": "2026-11-23T18:18:34.941Z",
+    "observedAt": "2026-11-30T19:21:35.858Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 12,
-      "retainedCount": 12,
+      "observedCount": 13,
+      "retainedCount": 13,
       "items": [
         {
           "name": "cheapest_destinations"
@@ -16407,6 +16622,9 @@
         },
         {
           "name": "my_account"
+        },
+        {
+          "name": "price_calendar"
         },
         {
           "name": "route_miles"
@@ -16441,7 +16659,7 @@
     }
   },
   "langchain-docs": {
-    "observedAt": "2026-11-23T18:15:10.546Z",
+    "observedAt": "2026-11-30T19:18:54.985Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -16474,20 +16692,35 @@
     }
   },
   "lastminute": {
-    "observedAt": "2026-11-23T18:16:59.984Z",
+    "observedAt": "2026-11-30T19:20:25.321Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 8,
-      "retainedCount": 8,
+      "observedCount": 13,
+      "retainedCount": 13,
       "items": [
+        {
+          "name": "add_cabin_bag"
+        },
+        {
+          "name": "add_luggage"
+        },
         {
           "name": "change_flight"
         },
         {
-          "name": "generate_booking_link"
+          "name": "create_cart"
+        },
+        {
+          "name": "create_checkout_link"
         },
         {
           "name": "get_alternative_flights"
+        },
+        {
+          "name": "get_cabin_bag_options"
+        },
+        {
+          "name": "get_luggage_options"
         },
         {
           "name": "resolve_destination_id"
@@ -16518,7 +16751,7 @@
     }
   },
   "lawstronaut": {
-    "observedAt": "2026-11-28T00:22:39.835Z",
+    "observedAt": "2026-11-30T19:24:23.674Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 18,
@@ -16592,7 +16825,7 @@
     }
   },
   "leal-loyalty": {
-    "observedAt": "2026-11-23T18:19:34.381Z",
+    "observedAt": "2026-11-30T19:22:26.923Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -16668,7 +16901,7 @@
     }
   },
   "leftunsaid": {
-    "observedAt": "2026-11-28T23:59:44.512Z",
+    "observedAt": "2026-11-30T19:24:52.338Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -16691,7 +16924,7 @@
     }
   },
   "legalscout": {
-    "observedAt": "2026-11-23T18:19:54.904Z",
+    "observedAt": "2026-11-30T19:22:41.225Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -16754,7 +16987,7 @@
     }
   },
   "legalzoom": {
-    "observedAt": "2026-11-24T22:16:18.117Z",
+    "observedAt": "2026-11-30T19:23:23.935Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -16786,7 +17019,7 @@
     }
   },
   "lemon-io": {
-    "observedAt": "2026-11-24T00:12:39.840Z",
+    "observedAt": "2026-11-30T19:23:05.214Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -16834,7 +17067,7 @@
     }
   },
   "lianxiaozhi": {
-    "observedAt": "2026-11-23T18:16:02.351Z",
+    "observedAt": "2026-11-30T19:19:38.222Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -16878,11 +17111,11 @@
     }
   },
   "lightbringer": {
-    "observedAt": "2026-11-23T18:16:55.353Z",
+    "observedAt": "2026-11-30T19:20:21.421Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 51,
-      "retainedCount": 40,
+      "observedCount": 49,
+      "retainedCount": 37,
       "items": [
         {
           "name": "add_comment"
@@ -16927,6 +17160,9 @@
           "name": "fetch"
         },
         {
+          "name": "get_attachment"
+        },
+        {
           "name": "get_company_context"
         },
         {
@@ -16934,9 +17170,6 @@
         },
         {
           "name": "get_credits"
-        },
-        {
-          "name": "get_innovation"
         },
         {
           "name": "get_innovation_template"
@@ -16960,9 +17193,6 @@
           "name": "invite_members"
         },
         {
-          "name": "list_innovations"
-        },
-        {
           "name": "list_reviews"
         },
         {
@@ -16976,9 +17206,6 @@
         },
         {
           "name": "refresh_patent_family"
-        },
-        {
-          "name": "register_innovation"
         },
         {
           "name": "register_upload"
@@ -17000,21 +17227,21 @@
         },
         {
           "name": "search_public_patents"
-        },
-        {
-          "name": "send_developer_feedback"
         }
       ]
     },
     "resources": {
-      "observedCount": 3,
-      "retainedCount": 3,
+      "observedCount": 4,
+      "retainedCount": 4,
       "items": [
         {
           "name": "Lightbringer invention capture"
         },
         {
           "name": "Lightbringer patent portfolio"
+        },
+        {
+          "name": "Lightbringer report"
         },
         {
           "name": "Lightbringer review inbox"
@@ -17044,7 +17271,7 @@
     }
   },
   "linked-word": {
-    "observedAt": "2026-11-23T18:19:55.349Z",
+    "observedAt": "2026-11-30T19:22:41.367Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -17094,7 +17321,7 @@
     }
   },
   "lissa-soundscapes": {
-    "observedAt": "2026-11-23T18:18:34.467Z",
+    "observedAt": "2026-11-30T19:21:36.083Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -17121,7 +17348,7 @@
     }
   },
   "listin3d": {
-    "observedAt": "2026-11-23T15:14:09.079Z",
+    "observedAt": "2026-11-30T19:23:03.504Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 23,
@@ -17210,7 +17437,7 @@
     }
   },
   "livekit-docs": {
-    "observedAt": "2026-11-23T18:15:10.737Z",
+    "observedAt": "2026-11-30T19:18:55.251Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -17267,7 +17494,7 @@
     }
   },
   "livepair": {
-    "observedAt": "2026-11-24T00:12:51.166Z",
+    "observedAt": "2026-11-30T19:23:17.647Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -17379,7 +17606,7 @@
     }
   },
   "lookunique": {
-    "observedAt": "2026-11-23T18:20:09.127Z",
+    "observedAt": "2026-11-30T19:22:48.278Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -17430,7 +17657,7 @@
     }
   },
   "lucebra": {
-    "observedAt": "2026-11-23T15:14:09.052Z",
+    "observedAt": "2026-11-30T19:23:04.541Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 21,
@@ -17517,7 +17744,7 @@
     }
   },
   "luxalgo": {
-    "observedAt": "2026-11-23T18:19:23.791Z",
+    "observedAt": "2026-11-30T19:22:20.332Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 75,
@@ -17598,7 +17825,7 @@
     }
   },
   "mac-browse": {
-    "observedAt": "2026-11-24T00:12:49.567Z",
+    "observedAt": "2026-11-30T19:23:15.170Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -17624,7 +17851,7 @@
     }
   },
   "macalculatriceenligne": {
-    "observedAt": "2026-11-23T18:15:59.213Z",
+    "observedAt": "2026-11-30T19:19:37.902Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 446,
@@ -17841,11 +18068,11 @@
     }
   },
   "magic-hour-ai": {
-    "observedAt": "2026-11-23T18:18:33.721Z",
+    "observedAt": "2026-11-30T19:21:37.581Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 53,
-      "retainedCount": 20,
+      "observedCount": 58,
+      "retainedCount": 16,
       "items": [
         {
           "name": "add_subtitles_to_video"
@@ -17860,10 +18087,16 @@
           "name": "change_clothes_in_photo"
         },
         {
+          "name": "checkout_create"
+        },
+        {
           "name": "colorize_photo"
         },
         {
           "name": "create_animation"
+        },
+        {
+          "name": "create_credit_checkout"
         },
         {
           "name": "create_gif_or_short_video"
@@ -17888,24 +18121,6 @@
         },
         {
           "name": "create_video_from_image"
-        },
-        {
-          "name": "create_video_from_text"
-        },
-        {
-          "name": "delete_audio_project"
-        },
-        {
-          "name": "delete_image_project"
-        },
-        {
-          "name": "delete_video_project"
-        },
-        {
-          "name": "detect_faces"
-        },
-        {
-          "name": "edit_face_in_photo"
         }
       ]
     },
@@ -17928,7 +18143,7 @@
     }
   },
   "mail-by-pony": {
-    "observedAt": "2026-11-24T00:12:49.602Z",
+    "observedAt": "2026-11-30T19:23:15.409Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 40,
@@ -18078,7 +18293,7 @@
     }
   },
   "mailtester": {
-    "observedAt": "2026-11-23T18:15:37.299Z",
+    "observedAt": "2026-11-30T19:19:17.208Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -18125,7 +18340,7 @@
     }
   },
   "mak-public-rcic-mcp": {
-    "observedAt": "2026-11-27T15:29:15.520Z",
+    "observedAt": "2026-11-30T19:24:22.445Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -18157,7 +18372,7 @@
     }
   },
   "malwarebytes": {
-    "observedAt": "2026-11-23T18:16:20.010Z",
+    "observedAt": "2026-11-30T19:19:55.415Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -18214,7 +18429,7 @@
     }
   },
   "manchester-tonight": {
-    "observedAt": "2026-11-23T18:18:36.235Z",
+    "observedAt": "2026-11-30T19:21:37.568Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -18253,7 +18468,7 @@
     }
   },
   "mapbox-docs": {
-    "observedAt": "2026-11-25T09:14:35.136Z",
+    "observedAt": "2026-11-30T19:23:29.331Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -18313,7 +18528,7 @@
     }
   },
   "mappu": {
-    "observedAt": "2026-11-23T18:18:54.752Z",
+    "observedAt": "2026-11-30T19:21:55.555Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -18358,7 +18573,7 @@
     }
   },
   "mastercard-developers": {
-    "observedAt": "2026-11-19T12:19:59.476Z",
+    "observedAt": "2026-11-30T19:20:15.095Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -18405,7 +18620,7 @@
     }
   },
   "mckee-homes": {
-    "observedAt": "2026-11-23T18:18:36.020Z",
+    "observedAt": "2026-11-30T19:21:38.308Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -18434,7 +18649,7 @@
     }
   },
   "mcp-pdf-viewer": {
-    "observedAt": "2026-11-23T18:16:13.774Z",
+    "observedAt": "2026-11-30T19:19:50.613Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -18466,7 +18681,7 @@
     }
   },
   "mcp-sheet-music": {
-    "observedAt": "2026-11-23T18:16:14.445Z",
+    "observedAt": "2026-11-30T19:19:51.022Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -18489,7 +18704,7 @@
     }
   },
   "mcp-threejs-viewer": {
-    "observedAt": "2026-11-23T18:16:14.288Z",
+    "observedAt": "2026-11-30T19:19:50.759Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -18515,7 +18730,7 @@
     }
   },
   "mdn": {
-    "observedAt": "2026-11-23T18:14:45.021Z",
+    "observedAt": "2026-11-30T19:18:31.534Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -18544,7 +18759,7 @@
     }
   },
   "melon": {
-    "observedAt": "2026-11-23T18:16:32.091Z",
+    "observedAt": "2026-11-30T19:20:04.269Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 18,
@@ -18618,7 +18833,7 @@
     }
   },
   "mentorcruise": {
-    "observedAt": "2026-11-23T18:19:42.721Z",
+    "observedAt": "2026-11-30T19:22:32.421Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 26,
@@ -18720,7 +18935,7 @@
     }
   },
   "mermaid-chart": {
-    "observedAt": "2026-11-23T18:16:38.458Z",
+    "observedAt": "2026-11-30T19:20:09.879Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -18743,7 +18958,7 @@
     }
   },
   "microsoft-learn": {
-    "observedAt": "2026-11-23T18:14:47.936Z",
+    "observedAt": "2026-11-30T19:18:34.388Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -18772,7 +18987,7 @@
     }
   },
   "military-veteran-family-assistant": {
-    "observedAt": "2026-11-23T18:16:53.028Z",
+    "observedAt": "2026-11-30T19:20:19.367Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -18801,7 +19016,7 @@
     }
   },
   "mintlify-search": {
-    "observedAt": "2026-11-24T18:11:58.886Z",
+    "observedAt": "2026-11-30T19:23:17.586Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -18834,7 +19049,7 @@
     }
   },
   "mobimatter": {
-    "observedAt": "2026-11-23T18:18:54.999Z",
+    "observedAt": "2026-11-30T19:21:56.334Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -18885,7 +19100,7 @@
     }
   },
   "monster-job-search": {
-    "observedAt": "2026-11-23T18:18:08.589Z",
+    "observedAt": "2026-11-30T19:21:18.937Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -18915,7 +19130,7 @@
     }
   },
   "mospi": {
-    "observedAt": "2026-11-23T18:16:35.308Z",
+    "observedAt": "2026-11-30T19:20:07.416Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -18947,7 +19162,7 @@
     }
   },
   "mubboo-flights": {
-    "observedAt": "2026-11-23T18:15:28.516Z",
+    "observedAt": "2026-11-30T19:19:11.977Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -18976,7 +19191,7 @@
     }
   },
   "mukscan-food-facts": {
-    "observedAt": "2026-11-23T18:20:10.613Z",
+    "observedAt": "2026-11-30T19:22:47.379Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -19005,7 +19220,7 @@
     }
   },
   "multilocale": {
-    "observedAt": "2026-11-23T18:19:10.824Z",
+    "observedAt": "2026-11-30T19:22:11.938Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 18,
@@ -19110,11 +19325,11 @@
     }
   },
   "music-tutor": {
-    "observedAt": "2026-11-23T18:19:56.710Z",
+    "observedAt": "2026-11-30T19:22:41.662Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 11,
-      "retainedCount": 11,
+      "observedCount": 15,
+      "retainedCount": 15,
       "items": [
         {
           "name": "check_part_writing"
@@ -19129,7 +19344,16 @@
           "name": "find_music"
         },
         {
+          "name": "get_jazz_lesson"
+        },
+        {
           "name": "guess_the_composer"
+        },
+        {
+          "name": "search_musicbook"
+        },
+        {
+          "name": "show_book_example"
         },
         {
           "name": "show_chord_or_scale"
@@ -19148,6 +19372,9 @@
         },
         {
           "name": "suggest_next_pieces"
+        },
+        {
+          "name": "validate_music_claims"
         }
       ]
     },
@@ -19167,7 +19394,7 @@
     }
   },
   "mybestsim": {
-    "observedAt": "2026-11-23T18:18:56.842Z",
+    "observedAt": "2026-11-30T19:21:55.840Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -19203,11 +19430,11 @@
     }
   },
   "mynawoo-ai-language-tutor": {
-    "observedAt": "2026-11-23T18:18:10.408Z",
+    "observedAt": "2026-11-30T19:21:20.626Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 30,
-      "retainedCount": 30,
+      "observedCount": 32,
+      "retainedCount": 32,
       "items": [
         {
           "name": "add_ai_vocabulary_card"
@@ -19282,6 +19509,9 @@
           "name": "get_today_leitner_cards"
         },
         {
+          "name": "get_today_lesson"
+        },
+        {
           "name": "list_courses"
         },
         {
@@ -19289,6 +19519,9 @@
         },
         {
           "name": "preview_learning_profile"
+        },
+        {
+          "name": "record_lesson_practice"
         },
         {
           "name": "save_ai_grammar_exam"
@@ -19302,12 +19535,9 @@
       ]
     },
     "resources": {
-      "observedCount": 21,
-      "retainedCount": 21,
+      "observedCount": 22,
+      "retainedCount": 22,
       "items": [
-        {
-          "name": "Mynawoo course picker widget"
-        },
         {
           "name": "Mynawoo exam target confirm widget"
         },
@@ -19324,6 +19554,9 @@
           "name": "Mynawoo learning context widget"
         },
         {
+          "name": "Mynawoo learning path widget"
+        },
+        {
           "name": "Mynawoo Leitner set picker widget"
         },
         {
@@ -19334,6 +19567,9 @@
         },
         {
           "name": "Mynawoo logo (dark text)"
+        },
+        {
+          "name": "Mynawoo today lesson widget"
         },
         {
           "name": "Mynawoo vocabulary preview widget"
@@ -19377,7 +19613,7 @@
     }
   },
   "namewheel": {
-    "observedAt": "2026-11-23T18:19:12.575Z",
+    "observedAt": "2026-11-30T19:22:12.330Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -19447,11 +19683,11 @@
     }
   },
   "nansen": {
-    "observedAt": "2026-11-28T00:22:45.514Z",
+    "observedAt": "2026-11-30T19:24:24.512Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 43,
-      "retainedCount": 43,
+      "observedCount": 42,
+      "retainedCount": 42,
       "items": [
         {
           "name": "address_counterparties"
@@ -19506,9 +19742,6 @@
         },
         {
           "name": "nansen_score_top_tokens"
-        },
-        {
-          "name": "smart_traders_and_funds_dcas"
         },
         {
           "name": "smart_traders_and_funds_dex_trades"
@@ -19596,7 +19829,7 @@
     }
   },
   "nonica": {
-    "observedAt": "2026-11-23T18:19:42.403Z",
+    "observedAt": "2026-11-30T19:22:31.428Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -19625,7 +19858,7 @@
     }
   },
   "nos": {
-    "observedAt": "2026-11-23T18:17:04.178Z",
+    "observedAt": "2026-11-30T19:20:27.719Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -19655,7 +19888,7 @@
     }
   },
   "notarylive": {
-    "observedAt": "2026-11-24T00:12:39.384Z",
+    "observedAt": "2026-11-30T19:23:04.241Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -19678,7 +19911,7 @@
     }
   },
   "npi-registry": {
-    "observedAt": "2026-11-23T18:16:08.882Z",
+    "observedAt": "2026-11-30T19:19:45.724Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -19717,7 +19950,7 @@
     }
   },
   "nuxt": {
-    "observedAt": "2026-11-23T18:14:48.144Z",
+    "observedAt": "2026-11-30T19:18:35.581Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -19796,7 +20029,7 @@
     }
   },
   "offplan-insider": {
-    "observedAt": "2026-11-23T18:20:11.038Z",
+    "observedAt": "2026-11-30T19:22:48.066Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -19856,7 +20089,7 @@
     }
   },
   "omniseal": {
-    "observedAt": "2026-11-23T18:18:37.277Z",
+    "observedAt": "2026-11-30T19:21:38.724Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -19892,7 +20125,7 @@
     }
   },
   "onchaindiligence": {
-    "observedAt": "2026-11-23T18:16:47.971Z",
+    "observedAt": "2026-11-30T19:20:16.499Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -19924,7 +20157,7 @@
     }
   },
   "online-druck": {
-    "observedAt": "2026-11-23T18:19:35.001Z",
+    "observedAt": "2026-11-30T19:22:27.388Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -19985,7 +20218,7 @@
     }
   },
   "open-targets": {
-    "observedAt": "2026-11-23T18:16:12.584Z",
+    "observedAt": "2026-11-30T19:19:49.514Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -20020,7 +20253,7 @@
     }
   },
   "openai-docs": {
-    "observedAt": "2026-11-23T18:15:09.554Z",
+    "observedAt": "2026-11-30T19:18:54.301Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -20055,11 +20288,11 @@
     }
   },
   "openvan-camp-travel": {
-    "observedAt": "2026-11-23T18:18:57.885Z",
+    "observedAt": "2026-11-30T19:21:57.724Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 32,
-      "retainedCount": 29,
+      "observedCount": 33,
+      "retainedCount": 30,
       "items": [
         {
           "name": "check_license_plate"
@@ -20084,6 +20317,9 @@
         },
         {
           "name": "get_active_fires"
+        },
+        {
+          "name": "get_biting_insects"
         },
         {
           "name": "get_city_climate"
@@ -20205,7 +20441,7 @@
     }
   },
   "openzeppelin-solidity": {
-    "observedAt": "2026-11-23T18:15:14.225Z",
+    "observedAt": "2026-11-30T19:18:58.183Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -20274,7 +20510,7 @@
     }
   },
   "oracle-hdi-overview": {
-    "observedAt": "2026-11-23T18:17:48.657Z",
+    "observedAt": "2026-11-30T19:21:05.753Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -20304,7 +20540,7 @@
     }
   },
   "orkestra": {
-    "observedAt": "2026-11-23T18:19:14.136Z",
+    "observedAt": "2026-11-30T19:22:15.920Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -20351,7 +20587,7 @@
     }
   },
   "otto-roles": {
-    "observedAt": "2026-11-23T18:19:12.312Z",
+    "observedAt": "2026-11-30T19:22:12.450Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -20414,7 +20650,7 @@
     }
   },
   "packindex": {
-    "observedAt": "2026-11-23T18:19:34.125Z",
+    "observedAt": "2026-11-30T19:22:27.382Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 26,
@@ -20516,7 +20752,7 @@
     }
   },
   "pakbus": {
-    "observedAt": "2026-11-23T18:18:58.309Z",
+    "observedAt": "2026-11-30T19:21:57.751Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -20558,17 +20794,17 @@
     }
   },
   "paper-plane-post": {
-    "observedAt": "2026-11-23T15:14:09.184Z",
+    "observedAt": "2026-11-30T19:23:03.988Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
       "retainedCount": 2,
       "items": [
         {
-          "name": "send_postcard"
+          "name": "create_mail_order"
         },
         {
-          "name": "show_postcard"
+          "name": "get_mail_order"
         }
       ]
     },
@@ -20588,7 +20824,7 @@
     }
   },
   "parallel": {
-    "observedAt": "2026-11-23T18:16:32.704Z",
+    "observedAt": "2026-11-30T19:20:04.151Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -20629,7 +20865,7 @@
     }
   },
   "parallel-search": {
-    "observedAt": "2026-11-23T18:15:08.660Z",
+    "observedAt": "2026-11-30T19:18:53.726Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -20658,7 +20894,7 @@
     }
   },
   "parse-visibility": {
-    "observedAt": "2026-11-23T18:19:37.491Z",
+    "observedAt": "2026-11-30T19:22:27.685Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -20700,7 +20936,7 @@
     }
   },
   "partypass": {
-    "observedAt": "2026-11-23T18:20:11.365Z",
+    "observedAt": "2026-11-30T19:22:47.793Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -20723,7 +20959,7 @@
     }
   },
   "patchdesign-ai": {
-    "observedAt": "2026-11-23T18:20:01.056Z",
+    "observedAt": "2026-11-30T19:22:43.898Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -20762,7 +20998,7 @@
     }
   },
   "paybooc": {
-    "observedAt": "2026-11-23T18:16:58.245Z",
+    "observedAt": "2026-11-30T19:20:25.387Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -20792,7 +21028,7 @@
     }
   },
   "permitsnag": {
-    "observedAt": "2026-11-23T18:18:58.010Z",
+    "observedAt": "2026-11-30T19:21:58.757Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -20839,7 +21075,7 @@
     }
   },
   "petalie": {
-    "observedAt": "2026-11-23T18:20:14.737Z",
+    "observedAt": "2026-11-30T19:22:48.631Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -20866,7 +21102,7 @@
     }
   },
   "pexafy": {
-    "observedAt": "2026-11-23T18:19:37.349Z",
+    "observedAt": "2026-11-30T19:22:29.069Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -20909,7 +21145,7 @@
     }
   },
   "pg-aiguide": {
-    "observedAt": "2026-11-28T00:22:42.431Z",
+    "observedAt": "2026-11-30T19:24:24.112Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -20972,7 +21208,7 @@
     }
   },
   "pga-play-golf": {
-    "observedAt": "2026-11-23T18:16:49.702Z",
+    "observedAt": "2026-11-30T19:20:17.045Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -21017,7 +21253,7 @@
     }
   },
   "pika": {
-    "observedAt": "2026-11-23T18:18:37.746Z",
+    "observedAt": "2026-11-30T19:21:38.842Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 60,
@@ -21138,11 +21374,11 @@
     }
   },
   "piloxa": {
-    "observedAt": "2026-11-23T18:19:12.401Z",
+    "observedAt": "2026-11-30T19:22:13.146Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 14,
-      "retainedCount": 14,
+      "observedCount": 17,
+      "retainedCount": 17,
       "items": [
         {
           "name": "authorize_certified_letter"
@@ -21172,6 +21408,9 @@
           "name": "get_certified_letter_status"
         },
         {
+          "name": "get_certified_mail_batch_status"
+        },
+        {
           "name": "get_my_letter"
         },
         {
@@ -21181,7 +21420,13 @@
           "name": "prepare_certified_letter"
         },
         {
+          "name": "prepare_certified_mail_batch"
+        },
+        {
           "name": "quote_certified_letter"
+        },
+        {
+          "name": "quote_certified_mail_batch"
         },
         {
           "name": "search"
@@ -21240,7 +21485,7 @@
     }
   },
   "pokefocus": {
-    "observedAt": "2026-11-23T18:20:12.101Z",
+    "observedAt": "2026-11-30T19:22:48.696Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -21298,7 +21543,7 @@
     }
   },
   "pokeka": {
-    "observedAt": "2026-11-23T18:18:38.073Z",
+    "observedAt": "2026-11-30T19:21:40.315Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -21363,7 +21608,7 @@
     }
   },
   "pophive": {
-    "observedAt": "2026-11-23T18:16:31.801Z",
+    "observedAt": "2026-11-30T19:20:03.186Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -21408,7 +21653,7 @@
     }
   },
   "postbox-services": {
-    "observedAt": "2026-11-23T18:19:36.310Z",
+    "observedAt": "2026-11-30T19:22:28.533Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -21468,7 +21713,7 @@
     }
   },
   "postlyra": {
-    "observedAt": "2026-11-23T18:18:10.731Z",
+    "observedAt": "2026-11-30T19:21:22.123Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 41,
@@ -21600,7 +21845,7 @@
     }
   },
   "pressdrop": {
-    "observedAt": "2026-11-23T18:18:16.851Z",
+    "observedAt": "2026-11-30T19:21:23.137Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -21626,7 +21871,7 @@
     }
   },
   "printfriendly": {
-    "observedAt": "2026-11-23T18:19:00.874Z",
+    "observedAt": "2026-11-30T19:22:01.875Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -21659,7 +21904,7 @@
     }
   },
   "printmap": {
-    "observedAt": "2026-11-23T18:19:57.933Z",
+    "observedAt": "2026-11-30T19:22:42.445Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -21692,11 +21937,11 @@
     }
   },
   "product-hunt": {
-    "observedAt": "2026-11-23T18:16:29.837Z",
+    "observedAt": "2026-11-30T19:20:01.844Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 27,
-      "retainedCount": 27,
+      "observedCount": 30,
+      "retainedCount": 26,
       "items": [
         {
           "name": "ads_create_account"
@@ -21744,6 +21989,9 @@
           "name": "get_categories"
         },
         {
+          "name": "get_comment_thread"
+        },
+        {
           "name": "get_launch"
         },
         {
@@ -21759,25 +22007,19 @@
           "name": "get_product_profile"
         },
         {
+          "name": "list_comments"
+        },
+        {
           "name": "list_my_launches"
         },
         {
           "name": "prepare_launch_asset"
         },
         {
+          "name": "search_mcp_servers"
+        },
+        {
           "name": "search_products"
-        },
-        {
-          "name": "start_launch"
-        },
-        {
-          "name": "submit_feedback"
-        },
-        {
-          "name": "submit_launch"
-        },
-        {
-          "name": "update_launch"
         }
       ]
     },
@@ -21797,7 +22039,7 @@
     }
   },
   "production-list": {
-    "observedAt": "2026-11-23T18:19:37.555Z",
+    "observedAt": "2026-11-30T19:22:28.595Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -21832,7 +22074,7 @@
     }
   },
   "prowler": {
-    "observedAt": "2026-11-23T18:15:19.249Z",
+    "observedAt": "2026-11-30T19:19:03.211Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 121,
@@ -21918,7 +22160,7 @@
     }
   },
   "pubmed": {
-    "observedAt": "2026-11-23T18:16:07.614Z",
+    "observedAt": "2026-11-30T19:19:43.878Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -22218,7 +22460,7 @@
     }
   },
   "qrcodekit": {
-    "observedAt": "2026-11-23T18:15:38.194Z",
+    "observedAt": "2026-11-30T19:19:18.927Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -22290,7 +22532,7 @@
     }
   },
   "quarterwise-1099-tax-planner": {
-    "observedAt": "2026-11-23T18:18:38.253Z",
+    "observedAt": "2026-11-30T19:21:40.082Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -22323,11 +22565,11 @@
     }
   },
   "quran-ai": {
-    "observedAt": "2026-11-23T18:17:50.474Z",
+    "observedAt": "2026-11-30T19:21:07.096Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 32,
-      "retainedCount": 26,
+      "observedCount": 33,
+      "retainedCount": 24,
       "items": [
         {
           "name": "fetch_grounding_rules"
@@ -22372,6 +22614,9 @@
           "name": "interactive_study_context_read"
         },
         {
+          "name": "interactive_study_control"
+        },
+        {
           "name": "interactive_study_ledger_add"
         },
         {
@@ -22397,15 +22642,6 @@
         },
         {
           "name": "interactive_study_native_settings_update"
-        },
-        {
-          "name": "interactive_study_settings_open"
-        },
-        {
-          "name": "interactive_study_settings_read"
-        },
-        {
-          "name": "interactive_study_sidebar"
         }
       ]
     },
@@ -22455,7 +22691,7 @@
     }
   },
   "railwatch": {
-    "observedAt": "2026-11-23T18:18:58.513Z",
+    "observedAt": "2026-11-30T19:21:58.999Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -22496,7 +22732,7 @@
     }
   },
   "ramp-data": {
-    "observedAt": "2026-11-23T18:16:39.833Z",
+    "observedAt": "2026-11-30T19:20:10.456Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -22543,7 +22779,7 @@
     }
   },
   "ratedwithai": {
-    "observedAt": "2026-11-23T18:18:39.897Z",
+    "observedAt": "2026-11-30T19:21:40.260Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -22569,7 +22805,7 @@
     }
   },
   "ratehub-mortgage": {
-    "observedAt": "2026-11-23T18:16:56.796Z",
+    "observedAt": "2026-11-30T19:20:22.759Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -22640,7 +22876,7 @@
     }
   },
   "reassurez-moi": {
-    "observedAt": "2026-11-23T15:14:04.618Z",
+    "observedAt": "2026-11-30T19:22:53.986Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -22672,7 +22908,7 @@
     }
   },
   "regsentry": {
-    "observedAt": "2026-11-23T18:18:15.863Z",
+    "observedAt": "2026-11-30T19:21:23.660Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -22710,11 +22946,11 @@
     }
   },
   "replo": {
-    "observedAt": "2026-11-23T18:19:45.463Z",
+    "observedAt": "2026-11-30T19:22:33.704Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 135,
-      "retainedCount": 35,
+      "observedCount": 142,
+      "retainedCount": 34,
       "items": [
         {
           "name": "abort_agent_session"
@@ -22780,16 +23016,19 @@
           "name": "find_assets"
         },
         {
+          "name": "find_integrations"
+        },
+        {
           "name": "find_orders"
+        },
+        {
+          "name": "find_playbooks"
         },
         {
           "name": "find_products"
         },
         {
           "name": "find_registry_items"
-        },
-        {
-          "name": "generate_artifact"
         },
         {
           "name": "get_agent_session"
@@ -22814,12 +23053,6 @@
         },
         {
           "name": "get_file"
-        },
-        {
-          "name": "get_file_sharing"
-        },
-        {
-          "name": "get_insights_report"
         }
       ]
     },
@@ -22842,7 +23075,7 @@
     }
   },
   "retell-ai": {
-    "observedAt": "2026-11-23T18:19:24.031Z",
+    "observedAt": "2026-11-30T19:22:20.983Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -22991,7 +23224,7 @@
     }
   },
   "reversiwise": {
-    "observedAt": "2026-11-23T18:18:41.546Z",
+    "observedAt": "2026-11-30T19:21:41.280Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -23027,17 +23260,32 @@
     }
   },
   "robodebut": {
-    "observedAt": "2026-11-23T18:18:59.740Z",
+    "observedAt": "2026-11-30T19:22:00.241Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 2,
-      "retainedCount": 2,
+      "observedCount": 7,
+      "retainedCount": 7,
       "items": [
+        {
+          "name": "begin_listing_update"
+        },
+        {
+          "name": "get_listing_update_status"
+        },
         {
           "name": "get_submission_status"
         },
         {
+          "name": "search_projects"
+        },
+        {
+          "name": "submit_listing_update"
+        },
+        {
           "name": "submit_project"
+        },
+        {
+          "name": "withdraw_listing_update"
         }
       ]
     },
@@ -23057,7 +23305,7 @@
     }
   },
   "roomlab": {
-    "observedAt": "2026-11-23T18:20:02.054Z",
+    "observedAt": "2026-11-30T19:22:44.513Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 19,
@@ -23159,7 +23407,7 @@
     }
   },
   "rotaract-insights": {
-    "observedAt": "2026-11-23T18:20:14.352Z",
+    "observedAt": "2026-11-30T19:22:51.932Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -23259,7 +23507,7 @@
     }
   },
   "samos-e-commerce": {
-    "observedAt": "2026-11-23T18:18:13.897Z",
+    "observedAt": "2026-11-30T19:21:24.392Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -23294,7 +23542,7 @@
     }
   },
   "scamchecker-nl": {
-    "observedAt": "2026-11-23T18:18:17.097Z",
+    "observedAt": "2026-11-30T19:21:24.503Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -23321,7 +23569,7 @@
     }
   },
   "scanmalware": {
-    "observedAt": "2026-11-23T18:18:40.389Z",
+    "observedAt": "2026-11-30T19:21:42.139Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 145,
@@ -23536,7 +23784,7 @@
     }
   },
   "schematik": {
-    "observedAt": "2026-11-23T15:14:04.708Z",
+    "observedAt": "2026-11-30T19:22:55.114Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -23568,7 +23816,7 @@
     }
   },
   "scrimba-explain": {
-    "observedAt": "2026-11-23T18:16:34.643Z",
+    "observedAt": "2026-11-30T19:20:05.840Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -23600,7 +23848,7 @@
     }
   },
   "seo-operator": {
-    "observedAt": "2026-11-23T18:18:19.399Z",
+    "observedAt": "2026-11-30T19:21:25.652Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -23623,7 +23871,7 @@
     }
   },
   "shapesoda": {
-    "observedAt": "2026-11-23T18:20:14.164Z",
+    "observedAt": "2026-11-30T19:22:50.419Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -23662,11 +23910,11 @@
     }
   },
   "shop": {
-    "observedAt": "2026-11-23T18:16:34.307Z",
+    "observedAt": "2026-11-30T19:20:05.729Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 22,
-      "retainedCount": 22,
+      "observedCount": 23,
+      "retainedCount": 23,
       "items": [
         {
           "name": "ask_business"
@@ -23726,6 +23974,9 @@
           "name": "search_orders"
         },
         {
+          "name": "submit_feedback"
+        },
+        {
           "name": "update_cart"
         },
         {
@@ -23748,7 +23999,7 @@
     }
   },
   "shopify": {
-    "observedAt": "2026-11-23T18:16:10.007Z",
+    "observedAt": "2026-11-30T19:19:46.632Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 36,
@@ -23886,11 +24137,11 @@
     }
   },
   "shorti": {
-    "observedAt": "2026-11-23T18:20:14.892Z",
+    "observedAt": "2026-11-30T19:22:51.001Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 6,
-      "retainedCount": 6,
+      "observedCount": 7,
+      "retainedCount": 7,
       "items": [
         {
           "name": "shorti_arena"
@@ -23900,6 +24151,9 @@
         },
         {
           "name": "shorti_how_to_shoot"
+        },
+        {
+          "name": "shorti_make"
         },
         {
           "name": "shorti_read"
@@ -23983,7 +24237,7 @@
     }
   },
   "shutterstock": {
-    "observedAt": "2026-11-23T18:16:25.596Z",
+    "observedAt": "2026-11-30T19:19:57.617Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -24010,7 +24264,7 @@
     }
   },
   "signal-by-stackenhance": {
-    "observedAt": "2026-11-23T18:20:16.116Z",
+    "observedAt": "2026-11-30T19:22:50.783Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -24475,7 +24729,7 @@
     }
   },
   "signatoro": {
-    "observedAt": "2026-11-23T18:18:18.930Z",
+    "observedAt": "2026-11-30T19:21:25.972Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -24528,7 +24782,7 @@
     }
   },
   "slashtel": {
-    "observedAt": "2026-11-23T18:18:59.781Z",
+    "observedAt": "2026-11-30T19:22:00.086Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -24581,7 +24835,7 @@
     }
   },
   "sleek": {
-    "observedAt": "2026-11-23T18:19:58.974Z",
+    "observedAt": "2026-11-30T19:22:43.049Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -24653,11 +24907,11 @@
     }
   },
   "slicktrip": {
-    "observedAt": "2026-11-23T18:16:41.892Z",
+    "observedAt": "2026-11-30T19:20:11.033Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 39,
-      "retainedCount": 16,
+      "observedCount": 28,
+      "retainedCount": 14,
       "items": [
         {
           "name": "add_flight_bucket_list"
@@ -24696,16 +24950,10 @@
           "name": "hotel_price_calendar"
         },
         {
-          "name": "list_bucket_lists"
+          "name": "price_calendar"
         },
         {
-          "name": "list_tracked_flights"
-        },
-        {
-          "name": "list_tracked_hotels"
-        },
-        {
-          "name": "list_tracked_seats"
+          "name": "recent_deals"
         }
       ]
     },
@@ -24756,7 +25004,7 @@
     }
   },
   "slidesgpt": {
-    "observedAt": "2026-11-26T21:18:47.655Z",
+    "observedAt": "2026-11-30T19:19:51.567Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -24789,7 +25037,7 @@
     }
   },
   "smart-chess": {
-    "observedAt": "2026-11-23T18:17:49.706Z",
+    "observedAt": "2026-11-30T19:21:06.101Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -24822,7 +25070,7 @@
     }
   },
   "snagajob": {
-    "observedAt": "2026-11-23T18:16:26.560Z",
+    "observedAt": "2026-11-30T19:19:58.271Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -24855,7 +25103,7 @@
     }
   },
   "sniffpup": {
-    "observedAt": "2026-11-23T18:18:59.357Z",
+    "observedAt": "2026-11-30T19:21:59.622Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -24878,7 +25126,7 @@
     }
   },
   "snomed-ct": {
-    "observedAt": "2026-11-23T18:16:23.349Z",
+    "observedAt": "2026-11-30T19:19:56.982Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -24943,7 +25191,7 @@
     }
   },
   "socialclaw": {
-    "observedAt": "2026-11-23T18:20:17.063Z",
+    "observedAt": "2026-11-30T19:22:52.170Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 34,
@@ -25065,7 +25313,7 @@
     }
   },
   "sommeliers-window": {
-    "observedAt": "2026-11-23T18:18:41.395Z",
+    "observedAt": "2026-11-30T19:21:42.369Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -25104,7 +25352,7 @@
     }
   },
   "soundbreak": {
-    "observedAt": "2026-11-23T18:16:33.641Z",
+    "observedAt": "2026-11-30T19:20:05.175Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -25215,7 +25463,7 @@
     }
   },
   "soundchek": {
-    "observedAt": "2026-11-23T18:18:19.472Z",
+    "observedAt": "2026-11-30T19:21:25.629Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -25266,7 +25514,7 @@
     }
   },
   "soxoa": {
-    "observedAt": "2026-11-23T18:19:18.101Z",
+    "observedAt": "2026-11-30T19:22:13.885Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -25295,7 +25543,7 @@
     }
   },
   "sparkl": {
-    "observedAt": "2026-11-23T18:19:39.341Z",
+    "observedAt": "2026-11-30T19:22:29.282Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -25333,7 +25581,7 @@
     }
   },
   "sparkquote-nec-calculators": {
-    "observedAt": "2026-11-23T18:19:13.576Z",
+    "observedAt": "2026-11-30T19:22:13.432Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -25383,7 +25631,7 @@
     }
   },
   "speak2mycv": {
-    "observedAt": "2026-11-23T18:18:20.991Z",
+    "observedAt": "2026-11-30T19:21:27.358Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -25422,7 +25670,7 @@
     }
   },
   "sportsapis-dev": {
-    "observedAt": "2026-11-23T18:20:16.289Z",
+    "observedAt": "2026-11-30T19:22:51.457Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -25458,7 +25706,7 @@
     }
   },
   "spotify-confidence-docs": {
-    "observedAt": "2026-11-24T18:11:58.346Z",
+    "observedAt": "2026-11-30T19:23:19.308Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -25496,7 +25744,7 @@
     }
   },
   "squarespace": {
-    "observedAt": "2026-11-23T18:16:25.261Z",
+    "observedAt": "2026-11-30T19:19:58.295Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -25532,7 +25780,7 @@
     }
   },
   "stashiro": {
-    "observedAt": "2026-11-23T18:19:19.636Z",
+    "observedAt": "2026-11-30T19:22:16.822Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 99,
@@ -25748,7 +25996,7 @@
     }
   },
   "statz-nfl": {
-    "observedAt": "2026-11-23T18:18:43.010Z",
+    "observedAt": "2026-11-30T19:21:43.799Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -25824,7 +26072,7 @@
     }
   },
   "stuon": {
-    "observedAt": "2026-11-23T18:19:21.233Z",
+    "observedAt": "2026-11-30T19:22:19.356Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 62,
@@ -26030,7 +26278,7 @@
     }
   },
   "subnano-browse": {
-    "observedAt": "2026-11-23T18:19:40.525Z",
+    "observedAt": "2026-11-30T19:22:30.448Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -26081,7 +26329,7 @@
     }
   },
   "super-com": {
-    "observedAt": "2026-11-23T18:16:24.811Z",
+    "observedAt": "2026-11-30T19:19:57.623Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -26113,7 +26361,7 @@
     }
   },
   "supplemental-eu-food-law": {
-    "observedAt": "2026-11-23T18:19:39.133Z",
+    "observedAt": "2026-11-30T19:22:29.348Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -26157,7 +26405,7 @@
     }
   },
   "svelte": {
-    "observedAt": "2026-11-23T18:14:47.986Z",
+    "observedAt": "2026-11-30T19:18:34.545Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -26178,308 +26426,11 @@
       ]
     },
     "resources": {
-      "observedCount": 206,
-      "retainedCount": 100,
+      "observedCount": 1,
+      "retainedCount": 1,
       "items": [
         {
-          "name": "ai/claude-plugin"
-        },
-        {
-          "name": "ai/cli"
-        },
-        {
-          "name": "ai/codex-plugin"
-        },
-        {
-          "name": "ai/copilot-plugin"
-        },
-        {
-          "name": "ai/cursor-plugin"
-        },
-        {
-          "name": "ai/instructions"
-        },
-        {
-          "name": "ai/local-setup"
-        },
-        {
-          "name": "ai/mcp"
-        },
-        {
-          "name": "ai/opencode-plugin"
-        },
-        {
-          "name": "ai/overview"
-        },
-        {
-          "name": "ai/pi-plugin"
-        },
-        {
-          "name": "ai/prompts"
-        },
-        {
-          "name": "ai/remote-setup"
-        },
-        {
-          "name": "ai/resources"
-        },
-        {
-          "name": "ai/skills"
-        },
-        {
-          "name": "ai/subagent"
-        },
-        {
-          "name": "ai/tools"
-        },
-        {
-          "name": "cli/ai-tools"
-        },
-        {
-          "name": "cli/better-auth"
-        },
-        {
-          "name": "cli/community"
-        },
-        {
-          "name": "cli/drizzle"
-        },
-        {
-          "name": "cli/enhanced-img"
-        },
-        {
-          "name": "cli/eslint"
-        },
-        {
-          "name": "cli/experimental"
-        },
-        {
-          "name": "cli/faq"
-        },
-        {
-          "name": "cli/mdsvex"
-        },
-        {
-          "name": "cli/overview"
-        },
-        {
-          "name": "cli/paraglide"
-        },
-        {
-          "name": "cli/playwright"
-        },
-        {
-          "name": "cli/prettier"
-        },
-        {
-          "name": "cli/storybook"
-        },
-        {
-          "name": "cli/sv"
-        },
-        {
-          "name": "cli/sv-add"
-        },
-        {
-          "name": "cli/sv-check"
-        },
-        {
-          "name": "cli/sv-create"
-        },
-        {
-          "name": "cli/sv-migrate"
-        },
-        {
-          "name": "cli/sv-utils"
-        },
-        {
-          "name": "cli/sveltekit-adapter"
-        },
-        {
-          "name": "cli/tailwind"
-        },
-        {
-          "name": "cli/vitest"
-        },
-        {
-          "name": "kit/@sveltejs-kit"
-        },
-        {
-          "name": "kit/@sveltejs-kit-adapter"
-        },
-        {
-          "name": "kit/@sveltejs-kit-env"
-        },
-        {
-          "name": "kit/@sveltejs-kit-hooks"
-        },
-        {
-          "name": "kit/@sveltejs-kit-node"
-        },
-        {
-          "name": "kit/@sveltejs-kit-params"
-        },
-        {
-          "name": "kit/@sveltejs-kit-vite"
-        },
-        {
-          "name": "kit/$app-env"
-        },
-        {
-          "name": "kit/$app-env-private"
-        },
-        {
-          "name": "kit/$app-env-public"
-        },
-        {
-          "name": "kit/$app-environment"
-        },
-        {
-          "name": "kit/$app-forms"
-        },
-        {
-          "name": "kit/$app-manifest"
-        },
-        {
-          "name": "kit/$app-navigation"
-        },
-        {
-          "name": "kit/$app-paths"
-        },
-        {
-          "name": "kit/$app-server"
-        },
-        {
-          "name": "kit/$app-service-worker"
-        },
-        {
-          "name": "kit/$app-state"
-        },
-        {
-          "name": "kit/$app-stores"
-        },
-        {
-          "name": "kit/$app-tsconfig"
-        },
-        {
-          "name": "kit/$app-tsconfig-service-worker"
-        },
-        {
-          "name": "kit/$app-types"
-        },
-        {
-          "name": "kit/$env-dynamic-private"
-        },
-        {
-          "name": "kit/$env-dynamic-public"
-        },
-        {
-          "name": "kit/$env-static-private"
-        },
-        {
-          "name": "kit/$env-static-public"
-        },
-        {
-          "name": "kit/$lib"
-        },
-        {
-          "name": "kit/$service-worker"
-        },
-        {
-          "name": "kit/accessibility"
-        },
-        {
-          "name": "kit/adapter-auto"
-        },
-        {
-          "name": "kit/adapter-bun"
-        },
-        {
-          "name": "kit/adapter-cloudflare"
-        },
-        {
-          "name": "kit/adapter-cloudflare-workers"
-        },
-        {
-          "name": "kit/adapter-netlify"
-        },
-        {
-          "name": "kit/adapter-node"
-        },
-        {
-          "name": "kit/adapter-static"
-        },
-        {
-          "name": "kit/adapter-vercel"
-        },
-        {
-          "name": "kit/adapters"
-        },
-        {
-          "name": "kit/additional-resources"
-        },
-        {
-          "name": "kit/advanced-routing"
-        },
-        {
-          "name": "kit/auth"
-        },
-        {
-          "name": "kit/building-your-app"
-        },
-        {
-          "name": "kit/cli"
-        },
-        {
-          "name": "kit/creating-a-project"
-        },
-        {
-          "name": "kit/debugging"
-        },
-        {
-          "name": "kit/environment-variables"
-        },
-        {
-          "name": "kit/errors"
-        },
-        {
-          "name": "kit/faq"
-        },
-        {
-          "name": "kit/form-actions"
-        },
-        {
-          "name": "kit/glossary"
-        },
-        {
-          "name": "kit/hooks"
-        },
-        {
-          "name": "kit/icons"
-        },
-        {
-          "name": "kit/images"
-        },
-        {
-          "name": "kit/integrations"
-        },
-        {
-          "name": "kit/introduction"
-        },
-        {
-          "name": "kit/link-options"
-        },
-        {
-          "name": "kit/load"
-        },
-        {
-          "name": "kit/migrating-to-sveltekit-2"
-        },
-        {
-          "name": "kit/migrating-to-sveltekit-3"
-        },
-        {
-          "name": "kit/observability"
+          "name": "playground-link-ui"
         }
       ]
     },
@@ -26494,7 +26445,7 @@
     }
   },
   "synapse-social": {
-    "observedAt": "2026-11-26T12:21:20.381Z",
+    "observedAt": "2026-11-30T19:23:50.950Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -26539,7 +26490,7 @@
     }
   },
   "synthflow-docs": {
-    "observedAt": "2026-11-24T18:12:00.494Z",
+    "observedAt": "2026-11-30T19:23:19.518Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -26562,7 +26513,7 @@
     }
   },
   "tasarim": {
-    "observedAt": "2026-11-23T18:15:51.691Z",
+    "observedAt": "2026-11-30T19:19:32.293Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -26591,7 +26542,7 @@
     }
   },
   "taskrabbit": {
-    "observedAt": "2026-11-23T18:16:30.374Z",
+    "observedAt": "2026-11-30T19:20:02.822Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -26620,7 +26571,7 @@
     }
   },
   "taxact": {
-    "observedAt": "2026-11-23T18:16:41.902Z",
+    "observedAt": "2026-11-30T19:20:12.075Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -26664,7 +26615,7 @@
     }
   },
   "techjobs-vn": {
-    "observedAt": "2026-11-23T18:19:18.552Z",
+    "observedAt": "2026-11-30T19:22:17.004Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 51,
@@ -26903,7 +26854,7 @@
     }
   },
   "the-astro-scope-destiny-matrix": {
-    "observedAt": "2026-11-23T18:17:51.115Z",
+    "observedAt": "2026-11-30T19:21:06.565Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -26930,7 +26881,7 @@
     }
   },
   "the-astro-scope-horoscope": {
-    "observedAt": "2026-11-23T18:17:50.965Z",
+    "observedAt": "2026-11-30T19:21:06.831Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -26963,7 +26914,7 @@
     }
   },
   "the-astro-scope-tarot-reading": {
-    "observedAt": "2026-11-23T18:17:51.459Z",
+    "observedAt": "2026-11-30T19:21:07.500Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -27002,7 +26953,7 @@
     }
   },
   "the-old-ways": {
-    "observedAt": "2026-11-23T18:15:48.238Z",
+    "observedAt": "2026-11-30T19:19:29.549Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -27038,7 +26989,7 @@
     }
   },
   "theletterpilot": {
-    "observedAt": "2026-11-29T00:24:54.869Z",
+    "observedAt": "2026-11-30T19:24:52.432Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -27088,7 +27039,7 @@
     }
   },
   "themesniffer": {
-    "observedAt": "2026-11-23T18:19:58.387Z",
+    "observedAt": "2026-11-30T19:22:42.470Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -27133,7 +27084,7 @@
     }
   },
   "tickermint": {
-    "observedAt": "2026-11-23T18:20:18.272Z",
+    "observedAt": "2026-11-30T19:22:52.730Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -27196,7 +27147,7 @@
     }
   },
   "tldraw": {
-    "observedAt": "2026-11-23T18:16:19.191Z",
+    "observedAt": "2026-11-30T19:19:53.331Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -27232,7 +27183,7 @@
     }
   },
   "todaytix": {
-    "observedAt": "2026-11-23T15:14:04.742Z",
+    "observedAt": "2026-11-30T19:22:53.839Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -27285,7 +27236,7 @@
     }
   },
   "tomorrow-io": {
-    "observedAt": "2026-11-19T09:22:19.450Z",
+    "observedAt": "2026-11-30T19:19:58.544Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -27332,7 +27283,7 @@
     }
   },
   "toronto-taxi-app": {
-    "observedAt": "2026-11-23T18:18:43.120Z",
+    "observedAt": "2026-11-30T19:21:43.972Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -27371,7 +27322,7 @@
     }
   },
   "total-parks": {
-    "observedAt": "2026-11-23T18:19:01.434Z",
+    "observedAt": "2026-11-30T19:22:01.678Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -27437,11 +27388,11 @@
     }
   },
   "tourpro": {
-    "observedAt": "2026-11-23T18:19:20.125Z",
+    "observedAt": "2026-11-30T19:22:16.882Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 74,
-      "retainedCount": 62,
+      "observedCount": 87,
+      "retainedCount": 47,
       "items": [
         {
           "name": "add_flight_passenger"
@@ -27486,7 +27437,13 @@
           "name": "create_schedule_template"
         },
         {
+          "name": "create_settlement"
+        },
+        {
           "name": "create_tour"
+        },
+        {
+          "name": "create_tour_expense"
         },
         {
           "name": "delete_advance"
@@ -27522,6 +27479,9 @@
           "name": "delete_tour"
         },
         {
+          "name": "finalize_settlement"
+        },
+        {
           "name": "get_advance"
         },
         {
@@ -27540,7 +27500,13 @@
           "name": "get_next_event"
         },
         {
+          "name": "get_settlement"
+        },
+        {
           "name": "get_tour_activity"
+        },
+        {
+          "name": "get_tour_budget"
         },
         {
           "name": "invite_member"
@@ -27568,66 +27534,6 @@
         },
         {
           "name": "list_events"
-        },
-        {
-          "name": "list_flight_passengers"
-        },
-        {
-          "name": "list_guest_list"
-        },
-        {
-          "name": "list_hotel_guests"
-        },
-        {
-          "name": "list_hotels"
-        },
-        {
-          "name": "list_invitations"
-        },
-        {
-          "name": "list_my_notifications"
-        },
-        {
-          "name": "list_my_tours"
-        },
-        {
-          "name": "list_open_items"
-        },
-        {
-          "name": "list_schedule_templates"
-        },
-        {
-          "name": "list_sent_notifications"
-        },
-        {
-          "name": "list_tour_members"
-        },
-        {
-          "name": "list_upcoming_reminders"
-        },
-        {
-          "name": "mark_notification_read"
-        },
-        {
-          "name": "remove_flight_passenger"
-        },
-        {
-          "name": "remove_hotel_guest"
-        },
-        {
-          "name": "rename_schedule_template"
-        },
-        {
-          "name": "resend_invitation"
-        },
-        {
-          "name": "revoke_invitation"
-        },
-        {
-          "name": "set_event_visibility"
-        },
-        {
-          "name": "set_guest_status"
         }
       ]
     },
@@ -27643,7 +27549,7 @@
     }
   },
   "tracy-ai-interviewer": {
-    "observedAt": "2026-11-28T00:22:51.030Z",
+    "observedAt": "2026-11-30T19:24:27.551Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -27721,7 +27627,7 @@
     }
   },
   "travel-vibes": {
-    "observedAt": "2026-11-23T18:17:52.607Z",
+    "observedAt": "2026-11-30T19:21:08.472Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -27757,7 +27663,7 @@
     }
   },
   "tripadvisor": {
-    "observedAt": "2026-11-23T18:16:39.745Z",
+    "observedAt": "2026-11-30T19:20:10.041Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -27790,7 +27696,7 @@
     }
   },
   "trivago": {
-    "observedAt": "2026-11-23T18:16:11.203Z",
+    "observedAt": "2026-11-30T19:19:48.045Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -27823,7 +27729,7 @@
     }
   },
   "tuneworks": {
-    "observedAt": "2026-11-23T18:20:17.613Z",
+    "observedAt": "2026-11-30T19:22:52.537Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 102,
@@ -28002,7 +27908,7 @@
     }
   },
   "ultimaps-map-maker": {
-    "observedAt": "2026-11-23T18:19:59.151Z",
+    "observedAt": "2026-11-30T19:22:42.960Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -28035,7 +27941,7 @@
     }
   },
   "uniwire": {
-    "observedAt": "2026-11-23T18:19:21.133Z",
+    "observedAt": "2026-11-30T19:22:18.092Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -28111,7 +28017,7 @@
     }
   },
   "unusual-whales": {
-    "observedAt": "2026-11-23T18:17:52.357Z",
+    "observedAt": "2026-11-30T19:21:08.285Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 101,
@@ -28222,7 +28128,7 @@
     }
   },
   "usafacts": {
-    "observedAt": "2026-11-23T18:16:31.223Z",
+    "observedAt": "2026-11-30T19:20:03.414Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -28254,7 +28160,7 @@
     }
   },
   "uvlens": {
-    "observedAt": "2026-11-23T18:18:20.391Z",
+    "observedAt": "2026-11-30T19:21:26.543Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -28283,7 +28189,7 @@
     }
   },
   "vectorize": {
-    "observedAt": "2026-11-23T18:17:54.254Z",
+    "observedAt": "2026-11-30T19:21:09.571Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -28337,7 +28243,7 @@
     }
   },
   "viator": {
-    "observedAt": "2026-11-23T18:16:22.175Z",
+    "observedAt": "2026-11-30T19:19:56.756Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -28367,7 +28273,7 @@
     }
   },
   "viberaven": {
-    "observedAt": "2026-11-23T18:20:17.355Z",
+    "observedAt": "2026-11-30T19:22:53.280Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -28424,7 +28330,7 @@
     }
   },
   "videomagic": {
-    "observedAt": "2026-11-23T18:17:53.592Z",
+    "observedAt": "2026-11-30T19:21:08.981Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -28763,7 +28669,7 @@
     }
   },
   "viewmax": {
-    "observedAt": "2026-11-23T18:20:19.470Z",
+    "observedAt": "2026-11-30T19:22:53.296Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -28872,7 +28778,7 @@
     }
   },
   "vuetify": {
-    "observedAt": "2026-11-23T18:16:43.984Z",
+    "observedAt": "2026-11-30T19:20:13.648Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 28,
@@ -28965,7 +28871,7 @@
       ]
     },
     "resources": {
-      "observedCount": 152,
+      "observedCount": 161,
       "retainedCount": 100,
       "items": [
         {
@@ -28975,10 +28881,16 @@
           "name": "Vuetify API Types (1.5.18)"
         },
         {
+          "name": "Vuetify API Types (2.2.27)"
+        },
+        {
           "name": "Vuetify API Types (2.3.16)"
         },
         {
           "name": "Vuetify API Types (2.3.4)"
+        },
+        {
+          "name": "Vuetify API Types (2.4.0)"
         },
         {
           "name": "Vuetify API Types (2.4.2)"
@@ -29134,6 +29046,9 @@
           "name": "Vuetify API Types (3.4.3)"
         },
         {
+          "name": "Vuetify API Types (3.4.6)"
+        },
+        {
           "name": "Vuetify API Types (3.5.0)"
         },
         {
@@ -29176,13 +29091,22 @@
           "name": "Vuetify API Types (3.7.12)"
         },
         {
+          "name": "Vuetify API Types (3.7.14)"
+        },
+        {
           "name": "Vuetify API Types (3.7.15)"
         },
         {
           "name": "Vuetify API Types (3.7.16)"
         },
         {
+          "name": "Vuetify API Types (3.7.18)"
+        },
+        {
           "name": "Vuetify API Types (3.7.19)"
+        },
+        {
+          "name": "Vuetify API Types (3.7.2)"
         },
         {
           "name": "Vuetify API Types (3.7.3)"
@@ -29249,24 +29173,6 @@
         },
         {
           "name": "Vuetify API Types (3.9.4)"
-        },
-        {
-          "name": "Vuetify API Types (3.9.5)"
-        },
-        {
-          "name": "Vuetify API Types (3.9.6)"
-        },
-        {
-          "name": "Vuetify API Types (3.9)"
-        },
-        {
-          "name": "Vuetify API Types (3.x)"
-        },
-        {
-          "name": "Vuetify API Types (3)"
-        },
-        {
-          "name": "Vuetify API Types (4.0.0-alpha.1)"
         }
       ]
     },
@@ -29284,7 +29190,7 @@
     }
   },
   "warminboxes": {
-    "observedAt": "2026-11-24T00:12:45.065Z",
+    "observedAt": "2026-11-30T19:23:11.417Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 52,
@@ -29433,7 +29339,7 @@
     }
   },
   "weatherxm-fact": {
-    "observedAt": "2026-11-24T00:12:39.061Z",
+    "observedAt": "2026-11-30T19:23:04.949Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -29468,7 +29374,7 @@
     }
   },
   "whatjobs": {
-    "observedAt": "2026-11-23T18:19:41.086Z",
+    "observedAt": "2026-11-30T19:22:30.724Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -29519,7 +29425,7 @@
     }
   },
   "wisemonk": {
-    "observedAt": "2026-11-24T00:12:40.714Z",
+    "observedAt": "2026-11-30T19:23:05.381Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 39,
@@ -29591,7 +29497,7 @@
     }
   },
   "wolfram": {
-    "observedAt": "2026-11-23T18:16:23.629Z",
+    "observedAt": "2026-11-30T19:19:56.377Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -29620,7 +29526,7 @@
     }
   },
   "wren-notes": {
-    "observedAt": "2026-11-23T18:18:21.005Z",
+    "observedAt": "2026-11-30T19:21:27.137Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -29674,7 +29580,7 @@
     }
   },
   "xposedornot": {
-    "observedAt": "2026-11-23T18:15:42.451Z",
+    "observedAt": "2026-11-30T19:19:24.101Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -29712,7 +29618,7 @@
     }
   },
   "yahoo-finance": {
-    "observedAt": "2026-11-23T18:14:43.779Z",
+    "observedAt": "2026-11-30T19:18:30.504Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -29744,7 +29650,7 @@
     }
   },
   "zero-slop": {
-    "observedAt": "2026-11-23T18:19:21.546Z",
+    "observedAt": "2026-11-30T19:22:17.452Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -29767,7 +29673,7 @@
     }
   },
   "zillow": {
-    "observedAt": "2026-11-28T00:22:34.865Z",
+    "observedAt": "2026-11-30T19:24:23.879Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -29824,7 +29730,7 @@
     }
   },
   "zuplo-docs": {
-    "observedAt": "2026-11-23T18:15:10.792Z",
+    "observedAt": "2026-11-30T19:18:55.579Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -29860,7 +29766,7 @@
     }
   },
   "zylalabs": {
-    "observedAt": "2026-11-23T18:15:44.565Z",
+    "observedAt": "2026-11-30T19:19:25.406Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
