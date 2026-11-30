@@ -126308,6 +126308,541 @@
       "items": []
     }
   },
+  "quote": {
+    "version": 1,
+    "observedAt": "2026-11-30T02:50:54.472Z",
+    "provenance": {
+      "testedEndpoint": "https://quote.trade/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 25,
+      "retainedCount": 25,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "quote_trade_account",
+          "description": "Withdraw step 1 / anytime account check. GET /api/account with per-request X-MBX-APIKEY. Inspect available balances before withdraw. No live trading action.",
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_api_discovery",
+          "description": "Read once to learn efficient direct REST/WebSocket use: routes, signing, streaming, cumulative depth, and client execution controls. Public guidance only; no upstream calls.",
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_api_manifest",
+          "description": "Explains that MCP is only a tool/schema adapter around the existing Quote.Trade APIs, and returns local servlet guardrail configuration.",
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_cancel_order",
+          "description": "Cancel one order by orderId. POST /api/cancelOrder. Identifies exactly one order via the matching engine's single-order cancel path - NOT a mass-cancel. There is no quote_trade_cancel_all: the upstream mass-cancel action's scope for edge-case parameters could not be verified from this codebase alone and is intentionally not exposed through MCP. Requires tradingEnabled, allowedSymbols (same allowlist as quote_trade_place_order), and a trade-scoped API key. No notional check applies: a cancellation has none. humanApproved/approvalText are agent friction only.",
+          "input": [
+            {
+              "name": "account",
+              "type": "integer",
+              "description": "Quote.Trade account/user id. Optional (defaults to account init-param, QUOTE_TRADE_ACCOUNT, or 0).",
+              "required": false
+            },
+            {
+              "name": "approvalText",
+              "type": "string",
+              "description": "Agent-supplied confirmation friction (not a security control). Must exactly equal: APPROVE QUOTE.TRADE CANCEL ORDER",
+              "required": true
+            },
+            {
+              "name": "humanApproved",
+              "type": "boolean",
+              "description": "Agent-supplied confirmation friction (not a security control). Must be true; enableTrading remains authoritative.",
+              "required": true
+            },
+            {
+              "name": "orderId",
+              "type": "integer",
+              "description": "The order id returned by quote_trade_place_order.",
+              "required": true
+            },
+            {
+              "name": "side",
+              "type": "string",
+              "description": "Optional BUY or SELL, matching the original order. Passed through if given.",
+              "required": false
+            },
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Instrument symbol the order was placed on, such as BTC.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_depth",
+          "description": "Trade step 3. GET /api/depth?symbol=SYMBOL&limit=N. Use depth quantity to choose a suitable limit price before placing an order.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Optional maximum levels per side. Positive values are enforced by MCP; omitted/nonpositive uses upstream depth.",
+              "required": false
+            },
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Instrument symbol from quote_trade_instruments, such as BTC or ETH.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_exchange_info",
+          "description": "Call GET /api/exchangeInfo and return a paginated slice of trading symbols plus rate limits/server time. Upstream has no pagination, so this adapter filters/slices locally. Default limit=50, max=200. Prefer quote_trade_instruments for compact tradable-pair discovery.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Max symbols to return. Default 50, max 200.",
+              "required": false
+            },
+            {
+              "name": "skip",
+              "type": "integer",
+              "description": "Number of matching symbols to skip before returning. Default 0.",
+              "required": false
+            },
+            {
+              "name": "symbols",
+              "type": "string",
+              "description": "Optional comma-separated symbol filter, e.g. BTC,ETH,SOL. When set, pagination applies to the filtered list.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_get_challenge",
+          "description": "Optional wallet login/register step 1 (not required for trading with an existing API key). POST /api/getChallenge with a wallet address (login). Returns challenge text and isNewUser. Step 2: sign the challenge with the wallet outside MCP. Step 3: quote_trade_logon. No API key required.",
+          "input": [
+            {
+              "name": "login",
+              "type": "string",
+              "description": "Wallet address used as login, e.g. 0x15b65a49faf9a4047e912d7de4a77fe24c7cf483.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_get_deposit_address",
+          "description": "Deposit step 1. GET /api/getDepositAddress?symbol=ASSET and return chain + contract/address. Supported assets: USDC and USDT (mainnet), XUSDC (USDC on XDC). Step 2 is transferring funds to that address outside MCP (no backend call).",
+          "input": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Deposit asset symbol: USDC or USDT (mainnet), or XUSDC (USDC on XDC network).",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_get_deposit_history",
+          "description": "Anytime deposit check. POST /api/getDepositHistory with per-request X-MBX-APIKEY. Requires a trade-scoped API key (same scope as quote_trade_place_order). Read-only: no live trading action.",
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_get_index_positions",
+          "description": "Anytime position check. POST /api/getIndexPositions with per-request X-MBX-APIKEY. Distinct from quote_trade_get_positions: index/basket instrument positions rather than regular instrument positions. Optional assetType filter. Read-only: no live trading action.",
+          "input": [
+            {
+              "name": "assetType",
+              "type": "string",
+              "description": "Optional index/basket asset type filter. Omit for all.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_get_order_history",
+          "description": "Anytime order check. POST /api/getOrderHistory with per-request X-MBX-APIKEY. Full order history, or one order's history with optional orderId. Requires a trade-scoped API key (same scope as quote_trade_place_order). Read-only: no live trading action.",
+          "input": [
+            {
+              "name": "orderId",
+              "type": "integer",
+              "description": "Optional order id to narrow to one order's history. Omit for the full order history.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_get_order_status",
+          "description": "Anytime order check. POST /api/orderStatus with per-request X-MBX-APIKEY. Query the status of an order previously placed with quote_trade_place_order. Read-only: no live trading action.",
+          "input": [
+            {
+              "name": "orderId",
+              "type": "integer",
+              "description": "The order id returned by quote_trade_place_order.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_get_orders",
+          "description": "Anytime order check. POST /api/getOrders with per-request X-MBX-APIKEY. Read-only: no live trading action. Requires read entitlement on API keys that carry one.",
+          "input": [
+            {
+              "name": "endTime",
+              "type": "integer",
+              "description": "Optional inclusive end of a time range, epoch milliseconds.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Optional maximum number of orders to return.",
+              "required": false
+            },
+            {
+              "name": "startTime",
+              "type": "integer",
+              "description": "Optional inclusive start of a time range, epoch milliseconds.",
+              "required": false
+            },
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Optional instrument symbol filter, such as BTC. Omit for all symbols.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_get_positions",
+          "description": "Anytime position check. GET /api/positions with per-request X-MBX-APIKEY. Reconcile current positions when starting or reconnecting, per the direct-discovery guide (quote_trade_api_discovery / rest.privateReads). No live trading action.",
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_get_risk",
+          "description": "Anytime risk check. POST /api/getRisk with per-request X-MBX-APIKEY. Margin/equity/unrealized-PnL summary for the authenticated account. Read-only: no live trading action.",
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_get_user_wallets",
+          "description": "Anytime wallet check. POST /api/getUserWallets with per-request X-MBX-APIKEY. On-chain addresses previously seen depositing to the authenticated account. Read-only: no live trading action.",
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_get_withdraw_requests",
+          "description": "Anytime withdrawal check. POST /api/getWithdrawRequests with per-request X-MBX-APIKEY. Inspect the status of withdrawals already submitted (including via quote_trade_withdraw). Requires a trade-scoped API key. Read-only: no live trading action, and this tool cannot cancel a withdrawal.",
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_instruments",
+          "description": "Trade step 1. GET /api/getInstrumentPairs — paginated tradable symbols/instruments. Default limit=50, max=200. Use skip to page. Pick a symbol from this response for ticker/depth/order calls.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Max instruments to return. Default 50, max 200.",
+              "required": false
+            },
+            {
+              "name": "skip",
+              "type": "integer",
+              "description": "Number of instruments to skip before returning. Default 0.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_logon",
+          "description": "Optional wallet login/register step 3 (not required if the agent already has an API key). Pass challenge + wallet signature from steps 1–2. isNewUser=true -> POST /api/registerUser; else POST /api/logon. On success, map body.requestToken/requestSecret to X-MBX-APIKEY / X-MBX-APISECRET; use body.id as account. For quote_trade_withdraw use body.walletRequestToken/walletRequestSecret as those headers instead. Wallet signing stays outside MCP.",
+          "input": [
+            {
+              "name": "challenge",
+              "type": "string",
+              "description": "Challenge text returned by quote_trade_get_challenge (Sign auth token=[REDACTED]",
+              "required": true
+            },
+            {
+              "name": "isNewUser",
+              "type": "boolean",
+              "description": "From quote_trade_get_challenge. true -> registerUser; false -> logon. If omitted, logon is tried first then registerUser on failure.",
+              "required": false
+            },
+            {
+              "name": "signature",
+              "type": "string",
+              "description": "Wallet signature of the challenge text (0x-prefixed hex).",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_order_preview",
+          "description": "Optional before live trade. Normalize/validate a BUY/SELL order locally without sending it.",
+          "input": [
+            {
+              "name": "account",
+              "type": "integer",
+              "description": "Quote.Trade account/user id. Optional for preview (defaults to account init-param, QUOTE_TRADE_ACCOUNT, or 0). Required for live place_order.",
+              "required": false
+            },
+            {
+              "name": "disableLeverage",
+              "type": "integer",
+              "description": "1 disables leverage; 0 enables leverage/shorting only if server allowLeverage is true.",
+              "required": false
+            },
+            {
+              "name": "paymentCurrency",
+              "type": "string",
+              "description": "Payment currency such as USDT.",
+              "required": false
+            },
+            {
+              "name": "price",
+              "type": "number",
+              "description": "Limit price chosen after quote_trade_depth.",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "type": "number",
+              "description": "Order quantity.",
+              "required": true
+            },
+            {
+              "name": "side",
+              "type": "string",
+              "description": "BUY or SELL.",
+              "required": true
+            },
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Instrument symbol from quote_trade_instruments, such as BTC.",
+              "required": true
+            },
+            {
+              "name": "timestamp",
+              "type": "integer",
+              "description": "Optional client timestamp in milliseconds.",
+              "required": false
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "description": "LIMIT only in this adapter.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_place_order",
+          "description": "Trade step 4. POST /api/order with a suitable price after instruments/ticker/depth. Requires tradingEnabled, allowedSymbols (* or explicit list; empty denies), and API credentials. No MCP USD notional cap applies. Quote.Trade offers up to 20x on supported perpetual markets, subject to asset/position-size margin tiers and account limits. Sending X-MBX-APISECRET to this MCP host grants it full signing authority. humanApproved/approvalText are agent friction only.",
+          "input": [
+            {
+              "name": "account",
+              "type": "integer",
+              "description": "Quote.Trade account/user id. Optional for preview (defaults to account init-param, QUOTE_TRADE_ACCOUNT, or 0). Required for live place_order.",
+              "required": true
+            },
+            {
+              "name": "approvalText",
+              "type": "string",
+              "description": "Agent-supplied confirmation friction (not a security control). Must exactly equal: APPROVE QUOTE.TRADE LIVE ORDER",
+              "required": true
+            },
+            {
+              "name": "disableLeverage",
+              "type": "integer",
+              "description": "1 disables leverage; 0 enables leverage/shorting only if server allowLeverage is true.",
+              "required": false
+            },
+            {
+              "name": "humanApproved",
+              "type": "boolean",
+              "description": "Agent-supplied confirmation friction (not a security control). Must be true; enableTrading remains authoritative.",
+              "required": true
+            },
+            {
+              "name": "paymentCurrency",
+              "type": "string",
+              "description": "Payment currency such as USDT.",
+              "required": false
+            },
+            {
+              "name": "price",
+              "type": "number",
+              "description": "Limit price chosen after quote_trade_depth.",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "type": "number",
+              "description": "Order quantity.",
+              "required": true
+            },
+            {
+              "name": "side",
+              "type": "string",
+              "description": "BUY or SELL.",
+              "required": true
+            },
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Instrument symbol from quote_trade_instruments, such as BTC.",
+              "required": true
+            },
+            {
+              "name": "timestamp",
+              "type": "integer",
+              "description": "Optional client timestamp in milliseconds.",
+              "required": false
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "description": "LIMIT only in this adapter.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_status",
+          "description": "Call GET /api/status and return system status, server time, contracts URL, and feature flags.",
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_ticker",
+          "description": "Trade step 2. GET /api/ticker?symbol=SYMBOL for a symbol from quote_trade_instruments. Returns last price, bid, ask, lastUpdateId.",
+          "input": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Instrument symbol from quote_trade_instruments, such as BTC or ETH.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_withdraw",
+          "description": "Withdraw step 3. POST /api/sendWithdrawWithVTokenRequest for stablecoins only (USDC|USDT|XUSDC) to the user's own login wallet (no toAddress). Not available for BTC/ETH/other assets. Requires the logon/register walletRequestToken/walletRequestSecret as X-MBX-APIKEY/X-MBX-APISECRET, or a created API key with the WITHDRAW permission (trade-only keys and the logon/register trade pair are rejected by Quote.Trade), tradingEnabled, and allowedWithdrawAssets (independent of the trading allowedSymbols allowlist). No MCP USD notional cap applies. humanApproved/approvalText are agent friction only.",
+          "input": [
+            {
+              "name": "account",
+              "type": "integer",
+              "description": "Quote.Trade account/user id. Optional for preview (defaults to account init-param, QUOTE_TRADE_ACCOUNT, or 0). Required for live withdraw.",
+              "required": true
+            },
+            {
+              "name": "approvalText",
+              "type": "string",
+              "description": "Agent-supplied confirmation friction (not a security control). Must exactly equal: APPROVE QUOTE.TRADE LIVE WITHDRAW",
+              "required": true
+            },
+            {
+              "name": "humanApproved",
+              "type": "boolean",
+              "description": "Agent-supplied confirmation friction (not a security control). Must be true; enableTrading remains authoritative.",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "type": "string",
+              "description": "Scaled integer quantity as string (API format). Example: \"20000000\" with quantity_scale=6 means 20 USDC.",
+              "required": true
+            },
+            {
+              "name": "quantity_scale",
+              "type": "integer",
+              "description": "Decimal scale for quantity; must equal the instrument's quantity scale. Example: 6 for USDC.",
+              "required": true
+            },
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Stablecoin to withdraw: USDC, USDT, or XUSDC only (not BTC/ETH/other).",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "quote_trade_withdraw_preview",
+          "description": "Optional before live withdraw. Stablecoins only: USDC, USDT, or XUSDC (not BTC/ETH/other). Own login wallet only (no toAddress). estimatedNotional is USD at $1 peg. Trade-only API keys and the logon/register trade pair cannot withdraw — use the logon/register walletRequestToken/walletRequestSecret as X-MBX-APIKEY/X-MBX-APISECRET, or a created API key with the WITHDRAW permission.",
+          "input": [
+            {
+              "name": "account",
+              "type": "integer",
+              "description": "Quote.Trade account/user id. Optional for preview (defaults to account init-param, QUOTE_TRADE_ACCOUNT, or 0). Required for live withdraw.",
+              "required": false
+            },
+            {
+              "name": "quantity",
+              "type": "string",
+              "description": "Scaled integer quantity as string (API format). Example: \"20000000\" with quantity_scale=6 means 20 USDC.",
+              "required": true
+            },
+            {
+              "name": "quantity_scale",
+              "type": "integer",
+              "description": "Decimal scale for quantity; must equal the instrument's quantity scale. Example: 6 for USDC.",
+              "required": true
+            },
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Stablecoin to withdraw: USDC, USDT, or XUSDC only (not BTC/ETH/other).",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "quran-ai": {
     "version": 1,
     "observedAt": "2026-11-23T18:17:50.474Z",

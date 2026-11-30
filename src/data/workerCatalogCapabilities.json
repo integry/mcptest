@@ -22322,6 +22322,101 @@
       "items": []
     }
   },
+  "quote": {
+    "observedAt": "2026-11-30T02:50:54.472Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 25,
+      "retainedCount": 25,
+      "items": [
+        {
+          "name": "quote_trade_account"
+        },
+        {
+          "name": "quote_trade_api_discovery"
+        },
+        {
+          "name": "quote_trade_api_manifest"
+        },
+        {
+          "name": "quote_trade_cancel_order"
+        },
+        {
+          "name": "quote_trade_depth"
+        },
+        {
+          "name": "quote_trade_exchange_info"
+        },
+        {
+          "name": "quote_trade_get_challenge"
+        },
+        {
+          "name": "quote_trade_get_deposit_address"
+        },
+        {
+          "name": "quote_trade_get_deposit_history"
+        },
+        {
+          "name": "quote_trade_get_index_positions"
+        },
+        {
+          "name": "quote_trade_get_order_history"
+        },
+        {
+          "name": "quote_trade_get_order_status"
+        },
+        {
+          "name": "quote_trade_get_orders"
+        },
+        {
+          "name": "quote_trade_get_positions"
+        },
+        {
+          "name": "quote_trade_get_risk"
+        },
+        {
+          "name": "quote_trade_get_user_wallets"
+        },
+        {
+          "name": "quote_trade_get_withdraw_requests"
+        },
+        {
+          "name": "quote_trade_instruments"
+        },
+        {
+          "name": "quote_trade_logon"
+        },
+        {
+          "name": "quote_trade_order_preview"
+        },
+        {
+          "name": "quote_trade_place_order"
+        },
+        {
+          "name": "quote_trade_status"
+        },
+        {
+          "name": "quote_trade_ticker"
+        },
+        {
+          "name": "quote_trade_withdraw"
+        },
+        {
+          "name": "quote_trade_withdraw_preview"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "quran-ai": {
     "observedAt": "2026-11-23T18:17:50.474Z",
     "authentication": "unauthenticated",

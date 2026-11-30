@@ -17377,5 +17377,17 @@
     "authorizationServers": [
       "https://theletterpilot.com"
     ]
+  },
+  {
+    "serverId": "quote",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-30T02:50:55.351Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://quote.trade/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://quote.trade/mcp",
+    "protocolVersion": "2025-06-18"
   }
 ]
