@@ -4599,6 +4599,59 @@
       "items": []
     }
   },
+  "bob-tools": {
+    "observedAt": "2026-11-29T21:12:58.218Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 13,
+      "retainedCount": 11,
+      "items": [
+        {
+          "name": "bob_app"
+        },
+        {
+          "name": "bob_company"
+        },
+        {
+          "name": "bob_docs"
+        },
+        {
+          "name": "bob_feedback"
+        },
+        {
+          "name": "bob_fields"
+        },
+        {
+          "name": "bob_files"
+        },
+        {
+          "name": "bob_get_account"
+        },
+        {
+          "name": "bob_images"
+        },
+        {
+          "name": "bob_memory"
+        },
+        {
+          "name": "bob_notify"
+        },
+        {
+          "name": "bob_records"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "boim": {
     "observedAt": "2026-11-23T15:14:07.303Z",
     "authentication": "unauthenticated",
@@ -9005,6 +9058,42 @@
       "items": []
     }
   },
+  "draw-io": {
+    "observedAt": "2026-11-29T21:12:57.523Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "create_diagram"
+        },
+        {
+          "name": "create_semantic_diagram"
+        },
+        {
+          "name": "get_drawio_reference"
+        },
+        {
+          "name": "search_shapes"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Draw.io Diagram Viewer"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "drawdash": {
     "observedAt": "2026-11-23T18:17:43.239Z",
     "authentication": "unauthenticated",
@@ -13268,6 +13357,632 @@
       "items": []
     }
   },
+  "govbot-bills-regulations": {
+    "observedAt": "2026-11-29T21:13:03.507Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 10,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "find_cfr_citation"
+        },
+        {
+          "name": "get_bill_provisions"
+        },
+        {
+          "name": "get_cfr_section_text"
+        },
+        {
+          "name": "get_congress_bill"
+        },
+        {
+          "name": "list_congress_bill_actions"
+        },
+        {
+          "name": "list_congress_bill_summaries"
+        },
+        {
+          "name": "list_congress_bills"
+        },
+        {
+          "name": "search_cfr_text"
+        },
+        {
+          "name": "search_federal_register"
+        },
+        {
+          "name": "search_regulations_gov_documents"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-community-designations": {
+    "observedAt": "2026-11-29T21:13:03.592Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "describe_designations"
+        },
+        {
+          "name": "get_designations_at_point"
+        },
+        {
+          "name": "get_designations_for_address"
+        },
+        {
+          "name": "get_designations_for_tract"
+        },
+        {
+          "name": "list_designated_tracts"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-county-hazards": {
+    "observedAt": "2026-11-29T21:13:00.030Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "get_county_brief"
+        },
+        {
+          "name": "get_county_resilience_profile"
+        },
+        {
+          "name": "get_nfip_community_status"
+        },
+        {
+          "name": "list_county_flood_studies"
+        },
+        {
+          "name": "resolve_place"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-data-catalogs-stats": {
+    "observedAt": "2026-11-29T21:13:00.993Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 10,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "get_acs_local_estimates"
+        },
+        {
+          "name": "get_bls_series"
+        },
+        {
+          "name": "get_datagov_dataset"
+        },
+        {
+          "name": "get_openfema_dataset_fields"
+        },
+        {
+          "name": "get_state_acs_estimates"
+        },
+        {
+          "name": "list_bls_popular_series"
+        },
+        {
+          "name": "list_openfema_datasets"
+        },
+        {
+          "name": "query_openfema_records"
+        },
+        {
+          "name": "search_census_acs_tables"
+        },
+        {
+          "name": "search_datagov_datasets"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-disaster-history": {
+    "observedAt": "2026-11-29T21:13:00.224Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "get_flood_event"
+        },
+        {
+          "name": "list_disaster_declarations"
+        },
+        {
+          "name": "list_hazard_mitigation_subapplications"
+        },
+        {
+          "name": "list_nfip_flood_claims"
+        },
+        {
+          "name": "list_public_assistance_projects"
+        },
+        {
+          "name": "search_flood_events"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-earthquakes-landslides": {
+    "observedAt": "2026-11-29T21:13:00.149Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "get_earthquake_details"
+        },
+        {
+          "name": "list_significant_earthquakes"
+        },
+        {
+          "name": "search_earthquakes_near_point"
+        },
+        {
+          "name": "search_landslides_near_point"
+        },
+        {
+          "name": "summarize_earthquakes_for_area"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-energy-infrastructure": {
+    "observedAt": "2026-11-29T21:13:04.093Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "describe_energy_layers"
+        },
+        {
+          "name": "find_fuel_facilities_near_point"
+        },
+        {
+          "name": "find_pipelines_in_area"
+        },
+        {
+          "name": "find_power_plants_near_point"
+        },
+        {
+          "name": "summarize_generating_capacity"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-environmental-context": {
+    "observedAt": "2026-11-29T21:13:05.471Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "describe_environmental_layers"
+        },
+        {
+          "name": "get_critical_habitat_near_point"
+        },
+        {
+          "name": "get_epa_facilities_near_point"
+        },
+        {
+          "name": "get_epa_facility_compliance"
+        },
+        {
+          "name": "get_site_environmental_summary"
+        },
+        {
+          "name": "get_wetlands_near_point"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-mitigation-plans": {
+    "observedAt": "2026-11-29T21:13:05.601Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "find_plans_for_place"
+        },
+        {
+          "name": "get_plan_data_sources"
+        },
+        {
+          "name": "get_plan_elements"
+        },
+        {
+          "name": "get_plan_profile"
+        },
+        {
+          "name": "search_mitigation_actions"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-organization-records": {
+    "observedAt": "2026-11-29T21:13:03.048Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "find_organization"
+        },
+        {
+          "name": "get_enforcement_records"
+        },
+        {
+          "name": "get_federal_awards"
+        },
+        {
+          "name": "get_organization_record"
+        },
+        {
+          "name": "get_sec_filings_and_financials"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-product-recalls": {
+    "observedAt": "2026-11-29T21:13:02.639Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "decode_vin"
+        },
+        {
+          "name": "get_recall_campaign"
+        },
+        {
+          "name": "list_vehicle_recalls"
+        },
+        {
+          "name": "search_device_recalls"
+        },
+        {
+          "name": "search_drug_recalls"
+        },
+        {
+          "name": "search_food_recalls"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-public-lands-wildfire": {
+    "observedAt": "2026-11-29T21:13:06.276Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "get_fire_perimeter"
+        },
+        {
+          "name": "get_land_manager_at_point"
+        },
+        {
+          "name": "get_protected_areas_at_point"
+        },
+        {
+          "name": "list_active_fire_perimeters"
+        },
+        {
+          "name": "search_protected_areas"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-soils": {
+    "observedAt": "2026-11-29T21:13:03.175Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "get_farmland_classification"
+        },
+        {
+          "name": "get_soil_component_properties"
+        },
+        {
+          "name": "get_soil_interpretation_ratings"
+        },
+        {
+          "name": "get_soil_map_unit_at_point"
+        },
+        {
+          "name": "get_soil_survey_area"
+        },
+        {
+          "name": "summarize_soil_map_units_in_area"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-structure-inventory": {
+    "observedAt": "2026-11-29T21:13:01.595Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "list_structure_fields"
+        },
+        {
+          "name": "sample_structure_records"
+        },
+        {
+          "name": "summarize_structures_in_bounding_box"
+        },
+        {
+          "name": "summarize_structures_in_census_geography"
+        },
+        {
+          "name": "summarize_structures_near_point"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-tides-terrain": {
+    "observedAt": "2026-11-29T21:13:02.869Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "find_tide_stations_near_point"
+        },
+        {
+          "name": "get_ground_elevation_at_point"
+        },
+        {
+          "name": "get_observed_water_levels"
+        },
+        {
+          "name": "get_station_datums"
+        },
+        {
+          "name": "get_tide_predictions"
+        },
+        {
+          "name": "get_watershed_at_point"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-weather-water-floods": {
+    "observedAt": "2026-11-29T21:13:00.912Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 12,
+      "retainedCount": 12,
+      "items": [
+        {
+          "name": "get_atlas14_rainfall_depth"
+        },
+        {
+          "name": "get_daily_rainfall_estimate"
+        },
+        {
+          "name": "get_flood_study_stream_profile"
+        },
+        {
+          "name": "get_nws_active_alerts_at_point"
+        },
+        {
+          "name": "get_nws_point_forecast"
+        },
+        {
+          "name": "get_river_gauge_metadata"
+        },
+        {
+          "name": "list_county_flood_studies"
+        },
+        {
+          "name": "list_flood_warning_polygons"
+        },
+        {
+          "name": "list_usgs_stream_sites"
+        },
+        {
+          "name": "query_levee_inventory"
+        },
+        {
+          "name": "search_flood_storm_reports"
+        },
+        {
+          "name": "search_ipaws_alert_archive"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "govisit": {
     "observedAt": "2026-11-23T18:16:05.432Z",
     "authentication": "unauthenticated",
@@ -15105,6 +15820,276 @@
       "items": [
         {
           "name": "Agent Two chat"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-2048": {
+    "observedAt": "2026-11-29T21:13:09.288Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "game2048_get_state"
+        },
+        {
+          "name": "game2048_hint"
+        },
+        {
+          "name": "game2048_home"
+        },
+        {
+          "name": "game2048_keep_playing"
+        },
+        {
+          "name": "game2048_move"
+        },
+        {
+          "name": "game2048_start_game"
+        },
+        {
+          "name": "game2048_undo"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "iPlugin 2048 fullscreen board"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-checkers": {
+    "observedAt": "2026-11-29T21:13:09.664Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "checkers_ai_move"
+        },
+        {
+          "name": "checkers_get_state"
+        },
+        {
+          "name": "checkers_home"
+        },
+        {
+          "name": "checkers_play_move"
+        },
+        {
+          "name": "checkers_resign"
+        },
+        {
+          "name": "checkers_start_game"
+        },
+        {
+          "name": "checkers_undo"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "iPlugin Checkers fullscreen board"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-chess": {
+    "observedAt": "2026-11-29T21:13:09.672Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "chess_ai_move"
+        },
+        {
+          "name": "chess_get_state"
+        },
+        {
+          "name": "chess_home"
+        },
+        {
+          "name": "chess_play_move"
+        },
+        {
+          "name": "chess_resign"
+        },
+        {
+          "name": "chess_start_game"
+        },
+        {
+          "name": "chess_undo"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "iPlugin Chess fullscreen board"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-gomoku": {
+    "observedAt": "2026-11-29T21:13:09.794Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "gomoku_ai_move"
+        },
+        {
+          "name": "gomoku_get_state"
+        },
+        {
+          "name": "gomoku_home"
+        },
+        {
+          "name": "gomoku_play_move"
+        },
+        {
+          "name": "gomoku_resign"
+        },
+        {
+          "name": "gomoku_start_game"
+        },
+        {
+          "name": "gomoku_undo"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Gomoku fullscreen board"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-junqi": {
+    "observedAt": "2026-11-29T21:13:10.854Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "junqi_ai_move"
+        },
+        {
+          "name": "junqi_get_state"
+        },
+        {
+          "name": "junqi_home"
+        },
+        {
+          "name": "junqi_play_move"
+        },
+        {
+          "name": "junqi_resign"
+        },
+        {
+          "name": "junqi_start_game"
+        },
+        {
+          "name": "junqi_undo"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "iPlugin Junqi fullscreen field"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-weiqi": {
+    "observedAt": "2026-11-29T21:13:09.348Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "weiqi_ai_move"
+        },
+        {
+          "name": "weiqi_get_state"
+        },
+        {
+          "name": "weiqi_home"
+        },
+        {
+          "name": "weiqi_play_move"
+        },
+        {
+          "name": "weiqi_resign"
+        },
+        {
+          "name": "weiqi_start_game"
+        },
+        {
+          "name": "weiqi_undo"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "iPlugin Weiqi fullscreen board"
         }
       ]
     },
@@ -23599,6 +24584,50 @@
       "items": []
     }
   },
+  "seats-aero": {
+    "observedAt": "2026-11-29T21:12:59.002Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 8,
+      "retainedCount": 8,
+      "items": [
+        {
+          "name": "get_capabilities"
+        },
+        {
+          "name": "get_flight_details"
+        },
+        {
+          "name": "get_flights"
+        },
+        {
+          "name": "list_routes"
+        },
+        {
+          "name": "list_transfer_partners"
+        },
+        {
+          "name": "list_transfer_program_mileage_programs"
+        },
+        {
+          "name": "search_airports"
+        },
+        {
+          "name": "search_help_docs"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "seo-operator": {
     "observedAt": "2026-11-23T18:18:19.399Z",
     "authentication": "unauthenticated",
@@ -25103,6 +26132,33 @@
       "items": []
     }
   },
+  "sonicjobs-jobs-and-careers": {
+    "observedAt": "2026-11-29T21:13:00.502Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "job-search"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "job-search"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "soundbreak": {
     "observedAt": "2026-11-23T18:16:33.641Z",
     "authentication": "unauthenticated",
@@ -25745,6 +26801,82 @@
       "observedCount": 0,
       "retainedCount": 0,
       "items": []
+    }
+  },
+  "statz-football": {
+    "observedAt": "2026-11-29T21:12:58.296Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 10,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "get_active_streaks"
+        },
+        {
+          "name": "get_match_leaders"
+        },
+        {
+          "name": "get_player_stat_leaders"
+        },
+        {
+          "name": "get_team_game_by_game"
+        },
+        {
+          "name": "get_team_stat_leaders"
+        },
+        {
+          "name": "get_top_projections"
+        },
+        {
+          "name": "get_upcoming_fixtures"
+        },
+        {
+          "name": "mention_search"
+        },
+        {
+          "name": "open_statz"
+        },
+        {
+          "name": "search"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "statz-board"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "browse"
+        },
+        {
+          "name": "game_by_game"
+        },
+        {
+          "name": "likeliest_winners"
+        },
+        {
+          "name": "most_corners"
+        },
+        {
+          "name": "next_match"
+        },
+        {
+          "name": "shot_streaks"
+        },
+        {
+          "name": "top_scorers"
+        }
+      ]
     }
   },
   "statz-nfl": {
@@ -26554,6 +27686,39 @@
       "observedCount": 0,
       "retainedCount": 0,
       "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "tarotap": {
+    "observedAt": "2026-11-29T21:12:58.702Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "draw_cards"
+        },
+        {
+          "name": "list_spreads"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "draw-cards-widget"
+        },
+        {
+          "name": "draw-cards-widget-previous-1"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
