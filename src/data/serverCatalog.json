@@ -64011,5 +64011,30 @@
     "logoRetrievedAt": "2026-11-29",
     "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
     "homepageUrl": "https://iplugin.dev/weiqi.html"
+  },
+  {
+    "id": "blynkai-incubator",
+    "name": "Telo Health by BlynkAI",
+    "url": "https://api.incubator.blynkai.app/v1/health/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Telo exposes read-only queries for user-authorized Apple Health data synced to Telo, including sleep, activity, workouts and readiness scores. It uses OAuth with a pairing code generated in the iPhone app.",
+    "category": "Analytics",
+    "tags": [
+      "analytics",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://telo.blynkai.app/apple-health-mcp/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/blynkai-incubator.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-01",
+    "logoLicenseNote": "Locally generated TH monogram for a community submission; it is not an official Telo Health by BlynkAI mark.",
+    "homepageUrl": "https://telo.blynkai.app/apple-health-mcp/"
   }
 ]

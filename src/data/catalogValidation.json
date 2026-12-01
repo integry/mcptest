@@ -17749,5 +17749,19 @@
     "message": "Negotiated stateful MCP 2025-11-25 at https://iplugin.dev/weiqi/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://iplugin.dev/weiqi/mcp",
     "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "blynkai-incubator",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-01T18:12:24.926Z",
+    "message": "Authentication challenge at https://api.incubator.blynkai.app/v1/health/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.incubator.blynkai.app/v1/health/mcp",
+    "authorizationServers": [
+      "https://api.incubator.blynkai.app"
+    ]
   }
 ]
