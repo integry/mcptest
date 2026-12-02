@@ -23,8 +23,9 @@ export default defineConfig({
   workers: 2,
   timeout: 30_000,
   expect: { timeout: 10_000 },
-  // The whole suite must stay well under five minutes.
-  globalTimeout: 5 * 60_000,
+  // Fails a hung run before the 30-minute CI job limit. A passing run takes 3.5
+  // to 5 minutes depending on the runner, so leave room for a slow one.
+  globalTimeout: 8 * 60_000,
   reporter: isCI ? [['list'], ['html', { open: 'never' }], ['github'], ['json', { outputFile: 'test-results/accessibility.json' }]] : [['list']],
   use: {
     baseURL: `http://127.0.0.1:${APP_PORT}`,
