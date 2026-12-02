@@ -1122,3 +1122,112 @@ for (const row of added) {
 }
 JS
 ```
+
+## Batch 35 import
+
+The catalog grew from 1,337 to 1,367 records against `1ce213f6`. Current master supports `client-directory` sources, `directoryListings` and `relevance`. Matching each directory ID and then each normalized primary, browser and alternative URL found no existing record for the 30 candidates. The additions carry 10 Claude listings, 29 ChatGPT listings and two alternative endpoints. Eighteen use publisher sources and 12 use their ChatGPT listing. [Tracking issue #803](https://github.com/integry/mcptest/issues/803)
+
+### Endpoint validation
+
+`npm run validate-catalog -- --only <id>` reported all 30 primaries online on December 2, 2026 and retained 27 capability inventories. Separate probes initialized each primary and both alternatives with MCP `2025-06-18`, sent `notifications/initialized`, and listed tools without calling any. The six updated or extended existing records were also revalidated and stayed online with their stored authentication types.
+
+| Record | Observation |
+| --- | --- |
+| `yamm` | The validator's `server/discover` request with MCP `2026-07-28` returned an OAuth HTTP 401, so the record is stored as OAuth. Initialization with `2025-06-18` or `2025-11-25` succeeded without credentials. A `2025-06-18` session listed five tools. |
+| `merch-maker`, `fieldform-sports` | The validator connected but retained no inventory. The direct probes listed 24 and two tools. Merch Maker's tools declare `oauth2`; `shop.products` also declares `noauth`. |
+| `hajatek` | The primary listed one `oauth2` tool. `/api/mcp` returned HTTP 401 and `/mcp` redirected to an HTML page. Hajatek's guide gives `/api/chatgpt/mcp` for both clients. MCPTop lists the Claude UUID with that endpoint but without a rank, so the ChatGPT baseline of 50 applies. The guide says the Claude directory release is pending. |
+| `advisorworld-reference-data` | 23 tools, matching the Claude endpoint. The ChatGPT release returned HTTP 404. Its attribution comes from the December 2 daily snapshot supplied with the issue, and current availability is unconfirmed. |
+| `bota` | The primary and `https://gpjjzrswzd.execute-api.us-east-2.amazonaws.com/mcp` both report v1.1.0 and the same five tool names. The ChatGPT release names the alternative. |
+| `ratiolab` | The primary and `https://ratiolab.digital/api/mcp/openai` list the same three calculator tools. The ChatGPT release names the alternative. |
+| `merch-maker`, `hajatek`, `bota`, `roboselect360`, `steadyscrape-seo-data` | Anonymous handshakes with advertised OAuth protected-resource metadata, recorded with `alternativeAuthTypes: ["oauth"]`. |
+
+The other 26 ChatGPT releases name the recorded primary. Rula has no ChatGPT listing. Its guide returned HTTP 403 to a plain request but is readable through the Zendesk article API. `fieldform.top/llms.txt` also returned a Cloudflare HTTP 403, so its contents were not rechecked.
+
+### Existing records
+
+Six listings were appended without changing existing sources or listings. The DroneClear listing uses `https://www.droneclearthailand.com/mcp?src=claude`, which returned the same v1.6.0 server and two tools as the catalog primary. Its relevance is 45 (rank 8,052) and ThemeSniffer's is 54 (rank 6,722). The Shortcut, Elfsight, CoCounsel Legal and Contentsquare ChatGPT releases all name the catalog primary.
+
+The MCPTop popularity snapshot is dated December 2, 2026 and has 14,597 unique rows on eight pages. Rows are concatenated in page order with the columns `id`, `slug`, `rank` and `value`, separated by tabs and ending in LF. Their SHA-256 is `0af99660e3ec5a84b50594b0e9bfb374909f5813839960c98c941fada12529a2`. The Claude marketplace page had 1,261 items.
+
+For each stored Claude listing, the UUID was taken from its ID or from the `directoryUrl` of the marketplace item with that `_id`. The best published rank, including ties, gave `Math.round(100 * (14597 - rank) / 14597)`. This produced 283 differences from stored scores. A change was applied only where that listing's marketplace `serverUrl` or MCPTop Connector URL exactly equals a primary, browser or alternative catalog URL, with no normalization.
+
+- **250 applied:** 118 through a marketplace `serverUrl` and 132 through an MCPTop detail page. The [evidence table](catalog-batch-35-relevance-evidence.tsv) gives each record's old and new score, rank, UUID, slug and matched endpoint.
+- **33 held:** listed below. Their scores are unchanged, as are entries without new adoption evidence.
+
+| Catalog ID | Stored → calculated | Rank | Listing endpoint |
+| --- | ---: | ---: | --- |
+| `activecampaign` | 73 → 98 | 350 | No concrete endpoint in listing |
+| `apify` | 65 → 91 | 1,329 | `https://mcp.apify.com/?tools=…&client=claude` |
+| `customer-io` | 81 → 98 | 236 | No concrete endpoint in listing |
+| `dashthis` | 90 → 91 | 1,373 | `https://mcp.dashthis.com/` |
+| `datadog` | 97 → 100 | 37 | `https://mcp.datadoghq.com/v1/mcp?toolsets=all,visualizations` |
+| `descope` | 89 → 90 | 1,492 | `https://mcp.descope.com/` |
+| `descript` | 92 → 99 | 94 | `https://api.descript.com/v2/mcp/claude` |
+| `dropbox` | 96 → 100 | 48 | `https://mcp.dropbox.com/claude_app_mcp` |
+| `elevenlabs` | 98 → 100 | 26 | `https://api.elevenlabs.io/v1/mcp-claude-marketplace` |
+| `excalidraw` | 93 → 99 | 81 | `https://mcp.excalidraw.com/mcp` |
+| `feedhive` | 80 → 81 | 2,769 | `https://mcp.feedhive.com/` |
+| `gameanalytics` | 89 → 90 | 1,458 | `https://mcp.docs.gameanalytics.com/` |
+| `gusto` | 80 → 98 | 254 | `https://mcp.api.gusto.com/anthropic` |
+| `hex` | 85 → 99 | 199 | No concrete endpoint in listing |
+| `hovercode` | 80 → 81 | 2,715 | `https://hovercode.com/mcp` |
+| `hubspot` | 99 → 100 | 10 | `https://mcp.hubspot.com/anthropic` |
+| `klaviyo` | 93 → 99 | 91 | `https://mcp.klaviyo.com/mcp?include-mcp-app=true` |
+| `loomi-connect` | 43 → 94 | 916 | No concrete endpoint in listing |
+| `lseg` | 98 → 99 | 211 | `https://api.analytics.lseg.com/lfa/mcp/server-cl` |
+| `lusha` | 92 → 99 | 105 | `https://mcp.lusha.com/mcp/claude` |
+| `motion-so` | 78 → 98 | 279 | `https://mcp.motion.so/mcp/anthropic` |
+| `pendo` | 90 → 99 | 128 | No concrete endpoint in listing |
+| `perplexity-computer` | 92 → 99 | 93 | `https://www.perplexity.ai/rest/computer/mcp/claude` |
+| `plaid-dashboard` | 63 → 97 | 509 | `https://api.dashboard.plaid.com/mcp/sse` |
+| `port` | 60 → 96 | 580 | No concrete endpoint in listing |
+| `productboard` | 97 → 98 | 356 | `https://mcp.productboard.com/` |
+| `replo` | 88 → 89 | 1,646 | `https://api.replo.app/v1/mcp` |
+| `retool` | 63 → 97 | 509 | `<customer-org-subdomain>.retool.com/mcp` |
+| `salesforce-headless-360` | 98 → 100 | 27 | No concrete endpoint in listing |
+| `smartsheet` | 95 → 100 | 61 | No concrete endpoint in listing |
+| `sprouts` | 50 → 95 | 760 | `https://sprouts-mcp-server.kartikay-dhar.workers.dev/` |
+| `thoughtspot-spotter` | 61 → 96 | 548 | `https://agent.thoughtspot.app/mcp?api-version=latest` |
+| `tiktok-for-business` | 92 → 99 | 99 | `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer-anthropic` |
+
+Melio stays deferred on the validator's HTTP 403. Euromonitor Passport and IDC Quanta stay in the later OAuth queue.
+
+Run this from the repository root to reproduce the changes. It checks the catalog diff against the evidence table and, while MCPTop still serves the December 2 snapshot, the ranks. Compare the `marketplace` rows with the [marketplace](https://claude.com/marketplace/connectors-plugins) and the `mcptop-page` rows with `https://mcptop.com/server/<slug>`.
+
+```bash
+node --input-type=module <<'JS'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+const before = JSON.parse(execFileSync('git', ['show', '1ce213f6:src/data/serverCatalog.json'], { maxBuffer: 2 ** 24 }))
+const after = JSON.parse(readFileSync('src/data/serverCatalog.json', 'utf8'))
+const current = new Map(after.map(row => [row.id, row]))
+const evidence = readFileSync('docs/catalog-batch-35-relevance-evidence.tsv', 'utf8').trim().split('\n').slice(1).map(line => line.split('\t'))
+const ranks = new Map()
+for (let page = 1; page <= 8; page++) {
+  const body = await (await fetch(`https://mcptop.com/api/servers/claude?view=popularity&page=${page}`)).json()
+  if (body.date !== '2026-12-02') { ranks.clear(); console.log(`MCPTop now serves ${body.date}; skipping ranks`); break }
+  for (const row of body.rows) ranks.set(row.id, row.rank)
+}
+const expected = new Map([['droneclear-thailand', 45], ['themesniffer', 54]])
+for (const [id, , score, rank, uuid, , endpoint] of evidence) {
+  const row = current.get(id)
+  const urls = [row.url, row.browserUrl, ...(row.alternativeEndpoints ?? []).map(item => item.url)]
+  assert.ok(urls.includes(endpoint), id)
+  assert.equal(Math.round(100 * (14597 - Number(rank)) / 14597), Number(score), id)
+  if (ranks.size) assert.equal(ranks.get(uuid), Number(rank), id)
+  expected.set(id, Number(score))
+}
+let appended = 0
+for (const old of before) {
+  const { relevance: oldScore, directoryListings: oldListings = [], ...oldRest } = old
+  const { relevance: score, directoryListings: listings = [], ...rest } = current.get(old.id)
+  assert.deepEqual(rest, oldRest, old.id)
+  assert.deepEqual(listings.slice(0, oldListings.length), oldListings, old.id)
+  appended += listings.length - oldListings.length
+  assert.equal(score, expected.get(old.id) ?? oldScore, old.id)
+}
+assert.deepEqual([evidence.length, appended, after.length - before.length], [250, 6, 30])
+console.log('Batch 35 reproduced')
+JS
+```
