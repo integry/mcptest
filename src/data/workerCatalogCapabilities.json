@@ -388,6 +388,111 @@
       "items": []
     }
   },
+  "advisorworld-reference-data": {
+    "observedAt": "2026-12-02T12:32:20.521Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 23,
+      "retainedCount": 23,
+      "items": [
+        {
+          "name": "analyze_estate_tax_scenario"
+        },
+        {
+          "name": "analyze_state_tax_scenario"
+        },
+        {
+          "name": "compare_estate_tax"
+        },
+        {
+          "name": "compare_medicaid_planning"
+        },
+        {
+          "name": "compare_roth_transaction_treatments"
+        },
+        {
+          "name": "compare_state_retirement_income_treatments"
+        },
+        {
+          "name": "compare_state_retirement_income_versions"
+        },
+        {
+          "name": "compare_states"
+        },
+        {
+          "name": "compute_state_tax"
+        },
+        {
+          "name": "dataset_info"
+        },
+        {
+          "name": "estate_dataset_info"
+        },
+        {
+          "name": "get_estate_tax_profile"
+        },
+        {
+          "name": "get_medicaid_planning_profile"
+        },
+        {
+          "name": "get_reference_data_status"
+        },
+        {
+          "name": "get_roth_transaction_treatment"
+        },
+        {
+          "name": "get_state_retirement_income_history"
+        },
+        {
+          "name": "get_state_retirement_income_treatment"
+        },
+        {
+          "name": "get_state_tax_history"
+        },
+        {
+          "name": "get_state_tax_profile"
+        },
+        {
+          "name": "medicaid_planning_dataset_info"
+        },
+        {
+          "name": "prepare_relocation_report"
+        },
+        {
+          "name": "retirement_income_dataset_info"
+        },
+        {
+          "name": "roth_transaction_dataset_info"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "federal-roth-transaction-treatment-2026.v1"
+        },
+        {
+          "name": "state-retirement-income-tax-2026.v1"
+        },
+        {
+          "name": "state-retirement-income-tax-2026.v2"
+        },
+        {
+          "name": "state-retirement-income-tax-2026.v3"
+        },
+        {
+          "name": "state-retirement-income-tax-2026.v4"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "aerocell": {
     "observedAt": "2026-11-23T15:14:05.091Z",
     "authentication": "unauthenticated",
@@ -438,6 +543,35 @@
         },
         {
           "name": "report_task_route"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "agentability": {
+    "observedAt": "2026-12-02T12:32:23.785Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "check_site"
+        },
+        {
+          "name": "get_findings"
+        },
+        {
+          "name": "lookup_index"
         }
       ]
     },
@@ -2455,6 +2589,36 @@
       ]
     }
   },
+  "ansoff-growth-matrix": {
+    "observedAt": "2026-12-02T12:32:45.084Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "analyze_ansoff_portfolio"
+        },
+        {
+          "name": "generate_ansoff_matrix"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "ansoff-growth-matrix-widget"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "antevo-trademark": {
     "observedAt": "2026-11-23T18:17:57.814Z",
     "authentication": "unauthenticated",
@@ -3015,6 +3179,54 @@
       "observedCount": 0,
       "retainedCount": 0,
       "items": []
+    }
+  },
+  "ask-eos": {
+    "observedAt": "2026-12-02T12:32:47.560Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "browse_eos_docs"
+        },
+        {
+          "name": "find_eos_api_operation"
+        },
+        {
+          "name": "get_eos_doc"
+        },
+        {
+          "name": "get_eos_overview"
+        },
+        {
+          "name": "get_eos_product"
+        },
+        {
+          "name": "list_eos_products"
+        },
+        {
+          "name": "search_eos_docs"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "explain-an-eos-product"
+        },
+        {
+          "name": "plan-an-eos-integration"
+        }
+      ]
     }
   },
   "astralread": {
@@ -4806,6 +5018,45 @@
       "items": []
     }
   },
+  "bota": {
+    "observedAt": "2026-12-02T12:32:31.778Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "fetch"
+        },
+        {
+          "name": "get_recording_audio"
+        },
+        {
+          "name": "get_recording_media"
+        },
+        {
+          "name": "list_recordings"
+        },
+        {
+          "name": "search"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Bota card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "boxerbook": {
     "observedAt": "2026-11-23T15:14:06.316Z",
     "authentication": "unauthenticated",
@@ -5054,6 +5305,36 @@
       "observedCount": 0,
       "retainedCount": 0,
       "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "business-model-canvas": {
+    "observedAt": "2026-12-02T12:32:49.735Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "analyze_business_model_canvas"
+        },
+        {
+          "name": "generate_business_model_canvas"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "business-model-canvas-widget"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -6878,6 +7159,42 @@
       "observedCount": 0,
       "retainedCount": 0,
       "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "conetpass": {
+    "observedAt": "2026-12-02T12:32:51.703Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "get_conetpass_support"
+        },
+        {
+          "name": "plan_conetpass_itinerary"
+        },
+        {
+          "name": "plan_conetpass_trip"
+        },
+        {
+          "name": "search_conetpass_cities"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "conetpass-explorer"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -9244,7 +9561,7 @@
     }
   },
   "droneclear-thailand": {
-    "observedAt": "2026-11-23T18:18:49.383Z",
+    "observedAt": "2026-12-02T12:33:32.794Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -14855,6 +15172,33 @@
       "items": []
     }
   },
+  "hajatek": {
+    "observedAt": "2026-12-02T12:32:17.105Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "get_connected_store"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Hajatek cart and approval card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "handymade": {
     "observedAt": "2026-11-23T18:19:53.605Z",
     "authentication": "unauthenticated",
@@ -16639,6 +16983,33 @@
       "items": []
     }
   },
+  "jalopermit": {
+    "observedAt": "2026-12-02T12:32:57.284Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "decode_permit"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "decode-permit-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "japanese-skills": {
     "observedAt": "2026-11-23T15:14:07.906Z",
     "authentication": "unauthenticated",
@@ -16866,6 +17237,132 @@
       "items": [
         {
           "name": "notepad-editor"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "joyful-exhale-guide": {
+    "observedAt": "2026-12-02T12:32:59.336Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 15,
+      "retainedCount": 15,
+      "items": [
+        {
+          "name": "compare_methods"
+        },
+        {
+          "name": "find_room"
+        },
+        {
+          "name": "get_about_eric"
+        },
+        {
+          "name": "get_book_info"
+        },
+        {
+          "name": "get_for_audience"
+        },
+        {
+          "name": "get_four_weeks_guide"
+        },
+        {
+          "name": "get_free_resources"
+        },
+        {
+          "name": "get_glossary_term"
+        },
+        {
+          "name": "get_research_summary"
+        },
+        {
+          "name": "get_sport_page"
+        },
+        {
+          "name": "get_technique"
+        },
+        {
+          "name": "list_rooms"
+        },
+        {
+          "name": "list_techniques"
+        },
+        {
+          "name": "search_library"
+        },
+        {
+          "name": "start_guided_breath"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "Breath pacer"
+        },
+        {
+          "name": "Comparison table"
+        },
+        {
+          "name": "Four Weeks tracker"
+        },
+        {
+          "name": "Info card"
+        },
+        {
+          "name": "Result list"
+        },
+        {
+          "name": "Room carousel"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "jp-private-day-tour-planner": {
+    "observedAt": "2026-12-02T12:33:03.042Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "assess_fuji_round_trip"
+        },
+        {
+          "name": "draft_charter_quote_request"
+        },
+        {
+          "name": "start_hakone_private_car_quote"
+        },
+        {
+          "name": "start_kyoto_private_day_tour"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "charter-quote"
+        },
+        {
+          "name": "charter-quote-v1"
+        },
+        {
+          "name": "charter-quote-v2"
         }
       ]
     },
@@ -17876,6 +18373,64 @@
           "name": "langchain"
         }
       ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "lantern-grants": {
+    "observedAt": "2026-12-02T12:32:35.427Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "get_call"
+        },
+        {
+          "name": "list_closing_soon"
+        },
+        {
+          "name": "search_open_calls"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "lantern-scholarships": {
+    "observedAt": "2026-12-02T12:33:05.459Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "get_scholarship"
+        },
+        {
+          "name": "list_closing_soon"
+        },
+        {
+          "name": "search_open_scholarships"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     },
     "prompts": {
       "observedCount": 0,
@@ -19987,6 +20542,36 @@
       "items": []
     }
   },
+  "mckinsey-7s-diagram": {
+    "observedAt": "2026-12-02T12:33:07.670Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "analyze_7s_alignment"
+        },
+        {
+          "name": "generate_7s_diagram"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "mckinsey-7s-diagram-widget"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "mcp-pdf-viewer": {
     "observedAt": "2026-11-23T18:16:13.774Z",
     "authentication": "unauthenticated",
@@ -20711,6 +21296,171 @@
       "items": [
         {
           "name": "Music card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "musicbun-audio-to-midi": {
+    "observedAt": "2026-12-02T12:33:09.272Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "convert_to_midi"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "midi-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "musicbun-bpm-key-finder": {
+    "observedAt": "2026-12-02T12:33:10.839Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "find_bpm_and_key"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "bpm-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "musicbun-chord-progression-generator": {
+    "observedAt": "2026-12-02T12:33:12.397Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "build_progression"
+        },
+        {
+          "name": "show_chord"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "chords-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "musicbun-drum-beat-maker": {
+    "observedAt": "2026-12-02T12:33:13.918Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "program_drums"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "drums-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "musicbun-online-metronome": {
+    "observedAt": "2026-12-02T12:33:15.404Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "start_metronome"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "metronome-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "musicbun-slowed-and-reverb": {
+    "observedAt": "2026-12-02T12:33:17.028Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "slow_and_reverb"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "slowed-card"
         }
       ]
     },
@@ -22345,6 +23095,50 @@
       "items": []
     }
   },
+  "pbj320-nursing-home-research": {
+    "observedAt": "2026-12-02T12:32:39.550Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 8,
+      "retainedCount": 8,
+      "items": [
+        {
+          "name": "compare_facilities"
+        },
+        {
+          "name": "get_data_coverage"
+        },
+        {
+          "name": "get_facility"
+        },
+        {
+          "name": "get_methodology"
+        },
+        {
+          "name": "get_staffing_benchmarks"
+        },
+        {
+          "name": "get_staffing_history"
+        },
+        {
+          "name": "get_staffing_releases"
+        },
+        {
+          "name": "search_facilities"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "permitsnag": {
     "observedAt": "2026-11-23T18:18:58.010Z",
     "authentication": "unauthenticated",
@@ -23385,6 +24179,35 @@
       "items": []
     }
   },
+  "prooftrail": {
+    "observedAt": "2026-12-02T12:32:42.936Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "compare_file_fingerprint"
+        },
+        {
+          "name": "get_signing_key"
+        },
+        {
+          "name": "verify_proof"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "prowler": {
     "observedAt": "2026-11-23T18:15:19.249Z",
     "authentication": "unauthenticated",
@@ -24253,6 +25076,39 @@
       "items": []
     }
   },
+  "ratiolab": {
+    "observedAt": "2026-12-02T12:33:18.579Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "calculate"
+        },
+        {
+          "name": "get_calculator"
+        },
+        {
+          "name": "search_calculators"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "RatioLab calculator"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "realtycrawl": {
     "observedAt": "2026-11-23T18:15:57.394Z",
     "authentication": "unauthenticated",
@@ -24675,6 +25531,38 @@
       "items": []
     }
   },
+  "rightnow": {
+    "observedAt": "2026-12-02T12:33:26.844Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "dedicated"
+        },
+        {
+          "name": "get_model"
+        },
+        {
+          "name": "list_models"
+        },
+        {
+          "name": "retention"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "robodebut": {
     "observedAt": "2026-11-23T18:18:59.740Z",
     "authentication": "unauthenticated",
@@ -24698,6 +25586,122 @@
           "name": "submission_instructions"
         }
       ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "roboselect360": {
+    "observedAt": "2026-12-02T12:33:29.403Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 32,
+      "retainedCount": 32,
+      "items": [
+        {
+          "name": "build_pilot_decision_file"
+        },
+        {
+          "name": "get_access_manifest"
+        },
+        {
+          "name": "get_robot_capabilities"
+        },
+        {
+          "name": "get_robot_support"
+        },
+        {
+          "name": "hardware_compare_robots"
+        },
+        {
+          "name": "hardware_get_block_analysis"
+        },
+        {
+          "name": "hardware_get_dependency_profile"
+        },
+        {
+          "name": "hardware_get_robot"
+        },
+        {
+          "name": "hardware_get_robot_hardware"
+        },
+        {
+          "name": "hardware_get_robot_signals"
+        },
+        {
+          "name": "hardware_get_system_status"
+        },
+        {
+          "name": "hardware_list_robots"
+        },
+        {
+          "name": "hardware_list_signals"
+        },
+        {
+          "name": "mechanical_compare_robots"
+        },
+        {
+          "name": "mechanical_get_block_analysis"
+        },
+        {
+          "name": "mechanical_get_dependency_profile"
+        },
+        {
+          "name": "mechanical_get_robot"
+        },
+        {
+          "name": "mechanical_get_robot_mechanical"
+        },
+        {
+          "name": "mechanical_get_robot_signals"
+        },
+        {
+          "name": "mechanical_get_system_status"
+        },
+        {
+          "name": "mechanical_list_robots"
+        },
+        {
+          "name": "mechanical_list_signals"
+        },
+        {
+          "name": "prepare_pilot"
+        },
+        {
+          "name": "software_compare_robots"
+        },
+        {
+          "name": "software_get_block_analysis"
+        },
+        {
+          "name": "software_get_dependency_profile"
+        },
+        {
+          "name": "software_get_robot"
+        },
+        {
+          "name": "software_get_robot_signals"
+        },
+        {
+          "name": "software_get_robot_software"
+        },
+        {
+          "name": "software_get_system_status"
+        },
+        {
+          "name": "software_list_robots"
+        },
+        {
+          "name": "software_list_signals"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     },
     "prompts": {
       "observedCount": 0,
@@ -24905,6 +25909,45 @@
           "name": "zone_performance_comparison"
         }
       ]
+    }
+  },
+  "rula": {
+    "observedAt": "2026-12-02T12:32:27.045Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "get_provider"
+        },
+        {
+          "name": "get_provider_slots"
+        },
+        {
+          "name": "list_accepted_insurances"
+        },
+        {
+          "name": "search_providers"
+        },
+        {
+          "name": "start_booking"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Rula Booking"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     }
   },
   "samos-e-commerce": {
@@ -27879,6 +28922,53 @@
       ]
     }
   },
+  "steadyscrape-seo-data": {
+    "observedAt": "2026-12-02T12:33:31.031Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 9,
+      "retainedCount": 9,
+      "items": [
+        {
+          "name": "backlinks"
+        },
+        {
+          "name": "domain_overview"
+        },
+        {
+          "name": "google_serp"
+        },
+        {
+          "name": "google_trends"
+        },
+        {
+          "name": "keyword_metrics"
+        },
+        {
+          "name": "rank_check"
+        },
+        {
+          "name": "ranked_keywords"
+        },
+        {
+          "name": "youtube_search"
+        },
+        {
+          "name": "youtube_video"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "stuon": {
     "observedAt": "2026-11-23T18:19:21.233Z",
     "authentication": "unauthenticated",
@@ -29177,7 +30267,7 @@
     }
   },
   "themesniffer": {
-    "observedAt": "2026-11-23T18:19:58.387Z",
+    "observedAt": "2026-12-02T12:33:34.540Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
