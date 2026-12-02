@@ -18120,6 +18120,20 @@
     "protocolVersion": "2025-11-25"
   },
   {
+    "serverId": "revenuescout",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-02T08:14:04.316Z",
+    "message": "Authentication challenge at https://revenuescout.ai/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://revenuescout.ai/api/mcp",
+    "authorizationServers": [
+      "https://revenuescout.ai/api/mcp/oauth"
+    ]
+  },
+  {
     "serverId": "quote",
     "status": "online",
     "transport": "streamable-http",

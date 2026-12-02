@@ -64945,6 +64945,60 @@
     "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
   },
   {
+    "id": "revenuescout",
+    "name": "Revenue Scout",
+    "url": "https://revenuescout.ai/api/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Revenue Scout gives authorized agents access to vetted leads from public social posts, original sources and draft replies for review. The hosted MCP server supports OAuth and a scoped bearer API key.",
+    "category": "CRM",
+    "tags": [
+      "crm",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://revenuescout.ai/product/agents"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "alternativeAuthTypes": [
+      "bearer-token"
+    ],
+    "requiredHeaders": [
+      {
+        "name": "Authorization",
+        "description": "For API key setup, create a scoped key under Settings → API & MCP, choosing the brands, permissions and expiry. Supply it as a bearer token.",
+        "valueTemplate": "Bearer <REVENUE_SCOUT_API_KEY>",
+        "required": false,
+        "secret": true
+      }
+    ],
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-02",
+      "evidenceUrl": "https://revenuescout.ai/.well-known/oauth-authorization-server/api/mcp/oauth"
+    },
+    "caveats": [
+      "The OAuth authorization server advertises dynamic client registration. Registration through hosted mcptest, a signed-in MCP session and the tool inventory remain unverified."
+    ],
+    "logoUrl": "/server-logos/revenuescout.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated RS monogram for a community submission; it is not an official Revenue Scout mark.",
+    "homepageUrl": "https://revenuescout.ai/product/agents"
+  },
+  {
     "id": "quote",
     "name": "Quote.Trade MCP Adapter",
     "url": "https://quote.trade/mcp",
