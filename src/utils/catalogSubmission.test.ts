@@ -248,3 +248,21 @@ describe('reviewed Excession Labs CVE intelligence entry', () => {
     expect(server?.tags).toContain('cve');
   });
 });
+
+describe('reviewed Quote.Trade entry', () => {
+  const quote = (serverCatalog as CatalogServerSeed[]).find((seed) => seed.id === 'quote');
+
+  it('separates anonymous discovery from credentialed operations and cites the hosted MCP guide', () => {
+    expect(quote?.authType).toBe('none');
+    expect(quote?.description).toContain('Anonymous discovery lists all 25 tool definitions');
+    expect(quote?.description).toContain('private account and order operations require scoped Quote.Trade credentials');
+    expect(quote?.listingSource.url).toBe('https://quote.trade/for-agents/#hosted-mcp');
+  });
+
+  it('discloses withdrawal authority and API secret handling', () => {
+    expect(quote?.caveats).toEqual([
+      expect.stringContaining('can authorize stablecoin withdrawals'),
+      expect.stringContaining('receives the supplied API secret and uses it to sign requests'),
+    ]);
+  });
+});
