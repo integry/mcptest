@@ -58369,6 +58369,48 @@
     "homepageUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.makimmigration%2Fmak-immigration-source-guide/versions/0.1.0"
   },
   {
+    "id": "cloudgpu",
+    "name": "CloudGPU MCP",
+    "url": "https://cloudgpu.app/mcp",
+    "browserAccess": "direct",
+    "description": "CloudGPU MCP lets AI agents look up GPU availability, request cost estimates, and run GPU jobs within approved budgets and time limits. The shared remote endpoint uses Streamable HTTP and OAuth.",
+    "category": "AI Infrastructure",
+    "tags": [
+      "ai-infrastructure",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://cloudgpu.app/en/docs/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-02",
+      "evidenceUrl": "https://cloudgpu.app/.well-known/oauth-authorization-server"
+    },
+    "caveats": [
+      "The OAuth authorization server advertises dynamic client registration. Registration through hosted mcptest, a signed-in MCP session and the tool inventory remain unverified."
+    ],
+    "logoUrl": "/server-logos/cloudgpu.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated CM monogram for a community submission; it is not an official CloudGPU MCP mark.",
+    "homepageUrl": "https://cloudgpu.app/en/docs/mcp"
+  },
+  {
     "id": "crypto-com",
     "name": "Crypto.com Market Data",
     "url": "https://mcp.crypto.com/market-data/mcp",
@@ -64945,28 +64987,57 @@
     "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
   },
   {
-    "id": "cloudgpu",
-    "name": "CloudGPU MCP",
-    "url": "https://cloudgpu.app/mcp",
-    "browserAccess": "direct",
-    "description": "CloudGPU MCP lets AI agents look up GPU availability, request cost estimates, and run GPU jobs within approved budgets and time limits. The shared remote endpoint uses Streamable HTTP and OAuth.",
-    "category": "AI Infrastructure",
+    "id": "revenuescout",
+    "name": "Revenue Scout",
+    "url": "https://revenuescout.ai/api/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Revenue Scout gives authorized agents access to vetted leads from public social posts, original sources and draft replies for review. The hosted MCP server supports OAuth and a scoped bearer API key.",
+    "category": "CRM",
     "tags": [
-      "ai-infrastructure",
+      "crm",
       "community-submission",
       "oauth"
     ],
     "listingSource": {
-      "kind": "community-submission",
-      "url": "https://cloudgpu.app/en/docs/mcp"
+      "kind": "publisher",
+      "url": "https://revenuescout.ai/product/agents"
     },
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
-    "logoUrl": "/server-logos/cloudgpu.svg",
+    "alternativeAuthTypes": [
+      "bearer-token"
+    ],
+    "requiredHeaders": [
+      {
+        "name": "Authorization",
+        "description": "For API key setup, create a scoped key under Settings → API & MCP, choosing the brands, permissions and expiry. Supply it as a bearer token.",
+        "valueTemplate": "Bearer <REVENUE_SCOUT_API_KEY>",
+        "required": false,
+        "secret": true
+      }
+    ],
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-02",
+      "evidenceUrl": "https://revenuescout.ai/.well-known/oauth-authorization-server/api/mcp/oauth"
+    },
+    "caveats": [
+      "The OAuth authorization server advertises dynamic client registration. Registration through hosted mcptest, a signed-in MCP session and the tool inventory remain unverified."
+    ],
+    "logoUrl": "/server-logos/revenuescout.svg",
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-12-02",
-    "logoLicenseNote": "Locally generated CM monogram for a community submission; it is not an official CloudGPU MCP mark.",
-    "homepageUrl": "https://cloudgpu.app/en/docs/mcp"
+    "logoLicenseNote": "Locally generated RS monogram for a community submission; it is not an official Revenue Scout mark.",
+    "homepageUrl": "https://revenuescout.ai/product/agents"
   }
 ]

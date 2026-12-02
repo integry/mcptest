@@ -16153,6 +16153,20 @@
     "protocolVersion": "2025-11-25"
   },
   {
+    "serverId": "cloudgpu",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-02T11:25:26.832Z",
+    "message": "Authentication challenge at https://cloudgpu.app/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://cloudgpu.app/mcp",
+    "authorizationServers": [
+      "https://cloudgpu.app"
+    ]
+  },
+  {
     "serverId": "crypto-com",
     "status": "online",
     "transport": "streamable-http",
@@ -18120,17 +18134,17 @@
     "protocolVersion": "2025-11-25"
   },
   {
-    "serverId": "cloudgpu",
+    "serverId": "revenuescout",
     "status": "online",
     "transport": "unknown",
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-12-02T11:25:26.832Z",
-    "message": "Authentication challenge at https://cloudgpu.app/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
-    "validatedUrl": "https://cloudgpu.app/mcp",
+    "checkedAt": "2026-12-02T08:14:04.316Z",
+    "message": "Authentication challenge at https://revenuescout.ai/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://revenuescout.ai/api/mcp",
     "authorizationServers": [
-      "https://cloudgpu.app"
+      "https://revenuescout.ai/api/mcp/oauth"
     ]
   }
 ]
