@@ -9017,6 +9017,11 @@
         "directory": "chatgpt",
         "id": "plugin_asdk_app_6967f065ac9481918969c660ff7686e9",
         "url": "https://chatgpt.com/plugins/statsig"
+      },
+      {
+        "directory": "claude",
+        "id": "connector.03b93f8c-6b3c-42af-9a43-59aebbf5a3d3",
+        "url": "https://claude.ai/directory/03b93f8c-6b3c-42af-9a43-59aebbf5a3d3"
       }
     ],
     "transport": "streamable-http",
@@ -64011,6 +64016,933 @@
     "logoRetrievedAt": "2026-11-29",
     "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
     "homepageUrl": "https://iplugin.dev/weiqi.html"
+  },
+  {
+    "id": "baseedge-labs-catalog",
+    "name": "BaseEdge Labs Catalog",
+    "url": "https://baseedgelabs.ai/mcp",
+    "description": "Browse BaseEdge Labs trading strategies and export free presets for TradingView and HyperNull without an account.",
+    "category": "Reference",
+    "tags": [
+      "trading",
+      "presets"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://baseedgelabs.ai/connect"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b03de03fd008191b09fe3b270f1cdd0",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b03de03fd008191b09fe3b270f1cdd0"
+      },
+      {
+        "directory": "claude",
+        "id": "ea14fe73-9f93-4eca-9191-0d95b6d60305",
+        "url": "https://claude.ai/directory/ea14fe73-9f93-4eca-9191-0d95b6d60305"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://baseedgelabs.ai",
+    "logoUrl": "/server-logos/baseedge-labs-catalog.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "toolmatch",
+    "name": "ToolMatch",
+    "url": "https://plugin.chat-prompt.com/mcp",
+    "description": "Recommends AI tools, plugins, and other software for a task described in plain language.",
+    "category": "Search",
+    "tags": [
+      "tool-discovery",
+      "ai-tools"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://toolmatch.net/support"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a54e74781e48191aaf2688915a856d1",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a54e74781e48191aaf2688915a856d1"
+      },
+      {
+        "directory": "claude",
+        "id": "3a5be05a-1833-4b38-97fa-bd9244c7c57b",
+        "url": "https://claude.ai/directory/3a5be05a-1833-4b38-97fa-bd9244c7c57b"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://toolmatch.net/mcp_claude",
+        "description": "Claude-specific endpoint documented by ToolMatch."
+      }
+    ],
+    "caveats": [
+      "The Claude-specific endpoint identifies as tool-finder and exposes one tool. The primary endpoint identifies as mcp-combiner.",
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "homepageUrl": "https://toolmatch.net",
+    "logoUrl": "/server-logos/toolmatch.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "airport-transfer-connect",
+    "name": "Airport Transfer Connect",
+    "url": "https://www.airporttransferconnect.com/mcp",
+    "description": "Check availability and request quotes or bookings for private airport transfers. Travelers complete checkout through the returned booking link.",
+    "category": "Marketplace",
+    "tags": [
+      "travel",
+      "airport-transfers"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.airporttransferconnect.com/llms.txt"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af7ad44a3c8819190aeb95677d1e074",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af7ad44a3c8819190aeb95677d1e074"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://www.airporttransferconnect.com",
+    "logoUrl": "/server-logos/airport-transfer-connect.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "app-builder-mobile-web",
+    "name": "App Builder Mobile Web",
+    "url": "https://plugin.chat-prompt.com/subtitles/mcp",
+    "description": "Checks app briefs and generates links to build mobile and web apps.",
+    "category": "Developer Tools",
+    "tags": [
+      "app-builder",
+      "mobile",
+      "web"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adeb0f429e08191a9767d27a58f7693"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6adeb0f429e08191a9767d27a58f7693",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adeb0f429e08191a9767d27a58f7693"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "logoUrl": "/server-logos/app-builder-mobile-web.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "batch-and-bundle-restaurant-signals",
+    "name": "Batch & Bundle Restaurant Signals",
+    "url": "https://mcp.foodserviceobserver.com/mcp",
+    "description": "Looks up Texas restaurant filings for foodservice market research.",
+    "category": "Analytics",
+    "tags": [
+      "restaurants",
+      "market-intelligence"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://mcp.foodserviceobserver.com/"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b034339a13081918b3beead9120b3b4",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b034339a13081918b3beead9120b3b4"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://mcp.foodserviceobserver.com/",
+    "logoUrl": "/server-logos/batch-and-bundle-restaurant-signals.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "football-on-uk-tv",
+    "name": "Football on UK TV",
+    "url": "https://sportschedule.tv/football-on-uk-tv/mcp.php",
+    "description": "Looks up UK television listings for football matches.",
+    "category": "Reference",
+    "tags": [
+      "football",
+      "tv",
+      "schedules"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b05d7c23d1081919451a2d361488a71"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b05d7c23d1081919451a2d361488a71",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b05d7c23d1081919451a2d361488a71"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/football-on-uk-tv.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "game-maker-ai",
+    "name": "Game Maker AI",
+    "url": "https://plugin.chat-prompt.com/game/mcp",
+    "description": "Checks game briefs, drafts design documents, plans game balance, and produces links to build games.",
+    "category": "Developer Tools",
+    "tags": [
+      "games",
+      "game-development"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adeb1a661ec8191b40ef172794c09ac"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6adeb1a661ec8191b40ef172794c09ac",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adeb1a661ec8191b40ef172794c09ac"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "logoUrl": "/server-logos/game-maker-ai.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "grantexec-grantgpt",
+    "name": "GrantExec GrantGPT",
+    "url": "https://platform.grantexec.com/mcp",
+    "description": "Searches grants and works with GrantExec pipelines and application context. Account data requires sign-in.",
+    "category": "Search",
+    "tags": [
+      "grants",
+      "funding"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://grantexec.com/news/grantexec-mcp-connect-grantexec-to-claude-chatgpt-or-copilot"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0757d74b588191ad2b3ea7ce2fa414",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0757d74b588191ad2b3ea7ce2fa414"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://platform.grantexec.com/grantgpt",
+        "description": "ChatGPT endpoint with the same server identity and 41 matching tool names."
+      }
+    ],
+    "homepageUrl": "https://grantexec.com",
+    "caveats": [
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "logoUrl": "/server-logos/grantexec-grantgpt.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "iplugin-crossword",
+    "name": "iPlugin Crossword",
+    "url": "https://iplugin.dev/crossword-app/mcp",
+    "description": "Generates, opens, and pins crossword puzzles.",
+    "category": "Reference",
+    "tags": [
+      "iplugin",
+      "games",
+      "crosswords"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://iplugin.dev/crossword.html"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae07f1632d4819184515fd0931d3074",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae07f1632d4819184515fd0931d3074"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://iplugin.dev/crossword.html",
+    "logoUrl": "/server-logos/iplugin-crossword.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "iplugin-qr-studio",
+    "name": "iPlugin QR Studio",
+    "url": "https://iplugin.dev/qr/mcp",
+    "description": "Creates, edits, saves, and exports QR codes.",
+    "category": "Design",
+    "tags": [
+      "iplugin",
+      "qr-codes"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://iplugin.dev/qr-studio.html"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6aea9bfd38848191a10127c8ca8e368e",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aea9bfd38848191a10127c8ca8e368e"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://iplugin.dev/qr-studio.html",
+    "logoUrl": "/server-logos/iplugin-qr-studio.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "iplugin-stocks",
+    "name": "iPlugin Stocks",
+    "url": "https://iplugin.dev/stocks/mcp",
+    "description": "Looks up stock quotes and price history and provides market news analysis.",
+    "category": "Analytics",
+    "tags": [
+      "iplugin",
+      "stocks"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6afda9a0166c8191a646215cb418b59e"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6afda9a0166c8191a646215cb418b59e",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6afda9a0166c8191a646215cb418b59e"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/iplugin-stocks.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "lorikeet-ai-support-roi",
+    "name": "Lorikeet AI Support ROI",
+    "url": "https://roi.lorikeet.tools/mcp",
+    "description": "Estimates the costs and savings of using AI for customer support.",
+    "category": "Analytics",
+    "tags": [
+      "customer-support",
+      "roi"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.lorikeet.tools/plugins#roi"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af68d66ab548191ab03711a88c342aa",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af68d66ab548191ab03711a88c342aa"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://www.lorikeet.tools",
+    "logoUrl": "/server-logos/lorikeet-ai-support-roi.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "lorikeet-backlog-cost",
+    "name": "Lorikeet Backlog Cost",
+    "url": "https://backlog.lorikeet.tools/mcp",
+    "description": "Estimates the cost of a customer support backlog.",
+    "category": "Analytics",
+    "tags": [
+      "customer-support",
+      "backlog"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.lorikeet.tools/plugins#backlog"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af68f7572f481918aad3d57553ebebb",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af68f7572f481918aad3d57553ebebb"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://www.lorikeet.tools",
+    "logoUrl": "/server-logos/lorikeet-backlog-cost.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "lorikeet-help-center-audit",
+    "name": "Lorikeet Help Center Audit",
+    "url": "https://helpcenter.lorikeet.tools/mcp",
+    "description": "Audits public help centers and flags outdated, thin, or duplicate articles.",
+    "category": "Analytics",
+    "tags": [
+      "customer-support",
+      "help-center"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.lorikeet.tools/plugins#helpcenter"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af68eda6e948191a34c2f4f8932c10b",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af68eda6e948191a34c2f4f8932c10b"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://www.lorikeet.tools",
+    "logoUrl": "/server-logos/lorikeet-help-center-audit.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "lorikeet-reply-coach",
+    "name": "Lorikeet Reply Coach",
+    "url": "https://reply.lorikeet.tools/mcp",
+    "description": "Drafts customer support replies and suggests follow-up checks and escalation steps.",
+    "category": "Communication",
+    "tags": [
+      "customer-support",
+      "writing"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.lorikeet.tools/plugins#reply"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af68e4e68c88191ae1e16c4c4dd46a6",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af68e4e68c88191ae1e16c4c4dd46a6"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://www.lorikeet.tools",
+    "logoUrl": "/server-logos/lorikeet-reply-coach.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "lorikeet-support-staffing",
+    "name": "Lorikeet Support Staffing",
+    "url": "https://staffing.lorikeet.tools/mcp",
+    "description": "Forecasts staffing needs and identifies gaps in customer support coverage.",
+    "category": "Analytics",
+    "tags": [
+      "customer-support",
+      "staffing"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.lorikeet.tools/plugins#staffing"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af68f33e47c81919e17ad5723ff7f9c",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af68f33e47c81919e17ad5723ff7f9c"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://www.lorikeet.tools",
+    "logoUrl": "/server-logos/lorikeet-support-staffing.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "scenaloom-fdx-converter",
+    "name": "ScenaLoom FDX Converter",
+    "url": "https://fdx.scenaloom.com/mcp",
+    "description": "Converts screenplays to or from Final Draft FDX.",
+    "category": "Productivity",
+    "tags": [
+      "screenwriting",
+      "final-draft"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://fdx.scenaloom.com/.well-known/oauth-protected-resource/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0497ec1da08191a4c85864b8511cea",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0497ec1da08191a4c85864b8511cea"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://scenaloom.com",
+    "caveats": [
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "logoUrl": "/server-logos/scenaloom-fdx-converter.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "scenaloom-screenplay-formatter",
+    "name": "ScenaLoom Screenplay Formatter",
+    "url": "https://formatter.scenaloom.com/mcp",
+    "description": "Formats script text as a screenplay.",
+    "category": "Productivity",
+    "tags": [
+      "screenwriting",
+      "formatting"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://formatter.scenaloom.com/.well-known/oauth-protected-resource/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0475eefd2c8191b2a9439b4ffb3a3e",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0475eefd2c8191b2a9439b4ffb3a3e"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://scenaloom.com",
+    "caveats": [
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "logoUrl": "/server-logos/scenaloom-screenplay-formatter.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "scenaloom-script-breakdown",
+    "name": "ScenaLoom Script Breakdown",
+    "url": "https://breakdown.scenaloom.com/mcp",
+    "description": "Breaks screenplays into elements for production planning.",
+    "category": "Productivity",
+    "tags": [
+      "screenwriting",
+      "film-production"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://breakdown.scenaloom.com/.well-known/oauth-protected-resource/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b04951f2fb0819196050d10ce278d0a",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b04951f2fb0819196050d10ce278d0a"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://scenaloom.com",
+    "caveats": [
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "logoUrl": "/server-logos/scenaloom-script-breakdown.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "scenaloom-script-timer",
+    "name": "ScenaLoom Script Timer",
+    "url": "https://timer.scenaloom.com/mcp",
+    "description": "Estimates screenplay running time.",
+    "category": "Productivity",
+    "tags": [
+      "screenwriting",
+      "timing"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://timer.scenaloom.com/.well-known/oauth-protected-resource/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b04969447fc8191ba14fcb944e7389b",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b04969447fc8191ba14fcb944e7389b"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://scenaloom.com",
+    "caveats": [
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "logoUrl": "/server-logos/scenaloom-script-timer.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "statz-cricket",
+    "name": "Statz Cricket",
+    "url": "https://statz.ai/cricket/api/mcp",
+    "description": "Looks up cricket fixtures, results, scorecards, and player and team statistics.",
+    "category": "Reference",
+    "tags": [
+      "sports",
+      "cricket",
+      "statistics"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://statz.ai/chatgpt-claude"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af79cf852a88191badc1b9521278983",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af79cf852a88191badc1b9521278983"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://statz.ai",
+    "logoUrl": "/server-logos/statz-cricket.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "statz-nba",
+    "name": "Statz NBA",
+    "url": "https://statz.ai/nba/mcp",
+    "description": "Looks up NBA statistics, game logs, and projections.",
+    "category": "Reference",
+    "tags": [
+      "sports",
+      "basketball",
+      "statistics"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://statz.ai/chatgpt-claude"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af79c89144c8191a31a9c4b1c0210a6",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af79c89144c8191a31a9c4b1c0210a6"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://statz.ai",
+    "logoUrl": "/server-logos/statz-nba.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "tinytoolstack",
+    "name": "TinyToolStack",
+    "url": "https://api.tinytoolstack.com/prd/mcp",
+    "description": "Formats JSON, encodes URLs and Base64, hashes text, and generates UUIDs.",
+    "category": "Productivity",
+    "tags": [
+      "utilities",
+      "converters"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://tinytoolstack.com/apps/all"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6afeaebf1e648191874a0dee6e5a137b",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6afeaebf1e648191874a0dee6e5a137b"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://tinytoolstack.com",
+    "logoUrl": "/server-logos/tinytoolstack.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "toolmatch-website-builder",
+    "name": "ToolMatch Website Builder",
+    "url": "https://toolmatch.net/mcp",
+    "description": "Checks website briefs and produces links to build websites from prompts.",
+    "category": "Developer Tools",
+    "tags": [
+      "website-builder",
+      "web"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6acc5335e5888191b128527b065680b0"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6acc5335e5888191b128527b065680b0",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6acc5335e5888191b128527b065680b0"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "This endpoint identifies as website-builder.",
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "logoUrl": "/server-logos/toolmatch-website-builder.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "tunti",
+    "name": "Tunti",
+    "url": "https://app.tunti.app/mcp",
+    "description": "Lists projects and manages Tunti time entries and summaries. Account operations require OAuth sign-in.",
+    "category": "Productivity",
+    "tags": [
+      "time-tracking",
+      "timesheets"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://app.tunti.app/.well-known/oauth-protected-resource"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0808a2e03c819185d541f0a36e458f",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0808a2e03c819185d541f0a36e458f"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://app.tunti.app",
+    "caveats": [
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "logoUrl": "/server-logos/tunti.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "venmail-assistant-mail",
+    "name": "Venmail Assistant Mail",
+    "url": "https://m.venmail.io/api/mcp/assistant-mail",
+    "description": "Supports assistant mailbox signup, email verification, and business email domain setup.",
+    "category": "Communication",
+    "tags": [
+      "email",
+      "assistant"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://m.venmail.io/llms.txt"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af8bf87a1f481919776124f91158e9c",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af8bf87a1f481919776124f91158e9c"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "exactEndpointOnly": true,
+    "homepageUrl": "https://m.venmail.io",
+    "logoUrl": "/server-logos/venmail-assistant-mail.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "voiceover-script-writer",
+    "name": "Voiceover Script Writer",
+    "url": "https://plugin.chat-prompt.com/m/88e674/mcp",
+    "description": "Checks voiceover scripts for spoken delivery and timing, and generates a studio link.",
+    "category": "Productivity",
+    "tags": [
+      "writing",
+      "voiceover"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0240b9e46c819185cee6a23f48107a"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0240b9e46c819185cee6a23f48107a",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0240b9e46c819185cee6a23f48107a"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "logoUrl": "/server-logos/voiceover-script-writer.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "word-cloud-studio",
+    "name": "Word Cloud Studio",
+    "url": "https://iplugin.dev/word-cloud/mcp",
+    "description": "Creates word clouds from text.",
+    "category": "Design",
+    "tags": [
+      "iplugin",
+      "text",
+      "word-clouds"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://iplugin.dev/word-cloud.html"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af708322cb481919736349c04741296",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af708322cb481919736349c04741296"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://iplugin.dev/word-cloud.html",
+    "logoUrl": "/server-logos/word-cloud-studio.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
   },
   {
     "id": "revenuescout",
