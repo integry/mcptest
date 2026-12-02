@@ -64943,5 +64943,30 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-12-02",
     "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "cloudgpu",
+    "name": "CloudGPU MCP",
+    "url": "https://cloudgpu.app/mcp",
+    "browserAccess": "direct",
+    "description": "CloudGPU MCP lets AI agents look up GPU availability, request cost estimates, and run GPU jobs within approved budgets and time limits. The shared remote endpoint uses Streamable HTTP and OAuth.",
+    "category": "AI Infrastructure",
+    "tags": [
+      "ai-infrastructure",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://cloudgpu.app/en/docs/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/cloudgpu.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated CM monogram for a community submission; it is not an official CloudGPU MCP mark.",
+    "homepageUrl": "https://cloudgpu.app/en/docs/mcp"
   }
 ]
