@@ -17751,18 +17751,6 @@
     "protocolVersion": "2025-11-25"
   },
   {
-    "serverId": "melio",
-    "status": "unknown",
-    "transport": "unknown",
-    "authType": "none",
-    "requiresOAuth": false,
-    "protocolEra": "unknown",
-    "checkedAt": "2026-12-02T07:25:02.729Z",
-    "message": "Possibly: Bot protection is blocking MCP clients on /mcp. Observed HTTP 403, content-type: text/html; charset=UTF-8, body: an HTML page where JSON or an event stream was expected.; endpoint was reachable but did not complete an MCP probe",
-    "responseClass": "bot-protection",
-    "errorCode": "bot_protection"
-  },
-  {
     "serverId": "baseedge-labs-catalog",
     "status": "online",
     "transport": "streamable-http",

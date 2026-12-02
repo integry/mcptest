@@ -64018,41 +64018,6 @@
     "homepageUrl": "https://iplugin.dev/weiqi.html"
   },
   {
-    "id": "melio",
-    "name": "Melio",
-    "url": "https://mcp.melio.com/mcp",
-    "description": "Works with Melio bills, vendors, and payments. Account operations require Melio sign-in.",
-    "category": "Payments",
-    "tags": [
-      "bills",
-      "vendors",
-      "payments"
-    ],
-    "listingSource": {
-      "kind": "publisher",
-      "url": "https://help.melio.com/hc/en-us/articles/31666387063324-Using-Melio-in-Claude"
-    },
-    "directoryListings": [
-      {
-        "directory": "claude",
-        "id": "connector.0f6b9a9d-eb43-49a0-8e0d-238d7e24fe23",
-        "url": "https://claude.ai/directory/0f6b9a9d-eb43-49a0-8e0d-238d7e24fe23"
-      }
-    ],
-    "relevance": 81,
-    "transport": "streamable-http",
-    "requiresOAuth": false,
-    "authType": "none",
-    "caveats": [
-      "Anonymous discovery listed 22 tools. Payments must be reviewed and confirmed in Melio."
-    ],
-    "homepageUrl": "https://melio.com/",
-    "logoUrl": "/server-logos/melio.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-12-02",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
-  },
-  {
     "id": "baseedge-labs-catalog",
     "name": "BaseEdge Labs Catalog",
     "url": "https://baseedgelabs.ai/mcp",
