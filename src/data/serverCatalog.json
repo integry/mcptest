@@ -66095,7 +66095,7 @@
     "name": "Stock Analysis by ValuEdge",
     "url": "https://valuedge.app/mcp/stock-analysis",
     "browserAccess": "proxy-required",
-    "description": "Read-only stock research MCP for company fundamentals, estimated fair value, daily technical indicators, and comparisons. Ticker discovery is available to guests; ValuEdge OAuth and plan limits apply to research tools. No trade execution.",
+    "description": "Read-only stock research MCP for company fundamentals, estimated fair value, daily technical indicators, and comparisons. Anonymous access covers ticker discovery; ValuEdge OAuth and plan limits apply to metered research. No trade execution.",
     "category": "Finance",
     "tags": [
       "finance",
@@ -66109,6 +66109,12 @@
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous access covers ticker discovery with search_securities. The valuation, fundamentals, technicals, and comparison tools require ValuEdge OAuth and count against the account's plan limits."
+    ],
     "logoUrl": "/server-logos/valuedge.svg",
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-12-02",
