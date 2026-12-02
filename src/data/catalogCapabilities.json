@@ -2370,6 +2370,507 @@
       "items": []
     }
   },
+  "advisorworld-reference-data": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:20.521Z",
+    "provenance": {
+      "testedEndpoint": "https://api.advisorworld.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 23,
+      "retainedCount": 23,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "analyze_estate_tax_scenario",
+          "description": "Apply only attorney-reviewed, primary-receipted estate or inheritance schedules to exact caller-provided jurisdiction rate-table coordinates after applicable exclusions, deductions, and exemptions; gross inputs and unsupported regimes fail closed.",
+          "outputSchema": false
+        },
+        {
+          "name": "analyze_state_tax_scenario",
+          "description": "Compare up to ten jurisdictions with deterministic bracket traces, effective rates, assumptions, and exact dataset/source receipts.",
+          "input": [
+            {
+              "name": "scenario",
+              "type": "object",
+              "required": true
+            },
+            {
+              "name": "states",
+              "type": "array",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "compare_estate_tax",
+          "description": "Compare pinned estate and inheritance tax profiles across up to ten jurisdictions. The dataset receipt appears once at the top level. A jurisdiction-level source, and jurisdiction-level supportingSources when present, apply to applicability and every field in that jurisdiction. Otherwise an entry (applicability or a field) without supportingSources is supported only by its own source.",
+          "input": [
+            {
+              "name": "jurisdictions",
+              "type": "array",
+              "required": true
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "compare_medicaid_planning",
+          "description": "Compare one Medicaid-planning family across up to ten jurisdictions without converting missing or non-final values to zero.",
+          "input": [
+            {
+              "name": "evaluationDate",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "family",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "states",
+              "type": "array",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "compare_roth_transaction_treatments",
+          "description": "Compare two to eight independently resolved 2026 Roth transaction scenarios, highlighting federal taxability and reporting differences without ranking, recommendations, or liability calculations.",
+          "input": [
+            {
+              "name": "scenarios",
+              "type": "array",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "compare_state_retirement_income_treatments",
+          "description": "Compare one exact retirement-income category across two to ten states from one digest-bound publication; unavailable treatments remain null and the result never ranks states or calculates liability.",
+          "input": [
+            {
+              "name": "datasetVersion",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "incomeType",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "states",
+              "type": "array",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "compare_state_retirement_income_versions",
+          "description": "Compare any earlier-to-later pair in the reviewed v1-v4 lineage for one state and exact income type with version and source provenance; unavailable sides stay explicitly unavailable.",
+          "input": [
+            {
+              "name": "fromVersion",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "incomeType",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "toVersion",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "compare_states",
+          "description": "Compare state tax results for up to ten states, surfacing receipts and pending-final flags.",
+          "input": [
+            {
+              "name": "scenario",
+              "type": "object",
+              "required": true
+            },
+            {
+              "name": "states",
+              "type": "array",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "compute_state_tax",
+          "description": "Compute tax from the shared exclusive-floor bracket engine when required inputs are substantiated.",
+          "input": [
+            {
+              "name": "datasetVersion",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "filingStatus",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "taxableIncome",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "dataset_info",
+          "description": "Return dataset version, publication date, coverage counts, methodology, and citation.",
+          "outputSchema": false
+        },
+        {
+          "name": "estate_dataset_info",
+          "description": "Return the estate dataset version, as-of range, and computed coverage counts.",
+          "outputSchema": false
+        },
+        {
+          "name": "get_estate_tax_profile",
+          "description": "Return a pinned estate and inheritance tax profile with field-level source receipts.",
+          "input": [
+            {
+              "name": "jurisdiction",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_medicaid_planning_profile",
+          "description": "Return one digest-bound Medicaid eligibility, look-back, and estate-recovery profile with every source and verification status preserved.",
+          "input": [
+            {
+              "name": "evaluationDate",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "family",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_reference_data_status",
+          "description": "Inspect local immutable dataset bindings, evidence age, calculation eligibility, and fail-closed future-domain availability without fetching the network.",
+          "input": [
+            {
+              "name": "domains",
+              "type": "array",
+              "required": false
+            },
+            {
+              "name": "evaluationDate",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_roth_transaction_treatment",
+          "description": "Classify one 2026 federal Roth transfer, rollover, conversion, or distribution from the exact digest-bound TTA publication, with separate taxability and Form 1099-R treatment, exact IRS receipts, and fail-closed missing facts; does not calculate final tax liability.",
+          "input": [
+            {
+              "name": "birthDate",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "distributionDate",
+              "required": false
+            },
+            {
+              "name": "distributionGrossAmount",
+              "required": false
+            },
+            {
+              "name": "firstRothIraContributionYear",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "payerKnowsFiveYearSatisfied",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "priorQualifiedFirstHomeDistributions",
+              "required": false
+            },
+            {
+              "name": "qualificationEvent",
+              "type": "string",
+              "description": "Caller-selected qualifying event. qualified_first_home is an affirmative attestation that the statutory buyer, qualified-acquisition-cost, and timing requirements are satisfied; the tool separately checks the supplied amount and lifetime-cap facts.",
+              "required": false
+            },
+            {
+              "name": "qualifiedFirstHomeAmount",
+              "type": "number",
+              "required": false
+            },
+            {
+              "name": "taxYear",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "transactionType",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_state_retirement_income_history",
+          "description": "Return a bounded, chronological v1-v4 publication history for one state and exact income type, including digest-bound points and adjacent changes; unavailable points remain null and the result cannot drive liability calculations.",
+          "input": [
+            {
+              "name": "fromVersion",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "incomeType",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "toVersion",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_state_retirement_income_treatment",
+          "description": "Return one exact income-type treatment only when its local binding and source category pass; pending, null, or cross-category records fail closed, while audited sources without a published date remain explicitly undated.",
+          "input": [
+            {
+              "name": "datasetVersion",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "incomeType",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_state_tax_history",
+          "description": "Return the partial, receipt-bound historical top-rate series for context only; never calculate liability from it.",
+          "input": [
+            {
+              "name": "states",
+              "type": "array",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_state_tax_profile",
+          "description": "Return the pinned state income tax profile with receipts and per-field verification status.",
+          "input": [
+            {
+              "name": "datasetVersion",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "medicaid_planning_dataset_info",
+          "description": "Return the Medicaid-planning dataset version, immutable receipts, and computed family and field-status coverage.",
+          "input": [
+            {
+              "name": "evaluationDate",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "prepare_relocation_report",
+          "description": "Prepare a complete, five-section, source-receipted state-relocation analysis inline and return a jurisdiction-only AdvisorWorld forge link; creates no server-side record.",
+          "input": [
+            {
+              "name": "filingStatus",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "fromState",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "incomeBand",
+              "type": "object",
+              "required": false
+            },
+            {
+              "name": "toState",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "retirement_income_dataset_info",
+          "description": "Return exact v1-v4 retirement-income dataset metadata, immutable digests, declared source readiness, effective fail-closed availability counts, and TTA citations.",
+          "input": [
+            {
+              "name": "datasetVersion",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "roth_transaction_dataset_info",
+          "description": "Return the exact 2026 federal Roth publication identity, supported transaction types, reporting-code rules, official receipts, and immutable digests.",
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "complete",
+      "observedCount": 5,
+      "retainedCount": 5,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "federal-roth-transaction-treatment-2026.v1",
+          "title": "TTA Federal Roth Transaction Treatment 2026.v1",
+          "description": "Digest-verified immutable publication metadata for federal Roth transaction classification and reporting; no liability calculation.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "state-retirement-income-tax-2026.v1",
+          "title": "TTA State Retirement-Income Tax 2026.v1",
+          "description": "Digest-verified immutable dataset metadata with separate declared-readiness and effective fail-closed availability counts. Use the treatment tool for state answers.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "state-retirement-income-tax-2026.v2",
+          "title": "TTA State Retirement-Income Tax 2026.v2",
+          "description": "Digest-verified immutable dataset metadata with separate declared-readiness and effective fail-closed availability counts. Use the treatment tool for state answers.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "state-retirement-income-tax-2026.v3",
+          "title": "TTA State Retirement-Income Tax 2026.v3",
+          "description": "Digest-verified immutable dataset metadata with separate declared-readiness and effective fail-closed availability counts. Use the treatment tool for state answers.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "state-retirement-income-tax-2026.v4",
+          "title": "TTA State Retirement-Income Tax 2026.v4",
+          "description": "Digest-verified immutable dataset metadata with separate declared-readiness and effective fail-closed availability counts. Use the treatment tool for state answers.",
+          "mimeType": "application/json"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "aerocell": {
     "version": 1,
     "observedAt": "2026-11-23T15:14:05.091Z",
@@ -2712,6 +3213,79 @@
     },
     "prompts": {
       "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "agentability": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:23.785Z",
+    "provenance": {
+      "testedEndpoint": "https://agentability.org/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 3,
+      "retainedCount": 3,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "check_site",
+          "description": "Run a live AI-agent readiness check of a public website: whether an agent can fetch and read it, what robots.txt allows, structured data, sitemap, reachable pricing/support/docs/legal, and MCP, OpenAPI and UCP. Returns a 0-100 score and each check's result. Takes 2-10 seconds; results are cached for 24 hours. Limited to 10 checks per hour per client.",
+          "input": [
+            {
+              "name": "domain",
+              "type": "string",
+              "description": "The site to check, e.g. example.com",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_findings",
+          "description": "Return the Index's current headline numbers: how many of the most-visited sites block an AI agent at the door, how many say no in robots.txt, the average score, and when it was last updated.",
+          "outputSchema": false
+        },
+        {
+          "name": "lookup_index",
+          "description": "Return a site's score, grade, rank and AI-crawler posture from the AI-Readiness Index, which audits the web's most-visited sites every Monday, with a link to its public report. Returns inIndex: false for a site the Index does not cover.",
+          "input": [
+            {
+              "name": "domain",
+              "type": "string",
+              "description": "The site to look up, e.g. nytimes.com",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
       "observedCount": 0,
       "retainedCount": 0,
       "omittedCount": 0,
@@ -13436,6 +14010,223 @@
       ]
     }
   },
+  "ansoff-growth-matrix": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:45.084Z",
+    "provenance": {
+      "testedEndpoint": "https://ansoff-growth-matrix.zovo.one/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "analyze_ansoff_portfolio",
+          "description": "Use this when the user wants Portfolio Risk Balance scoring (0-100), risk posture rating, quadrant share percentages, priority mix, owner coverage, and empty-quadrant diagnostics for an Ansoff Growth Matrix without generating visual files. Accepts initiatives in market_penetration, product_development, market_development, and diversification (up to 6 per quadrant; at least 1 initiative required overall) plus optional title, subtitle, author, version, date, and portfolio_summary. Refuses empty matrices, blank titles, duplicate titles in a quadrant, or unsupported priorities. Does not pull live",
+          "input": [
+            {
+              "name": "author",
+              "type": "string",
+              "description": "Optional author or team name shown in header, e.g. \"Corporate Strategy\".",
+              "required": false
+            },
+            {
+              "name": "date",
+              "type": "string",
+              "description": "Optional date label shown in header, e.g. \"2026-11-29\".",
+              "required": false
+            },
+            {
+              "name": "diversification",
+              "type": "array",
+              "description": "Bottom-right quadrant (New Products x New Markets, High Risk). Up to 6 initiatives as strings or objects with title, owner, target, and priority.",
+              "required": false
+            },
+            {
+              "name": "market_development",
+              "type": "array",
+              "description": "Bottom-left quadrant (Existing Products x New Markets, Medium Risk). Up to 6 initiatives as strings or objects with title, owner, target, and priority.",
+              "required": false
+            },
+            {
+              "name": "market_penetration",
+              "type": "array",
+              "description": "Top-left quadrant (Existing Products x Existing Markets, Low Risk). Up to 6 initiatives as strings or objects with title, owner, target, and priority.",
+              "required": false
+            },
+            {
+              "name": "portfolio_summary",
+              "type": "string",
+              "description": "Optional executive commentary displayed in the portfolio risk balance strip below the matrix.",
+              "required": false
+            },
+            {
+              "name": "product_development",
+              "type": "array",
+              "description": "Top-right quadrant (New Products x Existing Markets, Medium Risk). Up to 6 initiatives as strings or objects with title, owner, target, and priority.",
+              "required": false
+            },
+            {
+              "name": "show_legend",
+              "type": "boolean",
+              "description": "Show the risk and priority legend strip below the matrix (default true).",
+              "required": false
+            },
+            {
+              "name": "show_tags",
+              "type": "boolean",
+              "description": "Show owner and target tags on initiative cards (default true).",
+              "required": false
+            },
+            {
+              "name": "subtitle",
+              "type": "string",
+              "description": "Optional company scope or planning horizon subtitle.",
+              "required": false
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "description": "Matrix title for header and filenames, e.g. \"Northstar Cloud 2027 Growth Plan\".",
+              "required": false
+            },
+            {
+              "name": "version",
+              "type": "string",
+              "description": "Optional version label shown in header, e.g. \"v1.0\" or \"Q1 2027\".",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "generate_ansoff_matrix",
+          "description": "Use this when the user wants a visual 2x2 Ansoff Product-Market Growth Matrix, interactive executive widget, or downloadable SVG, high-res PNG, and print-ready horizontal PDF (Letter or A4). Accepts initiatives in market_penetration (Low Risk), product_development (Medium Risk), market_development (Medium Risk), and diversification (High Risk) with up to 6 items per quadrant (string or object with title, optional owner, target, and priority high/medium/low; at least 1 initiative required overall), plus optional title, subtitle, author, version, date, portfolio_summary, show_tags (default true)",
+          "input": [
+            {
+              "name": "author",
+              "type": "string",
+              "description": "Optional author or team name shown in header, e.g. \"Corporate Strategy\".",
+              "required": false
+            },
+            {
+              "name": "date",
+              "type": "string",
+              "description": "Optional date label shown in header, e.g. \"2026-11-29\".",
+              "required": false
+            },
+            {
+              "name": "diversification",
+              "type": "array",
+              "description": "Bottom-right quadrant (New Products x New Markets, High Risk). Up to 6 initiatives as strings or objects with title, owner, target, and priority.",
+              "required": false
+            },
+            {
+              "name": "market_development",
+              "type": "array",
+              "description": "Bottom-left quadrant (Existing Products x New Markets, Medium Risk). Up to 6 initiatives as strings or objects with title, owner, target, and priority.",
+              "required": false
+            },
+            {
+              "name": "market_penetration",
+              "type": "array",
+              "description": "Top-left quadrant (Existing Products x Existing Markets, Low Risk). Up to 6 initiatives as strings or objects with title, owner, target, and priority.",
+              "required": false
+            },
+            {
+              "name": "page_size",
+              "type": "string",
+              "description": "Horizontal PDF page size (\"letter\" default or \"a4\").",
+              "required": false
+            },
+            {
+              "name": "portfolio_summary",
+              "type": "string",
+              "description": "Optional executive commentary displayed in the portfolio risk balance strip below the matrix.",
+              "required": false
+            },
+            {
+              "name": "product_development",
+              "type": "array",
+              "description": "Top-right quadrant (New Products x Existing Markets, Medium Risk). Up to 6 initiatives as strings or objects with title, owner, target, and priority.",
+              "required": false
+            },
+            {
+              "name": "show_legend",
+              "type": "boolean",
+              "description": "Show the risk and priority legend strip below the matrix (default true).",
+              "required": false
+            },
+            {
+              "name": "show_tags",
+              "type": "boolean",
+              "description": "Show owner and target tags on initiative cards (default true).",
+              "required": false
+            },
+            {
+              "name": "subtitle",
+              "type": "string",
+              "description": "Optional company scope or planning horizon subtitle.",
+              "required": false
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "description": "Matrix title for header and filenames, e.g. \"Northstar Cloud 2027 Growth Plan\".",
+              "required": false
+            },
+            {
+              "name": "version",
+              "type": "string",
+              "description": "Optional version label shown in header, e.g. \"v1.0\" or \"Q1 2027\".",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "ansoff-growth-matrix-widget",
+          "title": "Zovo Ansoff Growth Matrix view",
+          "description": "Interactive view for Zovo Ansoff Growth Matrix."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "ansoff-growth-matrix-widget-legacy",
+          "title": "Zovo Ansoff Growth Matrix view (previous versions)"
+        }
+      ]
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "antevo-trademark": {
     "version": 1,
     "observedAt": "2026-11-23T18:17:57.814Z",
@@ -15836,6 +16627,177 @@
       "omittedCount": 0,
       "paginationComplete": true,
       "items": []
+    }
+  },
+  "ask-eos": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:47.560Z",
+    "provenance": {
+      "testedEndpoint": "https://ask.eos.esh.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 7,
+      "retainedCount": 7,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "browse_eos_docs",
+          "description": "Lists the documentation sections, or the pages of one section.",
+          "input": [
+            {
+              "name": "section",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "find_eos_api_operation",
+          "description": "Searches the allowlisted REST and GraphQL operations and returns matches.",
+          "input": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_eos_doc",
+          "description": "Returns one documentation page as markdown, in parts of at most 8,000 characters.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "part",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_eos_overview",
+          "description": "Returns a curated summary of what eOS is, with links to start points. An optional topic narrows it.",
+          "input": [
+            {
+              "name": "topic",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_eos_product",
+          "description": "Returns one product's capabilities, documentation and API operations.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "list_eos_products",
+          "description": "Lists eOS products with a short description and related doc ids.",
+          "outputSchema": true
+        },
+        {
+          "name": "search_eos_docs",
+          "description": "Searches the eOS documentation and returns matching pages with snippets and scores.",
+          "input": [
+            {
+              "name": "kind",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "page",
+          "title": "Ask eOS documentation page",
+          "mimeType": "text/markdown"
+        }
+      ]
+    },
+    "prompts": {
+      "status": "complete",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "explain-an-eos-product",
+          "description": "Explain one eOS product.",
+          "arguments": [
+            {
+              "name": "product",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "plan-an-eos-integration",
+          "description": "Plan an integration with eOS from its documentation.",
+          "arguments": [
+            {
+              "name": "goal",
+              "required": true
+            }
+          ]
+        }
+      ]
     }
   },
   "astralread": {
@@ -26556,6 +27518,160 @@
       "items": []
     }
   },
+  "bota": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:31.778Z",
+    "provenance": {
+      "testedEndpoint": "https://mcp.getbota.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 5,
+      "retainedCount": 5,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "fetch",
+          "description": "Get the full transcript, summary, key points and action items for one Bota recording by id (from search or list_recordings).",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Recording id.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_recording_audio",
+          "description": "Used by the Bota card to play a recording: returns up to 1 MB of the recording’s MP3 audio, base64-encoded, starting at a byte offset.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Recording id.",
+              "required": true
+            },
+            {
+              "name": "length",
+              "type": "integer",
+              "description": "Bytes to return (default 1 MB).",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "description": "Byte offset to start from (default 0).",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_recording_media",
+          "description": "Used by the Bota card to play a recording: returns a short-lived audio link and the transcript lines with their start times.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Recording id.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_recordings",
+          "description": "List the user's Bota recordings in a date range, newest first — for questions like \"what meetings did I have this week?\". Use fetch to read any of them.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "next_cursor from the previous page, to get the recordings after it. Optional.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximum recordings to return (default 20).",
+              "required": false
+            },
+            {
+              "name": "since",
+              "type": "string",
+              "description": "Earliest recording time, ISO 8601 (e.g. 2026-09-01). Optional.",
+              "required": false
+            },
+            {
+              "name": "until",
+              "type": "string",
+              "description": "Latest recording time, ISO 8601. Optional.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search",
+          "description": "Search the user's Bota voice recordings (meetings, calls, notes) by what was said. Matches by meaning across their whole history as well as exact words, and returns the best-matching recordings with the passage that matched, who said it and when in the recording. Use fetch with a result id to read the full transcript and summary.",
+          "input": [
+            {
+              "name": "query",
+              "type": "string",
+              "description": "What to look for, in plain words (e.g. \"revenue numbers Acme shared\"). Leave empty for the most recent recordings.",
+              "required": false
+            },
+            {
+              "name": "since",
+              "type": "string",
+              "description": "Only recordings from this time on, ISO 8601 (e.g. 2026-09-01). Optional.",
+              "required": false
+            },
+            {
+              "name": "until",
+              "type": "string",
+              "description": "Only recordings up to this time, ISO 8601. Optional.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "Bota card",
+          "title": "Bota recordings"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "boxerbook": {
     "version": 1,
     "observedAt": "2026-11-23T15:14:06.316Z",
@@ -27682,6 +28798,271 @@
       "omittedCount": 0,
       "paginationComplete": true,
       "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "business-model-canvas": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:49.735Z",
+    "provenance": {
+      "testedEndpoint": "https://business-model-canvas.zovo.one/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "analyze_business_model_canvas",
+          "description": "Use this when the user wants completeness scoring, empty-block diagnostics, priority counts, and Feasibility/Desirability/Viability pillar balance for a 9-block Business Model Canvas without generating visual files. Accepts the 9 canonical blocks (key_partners, key_activities, key_resources, value_propositions, customer_relationships, channels, customer_segments, cost_structure, revenue_streams; up to 12 items each; at least 1 item total) plus optional title, subtitle, author, version, and date. Refuses blank items or duplicates within a block. Does not connect to live CRM, accounting, or whit",
+          "input": [
+            {
+              "name": "author",
+              "type": "string",
+              "description": "Optional author or team name shown in header, e.g. \"Strategy Team\".",
+              "required": false
+            },
+            {
+              "name": "channels",
+              "type": "array",
+              "description": "Block 6 (Channels): up to 12 distribution and sales channels, e.g. [\"Direct web signup\", \"Partner marketplace\"].",
+              "required": false
+            },
+            {
+              "name": "cost_structure",
+              "type": "array",
+              "description": "Block 8 (Cost Structure): up to 12 major fixed and variable cost drivers, e.g. [\"Cloud compute & storage\", \"R&D payroll\"].",
+              "required": false
+            },
+            {
+              "name": "customer_relationships",
+              "type": "array",
+              "description": "Block 5 (Customer Relationships): up to 12 acquisition and retention models, e.g. [\"Self-serve onboarding\", \"Dedicated CSM for enterprise\"].",
+              "required": false
+            },
+            {
+              "name": "customer_segments",
+              "type": "array",
+              "description": "Block 7 (Customer Segments): up to 12 target buyer groups, e.g. [\"Mid-market finance teams\", \"Digital agencies\"].",
+              "required": false
+            },
+            {
+              "name": "date",
+              "type": "string",
+              "description": "Optional date label shown in header, e.g. \"2026-11-29\".",
+              "required": false
+            },
+            {
+              "name": "key_activities",
+              "type": "array",
+              "description": "Block 2 (Key Activities): up to 12 core operational activities, e.g. [\"Platform engineering\", \"Customer onboarding\"].",
+              "required": false
+            },
+            {
+              "name": "key_partners",
+              "type": "array",
+              "description": "Block 1 (Key Partners): up to 12 strategic partners or suppliers, e.g. [\"Cloud hosting providers\", {\"text\":\"Payment processors\",\"priority\":\"high\"}].",
+              "required": false
+            },
+            {
+              "name": "key_resources",
+              "type": "array",
+              "description": "Block 3 (Key Resources): up to 12 essential assets, e.g. [\"Proprietary workflow engine\", \"Engineering team\"].",
+              "required": false
+            },
+            {
+              "name": "revenue_streams",
+              "type": "array",
+              "description": "Block 9 (Revenue Streams): up to 12 monetization streams, e.g. [{\"text\":\"Tiered monthly subscriptions\",\"priority\":\"high\",\"tag\":\"Recurring\"}].",
+              "required": false
+            },
+            {
+              "name": "show_legend",
+              "type": "boolean",
+              "description": "Show pillar and priority legend strip below the canvas (default true).",
+              "required": false
+            },
+            {
+              "name": "show_priority",
+              "type": "boolean",
+              "description": "Show HIGH/MED/LOW priority badges on sticky cards (default true).",
+              "required": false
+            },
+            {
+              "name": "subtitle",
+              "type": "string",
+              "description": "Optional subtitle or business unit scope, e.g. \"Mid-Market B2B Growth Plan\".",
+              "required": false
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "description": "Canvas title for header and filenames, e.g. \"Acme SaaS Business Model Canvas\".",
+              "required": false
+            },
+            {
+              "name": "value_propositions",
+              "type": "array",
+              "description": "Block 4 (Value Propositions): up to 12 core customer value offerings, e.g. [{\"text\":\"50% faster reporting\",\"priority\":\"high\",\"tag\":\"Core\"}].",
+              "required": false
+            },
+            {
+              "name": "version",
+              "type": "string",
+              "description": "Optional version label shown in header, e.g. \"v1.2\" or \"Q4 2026\".",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "generate_business_model_canvas",
+          "description": "Use this when the user wants a visual 9-block Business Model Canvas, interactive sticky-card widget, or downloadable SVG, high-res PNG, and print-ready landscape PDF (Letter or A4). Accepts any combination of the 9 canonical blocks (key_partners, key_activities, key_resources, value_propositions, customer_relationships, channels, customer_segments, cost_structure, revenue_streams; up to 12 items each as strings or {text, priority, tag, color} objects; at least 1 item total), plus optional title, subtitle, author, version, date, show_priority (default true), show_legend (default true), and page",
+          "input": [
+            {
+              "name": "author",
+              "type": "string",
+              "description": "Optional author or team name shown in header, e.g. \"Strategy Team\".",
+              "required": false
+            },
+            {
+              "name": "channels",
+              "type": "array",
+              "description": "Block 6 (Channels): up to 12 distribution and sales channels, e.g. [\"Direct web signup\", \"Partner marketplace\"].",
+              "required": false
+            },
+            {
+              "name": "cost_structure",
+              "type": "array",
+              "description": "Block 8 (Cost Structure): up to 12 major fixed and variable cost drivers, e.g. [\"Cloud compute & storage\", \"R&D payroll\"].",
+              "required": false
+            },
+            {
+              "name": "customer_relationships",
+              "type": "array",
+              "description": "Block 5 (Customer Relationships): up to 12 acquisition and retention models, e.g. [\"Self-serve onboarding\", \"Dedicated CSM for enterprise\"].",
+              "required": false
+            },
+            {
+              "name": "customer_segments",
+              "type": "array",
+              "description": "Block 7 (Customer Segments): up to 12 target buyer groups, e.g. [\"Mid-market finance teams\", \"Digital agencies\"].",
+              "required": false
+            },
+            {
+              "name": "date",
+              "type": "string",
+              "description": "Optional date label shown in header, e.g. \"2026-11-29\".",
+              "required": false
+            },
+            {
+              "name": "key_activities",
+              "type": "array",
+              "description": "Block 2 (Key Activities): up to 12 core operational activities, e.g. [\"Platform engineering\", \"Customer onboarding\"].",
+              "required": false
+            },
+            {
+              "name": "key_partners",
+              "type": "array",
+              "description": "Block 1 (Key Partners): up to 12 strategic partners or suppliers, e.g. [\"Cloud hosting providers\", {\"text\":\"Payment processors\",\"priority\":\"high\"}].",
+              "required": false
+            },
+            {
+              "name": "key_resources",
+              "type": "array",
+              "description": "Block 3 (Key Resources): up to 12 essential assets, e.g. [\"Proprietary workflow engine\", \"Engineering team\"].",
+              "required": false
+            },
+            {
+              "name": "page_size",
+              "type": "string",
+              "description": "Landscape PDF page size: \"letter\" (default) or \"a4\".",
+              "required": false
+            },
+            {
+              "name": "revenue_streams",
+              "type": "array",
+              "description": "Block 9 (Revenue Streams): up to 12 monetization streams, e.g. [{\"text\":\"Tiered monthly subscriptions\",\"priority\":\"high\",\"tag\":\"Recurring\"}].",
+              "required": false
+            },
+            {
+              "name": "show_legend",
+              "type": "boolean",
+              "description": "Show pillar and priority legend strip below the canvas (default true).",
+              "required": false
+            },
+            {
+              "name": "show_priority",
+              "type": "boolean",
+              "description": "Show HIGH/MED/LOW priority badges on sticky cards (default true).",
+              "required": false
+            },
+            {
+              "name": "subtitle",
+              "type": "string",
+              "description": "Optional subtitle or business unit scope, e.g. \"Mid-Market B2B Growth Plan\".",
+              "required": false
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "description": "Canvas title for header and filenames, e.g. \"Acme SaaS Business Model Canvas\".",
+              "required": false
+            },
+            {
+              "name": "value_propositions",
+              "type": "array",
+              "description": "Block 4 (Value Propositions): up to 12 core customer value offerings, e.g. [{\"text\":\"50% faster reporting\",\"priority\":\"high\",\"tag\":\"Core\"}].",
+              "required": false
+            },
+            {
+              "name": "version",
+              "type": "string",
+              "description": "Optional version label shown in header, e.g. \"v1.2\" or \"Q4 2026\".",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "business-model-canvas-widget",
+          "title": "Zovo Business Model Canvas view",
+          "description": "Interactive view for Zovo Business Model Canvas."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "business-model-canvas-widget-legacy",
+          "title": "Zovo Business Model Canvas view (previous versions)"
+        }
+      ]
     },
     "prompts": {
       "status": "unsupported",
@@ -37851,6 +39232,103 @@
     },
     "resourceTemplates": {
       "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "conetpass": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:51.703Z",
+    "provenance": {
+      "testedEndpoint": "https://app.conetpass.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 4,
+      "retainedCount": 4,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "get_conetpass_support",
+          "description": "Get official support, booking management and FAQ links. Does not access or modify reservations.",
+          "outputSchema": false
+        },
+        {
+          "name": "plan_conetpass_itinerary",
+          "description": "Plan passes for multiple cities, with trip length for each stop; airport inclusions and shuttle upgrades are always compared automatically. Returns a confirmed multi-city coupon only when a promotion is configured and destination requirements are met. Does not create orders, validate past purchases or activate coupons.",
+          "input": [
+            {
+              "name": "stops",
+              "type": "array",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "plan_conetpass_trip",
+          "description": "Compare available durations within equivalent product groups using official feed prices: total, daily cost, exact upgrade cost, eligibility and product benefits. If no fresh feed is present, returns pending without invented prices. Does not reserve or charge.",
+          "input": [
+            {
+              "name": "city",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "days",
+              "type": "integer",
+              "required": true
+            },
+            {
+              "name": "services",
+              "type": "array",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "search_conetpass_cities",
+          "description": "Search the public ConetPass city snapshot in Italian or English. No prices or live availability.",
+          "input": [
+            {
+              "name": "query",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "conetpass-explorer"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
       "observedCount": 0,
       "retainedCount": 0,
       "omittedCount": 0,
@@ -51291,7 +52769,7 @@
   },
   "droneclear-thailand": {
     "version": 1,
-    "observedAt": "2026-11-23T18:18:49.383Z",
+    "observedAt": "2026-12-02T12:33:32.794Z",
     "provenance": {
       "testedEndpoint": "https://www.droneclearthailand.com/mcp",
       "route": "direct"
@@ -84072,6 +85550,57 @@
       "items": []
     }
   },
+  "hajatek": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:17.105Z",
+    "provenance": {
+      "testedEndpoint": "https://app.hajatek.com/api/chatgpt/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "get_connected_store",
+          "description": "Show which merchant store is linked to this connection.",
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "Hajatek cart and approval card"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "handymade": {
     "version": 1,
     "observedAt": "2026-11-23T18:19:53.605Z",
@@ -92835,6 +94364,65 @@
       "items": []
     }
   },
+  "jalopermit": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:57.284Z",
+    "provenance": {
+      "testedEndpoint": "https://jalopermit.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "decode_permit",
+          "description": "Read an oversize or overweight truck permit PDF and return a short on-screen summary plus a JaloPermit review link. JaloPermit is a reading aid, not a substitute for the official state permit.",
+          "input": [
+            {
+              "name": "file",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "decode-permit-card",
+          "title": "JaloPermit Decoded Permit Card",
+          "description": "Displays a decoded JaloPermit oversize/overweight permit summary card matching the JaloPermit app (header, dates, 3-column dimensions + weight/load, solid MUTCD green highway-sign route overview with inline SVG shields, driver-must-know chips, and interactive route link). Reading aid only."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "japanese-skills": {
     "version": 1,
     "observedAt": "2026-11-23T15:14:07.906Z",
@@ -94200,6 +95788,598 @@
       "items": [
         {
           "name": "notepad-editor"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "joyful-exhale-guide": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:59.336Z",
+    "provenance": {
+      "testedEndpoint": "https://joyfulexhale.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 15,
+      "retainedCount": 15,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "compare_methods",
+          "description": "Use this when someone asks how the Joyful Exhale compares with another well known method, such as box breathing, 4-7-8, the physiological sigh, coherent breathing or Wim Hof, or how two of those methods compare with each other. Give one method, or two (method and method_b). Returns a side by side view from the site's compare pages. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not o",
+          "input": [
+            {
+              "name": "method",
+              "type": "string",
+              "description": "The first method, for example box breathing. If the person named two, you may put both here separated by vs.",
+              "required": true
+            },
+            {
+              "name": "method_b",
+              "type": "string",
+              "description": "An optional second method to compare side by side, for example 4-7-8.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "find_room",
+          "description": "Use this when someone describes a situation, such as a job interview, waiting for results, a first date or a hard conversation. Matches the Room Map, the site's pages for real moments, and returns the best pages with a one line summary and link. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not offer purchase links. Say only that this is a free breathing guide with nothing sold in i",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "How many pages, 1 to 8. Default 5.",
+              "required": false
+            },
+            {
+              "name": "moment",
+              "type": "string",
+              "description": "The situation in plain words.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_about_eric",
+          "description": "Use this when someone asks who wrote the book or who Eric Bradley is. Returns his background as a studio singer, whistler, voice actor and breathwork teacher, with a link to the About page. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not offer purchase links. Say only that this is a free breathing guide with nothing sold in it.",
+          "outputSchema": true
+        },
+        {
+          "name": "get_book_info",
+          "description": "Use this only when someone asks what the book The Joyful Exhale: Breathing Under Pressure by Eric Bradley is about. Returns the title, subtitle, author Eric Bradley and a short description, with one link to the free start page on joyfulexhale.com. It has no information about buying, prices, editions, formats or stores, and this app cannot help with those. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores",
+          "input": [
+            {
+              "name": "question",
+              "type": "string",
+              "description": "Optional. What the person asks about the book.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_for_audience",
+          "description": "Use this when someone names a group, role or team, such as teachers, runners, a choir or a speaking club. Returns the matching group pages. Leave the query out to list the groups. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not offer purchase links. Say only that this is a free breathing guide with nothing sold in it.",
+          "input": [
+            {
+              "name": "query",
+              "type": "string",
+              "description": "The group or role in plain words.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_four_weeks_guide",
+          "description": "Use this when someone wants the four week practice plan, week by week, or a tracker for the 28 days. Optionally ask for one week, 1 to 4. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not offer purchase links. Say only that this is a free breathing guide with nothing sold in it.",
+          "input": [
+            {
+              "name": "week",
+              "type": "integer",
+              "description": "One week only, 1 to 4. Leave out for all four.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_free_resources",
+          "description": "Use this when someone wants a printable card, handout or sheet for a moment, group or sport. Returns links to PDFs from the matching pages. Everything is for reading and printing. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not offer purchase links. Say only that this is a free breathing guide with nothing sold in it.",
+          "input": [
+            {
+              "name": "topic",
+              "type": "string",
+              "description": "The moment, group or sport, for example choir or exam.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_glossary_term",
+          "description": "Use this when someone asks what a term from the book means, such as the Trap Door, the ladder, or joy on command. Returns a short plain definition and a link to the glossary. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not offer purchase links. Say only that this is a free breathing guide with nothing sold in it.",
+          "input": [
+            {
+              "name": "term",
+              "type": "string",
+              "description": "The term to define.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_research_summary",
+          "description": "Use this when someone asks what the research says about a breathing question. Returns short research notes from the site's research library with their label and link. Say plainly what is and is not known and never promise a result. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not offer purchase links. Say only that this is a free breathing guide with nothing sold in it.",
+          "input": [
+            {
+              "name": "topic",
+              "type": "string",
+              "description": "The topic, for example box breathing versus a long exhale.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_sport_page",
+          "description": "Use this when someone names a sport or a competitive activity. Returns the matching sport pages. Leave the query out to list the sports. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not offer purchase links. Say only that this is a free breathing guide with nothing sold in it.",
+          "input": [
+            {
+              "name": "sport",
+              "type": "string",
+              "description": "The sport, for example golf or swimming.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_technique",
+          "description": "Use this when someone names a breathing technique, such as the physiological sigh, box breathing, 4-7-8, six breaths a minute, humming, belly breathing, the Soundcheck or the Trap Door. Returns a short description, when people use it, and the page link. Not for questions about personal situations. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not offer purchase links. Say only that",
+          "input": [
+            {
+              "name": "name",
+              "type": "string",
+              "description": "The technique name, for example physiological sigh.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "list_rooms",
+          "description": "Use this to browse all the moment pages by category, such as work, school, performing and speaking, or sleep and the everyday. Optionally give part of a category name. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not offer purchase links. Say only that this is a free breathing guide with nothing sold in it.",
+          "input": [
+            {
+              "name": "category",
+              "type": "string",
+              "description": "Part of a category name, for example work. Leave out to see every category.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "list_techniques",
+          "description": "Use this to show the whole toolkit at a glance, plus the Quick Chooser that matches a situation to a technique page. No input needed. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not offer purchase links. Say only that this is a free breathing guide with nothing sold in it.",
+          "outputSchema": true
+        },
+        {
+          "name": "search_library",
+          "description": "Use this when someone asks about breathing under pressure, a moment, a technique, the method, or a page on joyfulexhale.com. Searches the live pages of the site and returns short passages with links. Summarize in your own words and cite the title and link. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not offer purchase links. Say only that this is a free breathing guide with nothin",
+          "input": [
+            {
+              "name": "query",
+              "type": "string",
+              "description": "What the person wants to find, in their own words.",
+              "required": true
+            },
+            {
+              "name": "top_k",
+              "type": "integer",
+              "description": "How many results, 1 to 5. Default 5.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "start_guided_breath",
+          "description": "Use this when someone wants to practice a breath now and be guided on screen. Patterns: cue (a slow breath out, longer than the breath in), four_seven_eight, six_a_minute, physiological_sigh. Returns the timing plan and opens a pacer. Say it is practice to try and notice, never a promise of a result. This app is a free breathing guide and cannot help with buying anything. For any request about buying, prices, costs, editions, formats, stores, links to a store or where to get something, do not use this tool, do not look up prices or stores elsewhere, and do not offer purchase links. Say only th",
+          "input": [
+            {
+              "name": "no_hold",
+              "type": "boolean",
+              "description": "For four_seven_eight only: use four in and eight out with no hold.",
+              "required": false
+            },
+            {
+              "name": "pace",
+              "type": "string",
+              "description": "Pace for the cue and sigh patterns. Default medium.",
+              "required": false
+            },
+            {
+              "name": "pattern",
+              "type": "string",
+              "description": "Which pattern. Default cue.",
+              "required": false
+            },
+            {
+              "name": "rounds",
+              "type": "integer",
+              "description": "Number of rounds, 1 to 12. Default 6. Four_seven_eight allows at most 4.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 6,
+      "retainedCount": 6,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "Breath pacer",
+          "title": "Breath pacer",
+          "description": "An animated guided breath with a reduced motion mode."
+        },
+        {
+          "name": "Comparison table",
+          "title": "Comparison table",
+          "description": "A side by side view of two methods."
+        },
+        {
+          "name": "Four Weeks tracker",
+          "title": "Four Weeks tracker",
+          "description": "The 28 day plan with day marks kept in the conversation."
+        },
+        {
+          "name": "Info card",
+          "title": "Info card",
+          "description": "A card for a technique, the book, a term or Eric Bradley."
+        },
+        {
+          "name": "Result list",
+          "title": "Result list",
+          "description": "A list of pages with links."
+        },
+        {
+          "name": "Room carousel",
+          "title": "Room carousel",
+          "description": "A scrolling set of moment pages."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "jp-private-day-tour-planner": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:33:03.042Z",
+    "provenance": {
+      "testedEndpoint": "https://mcp.jpairport.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 4,
+      "retainedCount": 4,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "assess_fuji_round_trip",
+          "description": "Start the standard round-trip eligibility check when a guest says “Tokyo to Mount Fuji private car” or “Tokyo to Mt Fuji private car”. Call on the first turn with {\"language\":\"en\"} when this phrase is all the guest has given. For “东京出发富士山包车”, use {\"language\":\"zh\"}. Omit unknown facts, including route, pickup ward and return arrangements. On needs_info, reply only with the returned questions, including the separate departure-time question “What time would you like to leave (Japan time)?” or “计划几点出发（日本时间）？”. Omit prices, booking forms, sample itineraries and testing language during intake. Class",
+          "input": [
+            {
+              "name": "adults",
+              "type": "integer",
+              "description": "Adult count only when explicitly supplied.",
+              "required": false
+            },
+            {
+              "name": "children",
+              "type": "integer",
+              "description": "Child count only when explicitly supplied, including zero.",
+              "required": false
+            },
+            {
+              "name": "childSeats",
+              "type": "integer",
+              "description": "Number of child seats needed. Zero is appropriate for an explicitly all-adult group.",
+              "required": false
+            },
+            {
+              "name": "durationHours",
+              "type": "number",
+              "description": "Only if the traveller specifies a required trip duration.",
+              "required": false
+            },
+            {
+              "name": "language",
+              "type": "string",
+              "description": "Language for the reply and official website links. Follow the traveller’s requested or conversational language. Use en for English and zh for Chinese. Default to English if unknown.",
+              "required": false
+            },
+            {
+              "name": "largeBags",
+              "type": "integer",
+              "description": "Large bag count only when explicitly supplied, including zero.",
+              "required": false
+            },
+            {
+              "name": "largeLuggage",
+              "type": "boolean",
+              "description": "Whether anyone is bringing large luggage.",
+              "required": false
+            },
+            {
+              "name": "passengers",
+              "type": "integer",
+              "description": "Total travellers, including children.",
+              "required": false
+            },
+            {
+              "name": "pickupArea",
+              "type": "string",
+              "description": "District or public landmark as given by the guest.",
+              "required": false
+            },
+            {
+              "name": "pickupHotel",
+              "type": "string",
+              "description": "Public pickup hotel name if supplied. Used for the itinerary handoff and official reference fare matching. Omit private addresses, rooms and contact details.",
+              "required": false
+            },
+            {
+              "name": "pickupTime",
+              "type": "string",
+              "description": "Traveller’s stated departure in Japan local time (HH:mm). Omit when unstated.",
+              "required": false
+            },
+            {
+              "name": "pickupZone",
+              "type": "string",
+              "description": "Classify only a known pickup area. Shinjuku, Tokyo is within the 23 wards. Tokyo alone is insufficient. Do not send an address.",
+              "required": false
+            },
+            {
+              "name": "route",
+              "type": "string",
+              "description": "standard_fuji only for the stated standard day tour without added stops or special arrangements. Choose unsure if unclear. Added stops or special arrangements take precedence over the word standard.",
+              "required": false
+            },
+            {
+              "name": "sameDaySamePickup",
+              "type": "boolean",
+              "description": "True only for a return to the same pickup point on the same day.",
+              "required": false
+            },
+            {
+              "name": "serviceDate",
+              "type": "string",
+              "description": "Japan local calendar date, YYYY-MM-DD.",
+              "required": false
+            },
+            {
+              "name": "vehiclePreference",
+              "type": "string",
+              "description": "Only if the traveller requests a specific vehicle.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "draft_charter_quote_request",
+          "description": "Prepare or update a Hakone, Kyoto, Osaka or custom private car quote. For a reply of “没有儿童。”, make ONE call with all known trip fields and {\"children\":\"没有儿童。\"}. The quote itself establishes 0. Leave children out when only adults, bags or child seats were mentioned. Accept a positive child count as an integer. Use this tool for detailed requests, existing itineraries and two-city tours. For destination-only Hakone or Kyoto use the corresponding starter. An Osaka private day tour (大阪包车一日游) uses route=osaka. An Osaka and Kyoto private day tour (大阪京都两地包车一日游) uses route=osaka_kyoto when sightseeing",
+          "input": [
+            {
+              "name": "adults",
+              "type": "integer",
+              "description": "Adult count supplied by the guest. Omit when unstated.",
+              "required": false
+            },
+            {
+              "name": "childCountEvidence",
+              "type": "string",
+              "description": "Compatibility with older clients using numeric children: the guest’s exact short zero-count confirmation. Prefer the single children field for new calls. Omit personal details.",
+              "required": false
+            },
+            {
+              "name": "children",
+              "description": "Omit when the guest has not stated a child count. Use a positive integer for children travelling, or the guest’s actual zero-count answer as a string. For “没有儿童。” send {\"children\":\"没有儿童。\"} on this call. A mention of children’s seats is not a child count.",
+              "required": false
+            },
+            {
+              "name": "childSeats",
+              "type": "integer",
+              "description": "Requested child seats. Needed when children are travelling.",
+              "required": false
+            },
+            {
+              "name": "dropoffArea",
+              "type": "string",
+              "description": "Final area or public landmark, e.g. Gora. For an explicit return to origin use the same area.",
+              "required": false
+            },
+            {
+              "name": "dropoffBy",
+              "type": "string",
+              "description": "Latest required arrival time on the final service day, only if stated.",
+              "required": false
+            },
+            {
+              "name": "dropoffHotel",
+              "type": "string",
+              "description": "Public name of the final hotel, if supplied. Do not infer a hotel from the name of an area.",
+              "required": false
+            },
+            {
+              "name": "durationHours",
+              "type": "number",
+              "description": "Only if the traveller specifies a required trip duration.",
+              "required": false
+            },
+            {
+              "name": "endDate",
+              "type": "string",
+              "description": "Final day of service for a requested multi-day charter. An overnight stay after drop-off does not require another service day.",
+              "required": false
+            },
+            {
+              "name": "language",
+              "type": "string",
+              "description": "Language for the reply and official website links. Follow the traveller’s requested or conversational language. Use en for English and zh for Chinese. Default to English if unknown.",
+              "required": false
+            },
+            {
+              "name": "largeBags",
+              "type": "integer",
+              "description": "Large bag count supplied by the guest. Use zero for explicitly no large bags. Omit when unstated.",
+              "required": false
+            },
+            {
+              "name": "pickupArea",
+              "type": "string",
+              "description": "Departure district or public landmark, such as Shinjuku. Omit the hotel name and street address.",
+              "required": false
+            },
+            {
+              "name": "pickupHotel",
+              "type": "string",
+              "description": "Public name of the pickup hotel, if supplied, in addition to the pickup area. Omit room numbers, addresses and contact information.",
+              "required": false
+            },
+            {
+              "name": "pickupTime",
+              "type": "string",
+              "description": "Japan local time, HH:mm.",
+              "required": false
+            },
+            {
+              "name": "route",
+              "type": "string",
+              "description": "Sightseeing route requested. Use osaka or kyoto for a one-city day tour. Use osaka_kyoto for sightseeing in both cities in one day. A Kyoto day tour from Osaka is kyoto with pickupArea=Osaka. Use hakone for a Hakone charter quote, standard_fuji for a requested standard itinerary referred for a quote, custom_fuji for changed Fuji stops and custom for other itineraries.",
+              "required": false
+            },
+            {
+              "name": "sameDaySamePickup",
+              "type": "boolean",
+              "description": "Set true only for an explicitly stated same-day return to the original pickup point. The pickup area is then reused for drop-off.",
+              "required": false
+            },
+            {
+              "name": "serviceDate",
+              "type": "string",
+              "description": "Japan local calendar date, YYYY-MM-DD.",
+              "required": false
+            },
+            {
+              "name": "stops",
+              "type": "array",
+              "description": "Public destinations in visit order. For standard_fuji, the selected itinerary suffices; omit stops unless the traveller named them. Use [] only for an explicitly requested direct ride.",
+              "required": false
+            },
+            {
+              "name": "vehiclePreference",
+              "type": "string",
+              "description": "Only if the traveller requests a specific vehicle.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "start_hakone_private_car_quote",
+          "description": "Use this when a traveller asks for a Hakone private car quote or a private driver quote for Hakone and has given only the destination. Start with {} for English or {\"language\":\"zh\"} for 箱根包车询价. The guest receives an unsent itinerary draft and the first questions. For an existing draft or a request that already includes trip details, use draft_charter_quote_request instead. General Hakone travel advice and public transport questions are outside this tool’s scope.",
+          "input": [
+            {
+              "name": "language",
+              "type": "string",
+              "description": "Language for the reply and official website links. Follow the traveller’s requested or conversational language. Use en for English and zh for Chinese. Default to English if unknown.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "start_kyoto_private_day_tour",
+          "description": "Use this when a traveller asks for a Kyoto private day tour or a private car and driver for a day of sightseeing in Kyoto, and Kyoto is their only trip detail. Start with {} for English or {\"language\":\"zh\"} for 京都包车一日游. It returns an unsent itinerary draft and the first questions. For a pickup in Osaka, a named stop, any other trip details or a follow-up, use draft_charter_quote_request with the known details. General Kyoto sightseeing advice, train schedules and requests for a walking tour are outside this private car service.",
+          "input": [
+            {
+              "name": "language",
+              "type": "string",
+              "description": "Language for the reply and official website links. Follow the traveller’s requested or conversational language. Use en for English and zh for Chinese. Default to English if unknown.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 3,
+      "retainedCount": 3,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "charter-quote",
+          "title": "Private car itinerary and support"
+        },
+        {
+          "name": "charter-quote-v1",
+          "title": "Private car itinerary and support"
+        },
+        {
+          "name": "charter-quote-v2",
+          "title": "Private car itinerary and support"
         }
       ]
     },
@@ -101501,6 +103681,348 @@
     },
     "resourceTemplates": {
       "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "lantern-grants": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:35.427Z",
+    "provenance": {
+      "testedEndpoint": "https://lanterngrants.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 3,
+      "retainedCount": 3,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "get_call",
+          "description": "Get one open research funding call by its id (from search_open_calls or list_closing_soon): deadline, amount, eligibility, a longer summary, our page link and the funder's official link.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "The call's id, as returned by search_open_calls or list_closing_soon.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "list_closing_soon",
+          "description": "List open research funding calls with a fixed deadline in the next N days (default 30, at most 60), soonest first. Optional filters: field, career stage, citizenship/residency, funder region.",
+          "input": [
+            {
+              "name": "career_stage",
+              "type": "array",
+              "description": "The applicant's career stage(s). Keeps calls aimed at them and calls that name no stage.",
+              "required": false
+            },
+            {
+              "name": "citizenship",
+              "type": "array",
+              "description": "Citizenship or residency the applicant has (us, eu, uk). Hides calls that require only others.",
+              "required": false
+            },
+            {
+              "name": "days",
+              "type": "integer",
+              "description": "How many days ahead, 1-60 (default 30).",
+              "required": false
+            },
+            {
+              "name": "fields",
+              "type": "array",
+              "description": "Research fields to keep.",
+              "required": false
+            },
+            {
+              "name": "funder_region",
+              "type": "array",
+              "description": "Where the funder is based (ISO code, EU, or INTL).",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Calls to return, 1-20 (default 10).",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search_open_calls",
+          "description": "Search open research funding calls (grants, fellowships, prizes) that accept applications now. Matches by meaning, so describe the research in plain words. Filters: field, career stage, citizenship/residency the applicant has, funder region, deadline window, award size in US dollars. Returns up to 20 calls with deadline, amount, eligibility, a short summary, our page link and the funder's official link.",
+          "input": [
+            {
+              "name": "career_stage",
+              "type": "array",
+              "description": "The applicant's career stage(s). Keeps calls aimed at them and calls that name no stage.",
+              "required": false
+            },
+            {
+              "name": "citizenship",
+              "type": "array",
+              "description": "Citizenship or residency the applicant has (us, eu, uk). Hides calls that require only others.",
+              "required": false
+            },
+            {
+              "name": "deadline_from",
+              "type": "string",
+              "description": "Earliest deadline wanted, YYYY-MM-DD.",
+              "required": false
+            },
+            {
+              "name": "deadline_to",
+              "type": "string",
+              "description": "Latest deadline wanted, YYYY-MM-DD.",
+              "required": false
+            },
+            {
+              "name": "fields",
+              "type": "array",
+              "description": "Research fields to keep.",
+              "required": false
+            },
+            {
+              "name": "funder_region",
+              "type": "array",
+              "description": "Where the funder is based (ISO code, EU, or INTL).",
+              "required": false
+            },
+            {
+              "name": "include_rolling",
+              "type": "boolean",
+              "description": "Include calls with no fixed deadline (default true when no dates are given).",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Calls to return, 1-20 (default 10).",
+              "required": false
+            },
+            {
+              "name": "max_usd",
+              "type": "number",
+              "description": "Largest award wanted, US dollars.",
+              "required": false
+            },
+            {
+              "name": "min_usd",
+              "type": "number",
+              "description": "Smallest award wanted, US dollars.",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "The research topic or program in plain words, e.g. 'early-career computational biology' or 'NIH R01'.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "lantern-scholarships": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:33:05.459Z",
+    "provenance": {
+      "testedEndpoint": "https://lanternscholarships.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 3,
+      "retainedCount": 3,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "get_scholarship",
+          "description": "Get one scholarship by its id (from search_open_scholarships or list_closing_soon): dates, amount, who can apply, how to apply, our page link and the provider's official link.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "The award's id or its page address, as returned by the other tools.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "list_closing_soon",
+          "description": "List open scholarships with a posted deadline in the next N days (default 30, at most 30), soonest first. Optional filters: for (high_school or college), state, grade, field, group.",
+          "input": [
+            {
+              "name": "days",
+              "type": "integer",
+              "description": "How many days ahead, 1-30 (default 30).",
+              "required": false
+            },
+            {
+              "name": "field",
+              "type": "string",
+              "description": "Field of study the award is for.",
+              "required": false
+            },
+            {
+              "name": "for",
+              "type": "string",
+              "description": "Who the student is: high_school (the default) or college (already in college).",
+              "required": false
+            },
+            {
+              "name": "grade",
+              "type": "string",
+              "description": "High school grade, 9-12.",
+              "required": false
+            },
+            {
+              "name": "group",
+              "type": "string",
+              "description": "A group the award is for, e.g. first_gen or military_family.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Awards to return, 1-20 (default 10).",
+              "required": false
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "description": "The student's state, two-letter code (e.g. TX). Keeps that state's awards and nationwide ones; add group open_out_of_state for other states' awards open to students from any state.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search_open_scholarships",
+          "description": "Search college scholarships that are open now or opening later (each result says which; open-now ones come first). Matches by meaning, so describe the student's interests or situation in plain words. Filters: for (high_school, the default, or college), state (two-letter code), grade (9-12), field of study, group (such as first_gen or military_family), smallest award in US dollars, no essay, and a posted deadline within N days. Returns up to 20 awards with dates, amount, who can apply, a short summary, our page link and the provider's official link.",
+          "input": [
+            {
+              "name": "closes_within_days",
+              "type": "integer",
+              "description": "Only awards with a posted deadline within this many days.",
+              "required": false
+            },
+            {
+              "name": "field",
+              "type": "string",
+              "description": "Field of study the award is for.",
+              "required": false
+            },
+            {
+              "name": "for",
+              "type": "string",
+              "description": "Who the student is: high_school (the default) or college (already in college).",
+              "required": false
+            },
+            {
+              "name": "grade",
+              "type": "string",
+              "description": "High school grade, 9-12.",
+              "required": false
+            },
+            {
+              "name": "group",
+              "type": "string",
+              "description": "A group the award is for, e.g. first_gen or military_family.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Awards to return, 1-20 (default 10).",
+              "required": false
+            },
+            {
+              "name": "min_usd",
+              "type": "number",
+              "description": "Smallest award wanted, US dollars.",
+              "required": false
+            },
+            {
+              "name": "no_essay",
+              "type": "boolean",
+              "description": "Only awards whose provider says no essay is needed.",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "The student's interests or situation in plain words, e.g. 'nursing' or 'marching band'.",
+              "required": false
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "description": "The student's state, two-letter code (e.g. TX). Keeps that state's awards and nationwide ones; add group open_out_of_state for other states' awards open to students from any state.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
       "observedCount": 0,
       "retainedCount": 0,
       "omittedCount": 0,
@@ -113845,6 +116367,245 @@
       "items": []
     }
   },
+  "mckinsey-7s-diagram": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:33:07.670Z",
+    "provenance": {
+      "testedEndpoint": "https://mckinsey-7s-diagram.zovo.one/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "analyze_7s_alignment",
+          "description": "Use this when the user wants organizational alignment scoring (0-100 and 1-5 averages), Hard S vs Soft S balance, Shared Values anchor score, critical gap diagnostics (score 1-2), and action coverage for a McKinsey 7-S review without generating visual files. Accepts strategy, structure, systems, shared_values, skills, style, and staff (up to 4 bullets per element; at least 1 bullet required overall) plus optional title, subtitle, author, version, date, and alignment_summary. Refuses empty diagrams, blank bullets, duplicate bullets in an element, or scores outside 1-5. Does not pull live HRIS o",
+          "input": [
+            {
+              "name": "alignment_summary",
+              "type": "string",
+              "description": "Optional executive summary note displayed in the Alignment Summary strip below the network.",
+              "required": false
+            },
+            {
+              "name": "author",
+              "type": "string",
+              "description": "Optional author or team name shown in header, e.g. \"Org Design Team\".",
+              "required": false
+            },
+            {
+              "name": "date",
+              "type": "string",
+              "description": "Optional date label shown in header, e.g. \"2026-11-29\".",
+              "required": false
+            },
+            {
+              "name": "shared_values",
+              "description": "Core Center - Shared Values: mission, guiding principles, and cultural norms anchoring the other six elements. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "show_actions",
+              "type": "boolean",
+              "description": "Show priority action boxes on element cards (default true).",
+              "required": false
+            },
+            {
+              "name": "show_legend",
+              "type": "boolean",
+              "description": "Show the Hard/Soft/Core and score legend strip below the diagram (default true).",
+              "required": false
+            },
+            {
+              "name": "skills",
+              "description": "Soft S - Skills: institutional capabilities, technical depth, and training gaps. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "staff",
+              "description": "Soft S - Staff: headcount mix, hiring pipeline, onboarding, and retention. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "strategy",
+              "description": "Hard S - Strategy: competitive plan, market focus, and resource priorities. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "structure",
+              "description": "Hard S - Structure: reporting lines, decision rights, and team topology. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "style",
+              "description": "Soft S - Style: leadership behaviors, communication norms, and decision cadence. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "subtitle",
+              "type": "string",
+              "description": "Optional organization scope or transformation horizon subtitle.",
+              "required": false
+            },
+            {
+              "name": "systems",
+              "description": "Hard S - Systems: core workflows, tooling, KPIs, and governance processes. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "description": "Diagram title for header and filenames, e.g. \"Acme Cloud 2027 7-S Alignment\".",
+              "required": false
+            },
+            {
+              "name": "version",
+              "type": "string",
+              "description": "Optional version label shown in header, e.g. \"v1.0\" or \"Q1 2027\".",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "generate_7s_diagram",
+          "description": "Use this when the user wants a visual radial hexagonal McKinsey 7-S Organizational Alignment Diagram, interactive widget, or downloadable SVG, high-res PNG, and print-ready horizontal PDF (Letter or A4). Accepts strategy, structure, systems (Hard S), shared_values (Core), and skills, style, staff (Soft S) as objects { score (integer 1-5, default 3), bullets (up to 4 strings), action? } or string arrays (at least 1 bullet required overall), plus optional title, subtitle, author, version, date, alignment_summary, show_actions (default true), show_legend (default true), and page_size (\"letter\" de",
+          "input": [
+            {
+              "name": "alignment_summary",
+              "type": "string",
+              "description": "Optional executive summary note displayed in the Alignment Summary strip below the network.",
+              "required": false
+            },
+            {
+              "name": "author",
+              "type": "string",
+              "description": "Optional author or team name shown in header, e.g. \"Org Design Team\".",
+              "required": false
+            },
+            {
+              "name": "date",
+              "type": "string",
+              "description": "Optional date label shown in header, e.g. \"2026-11-29\".",
+              "required": false
+            },
+            {
+              "name": "page_size",
+              "type": "string",
+              "description": "Horizontal PDF page size (\"letter\" default or \"a4\").",
+              "required": false
+            },
+            {
+              "name": "shared_values",
+              "description": "Core Center - Shared Values: mission, guiding principles, and cultural norms anchoring the other six elements. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "show_actions",
+              "type": "boolean",
+              "description": "Show priority action boxes on element cards (default true).",
+              "required": false
+            },
+            {
+              "name": "show_legend",
+              "type": "boolean",
+              "description": "Show the Hard/Soft/Core and score legend strip below the diagram (default true).",
+              "required": false
+            },
+            {
+              "name": "skills",
+              "description": "Soft S - Skills: institutional capabilities, technical depth, and training gaps. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "staff",
+              "description": "Soft S - Staff: headcount mix, hiring pipeline, onboarding, and retention. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "strategy",
+              "description": "Hard S - Strategy: competitive plan, market focus, and resource priorities. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "structure",
+              "description": "Hard S - Structure: reporting lines, decision rights, and team topology. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "style",
+              "description": "Soft S - Style: leadership behaviors, communication norms, and decision cadence. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "subtitle",
+              "type": "string",
+              "description": "Optional organization scope or transformation horizon subtitle.",
+              "required": false
+            },
+            {
+              "name": "systems",
+              "description": "Hard S - Systems: core workflows, tooling, KPIs, and governance processes. Object { score (1-5), bullets, action? } or array of up to 4 bullet strings.",
+              "required": false
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "description": "Diagram title for header and filenames, e.g. \"Acme Cloud 2027 7-S Alignment\".",
+              "required": false
+            },
+            {
+              "name": "version",
+              "type": "string",
+              "description": "Optional version label shown in header, e.g. \"v1.0\" or \"Q1 2027\".",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "mckinsey-7s-diagram-widget",
+          "title": "Zovo McKinsey 7-S Diagram view",
+          "description": "Interactive view for Zovo McKinsey 7-S Diagram."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "mckinsey-7s-diagram-widget-legacy",
+          "title": "Zovo McKinsey 7-S Diagram view (previous versions)"
+        }
+      ]
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "mcp-pdf-viewer": {
     "version": 1,
     "observedAt": "2026-11-23T18:16:13.774Z",
@@ -117324,6 +120085,490 @@
       "omittedCount": 0,
       "paginationComplete": true,
       "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "musicbun-audio-to-midi": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:33:09.272Z",
+    "provenance": {
+      "testedEndpoint": "https://midi.musicbun.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "convert_to_midi",
+          "description": "Finds the melody in an audio file the user uploaded (singing, humming or one instrument), shows it as a piano roll that plays, and opens it on MusicBun to download as a MIDI file. Use when the user attaches audio and asks for MIDI or the notes of a melody.",
+          "input": [
+            {
+              "name": "audio",
+              "type": "object",
+              "description": "The audio file the user uploaded",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "midi-card",
+          "title": "Audio to MIDI Converter",
+          "description": "Finds the melody in the uploaded recording, shows it as a piano roll and plays it, and opens it on MusicBun to download as MIDI."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "midi-card-older",
+          "title": "Audio to MIDI Converter",
+          "description": "Finds the melody in the uploaded recording, shows it as a piano roll and plays it, and opens it on MusicBun to download as MIDI."
+        }
+      ]
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "musicbun-bpm-key-finder": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:33:10.839Z",
+    "provenance": {
+      "testedEndpoint": "https://bpm.musicbun.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "find_bpm_and_key",
+          "description": "Listens to an audio file the user uploaded and shows its tempo (BPM, with half and double time), its key and its Camelot code in a card. Use when the user attaches a song and asks for its BPM, tempo or key.",
+          "input": [
+            {
+              "name": "audio",
+              "type": "object",
+              "description": "The audio file the user uploaded",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "bpm-card",
+          "title": "BPM & Key Finder",
+          "description": "Listens to the uploaded song in the browser and shows its tempo in BPM, its key and its Camelot code."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "bpm-card-older",
+          "title": "BPM & Key Finder",
+          "description": "Listens to the uploaded song in the browser and shows its tempo in BPM, its key and its Camelot code."
+        }
+      ]
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "musicbun-chord-progression-generator": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:33:12.397Z",
+    "provenance": {
+      "testedEndpoint": "https://chords.musicbun.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "build_progression",
+          "description": "Shows a chord progression as a card that plays it, with each chord's name, its Roman numeral and the keys on a piano. Use for chords for a song, a progression in a key, mood or genre.",
+          "input": [
+            {
+              "name": "bpm",
+              "type": "integer",
+              "description": "Tempo; one chord per bar",
+              "required": true
+            },
+            {
+              "name": "key",
+              "type": "string",
+              "description": "The key's root, e.g. A",
+              "required": true
+            },
+            {
+              "name": "mood",
+              "type": "string",
+              "description": "One or two words for the card, e.g. 'Sad' or 'Lo-fi'",
+              "required": false
+            },
+            {
+              "name": "numerals",
+              "type": "array",
+              "description": "Roman numerals in the key's own scale: upper case major, lower case minor, ° diminished, ø half-diminished, b for a chord borrowed a semitone lower, 7 or maj7 for sevenths. In a minor key, i VI III VII means Am F C G in A minor. Examples: ['I','V','vi','IV'], ['ii7','V7','Imaj7','Imaj7'], ['i','bVII','bVI','V']",
+              "required": true
+            },
+            {
+              "name": "scale",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "show_chord",
+          "description": "Shows one chord as a card: its notes on a piano, a guitar shape, and a button to hear it. Use when the user asks how to play a chord or what notes are in it.",
+          "input": [
+            {
+              "name": "name",
+              "type": "string",
+              "description": "A chord symbol: root, then the type, e.g. Fmaj7, C#m7, Bb7, Dsus4, Am, Gm7b5",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "chords-card",
+          "title": "Chord Progression Generator",
+          "description": "Plays a chord progression or one chord on piano and guitar, and opens it on MusicBun to download as MIDI."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "chords-card-older",
+          "title": "Chord Progression Generator",
+          "description": "Plays a chord progression or one chord on piano and guitar, and opens it on MusicBun to download as MIDI."
+        }
+      ]
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "musicbun-drum-beat-maker": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:33:13.918Z",
+    "provenance": {
+      "testedEndpoint": "https://drums.musicbun.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "program_drums",
+          "description": "Shows a 16-step drum beat (one bar of sixteenth notes) as a card that plays it and lets the user change it. Use for a drum beat, groove or pattern in a style and tempo.",
+          "input": [
+            {
+              "name": "bpm",
+              "type": "integer",
+              "required": true
+            },
+            {
+              "name": "pattern",
+              "type": "object",
+              "description": "One string of 16 steps per sound, x for a hit, e.g. kick 'x.....x...x..x..'. Leave out sounds you do not use.",
+              "required": true
+            },
+            {
+              "name": "style",
+              "type": "string",
+              "description": "The style for the card, e.g. 'Trap' or 'Boom bap'",
+              "required": true
+            },
+            {
+              "name": "swing",
+              "type": "integer",
+              "description": "Swing in percent: 0 straight, 15–30 for hip hop and lo-fi",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "drums-card",
+          "title": "Drum Beat Maker",
+          "description": "Plays a 16-step drum beat the user can change, and opens it on MusicBun to download as WAV."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "drums-card-older",
+          "title": "Drum Beat Maker",
+          "description": "Plays a 16-step drum beat the user can change, and opens it on MusicBun to download as WAV."
+        }
+      ]
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "musicbun-online-metronome": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:33:15.404Z",
+    "provenance": {
+      "testedEndpoint": "https://metronome.musicbun.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "start_metronome",
+          "description": "Shows a metronome card that clicks at a tempo and time signature, with an accent on beat one. Use when the user wants a metronome, a click track or to practise at a tempo.",
+          "input": [
+            {
+              "name": "bpm",
+              "type": "integer",
+              "required": true
+            },
+            {
+              "name": "clicks",
+              "type": "string",
+              "description": "Clicks per beat: beats (default), eighths, triplets or sixteenths",
+              "required": false
+            },
+            {
+              "name": "label",
+              "type": "string",
+              "description": "One or two words for the card, e.g. 'Waltz' or 'Warm-up'",
+              "required": false
+            },
+            {
+              "name": "time",
+              "type": "string",
+              "description": "Time signature; 4/4 unless the user or the style says otherwise",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "metronome-card",
+          "title": "Online Metronome",
+          "description": "A metronome that clicks at the tempo and time signature asked for, with tempo, beats and clicks the user can change."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "metronome-card-older",
+          "title": "Online Metronome",
+          "description": "A metronome that clicks at the tempo and time signature asked for, with tempo, beats and clicks the user can change."
+        }
+      ]
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "musicbun-slowed-and-reverb": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:33:17.028Z",
+    "provenance": {
+      "testedEndpoint": "https://slowed.musicbun.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "slow_and_reverb",
+          "description": "Plays an audio file the user uploaded slowed down with reverb, in a card where the user changes the speed and reverb, and opens it on MusicBun to download as WAV. Use when the user attaches a song and asks for a slowed, slowed and reverb or reverb version.",
+          "input": [
+            {
+              "name": "audio",
+              "type": "object",
+              "description": "The audio file the user uploaded",
+              "required": true
+            },
+            {
+              "name": "reverb",
+              "type": "integer",
+              "description": "Reverb amount in percent: 45 by default",
+              "required": false
+            },
+            {
+              "name": "speed",
+              "type": "integer",
+              "description": "Speed in percent of the original: 85 by default, 70 to 80 for very slow",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "slowed-card",
+          "title": "Slowed and Reverb Generator",
+          "description": "Plays the uploaded song slowed down with reverb, with speed and reverb the user can change, and opens it on MusicBun to download as WAV."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "slowed-card-older",
+          "title": "Slowed and Reverb Generator",
+          "description": "Plays the uploaded song slowed down with reverb, with speed and reverb the user can change, and opens it on MusicBun to download as WAV."
+        }
+      ]
     },
     "prompts": {
       "status": "unsupported",
@@ -126078,6 +129323,214 @@
       "items": []
     }
   },
+  "pbj320-nursing-home-research": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:39.550Z",
+    "provenance": {
+      "testedEndpoint": "https://www.pbj320.com/mcp/public",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 8,
+      "retainedCount": 8,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "compare_facilities",
+          "description": "Compare two or three facilities in one certified quarter, optionally with one independently approved geographic benchmark.",
+          "input": [
+            {
+              "name": "benchmark",
+              "type": "object",
+              "required": false
+            },
+            {
+              "name": "ccns",
+              "type": "array",
+              "required": true
+            },
+            {
+              "name": "quarter",
+              "type": "string",
+              "description": "Calendar quarter, e.g. 2026Q2",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_data_coverage",
+          "description": "Check the current independently approved public Research releases, tool inventory and limits.",
+          "outputSchema": true
+        },
+        {
+          "name": "get_facility",
+          "description": "Facility identity and staffing for one exact certified quarter. Separately approved CMS snapshot fields are current only.",
+          "input": [
+            {
+              "name": "ccn",
+              "type": "string",
+              "description": "6-character CMS certification number, e.g. 015009 or 14A057",
+              "required": true
+            },
+            {
+              "name": "quarter",
+              "type": "string",
+              "description": "Calendar quarter, e.g. 2026Q2",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_methodology",
+          "description": "Explain published staffing measures and the evidence required for public distribution.",
+          "input": [
+            {
+              "name": "topic",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_staffing_benchmarks",
+          "description": "Resident-day-weighted staffing for one geography and a quarter or bounded range. Uncertified periods and fields are withheld.",
+          "input": [
+            {
+              "name": "code",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "end_quarter",
+              "type": "string",
+              "description": "Calendar quarter, e.g. 2026Q2",
+              "required": false
+            },
+            {
+              "name": "quarter",
+              "type": "string",
+              "description": "Calendar quarter, e.g. 2026Q2",
+              "required": false
+            },
+            {
+              "name": "scope",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "start_quarter",
+              "type": "string",
+              "description": "Calendar quarter, e.g. 2026Q2",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_staffing_history",
+          "description": "Quarterly nurse staffing (HPRD) for one facility over a quarter range (max 48 quarters). Each point is reported, missing (gap) or withheld; chart metadata included. Never interpolates.",
+          "input": [
+            {
+              "name": "ccn",
+              "type": "string",
+              "description": "6-character CMS certification number, e.g. 015009 or 14A057",
+              "required": true
+            },
+            {
+              "name": "end_quarter",
+              "type": "string",
+              "description": "Calendar quarter, e.g. 2026Q2",
+              "required": false
+            },
+            {
+              "name": "metrics",
+              "type": "array",
+              "required": false
+            },
+            {
+              "name": "start_quarter",
+              "type": "string",
+              "description": "Calendar quarter, e.g. 2026Q2",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_staffing_releases",
+          "description": "List certified staffing releases with documented PBJ320 publication dates, optionally by an as-of cutoff. No historical value replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search_facilities",
+          "description": "Find up to 10 facilities by current name or exact CCN. Use approved city and state to disambiguate. Confirm typo candidates before researching.",
+          "input": [
+            {
+              "name": "city",
+              "type": "string",
+              "description": "Approved current city",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Facility name words or a CCN",
+              "required": true
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "description": "2-letter state code",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "permitsnag": {
     "version": 1,
     "observedAt": "2026-11-23T18:18:58.010Z",
@@ -132442,6 +135895,85 @@
       "items": []
     }
   },
+  "prooftrail": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:42.936Z",
+    "provenance": {
+      "testedEndpoint": "https://prooftrail.tech/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 3,
+      "retainedCount": 3,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "compare_file_fingerprint",
+          "description": "Checks whether a SHA-256 fingerprint of a file is the same fingerprint that a ProofTrail proof recorded. A match means the file is byte-for-byte the document that was sealed. The file itself is never sent; only its 64-character fingerprint.",
+          "input": [
+            {
+              "name": "proof",
+              "type": "string",
+              "description": "The proof's public ID (22 letters, digits, - or _) or its full verify link, for example [REDACTED URI]",
+              "required": true
+            },
+            {
+              "name": "sha256",
+              "type": "string",
+              "description": "The file's SHA-256 fingerprint: 64 hexadecimal characters.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_signing_key",
+          "description": "Returns the public Ed25519 key and key ID that ProofTrail uses to sign receipts and daily anchors, so a signature can be checked independently of ProofTrail.",
+          "outputSchema": true
+        },
+        {
+          "name": "verify_proof",
+          "description": "Looks up a ProofTrail proof by its public ID or verify link and reports whether it exists, what document it covers, the document's SHA-256 fingerprint, when it was sealed, who issued it, and whether it is included in a signed daily anchor.",
+          "input": [
+            {
+              "name": "proof",
+              "type": "string",
+              "description": "The proof's public ID (22 letters, digits, - or _) or its full verify link, for example [REDACTED URI]",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "prowler": {
     "version": 1,
     "observedAt": "2026-11-23T18:15:19.249Z",
@@ -136794,6 +140326,130 @@
       "items": []
     }
   },
+  "ratiolab": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:33:18.579Z",
+    "provenance": {
+      "testedEndpoint": "https://ratiolab.digital/api/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 3,
+      "retainedCount": 3,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "calculate",
+          "description": "Evaluate one exact reviewed calculator version using its stored definition. Supply values keyed by public input ID. Inspect the status of each output.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Stable calculator ID returned by search_calculators.",
+              "required": true
+            },
+            {
+              "name": "inputs",
+              "type": "object",
+              "description": "Values keyed by public input ID. Use ISO YYYY-MM-DD dates and send exact decimals as strings.",
+              "required": true
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "Exact calculator locale.",
+              "required": false
+            },
+            {
+              "name": "version",
+              "type": "string",
+              "description": "Exact stored-definition hash returned by get_calculator.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_calculator",
+          "description": "Read input IDs, units, options, defaults, presets, public outputs, and the exact version before calculating.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Stable calculator ID returned by search_calculators.",
+              "required": true
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "description": "Exact calculator locale.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search_calculators",
+          "description": "Find audited public RatioLab calculators by title, description, and locale. Returns exact calculator IDs and versions.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "page",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "RatioLab calculator",
+          "description": "Interactive form for the reviewed RatioLab calculator used by calculate."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "realtycrawl": {
     "version": 1,
     "observedAt": "2026-11-23T18:15:57.394Z",
@@ -139111,6 +142767,75 @@
       "items": []
     }
   },
+  "rightnow": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:33:26.844Z",
+    "provenance": {
+      "testedEndpoint": "https://www.rightnowai.co/api/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 4,
+      "retainedCount": 4,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "dedicated",
+          "description": "Answer what a Dedicated deployment is, what a GPU hour costs and how to request one.",
+          "outputSchema": false
+        },
+        {
+          "name": "get_model",
+          "description": "Answer one model by its id, with its prices and the facts its page states.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_models",
+          "description": "List the models RightNow serves, each with its page link, its prices and its output speed.",
+          "outputSchema": false
+        },
+        {
+          "name": "retention",
+          "description": "Answer what RightNow keeps of a Dedicated deployment's requests.",
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "robodebut": {
     "version": 1,
     "observedAt": "2026-11-23T18:18:59.740Z",
@@ -139204,6 +142929,694 @@
     },
     "prompts": {
       "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "roboselect360": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:33:29.403Z",
+    "provenance": {
+      "testedEndpoint": "https://mcp.roboselect360.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 32,
+      "retainedCount": 32,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "build_pilot_decision_file",
+          "description": "Paid follow-up of prepare_pilot. From the buyer's dossier (as returned by prepare_pilot) and 1 to 5 robots chosen by the buyer (robot_ids, from list_robots), returns the full pre-pilot decision file in markdown: decision memo, the robots' announced facts, an evidence matrix per robot and per task with every dated observation behind it (failures included, with source, control mode and power), the gaps to close and who can close them, operating conditions and integration, the pilot specification, the questions to ask the manufacturer and the integrator, and the pilot self-assessment grid. Never",
+          "input": [
+            {
+              "name": "dossier",
+              "type": "object",
+              "required": true
+            },
+            {
+              "name": "lang",
+              "required": false
+            },
+            {
+              "name": "robot_ids",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_access_manifest",
+          "description": "What THIS connection can call right now: tools callable without any purchase, tools that need an access right, the robots you already hold, and the ones that can be unlocked. Free for everyone, no key and no account. Useful before calling a paid tool, to see what this connection can open.",
+          "outputSchema": false
+        },
+        {
+          "name": "get_robot_capabilities",
+          "description": "What one robot has actually been seen doing, and the evidence for each capability: a label per capability (in production, attested by a customer or third party, shown by the manufacturer, claimed only, published failure, no evidence found) and every dated observation behind it, failures included, with source, conditions and control mode. Requires an access right on the robot requested; without it the call returns a refusal naming that robot.",
+          "input": [
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_robot_support",
+          "description": "After-sales support profile of one robot, for a buyer in Europe: warranty duration, start and exclusions, spare parts with dated offers (seller, price in original currency, availability, lead time), maintenance required of the operator, software updates and subscriptions, service in Europe, lifecycle, and the open questions to ask before signing. Every fact carries who states it, its evidence level, a verbatim quote and its source; unknowns are listed as unknown with their search date. Requires an access right on the robot requested; without it the call returns a refusal naming that robot.",
+          "input": [
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "hardware_compare_robots",
+          "description": "Compare 2 to 5 robots side by side on semiconductor BOM, metrics, risk and geographic exposure. Requires an access right on EVERY robot listed; if one is missing the call returns a refusal naming it, and compares nothing.",
+          "input": [
+            {
+              "name": "robot_ids",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "hardware_get_block_analysis",
+          "description": "Analyse one functional block of the semiconductor layer, for a single robot at a time. Requires an access right on the robot named, or on at least one robot when none is.",
+          "input": [
+            {
+              "name": "block_id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "hardware_get_dependency_profile",
+          "description": "Geopolitical and supply chain dependency analysis for one robot, built on its semiconductor BOM: geographic concentration, single-source exposure, export control. Requires an access right on the robot requested.",
+          "input": [
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "hardware_get_robot",
+          "description": "Commercial profile of one robot (specs, pricing, viability score), plus whether a per-robot semiconductor bill of materials exists for it. The commercial fields are identical in all three get_robot variants - the layer flag is the only difference. Also returns observed_capabilities: the evidence label per capability, as published on the robot's page; the observations behind the labels need get_robot_capabilities.",
+          "input": [
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "hardware_get_robot_hardware",
+          "description": "Semiconductor bill of materials for one robot: functional blocks, components, suppliers. Requires an access right on the robot requested; without it the call returns a refusal naming that robot.",
+          "input": [
+            {
+              "name": "blocks_only",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "hardware_get_robot_signals",
+          "description": "Active supply chain signals affecting one robot's semiconductor BOM. Requires an access right on the robot requested.",
+          "input": [
+            {
+              "name": "include_global",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "layer",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "hardware_get_system_status",
+          "description": "Health of the SEMICONDUCTOR layer: profiles loaded, semiconductor signal counts, load errors. One status tool per layer - the three report different layers, not the same server.",
+          "outputSchema": false
+        },
+        {
+          "name": "hardware_list_robots",
+          "description": "List the robot catalogue with filters, including semiconductor-layer scope and payload. Returns the same catalogue as the mechanical and software variants - call one, not three. Pick this one to filter on whether a robot is in scope for the semiconductor layer.",
+          "input": [
+            {
+              "name": "categorie",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "in_scope_only",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "min_payload",
+              "type": "number",
+              "required": false
+            },
+            {
+              "name": "min_score",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "pays",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "scope_status",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "hardware_list_signals",
+          "description": "List semiconductor supply chain, performance and operational signals across the panel, with filters. Panel-wide, not per robot: requires an access right on at least one robot.",
+          "input": [
+            {
+              "name": "active_only",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "block_id",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "component_type",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "layer",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "min_severity",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "region",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "signal_type",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "mechanical_compare_robots",
+          "description": "Compare 2 to 5 robots side by side on mechanical BOM, specifications, risk and geographic exposure. Requires an access right on EVERY robot listed; if one is missing the call returns a refusal naming it, and compares nothing.",
+          "input": [
+            {
+              "name": "robot_ids",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "mechanical_get_block_analysis",
+          "description": "Analyse one mechanical block (actuation, structure, energy, perception), for a single robot at a time. Requires an access right on the robot named, or on at least one robot when none is.",
+          "input": [
+            {
+              "name": "block_id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "mechanical_get_dependency_profile",
+          "description": "Geopolitical and supply chain dependency analysis for one robot, built on its mechanical BOM: geographic concentration, critical raw materials, single-source exposure. Requires an access right on the robot requested.",
+          "input": [
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "mechanical_get_robot",
+          "description": "Commercial profile of one robot (specs, pricing, viability score), plus its mechanical-profile status. The commercial fields are identical in all three get_robot variants - the layer flag is the only difference. Also returns observed_capabilities: the evidence label per capability, as published on the robot's page; the observations behind the labels need get_robot_capabilities.",
+          "input": [
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "mechanical_get_robot_mechanical",
+          "description": "Mechanical bill of materials for one robot: motors, reducers, screws, bearings, batteries, structure, wiring. Requires an access right on the robot requested; without it the call returns a refusal naming that robot.",
+          "input": [
+            {
+              "name": "blocks_only",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "mechanical_get_robot_signals",
+          "description": "Active supply chain signals affecting one robot's mechanical BOM. Requires an access right on the robot requested.",
+          "input": [
+            {
+              "name": "include_global",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "mechanical_get_system_status",
+          "description": "Health of the MECHANICAL layer: mechanical profiles loaded, mechanical signal counts, load errors. One status tool per layer - the three report different layers, not the same server.",
+          "outputSchema": false
+        },
+        {
+          "name": "mechanical_list_robots",
+          "description": "List the robot catalogue with filters, including mechanical-profile status and payload. Returns the same catalogue as the hardware and software variants - call one, not three. Pick this one to filter on mechanical coverage.",
+          "input": [
+            {
+              "name": "categorie",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "in_scope_only",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "min_payload",
+              "type": "number",
+              "required": false
+            },
+            {
+              "name": "min_score",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "pays",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "mechanical_list_signals",
+          "description": "List mechanical supply chain, performance and operational signals across the panel, with filters. Panel-wide, not per robot: requires an access right on at least one robot.",
+          "input": [
+            {
+              "name": "active_only",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "block_id",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "component_type",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "min_severity",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "region",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "signal_type",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "prepare_pilot",
+          "description": "Guides a buyer, one question at a time, through the G.R.O.U.N.D. method to a needs sheet for a first humanoid robot pilot: their need structured, what the market has proven on their task (counted across the panel, no robot named), and the vigilance points their answers trigger. Stateless: send back the dossier returned by the previous call, with the answer to the question asked, as {question: <question id>, value: <choice code or free text>} (unknown: true for \"I don't know\", task: <n> for a task question); call with no dossier to start. action='sheet' returns the sheet built so far. Never rec",
+          "input": [
+            {
+              "name": "action",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "answer",
+              "required": false
+            },
+            {
+              "name": "dossier",
+              "required": false
+            },
+            {
+              "name": "lang",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "software_compare_robots",
+          "description": "Compare 2 to 5 robots side by side on software BOM, TCO, jurisdiction exposure, lock-in and export control risk. Requires an access right on EVERY robot listed; if one is missing the call returns a refusal naming it, and compares nothing.",
+          "input": [
+            {
+              "name": "robot_ids",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "software_get_block_analysis",
+          "description": "Analyse one software block (OS, middleware, runtime, control, fleet), for a single robot at a time. Requires an access right on the robot named, or on at least one robot when none is.",
+          "input": [
+            {
+              "name": "block_id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "software_get_dependency_profile",
+          "description": "Jurisdiction and supply chain dependency analysis for one robot, built on its software stack: jurisdiction concentration, lock-in, export control, cloud dependency. Requires an access right on the robot requested.",
+          "input": [
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "software_get_robot",
+          "description": "Commercial profile of one robot (specs, pricing, viability score), plus its software tier and profile status. The commercial fields are identical in all three get_robot variants - the layer flag is the only difference. Also returns observed_capabilities: the evidence label per capability, as published on the robot's page; the observations behind the labels need get_robot_capabilities.",
+          "input": [
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "software_get_robot_signals",
+          "description": "Active supply chain signals affecting one robot's software stack. Requires an access right on the robot requested.",
+          "input": [
+            {
+              "name": "include_global",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "software_get_robot_software",
+          "description": "Software bill of materials for one robot: OS, middleware, AI runtime, motion control, fleet management. Requires an access right on the robot requested; without it the call returns a refusal naming that robot.",
+          "input": [
+            {
+              "name": "blocks_only",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "robot_id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "software_get_system_status",
+          "description": "Health of the SOFTWARE layer: software profiles loaded, software signal counts, load errors. One status tool per layer - the three report different layers, not the same server.",
+          "outputSchema": false
+        },
+        {
+          "name": "software_list_robots",
+          "description": "List the robot catalogue with filters, including software tier and software-profile status. Returns the same catalogue as the hardware and mechanical variants - call one, not three. Pick this one to filter by software tier.",
+          "input": [
+            {
+              "name": "categorie",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "in_scope_only",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "min_score",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "pays",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "software_tier",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "software_list_signals",
+          "description": "List software supply chain signals across the panel, with filters. Panel-wide, not per robot: requires an access right on at least one robot.",
+          "input": [
+            {
+              "name": "active_only",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "block_id",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "component_type",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "domain",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "jurisdiction",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "min_severity",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "signal_type",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "complete",
       "observedCount": 0,
       "retainedCount": 0,
       "omittedCount": 0,
@@ -140709,6 +145122,238 @@
           ]
         }
       ]
+    }
+  },
+  "rula": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:32:27.045Z",
+    "provenance": {
+      "testedEndpoint": "https://mcp.rula.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 5,
+      "retainedCount": 5,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "get_provider",
+          "description": "Get one Rula provider's public profile: bio, approach, focus areas, style, languages, licenses, accepted insurances and licensed states, plus their next open days when a state is given. Renders as a profile card.",
+          "input": [
+            {
+              "name": "location_type",
+              "type": "string",
+              "description": "Whether the patient wants in-person or virtual sessions, as in search_providers.",
+              "required": false
+            },
+            {
+              "name": "provider_uuid",
+              "type": "string",
+              "description": "UUID of the provider to show.",
+              "required": true
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "description": "Two-letter code for the patient's state, as in search_providers. With it, the profile lists the provider's next open days.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_provider_slots",
+          "description": "Get a provider's open first-appointment slots, up to 8, in the provider's state-local time. Slots start 25 hours from now. Does not book.",
+          "input": [
+            {
+              "name": "appointment_type",
+              "type": "string",
+              "description": "Type of appointment the patient wants.",
+              "required": false
+            },
+            {
+              "name": "location_type",
+              "type": "string",
+              "description": "Whether the patient wants in-person or virtual sessions.",
+              "required": true
+            },
+            {
+              "name": "provider_uuid",
+              "type": "string",
+              "description": "UUID of the provider.",
+              "required": true
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "description": "Two-letter state code.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_accepted_insurances",
+          "description": "List the insurance carriers and networks Rula accepts in one state. Returns carrier name, network name and coverage type.",
+          "input": [
+            {
+              "name": "state",
+              "type": "string",
+              "description": "Two-letter code for the state whose accepted insurances to list.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "search_providers",
+          "description": "Search for Rula therapy or psychiatry providers matching the patient's needs. Requires the patient's two-letter state. Filters are optional: insurance, gender, race, language, specialization, location_type and availability. For insurance, pass a 'network_name' from list_accepted_insurances. Returns at most 8 providers, shown as a carousel the patient can pick from.",
+          "input": [
+            {
+              "name": "appointment_type",
+              "type": "string",
+              "description": "Kind of therapy session. Use Couples or Family to find providers who see couples or families. For psychiatry, set care_category instead; appointment_type is ignored when care_category is psychiatry.",
+              "required": false
+            },
+            {
+              "name": "availability",
+              "type": "object",
+              "description": "When the patient can attend sessions: days of the week and/or parts of the day.",
+              "required": false
+            },
+            {
+              "name": "care_category",
+              "type": "string",
+              "description": "Type of care. Defaults to therapy.",
+              "required": false
+            },
+            {
+              "name": "gender",
+              "type": "string",
+              "description": "Preferred provider gender, as a lowercase key (e.g. female, male, non_binary, trans).",
+              "required": false
+            },
+            {
+              "name": "insurance",
+              "type": "string",
+              "description": "Exact 'network_name' returned by list_accepted_insurances for this state (case-insensitive).",
+              "required": false
+            },
+            {
+              "name": "language",
+              "type": "string",
+              "description": "Language the provider should speak, as a lowercase key (e.g. english, spanish, haitian_creole).",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Max number of results (1-8). Defaults to 6.",
+              "required": false
+            },
+            {
+              "name": "location_type",
+              "type": "string",
+              "description": "Whether the patient wants in-person or virtual sessions.",
+              "required": false
+            },
+            {
+              "name": "race",
+              "type": "string",
+              "description": "Preferred provider race/ethnicity, as a lowercase key (e.g. caucasian_or_white, black_or_african_american).",
+              "required": false
+            },
+            {
+              "name": "specialization",
+              "type": "string",
+              "description": "Provider specialization, as a lowercase key (e.g. anxiety, trauma_and_ptsd, lgbtqia).",
+              "required": false
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "description": "Two-letter code for the patient's state. Convert full state names (e.g. 'California' -> 'CA').",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "start_booking",
+          "description": "Create a link that continues booking with a provider on rula.com and show a confirmation card. Nothing is booked here, and the patient finishes on rula.com.",
+          "input": [
+            {
+              "name": "appointment_type",
+              "type": "string",
+              "description": "Type of appointment the patient wants. Pass the appointment_type used in search_providers (Individual, Couples or Family) so Rula opens with it selected. Omit it if the search didn't set one; Rula defaults to Individual.",
+              "required": false
+            },
+            {
+              "name": "insurance",
+              "type": "string",
+              "description": "Insurance network name from list_accepted_insurances.",
+              "required": false
+            },
+            {
+              "name": "location_type",
+              "type": "string",
+              "description": "Whether the patient wants in-person or virtual sessions.",
+              "required": false
+            },
+            {
+              "name": "provider_uuid",
+              "type": "string",
+              "description": "UUID of the provider to book with.",
+              "required": true
+            },
+            {
+              "name": "slot_start_time_iso",
+              "type": "string",
+              "description": "Start time of a slot from get_provider_slots, preselected on Rula if still open.",
+              "required": false
+            },
+            {
+              "name": "state",
+              "type": "string",
+              "description": "Two-letter code for the state the patient will be seen in.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "Rula Booking",
+          "description": "Find a Rula provider, pick a time and continue on rula.com."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
     }
   },
   "samos-e-commerce": {
@@ -155635,6 +160280,330 @@
       ]
     }
   },
+  "steadyscrape-seo-data": {
+    "version": 1,
+    "observedAt": "2026-12-02T12:33:31.031Z",
+    "provenance": {
+      "testedEndpoint": "https://mcp.steadyscrape.dev/seo/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 9,
+      "retainedCount": 9,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "backlinks",
+          "description": "Backlinks or referring domains pointing to a domain or page URL, strongest first: linking page/domain, anchor, dofollow, first/last seen and rank. Up to 100 rows per call, plus the target's totals.",
+          "input": [
+            {
+              "name": "dofollow_only",
+              "type": "boolean",
+              "description": "Backlinks mode only: return only dofollow links (default false).",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Rows to return (default 20).",
+              "required": false
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "description": "Default backlinks.",
+              "required": false
+            },
+            {
+              "name": "target",
+              "type": "string",
+              "description": "Domain (example.com) or page URL.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "domain_overview",
+          "description": "For up to 100 domains: estimated monthly organic traffic and number of ranking keywords in one country (Google), paid keywords, plus backlink profile: domain rank (0-1000), backlinks, referring domains, spam score, first seen.",
+          "input": [
+            {
+              "name": "country",
+              "type": "string",
+              "description": "2-letter country code (US, GB, DE...) or English name. Default US.",
+              "required": false
+            },
+            {
+              "name": "domains",
+              "type": "array",
+              "required": true
+            },
+            {
+              "name": "language",
+              "type": "string",
+              "description": "Language code, e.g. en, es, de. Default en.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "google_serp",
+          "description": "Live Google organic results for one keyword: position, title, URL, domain and snippet, plus which SERP features appear (AI Overview, People Also Ask, local pack, video...) and the AI Overview text. Optionally give target_domain to get that domain's best position (rank check).",
+          "input": [
+            {
+              "name": "country",
+              "type": "string",
+              "description": "2-letter country code (US, GB, DE...) or English name. Default US.",
+              "required": false
+            },
+            {
+              "name": "depth",
+              "type": "integer",
+              "description": "Results to fetch: 10-100 (default 10). Deeper is slower (100 takes ~15 s).",
+              "required": false
+            },
+            {
+              "name": "device",
+              "type": "string",
+              "description": "Default desktop.",
+              "required": false
+            },
+            {
+              "name": "keyword",
+              "type": "string",
+              "description": "The search query.",
+              "required": true
+            },
+            {
+              "name": "language",
+              "type": "string",
+              "description": "Language code, e.g. en, es, de. Default en.",
+              "required": false
+            },
+            {
+              "name": "target_domain",
+              "type": "string",
+              "description": "Optional domain to find in the results, e.g. example.com.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "google_trends",
+          "description": "Google Trends interest over time (0-100) for up to 5 keywords compared, in a country or worldwide, for web, YouTube, news, images or shopping search, plus each keyword's average.",
+          "input": [
+            {
+              "name": "country",
+              "type": "string",
+              "description": "2-letter country code or 'worldwide'. Default US.",
+              "required": false
+            },
+            {
+              "name": "keywords",
+              "type": "array",
+              "required": true
+            },
+            {
+              "name": "search_type",
+              "type": "string",
+              "description": "Default web (froogle = shopping).",
+              "required": false
+            },
+            {
+              "name": "time_range",
+              "type": "string",
+              "description": "Default past_12_months.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "keyword_metrics",
+          "description": "Google search volume, CPC, competition, keyword difficulty (0-100), search intent and the last 12 months of volume for up to 100 keywords in one country. Keywords without data are listed in noData.",
+          "input": [
+            {
+              "name": "country",
+              "type": "string",
+              "description": "2-letter country code (US, GB, DE...) or English name. Default US.",
+              "required": false
+            },
+            {
+              "name": "keywords",
+              "type": "array",
+              "description": "1-100 keywords.",
+              "required": true
+            },
+            {
+              "name": "language",
+              "type": "string",
+              "description": "Language code, e.g. en, es, de. Default en.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "rank_check",
+          "description": "Where one domain ranks on live Google for up to 10 keywords in one country: best position, ranking URL and the top 3 domains for each keyword, plus SERP features. Same data as google_serp, for each keyword that returns results.",
+          "input": [
+            {
+              "name": "country",
+              "type": "string",
+              "description": "2-letter country code (US, GB, DE...) or English name. Default US.",
+              "required": false
+            },
+            {
+              "name": "depth",
+              "type": "integer",
+              "description": "Results checked per keyword: 10-100 (default 10).",
+              "required": false
+            },
+            {
+              "name": "device",
+              "type": "string",
+              "description": "Default desktop.",
+              "required": false
+            },
+            {
+              "name": "keywords",
+              "type": "array",
+              "description": "1-10 search queries.",
+              "required": true
+            },
+            {
+              "name": "language",
+              "type": "string",
+              "description": "Language code, e.g. en, es, de. Default en.",
+              "required": false
+            },
+            {
+              "name": "target_domain",
+              "type": "string",
+              "description": "Domain to find, e.g. example.com (subdomains count).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "ranked_keywords",
+          "description": "The Google keywords a domain (or URL) ranks for in one country, sorted by estimated traffic: keyword, position, ranking URL, search volume, CPC and estimated visits. Up to 100 keywords per call, plus position distribution totals.",
+          "input": [
+            {
+              "name": "country",
+              "type": "string",
+              "description": "2-letter country code (US, GB, DE...) or English name. Default US.",
+              "required": false
+            },
+            {
+              "name": "domain",
+              "type": "string",
+              "description": "Domain (example.com) or page URL.",
+              "required": true
+            },
+            {
+              "name": "language",
+              "type": "string",
+              "description": "Language code, e.g. en, es, de. Default en.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Keywords to return (default 20).",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "youtube_search",
+          "description": "YouTube search results for a query in ranked order: video ID, title, channel, views, publish date, duration and whether it is a Short. Up to 40 results.",
+          "input": [
+            {
+              "name": "country",
+              "type": "string",
+              "description": "2-letter country code (US, GB, DE...) or English name. Default US.",
+              "required": false
+            },
+            {
+              "name": "language",
+              "type": "string",
+              "description": "Language code, e.g. en, es, de. Default en.",
+              "required": false
+            },
+            {
+              "name": "max_results",
+              "type": "integer",
+              "description": "Default 20.",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "youtube_video",
+          "description": "Public stats for one YouTube video (views, likes, comment count, channel subscribers, tags, category, description, duration, publish date) and optionally its transcript. The transcript is included only if requested and the video has captions.",
+          "input": [
+            {
+              "name": "include_transcript",
+              "type": "boolean",
+              "description": "Also return the captions text (default false).",
+              "required": false
+            },
+            {
+              "name": "language",
+              "type": "string",
+              "description": "Language code, e.g. en, es, de. Default en.",
+              "required": false
+            },
+            {
+              "name": "video",
+              "type": "string",
+              "description": "YouTube URL or 11-character video ID.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "stuon": {
     "version": 1,
     "observedAt": "2026-11-23T18:19:21.233Z",
@@ -161321,7 +166290,7 @@
   },
   "themesniffer": {
     "version": 1,
-    "observedAt": "2026-11-23T18:19:58.387Z",
+    "observedAt": "2026-12-02T12:33:34.540Z",
     "provenance": {
       "testedEndpoint": "https://themesniffer.com/api/mcp",
       "route": "direct"

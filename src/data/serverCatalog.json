@@ -3356,7 +3356,7 @@
         "url": "https://claude.com/marketplace/plugins/render"
       }
     ],
-    "relevance": 98,
+    "relevance": 99,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -4245,7 +4245,7 @@
         "url": "https://claude.com/marketplace/plugins/mapbox"
       }
     ],
-    "relevance": 95,
+    "relevance": 96,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -4498,7 +4498,7 @@
         "url": "https://claude.com/marketplace/plugins/posthog"
       }
     ],
-    "relevance": 99,
+    "relevance": 100,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -4686,7 +4686,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_694574813e548191bac45327be0a61d1"
       }
     ],
-    "relevance": 97,
+    "relevance": 98,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -5135,7 +5135,7 @@
         "url": "https://chatgpt.com/plugins/plugin_connector_6912075cb358819187346bcafb601db8"
       }
     ],
-    "relevance": 99,
+    "relevance": 100,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -6141,7 +6141,7 @@
       "kind": "publisher",
       "url": "https://developer.paddle.com/sdks/ai/paddle-mcp/"
     },
-    "relevance": 90,
+    "relevance": 91,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -6478,7 +6478,7 @@
         "url": "https://claude.com/marketplace/connectors/stytch"
       }
     ],
-    "relevance": 93,
+    "relevance": 94,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -8498,7 +8498,7 @@
       "kind": "publisher",
       "url": "https://docs.brightdata.com/products/mcp-server/remote/oauth"
     },
-    "relevance": 95,
+    "relevance": 96,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -9151,7 +9151,7 @@
       "kind": "publisher",
       "url": "https://developer.konghq.com/konnect-platform/konnect-mcp/"
     },
-    "relevance": 86,
+    "relevance": 87,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -9288,7 +9288,7 @@
       "kind": "publisher",
       "url": "https://github.com/onkernel/kernel-mcp-server"
     },
-    "relevance": 92,
+    "relevance": 93,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -9702,7 +9702,7 @@
       "kind": "publisher",
       "url": "https://www.builder.io/c/docs/mcp-builder-server"
     },
-    "relevance": 92,
+    "relevance": 93,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -10343,7 +10343,7 @@
       "kind": "publisher",
       "url": "https://polar.sh/docs/integrate/mcp"
     },
-    "relevance": 86,
+    "relevance": 87,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -11602,7 +11602,7 @@
         "url": "https://claude.com/marketplace/plugins/agentmail"
       }
     ],
-    "relevance": 97,
+    "relevance": 98,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -12101,6 +12101,11 @@
         "directory": "claude",
         "id": "4fa5ee7a-59f6-4018-938b-0bc7f77e1cfe",
         "url": "https://claude.ai/directory/4fa5ee7a-59f6-4018-938b-0bc7f77e1cfe"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af3804bb888819193a81ea8a432d526",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af3804bb888819193a81ea8a432d526"
       }
     ]
   },
@@ -12121,7 +12126,7 @@
       "kind": "publisher",
       "url": "https://developers.plane.so/dev-tools/mcp-server"
     },
-    "relevance": 95,
+    "relevance": 96,
     "directoryListings": [
       {
         "directory": "chatgpt",
@@ -12955,12 +12960,17 @@
     "registryVersion": "1.0.1",
     "registryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.elfsight%2Fai-chatbot/versions/1.0.1",
     "sourceUrl": "https://github.com/elfsight/ai-chatbot-mcp",
-    "relevance": 67,
+    "relevance": 68,
     "directoryListings": [
       {
         "directory": "claude",
         "id": "e99db029-6fb1-4ede-8252-06dca519b75d",
         "url": "https://claude.ai/directory/e99db029-6fb1-4ede-8252-06dca519b75d"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ad8870153c081919fefa2d272d6da92",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ad8870153c081919fefa2d272d6da92"
       }
     ]
   },
@@ -13061,7 +13071,7 @@
         "url": "https://claude.ai/directory/0064a773-9f77-400e-9a4a-4103d9ea28a6"
       }
     ],
-    "relevance": 93,
+    "relevance": 94,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -13272,7 +13282,7 @@
         "url": "https://claude.com/marketplace/connectors/kajabi"
       }
     ],
-    "relevance": 95,
+    "relevance": 96,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -13424,7 +13434,7 @@
     "registryName": "com.maileroo/mcp",
     "registryVersion": "1.0.0",
     "registryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.maileroo%2Fmcp/versions/1.0.0",
-    "relevance": 65,
+    "relevance": 66,
     "directoryListings": [
       {
         "directory": "claude",
@@ -13488,7 +13498,7 @@
         "url": "https://claude.ai/directory/8725f0f7-dfa7-400d-9ccc-d3844b2d99b0"
       }
     ],
-    "relevance": 32
+    "relevance": 35
   },
   {
     "id": "mailtester",
@@ -14003,7 +14013,7 @@
         "url": "https://claude.ai/directory/8663a524-e5c4-4ff6-aee0-2dc3788159b8"
       }
     ],
-    "relevance": 75
+    "relevance": 76
   },
   {
     "id": "telerivet",
@@ -14238,7 +14248,7 @@
     "registryName": "com.valossa/video-assistant-mcp",
     "registryVersion": "1.0.0",
     "registryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.valossa%2Fvideo-assistant-mcp/versions/1.0.0",
-    "relevance": 68,
+    "relevance": 69,
     "directoryListings": [
       {
         "directory": "claude",
@@ -14457,7 +14467,7 @@
     "registryVersion": "1.2.0",
     "registryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.whalesync%2Fwhalesync/versions/1.2.0",
     "sourceUrl": "https://github.com/whalesync/whalesync-mcp",
-    "relevance": 79,
+    "relevance": 80,
     "directoryListings": [
       {
         "directory": "claude",
@@ -14629,7 +14639,7 @@
     "registryName": "com.zabihah/halal-places",
     "registryVersion": "1.0.0",
     "registryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.zabihah%2Fhalal-places/versions/1.0.0",
-    "relevance": 47,
+    "relevance": 48,
     "directoryListings": [
       {
         "directory": "claude",
@@ -14708,7 +14718,7 @@
         "url": "https://claude.ai/directory/7a89a36d-94db-40c5-98e9-d7615e9c6edb"
       }
     ],
-    "relevance": 96
+    "relevance": 97
   },
   {
     "id": "zip-codes",
@@ -14753,7 +14763,7 @@
         "secret": true
       }
     ],
-    "relevance": 56,
+    "relevance": 57,
     "directoryListings": [
       {
         "directory": "claude",
@@ -15429,7 +15439,7 @@
         "url": "https://claude.ai/directory/2a4b834e-5ee5-4e10-b6d1-0fe6c32c62f0"
       }
     ],
-    "relevance": 54
+    "relevance": 56
   },
   {
     "id": "neverapply",
@@ -15467,7 +15477,7 @@
         "url": "https://claude.ai/directory/7ebe6b9f-3beb-4423-b00a-29d300d27c91"
       }
     ],
-    "relevance": 66
+    "relevance": 67
   },
   {
     "id": "grigora",
@@ -15816,7 +15826,7 @@
         "url": "https://claude.ai/directory/f9b3a3fc-4464-4b5c-abf1-f99a6c9d34a1"
       }
     ],
-    "relevance": 42
+    "relevance": 44
   },
   {
     "id": "lianxiaozhi",
@@ -15912,7 +15922,7 @@
         "url": "https://claude.ai/directory/f94ac562-20a5-4ee4-b551-df0ebed4814d"
       }
     ],
-    "relevance": 14
+    "relevance": 15
   },
   {
     "id": "agentseo",
@@ -16011,7 +16021,7 @@
         "url": "https://claude.ai/directory/22499dc6-6046-446a-af19-3020c9ca14a3"
       }
     ],
-    "relevance": 14
+    "relevance": 15
   },
   {
     "id": "excessionlabs",
@@ -16030,7 +16040,7 @@
       "kind": "publisher",
       "url": "https://excessionlabs.ai/cve-intelligence/"
     },
-    "relevance": 46,
+    "relevance": 49,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -17053,7 +17063,7 @@
         "url": "https://claude.com/marketplace/connectors/play-sheet-music"
       }
     ],
-    "relevance": 97,
+    "relevance": 98,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -17190,7 +17200,7 @@
         "url": "https://claude.com/marketplace/connectors/dice"
       }
     ],
-    "relevance": 98,
+    "relevance": 99,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -17230,7 +17240,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ab242dbeb5c8191ba5277534ef0c570"
       }
     ],
-    "relevance": 98,
+    "relevance": 99,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -17326,7 +17336,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a4433c154488191afd8a203123f7d2b"
       }
     ],
-    "relevance": 98,
+    "relevance": 99,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -17667,7 +17677,7 @@
         "url": "https://claude.com/marketplace/connectors/snomed-ct-terminology"
       }
     ],
-    "relevance": 96,
+    "relevance": 97,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -17920,7 +17930,7 @@
         "url": "https://claude.com/marketplace/connectors/snagajob"
       }
     ],
-    "relevance": 95,
+    "relevance": 96,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -17963,7 +17973,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a3899f86a748191b0c9b26f4b258c70"
       }
     ],
-    "relevance": 95,
+    "relevance": 96,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -18076,7 +18086,7 @@
         "url": "https://claude.com/marketplace/connectors/constant-contact"
       }
     ],
-    "relevance": 95,
+    "relevance": 96,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -18154,7 +18164,7 @@
         "url": "https://claude.com/marketplace/connectors/cash-app"
       }
     ],
-    "relevance": 94,
+    "relevance": 95,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -18347,7 +18357,7 @@
         "url": "https://claude.com/marketplace/connectors/taskrabbit"
       }
     ],
-    "relevance": 94,
+    "relevance": 95,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -18386,7 +18396,7 @@
         "url": "https://claude.com/marketplace/connectors/melon"
       }
     ],
-    "relevance": 94,
+    "relevance": 95,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -18683,7 +18693,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6982cfb482bc81918416ec35e7cc90e5"
       }
     ],
-    "relevance": 96,
+    "relevance": 97,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -18787,7 +18797,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a3a858e7cf88191bac24532dbd5619a"
       }
     ],
-    "relevance": 93,
+    "relevance": 94,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -18827,7 +18837,7 @@
         "url": "https://claude.com/marketplace/connectors/all-accor"
       }
     ],
-    "relevance": 93,
+    "relevance": 94,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -18872,7 +18882,7 @@
         "url": "https://claude.com/marketplace/connectors/autonomad"
       }
     ],
-    "relevance": 93,
+    "relevance": 94,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -19299,7 +19309,7 @@
         "url": "https://claude.com/marketplace/connectors/clarity-ai"
       }
     ],
-    "relevance": 92,
+    "relevance": 93,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -19484,7 +19494,7 @@
         "url": "https://claude.com/marketplace/connectors/contract-factory-siren"
       }
     ],
-    "relevance": 91,
+    "relevance": 92,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -19526,7 +19536,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aea436503648191bc0e28ec0aa2a046"
       }
     ],
-    "relevance": 93,
+    "relevance": 94,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -19605,7 +19615,7 @@
         "url": "https://claude.com/marketplace/connectors/docfarm"
       }
     ],
-    "relevance": 89,
+    "relevance": 90,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -19775,7 +19785,7 @@
         "url": "https://claude.com/marketplace/connectors/insight-timer"
       }
     ],
-    "relevance": 88,
+    "relevance": 89,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -19821,7 +19831,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ad99e226f248191b0d686ff2a6d6e56"
       }
     ],
-    "relevance": 95,
+    "relevance": 96,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -19873,7 +19883,7 @@
         "url": "https://claude.com/marketplace/connectors/airfield-directory"
       }
     ],
-    "relevance": 87,
+    "relevance": 88,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -19914,7 +19924,7 @@
         "url": "https://claude.com/marketplace/connectors/infobip-documentation"
       }
     ],
-    "relevance": 87,
+    "relevance": 88,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -20034,7 +20044,7 @@
         "url": "https://claude.com/marketplace/connectors/clutch"
       }
     ],
-    "relevance": 86,
+    "relevance": 87,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -20080,7 +20090,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a43e4284a708191b2b6b4540a53e1f9"
       }
     ],
-    "relevance": 85,
+    "relevance": 86,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -20129,7 +20139,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aa0e3a4d96881918593f11719c426e3"
       }
     ],
-    "relevance": 87,
+    "relevance": 88,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -20172,7 +20182,7 @@
         "url": "https://claude.com/marketplace/connectors/ratehub-mortgage"
       }
     ],
-    "relevance": 82,
+    "relevance": 83,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -20213,7 +20223,7 @@
         "url": "https://claude.com/marketplace/connectors/paybooc-shopping-rewards"
       }
     ],
-    "relevance": 78,
+    "relevance": 79,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -20369,7 +20379,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac02eea72c88191b5d5055189e41db6"
       }
     ],
-    "relevance": 94,
+    "relevance": 95,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -20409,7 +20419,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac41dc3ab3c81918fd029677b417183"
       }
     ],
-    "relevance": 84,
+    "relevance": 86,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -20494,7 +20504,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a97beba62e081919b408aea013b8f3d"
       }
     ],
-    "relevance": 81,
+    "relevance": 83,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -20543,7 +20553,7 @@
         "url": "https://claude.com/marketplace/connectors/nos"
       }
     ],
-    "relevance": 70,
+    "relevance": 75,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -20581,7 +20591,7 @@
         "url": "https://claude.com/marketplace/connectors/arag-spain-insurance"
       }
     ],
-    "relevance": 78,
+    "relevance": 79,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -21362,7 +21372,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aa196d5c8488191a3de00c74c9534ac"
       }
     ],
-    "relevance": 96,
+    "relevance": 97,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -21589,7 +21599,7 @@
         "url": "https://claude.com/marketplace/connectors/duvo-mcp"
       }
     ],
-    "relevance": 89,
+    "relevance": 90,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -21653,7 +21663,7 @@
         "url": "https://claude.ai/directory/f1a5b6a4-1f5b-470c-af23-71fc7ab13754"
       }
     ],
-    "relevance": 92,
+    "relevance": 93,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -22644,7 +22654,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_69377d07cd9c8191a988f06f15b8c674"
       }
     ],
-    "relevance": 99,
+    "relevance": 100,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -23744,7 +23754,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac77804ed7481919a21591add1e5842"
       }
     ],
-    "relevance": 67,
+    "relevance": 69,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -25171,6 +25181,11 @@
         "directory": "claude",
         "id": "connector.084ce5af-6b81-471a-a754-d1a50d3f61a1",
         "url": "https://claude.com/marketplace/connectors/cocounsel-legal"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af4e54455f08191a755d8f0cbaff25b",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af4e54455f08191a755d8f0cbaff25b"
       }
     ],
     "relevance": 99,
@@ -25654,7 +25669,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6abe4fa17aa08191a0b49e5ed5da3845"
       }
     ],
-    "relevance": 85,
+    "relevance": 86,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -26456,7 +26471,7 @@
         "url": "https://claude.com/marketplace/plugins/synapse"
       }
     ],
-    "relevance": 98,
+    "relevance": 99,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -26702,7 +26717,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6961bc9309ec819199ce7ce38b7d3bf1"
       }
     ],
-    "relevance": 98,
+    "relevance": 99,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -26759,7 +26774,7 @@
         "url": "https://claude.com/marketplace/connectors/omni-analytics"
       }
     ],
-    "relevance": 98,
+    "relevance": 99,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -27158,7 +27173,7 @@
         "url": "https://claude.com/marketplace/plugins/tinyfish"
       }
     ],
-    "relevance": 98,
+    "relevance": 99,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -29711,7 +29726,7 @@
         "url": "https://claude.ai/directory/a28cf2e8-faef-426f-9b98-4978ed1c0f1a"
       }
     ],
-    "relevance": 73,
+    "relevance": 75,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -29746,7 +29761,7 @@
         "url": "https://claude.ai/directory/5053e2d4-6169-42b4-b737-00a0e445a081"
       }
     ],
-    "relevance": 91,
+    "relevance": 92,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -30434,7 +30449,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac6ccf216388191b8e128395ccac53e"
       }
     ],
-    "relevance": 92,
+    "relevance": 93,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -30917,7 +30932,7 @@
         "url": "https://claude.ai/directory/5e75e03f-8dcc-4f6c-90e7-6d9a82ca4dd6"
       }
     ],
-    "relevance": 65,
+    "relevance": 66,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -31060,7 +31075,7 @@
         "url": "https://claude.ai/directory/4a0ad705-4c3b-42af-a9b3-05aa295ee88e"
       }
     ],
-    "relevance": 78,
+    "relevance": 79,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -31103,7 +31118,7 @@
         "url": "https://claude.ai/directory/c4c90ea9-cbe5-444c-9ae8-58fc9ef8fd1b"
       }
     ],
-    "relevance": 64,
+    "relevance": 66,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -31404,7 +31419,7 @@
         "url": "https://claude.ai/directory/79c706b9-12c4-4b21-a763-427fac9cce89"
       }
     ],
-    "relevance": 71,
+    "relevance": 72,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -31509,7 +31524,7 @@
         "url": "https://claude.ai/directory/ee561f30-e54c-4df1-8cfd-c4e75ffb097a"
       }
     ],
-    "relevance": 27,
+    "relevance": 28,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -31545,7 +31560,7 @@
         "url": "https://claude.ai/directory/b797f3fd-79a9-41a8-a972-44193c13e400"
       }
     ],
-    "relevance": 14,
+    "relevance": 20,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -31582,7 +31597,7 @@
         "url": "https://claude.ai/directory/f2830306-9b01-4166-90e1-f3b4bd551ce2"
       }
     ],
-    "relevance": 50,
+    "relevance": 51,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -31649,7 +31664,7 @@
         "url": "https://claude.ai/directory/81227bde-3d5e-4335-961e-d798b3a6adad"
       }
     ],
-    "relevance": 64,
+    "relevance": 65,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -32097,7 +32112,7 @@
         "url": "https://claude.ai/directory/3a94ad75-3855-44d2-b952-7809d93bcf7c"
       }
     ],
-    "relevance": 23,
+    "relevance": 24,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -32218,7 +32233,7 @@
         "url": "https://claude.ai/directory/ceda4738-7f1a-4b7e-9087-9c1eae129216"
       }
     ],
-    "relevance": 56,
+    "relevance": 57,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -32418,7 +32433,7 @@
         "url": "https://claude.ai/directory/558a14cf-9320-44bc-aa5b-66df03aee440"
       }
     ],
-    "relevance": 7,
+    "relevance": 8,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -32486,7 +32501,7 @@
         "url": "https://claude.ai/directory/a93e0724-94e4-495d-923f-122db59a21d1"
       }
     ],
-    "relevance": 42,
+    "relevance": 44,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -32690,7 +32705,7 @@
         "url": "https://claude.ai/directory/94a037c3-26f6-4a04-be0c-ebb13fbfca0b"
       }
     ],
-    "relevance": 71,
+    "relevance": 72,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -32855,7 +32870,7 @@
         "url": "https://claude.ai/directory/64ae984f-49e3-4a79-89f3-c34715c4a932"
       }
     ],
-    "relevance": 74,
+    "relevance": 75,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -32890,7 +32905,7 @@
         "url": "https://claude.ai/directory/efa07ade-f5df-4eb4-99f0-6318efa86f54"
       }
     ],
-    "relevance": 68,
+    "relevance": 69,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -32972,7 +32987,7 @@
         "url": "https://claude.ai/directory/32e046e7-5368-4a88-b946-972242f0d610"
       }
     ],
-    "relevance": 59,
+    "relevance": 60,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33007,7 +33022,7 @@
         "url": "https://claude.ai/directory/63f95e84-512c-494e-a278-43b8080a1b9a"
       }
     ],
-    "relevance": 27,
+    "relevance": 28,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33072,7 +33087,7 @@
         "url": "https://claude.ai/directory/3c6cc90a-42b9-4630-9135-836125f456c1"
       }
     ],
-    "relevance": 63,
+    "relevance": 64,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33130,9 +33145,14 @@
         "directory": "chatgpt",
         "id": "plugin_asdk_app_6ac08a5b7d7881918510ed0ff6266adb",
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac08a5b7d7881918510ed0ff6266adb"
+      },
+      {
+        "directory": "claude",
+        "id": "f3b5c17a-23d4-4112-a81d-00302360cf16",
+        "url": "https://claude.ai/directory/f3b5c17a-23d4-4112-a81d-00302360cf16"
       }
     ],
-    "relevance": 50,
+    "relevance": 45,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33167,7 +33187,7 @@
         "url": "https://claude.ai/directory/39037477-4a7b-4b53-b5f1-48810aad9004"
       }
     ],
-    "relevance": 51,
+    "relevance": 53,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33201,7 +33221,7 @@
         "url": "https://claude.ai/directory/654962f3-cf21-4b92-b2f1-2a3834f8b5e0"
       }
     ],
-    "relevance": 27,
+    "relevance": 28,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33239,7 +33259,7 @@
         "url": "https://claude.ai/directory/a48e0dde-4f3e-4691-93ac-7907cb357caa"
       }
     ],
-    "relevance": 45,
+    "relevance": 47,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33276,7 +33296,7 @@
         "url": "https://claude.ai/directory/f95b18e6-e9e1-42ca-a0cc-76f74dfb430b"
       }
     ],
-    "relevance": 69,
+    "relevance": 71,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33321,7 +33341,7 @@
         "url": "https://claude.ai/directory/13e63ef9-5a38-497d-abb9-ceb32e4bc770"
       }
     ],
-    "relevance": 34,
+    "relevance": 35,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33356,7 +33376,7 @@
         "url": "https://claude.ai/directory/57d709b6-d849-4d74-9dd2-d3a612428d3b"
       }
     ],
-    "relevance": 49,
+    "relevance": 50,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33422,7 +33442,7 @@
         "url": "https://claude.ai/directory/d7f6c06c-c030-4000-a9b5-2778444c9905"
       }
     ],
-    "relevance": 32,
+    "relevance": 33,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33467,7 +33487,7 @@
         "url": "https://claude.ai/directory/a6788005-5190-4546-af6e-58b1df882ec8"
       }
     ],
-    "relevance": 48,
+    "relevance": 51,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33565,7 +33585,7 @@
         "url": "https://claude.ai/directory/8a800520-c4cb-463d-88f2-73f8aba1f6d6"
       }
     ],
-    "relevance": 44,
+    "relevance": 45,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33601,7 +33621,7 @@
         "url": "https://claude.ai/directory/60e74704-7940-4719-bbeb-99a9660a397f"
       }
     ],
-    "relevance": 27,
+    "relevance": 28,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33636,7 +33656,7 @@
         "url": "https://claude.ai/directory/5e2953bc-f57b-4827-b4de-e6de4e1cc7e1"
       }
     ],
-    "relevance": 32,
+    "relevance": 35,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33703,7 +33723,7 @@
         "url": "https://claude.ai/directory/48610879-d67d-4c96-bdfb-1ddc9e104039"
       }
     ],
-    "relevance": 23,
+    "relevance": 24,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33738,7 +33758,7 @@
         "url": "https://claude.ai/directory/e0eaed06-5f06-4eae-8b26-800bde07b220"
       }
     ],
-    "relevance": 14,
+    "relevance": 15,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33830,7 +33850,7 @@
         "url": "https://claude.ai/directory/d2919304-d11a-4815-9650-e31e6ef39404"
       }
     ],
-    "relevance": 89,
+    "relevance": 90,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -34033,7 +34053,7 @@
         "url": "https://claude.ai/directory/11e99480-6a6e-4199-a25d-044feaa666bc"
       }
     ],
-    "relevance": 71,
+    "relevance": 72,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -34104,7 +34124,7 @@
         "url": "https://claude.ai/directory/3c1f58c9-a02a-437f-bc92-782770e87ab3"
       }
     ],
-    "relevance": 14,
+    "relevance": 15,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -34241,7 +34261,7 @@
         "url": "https://claude.ai/directory/baea0a3c-2b05-43d0-b8ee-7947369c359c"
       }
     ],
-    "relevance": 69,
+    "relevance": 70,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -34345,7 +34365,7 @@
         "url": "https://claude.ai/directory/8a300003-54c3-4ec9-a414-e23ae6408031"
       }
     ],
-    "relevance": 70,
+    "relevance": 72,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -34416,7 +34436,7 @@
         "url": "https://claude.ai/directory/56fa4660-270e-4edb-99e3-a162b79f3d51"
       }
     ],
-    "relevance": 14,
+    "relevance": 15,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -34751,7 +34771,7 @@
         "url": "https://claude.ai/directory/7258826c-2d09-4382-b391-5d143e7bc702"
       }
     ],
-    "relevance": 14,
+    "relevance": 15,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -34789,7 +34809,7 @@
         "url": "https://claude.ai/directory/0ddc6b92-7fe4-4c04-894e-efe55377bf80"
       }
     ],
-    "relevance": 80,
+    "relevance": 81,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -35260,7 +35280,7 @@
         "url": "https://claude.ai/directory/dda54af1-eca3-4fb0-876f-7fb682ea10b9"
       }
     ],
-    "relevance": 66,
+    "relevance": 68,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -35408,7 +35428,7 @@
         "url": "https://claude.ai/directory/fe34a834-63c4-40a6-8a0f-ff787921dae5"
       }
     ],
-    "relevance": 48,
+    "relevance": 54,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -35475,7 +35495,7 @@
         "url": "https://claude.ai/directory/9b3ad81e-d911-450f-b295-795a31cde29f"
       }
     ],
-    "relevance": 86,
+    "relevance": 87,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -35563,7 +35583,7 @@
         "url": "https://claude.ai/directory/cb32cbb3-6890-4cd8-97b2-ae7cb28af20d"
       }
     ],
-    "relevance": 62,
+    "relevance": 63,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -35716,7 +35736,7 @@
         "url": "https://claude.ai/directory/1596032a-15fb-4822-a253-30a579672440"
       }
     ],
-    "relevance": 67,
+    "relevance": 68,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -35837,7 +35857,7 @@
         "url": "https://claude.ai/directory/2582e503-25df-45f0-8247-cea01b2ff802"
       }
     ],
-    "relevance": 30,
+    "relevance": 33,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36025,7 +36045,7 @@
         "url": "https://claude.ai/directory/7e0189c8-8dcf-4aa7-b28a-2f8e1efb49f3"
       }
     ],
-    "relevance": 56,
+    "relevance": 58,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36063,7 +36083,7 @@
         "url": "https://claude.ai/directory/aa25dd2c-eca6-4afa-8d2d-62badc5ee6f1"
       }
     ],
-    "relevance": 57,
+    "relevance": 59,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36108,7 +36128,7 @@
         "url": "https://claude.ai/directory/b68d6b86-9106-4d8d-bfc6-b6bc8daa5cd3"
       }
     ],
-    "relevance": 43,
+    "relevance": 46,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36614,7 +36634,7 @@
         "url": "https://claude.ai/directory/ad4bedc7-7751-4268-829c-7d71c9c6e33d"
       }
     ],
-    "relevance": 42,
+    "relevance": 43,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36689,7 +36709,7 @@
         "url": "https://claude.ai/directory/6068e868-76dd-489b-bf23-0460d166de5b"
       }
     ],
-    "relevance": 72,
+    "relevance": 74,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36759,7 +36779,7 @@
         "url": "https://claude.ai/directory/bbf164d0-6b23-4511-8661-045b6fe81ab8"
       }
     ],
-    "relevance": 27,
+    "relevance": 33,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36894,7 +36914,7 @@
         "url": "https://claude.ai/directory/e2073215-f1f0-4713-806a-66d81789b02a"
       }
     ],
-    "relevance": 55,
+    "relevance": 57,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36965,7 +36985,7 @@
         "url": "https://claude.ai/directory/25139805-aab4-4d29-820d-3cfe8afd0cbc"
       }
     ],
-    "relevance": 56,
+    "relevance": 57,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37226,9 +37246,14 @@
         "directory": "chatgpt",
         "id": "plugin_asdk_app_6ac9bca799288191879d0c198d8c8a92",
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac9bca799288191879d0c198d8c8a92"
+      },
+      {
+        "directory": "claude",
+        "id": "d6fca93c-b70a-4738-99e5-639b4312f664",
+        "url": "https://claude.ai/directory/d6fca93c-b70a-4738-99e5-639b4312f664"
       }
     ],
-    "relevance": 50,
+    "relevance": 54,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37365,7 +37390,7 @@
         "url": "https://claude.ai/directory/44075ae6-c283-40d5-bf9b-71ac9a627c00"
       }
     ],
-    "relevance": 69,
+    "relevance": 70,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37403,7 +37428,7 @@
         "url": "https://claude.ai/directory/3611a8dd-73f9-4adc-adc4-31a766c649f3"
       }
     ],
-    "relevance": 66,
+    "relevance": 68,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37441,7 +37466,7 @@
         "url": "https://claude.ai/directory/0a6f4e9f-68cb-4ac2-819f-9a7b1b086289"
       }
     ],
-    "relevance": 79,
+    "relevance": 80,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37479,7 +37504,7 @@
         "url": "https://claude.ai/directory/9a1760f2-b549-4b23-8244-74807c853385"
       }
     ],
-    "relevance": 72,
+    "relevance": 73,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37583,7 +37608,7 @@
         "url": "https://claude.ai/directory/009dee24-1272-4dce-a55a-0c3138ca6f65"
       }
     ],
-    "relevance": 70,
+    "relevance": 71,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37720,7 +37745,7 @@
         "url": "https://claude.ai/directory/c813d18b-a0e7-4cf3-ab8a-628fd0ca24a0"
       }
     ],
-    "relevance": 54,
+    "relevance": 55,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37824,7 +37849,7 @@
         "url": "https://claude.ai/directory/f1006dca-b3d2-43b4-b880-5ac9430fb4e8"
       }
     ],
-    "relevance": 46,
+    "relevance": 48,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -38204,7 +38229,7 @@
         "url": "https://claude.ai/directory/4a207382-af13-4529-b629-bead3989377e"
       }
     ],
-    "relevance": 63,
+    "relevance": 64,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -38275,7 +38300,7 @@
         "url": "https://claude.ai/directory/d4d80f72-3f7a-428d-b546-99f8c2f7eaa1"
       }
     ],
-    "relevance": 43,
+    "relevance": 44,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -38449,7 +38474,7 @@
         "url": "https://claude.ai/directory/2d22eb5e-41e7-494a-b43e-c5fb327b5563"
       }
     ],
-    "relevance": 65,
+    "relevance": 67,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -38487,7 +38512,7 @@
         "url": "https://claude.ai/directory/af7350f9-0f12-4e68-8c59-b4db7f6925a3"
       }
     ],
-    "relevance": 55,
+    "relevance": 56,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -38606,7 +38631,7 @@
         "url": "https://claude.ai/directory/8d747971-b416-490a-935e-791a85bf757b"
       }
     ],
-    "relevance": 46,
+    "relevance": 47,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -38676,7 +38701,7 @@
         "url": "https://claude.ai/directory/1ad219ce-8f94-4637-9e0d-0af3eb65c17a"
       }
     ],
-    "relevance": 48,
+    "relevance": 50,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -38972,7 +38997,7 @@
         "url": "https://claude.ai/directory/7147a332-3f83-4481-8383-aa693ec4a288"
       }
     ],
-    "relevance": 56,
+    "relevance": 58,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -39748,7 +39773,7 @@
         "url": "https://claude.ai/directory/d5138198-8e02-4d3d-9b58-98f9f1f04393"
       }
     ],
-    "relevance": 19,
+    "relevance": 20,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -39849,7 +39874,7 @@
         "url": "https://claude.ai/directory/c1631a63-c4de-4953-92f9-8905043bd07e"
       }
     ],
-    "relevance": 49,
+    "relevance": 54,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -39886,7 +39911,7 @@
         "url": "https://claude.ai/directory/f6661e11-abf8-45db-bb61-fb93acf17114"
       }
     ],
-    "relevance": 77,
+    "relevance": 78,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -40335,7 +40360,7 @@
         "url": "https://claude.com/marketplace/connectors/community-funding-nz"
       }
     ],
-    "relevance": 81,
+    "relevance": 82,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -41373,7 +41398,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_69450d740e508191bdb697e0ac33717d"
       }
     ],
-    "relevance": 97,
+    "relevance": 98,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -41523,6 +41548,11 @@
         "directory": "claude",
         "id": "connector.385882c7-2b55-4c12-b331-57babd22e643",
         "url": "https://claude.com/marketplace/connectors/contentsquare"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae1df1108348191ab3f4441d3008dfc",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae1df1108348191ab3f4441d3008dfc"
       }
     ],
     "relevance": 98,
@@ -41579,7 +41609,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a2f175866808191a86932c78e6cc8b3"
       }
     ],
-    "relevance": 97,
+    "relevance": 98,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -41633,7 +41663,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a7686afe360819196fa3d81dd681aa9"
       }
     ],
-    "relevance": 97,
+    "relevance": 98,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -41687,7 +41717,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_69f0ffe2c6008191aaf507e1d354b284"
       }
     ],
-    "relevance": 97,
+    "relevance": 98,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -41739,7 +41769,7 @@
         "url": "https://claude.com/marketplace/connectors/v0"
       }
     ],
-    "relevance": 97,
+    "relevance": 98,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -42238,7 +42268,7 @@
       "kind": "publisher",
       "url": "https://claude-zohodesk.zohomcp.com/.well-known/oauth-protected-resource"
     },
-    "relevance": 98,
+    "relevance": 99,
     "transport": "streamable-http",
     "authType": "oauth",
     "requiresOAuth": true,
@@ -42572,7 +42602,7 @@
       "kind": "publisher",
       "url": "https://docs.crustdata.com/for-agents/mcp"
     },
-    "relevance": 97,
+    "relevance": 98,
     "transport": "streamable-http",
     "authType": "oauth",
     "requiresOAuth": true,
@@ -42753,7 +42783,7 @@
       "kind": "publisher",
       "url": "https://developers.grain.com/mcp"
     },
-    "relevance": 97,
+    "relevance": 98,
     "transport": "streamable-http",
     "authType": "oauth",
     "requiresOAuth": true,
@@ -43493,7 +43523,7 @@
       "kind": "publisher",
       "url": "https://pennylane-mcp.readme.io/docs/getting-started"
     },
-    "relevance": 97,
+    "relevance": 98,
     "transport": "streamable-http",
     "authType": "oauth",
     "requiresOAuth": true,
@@ -43806,7 +43836,7 @@
       "kind": "publisher",
       "url": "https://www.scriptivox.com/docs/mcp"
     },
-    "relevance": 97,
+    "relevance": 98,
     "transport": "streamable-http",
     "authType": "oauth",
     "requiresOAuth": true,
@@ -44146,7 +44176,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for Hoplix Print on Demand.",
-    "relevance": 47
+    "relevance": 48
   },
   {
     "id": "pyai",
@@ -44254,7 +44284,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for Signal8.",
-    "relevance": 70
+    "relevance": 71
   },
   {
     "id": "tenderlead",
@@ -44310,7 +44340,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for TenderLead.",
-    "relevance": 38
+    "relevance": 39
   },
   {
     "id": "vokolla",
@@ -44373,7 +44403,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for Vokolla Press Release Agent.",
-    "relevance": 44
+    "relevance": 45
   },
   {
     "id": "salesforce-headless-360",
@@ -44721,7 +44751,7 @@
       "transcripts",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "alternativeAuthTypes": [
       "bearer-token"
     ],
@@ -44898,7 +44928,7 @@
       "analytics",
       "oauth"
     ],
-    "relevance": 91,
+    "relevance": 92,
     "alternativeAuthTypes": [
       "api-key"
     ],
@@ -44965,7 +44995,7 @@
         "url": "https://claude.com/marketplace/connectors/okx-global-atk-simple"
       }
     ],
-    "relevance": 90,
+    "relevance": 91,
     "transport": "streamable-http",
     "authType": "oauth",
     "requiresOAuth": true,
@@ -45084,7 +45114,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for WeInc Instant Website.",
-    "relevance": 78
+    "relevance": 83
   },
   {
     "id": "weinc-domain-for-anything",
@@ -45131,7 +45161,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for WeInc Domain for Anything.",
-    "relevance": 76
+    "relevance": 82
   },
   {
     "id": "weinc-copy-any-design",
@@ -45178,7 +45208,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for WeInc Copy Any Design.",
-    "relevance": 87
+    "relevance": 89
   },
   {
     "id": "sonatype-guide",
@@ -45279,7 +45309,7 @@
       "oauth"
     ],
     "homepageUrl": "https://www.hypd.ai/",
-    "relevance": 92,
+    "relevance": 93,
     "listingSource": {
       "kind": "publisher",
       "url": "https://www.hypd.ai/resources/tutorials/getting-started-with-claude-hypd"
@@ -47234,7 +47264,7 @@
       "insights",
       "oauth"
     ],
-    "relevance": 96,
+    "relevance": 97,
     "directoryListings": [
       {
         "directory": "claude",
@@ -47286,7 +47316,7 @@
       "lesson-plans",
       "oauth"
     ],
-    "relevance": 96,
+    "relevance": 97,
     "directoryListings": [
       {
         "directory": "claude",
@@ -47341,7 +47371,7 @@
       "colors",
       "oauth"
     ],
-    "relevance": 96,
+    "relevance": 97,
     "directoryListings": [
       {
         "directory": "claude",
@@ -47394,7 +47424,7 @@
       "coaching",
       "oauth"
     ],
-    "relevance": 96,
+    "relevance": 97,
     "directoryListings": [
       {
         "directory": "claude",
@@ -47447,7 +47477,7 @@
       "life-sciences",
       "oauth"
     ],
-    "relevance": 96,
+    "relevance": 97,
     "directoryListings": [
       {
         "directory": "claude",
@@ -47500,7 +47530,7 @@
       "philanthropy",
       "oauth"
     ],
-    "relevance": 96,
+    "relevance": 97,
     "directoryListings": [
       {
         "directory": "claude",
@@ -47666,7 +47696,7 @@
       "ringcentral",
       "oauth"
     ],
-    "relevance": 96,
+    "relevance": 97,
     "directoryListings": [
       {
         "directory": "claude",
@@ -47792,7 +47822,7 @@
       "messaging",
       "oauth"
     ],
-    "relevance": 96,
+    "relevance": 97,
     "directoryListings": [
       {
         "directory": "claude",
@@ -50482,7 +50512,7 @@
       "invoicing",
       "oauth"
     ],
-    "relevance": 95,
+    "relevance": 96,
     "directoryListings": [
       {
         "directory": "claude",
@@ -50534,7 +50564,7 @@
       "room-booking",
       "oauth"
     ],
-    "relevance": 95,
+    "relevance": 96,
     "directoryListings": [
       {
         "directory": "claude",
@@ -50584,7 +50614,7 @@
       "genealogy",
       "oauth"
     ],
-    "relevance": 95,
+    "relevance": 96,
     "directoryListings": [
       {
         "directory": "claude",
@@ -50636,7 +50666,7 @@
       "business-intelligence",
       "oauth"
     ],
-    "relevance": 95,
+    "relevance": 96,
     "directoryListings": [
       {
         "directory": "claude",
@@ -50699,7 +50729,7 @@
       "safety",
       "oauth"
     ],
-    "relevance": 95,
+    "relevance": 96,
     "directoryListings": [
       {
         "directory": "claude",
@@ -50758,7 +50788,7 @@
       "scheduling",
       "oauth"
     ],
-    "relevance": 95,
+    "relevance": 96,
     "directoryListings": [
       {
         "directory": "claude",
@@ -50810,7 +50840,7 @@
       "shopify",
       "oauth"
     ],
-    "relevance": 95,
+    "relevance": 96,
     "directoryListings": [
       {
         "directory": "claude",
@@ -50862,7 +50892,7 @@
       "import",
       "oauth"
     ],
-    "relevance": 95,
+    "relevance": 96,
     "directoryListings": [
       {
         "directory": "claude",
@@ -51019,7 +51049,7 @@
       "databases",
       "oauth"
     ],
-    "relevance": 95,
+    "relevance": 96,
     "directoryListings": [
       {
         "directory": "claude",
@@ -51071,7 +51101,7 @@
       "datasets",
       "oauth"
     ],
-    "relevance": 95,
+    "relevance": 96,
     "directoryListings": [
       {
         "directory": "claude",
@@ -51283,7 +51313,7 @@
       "analytics",
       "oauth"
     ],
-    "relevance": 95,
+    "relevance": 96,
     "directoryListings": [
       {
         "directory": "claude",
@@ -51382,7 +51412,7 @@
       "sales",
       "oauth"
     ],
-    "relevance": 95,
+    "relevance": 96,
     "directoryListings": [
       {
         "directory": "claude",
@@ -53090,7 +53120,7 @@
       "law-firms",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -53137,7 +53167,7 @@
       "market-data",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -53251,7 +53281,7 @@
       "market-data",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -53378,7 +53408,7 @@
       "vehicles",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -53659,7 +53689,7 @@
       "zoho",
       "oauth"
     ],
-    "relevance": 96,
+    "relevance": 97,
     "directoryListings": [
       {
         "directory": "claude",
@@ -53860,7 +53890,7 @@
       "business-data",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -53915,7 +53945,7 @@
       "rag",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -54033,7 +54063,7 @@
       "diagrams",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -54080,7 +54110,7 @@
       "research",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -54127,7 +54157,7 @@
       "public-data",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -54184,7 +54214,7 @@
       "lesson-planning",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -54287,7 +54317,7 @@
       "deals",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -54707,7 +54737,7 @@
       "content",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -54923,7 +54953,7 @@
       "time-series",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -55118,7 +55148,7 @@
       "health",
       "oauth"
     ],
-    "relevance": 78,
+    "relevance": 79,
     "directoryListings": [
       {
         "directory": "chatgpt",
@@ -55333,7 +55363,7 @@
       "mcp-apps",
       "oauth"
     ],
-    "relevance": 96,
+    "relevance": 97,
     "directoryListings": [
       {
         "directory": "chatgpt",
@@ -55452,7 +55482,7 @@
       "venture-capital",
       "oauth"
     ],
-    "relevance": 85,
+    "relevance": 86,
     "directoryListings": [
       {
         "directory": "chatgpt",
@@ -56603,7 +56633,7 @@
       "prototyping",
       "oauth"
     ],
-    "relevance": 93,
+    "relevance": 94,
     "directoryListings": [
       {
         "directory": "claude",
@@ -56708,7 +56738,7 @@
       "contacts",
       "oauth"
     ],
-    "relevance": 90,
+    "relevance": 91,
     "directoryListings": [
       {
         "directory": "chatgpt",
@@ -56764,7 +56794,7 @@
       "back-office",
       "oauth"
     ],
-    "relevance": 87,
+    "relevance": 88,
     "directoryListings": [
       {
         "directory": "chatgpt",
@@ -56870,7 +56900,7 @@
       "messaging",
       "oauth"
     ],
-    "relevance": 93,
+    "relevance": 94,
     "directoryListings": [
       {
         "directory": "chatgpt",
@@ -57182,7 +57212,7 @@
       "wearables",
       "oauth"
     ],
-    "relevance": 92,
+    "relevance": 93,
     "directoryListings": [
       {
         "directory": "chatgpt",
@@ -57457,7 +57487,7 @@
       "sql",
       "oauth"
     ],
-    "relevance": 84,
+    "relevance": 85,
     "directoryListings": [
       {
         "directory": "chatgpt",
@@ -57576,7 +57606,7 @@
       "fullstory",
       "oauth"
     ],
-    "relevance": 93,
+    "relevance": 94,
     "directoryListings": [
       {
         "directory": "claude",
@@ -57686,7 +57716,7 @@
       "human-review",
       "oauth"
     ],
-    "relevance": 93,
+    "relevance": 94,
     "directoryListings": [
       {
         "directory": "claude",
@@ -57736,7 +57766,7 @@
       "news",
       "oauth"
     ],
-    "relevance": 93,
+    "relevance": 94,
     "directoryListings": [
       {
         "directory": "claude",
@@ -58141,7 +58171,7 @@
       "citations",
       "oauth"
     ],
-    "relevance": 93,
+    "relevance": 94,
     "directoryListings": [
       {
         "directory": "claude",
@@ -58520,7 +58550,7 @@
       "compliance",
       "bearer-token"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -58613,7 +58643,7 @@
       "smart-money",
       "api-key"
     ],
-    "relevance": 88,
+    "relevance": 90,
     "directoryListings": [
       {
         "directory": "claude",
@@ -58674,7 +58704,7 @@
       "customer-research",
       "oauth"
     ],
-    "relevance": 81,
+    "relevance": 82,
     "directoryListings": [
       {
         "directory": "claude",
@@ -59327,7 +59357,7 @@
       "research",
       "oauth"
     ],
-    "relevance": 96,
+    "relevance": 97,
     "directoryListings": [
       {
         "directory": "chatgpt",
@@ -59494,7 +59524,7 @@
       "daily-notes",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "chatgpt",
@@ -59761,7 +59791,7 @@
       "ecommerce",
       "oauth"
     ],
-    "relevance": 89,
+    "relevance": 90,
     "directoryListings": [
       {
         "directory": "chatgpt",
@@ -59929,7 +59959,7 @@
       "phone-numbers",
       "oauth"
     ],
-    "relevance": 93,
+    "relevance": 94,
     "directoryListings": [
       {
         "directory": "claude",
@@ -60051,7 +60081,7 @@
       "growth-agent",
       "oauth"
     ],
-    "relevance": 78,
+    "relevance": 83,
     "directoryListings": [
       {
         "directory": "claude",
@@ -60595,7 +60625,7 @@
       "benchmarks",
       "oauth"
     ],
-    "relevance": 96,
+    "relevance": 97,
     "directoryListings": [
       {
         "directory": "claude",
@@ -60646,7 +60676,7 @@
       "media",
       "oauth"
     ],
-    "relevance": 96,
+    "relevance": 97,
     "directoryListings": [
       {
         "directory": "claude",
@@ -60961,7 +60991,7 @@
       "read-only",
       "oauth"
     ],
-    "relevance": 74,
+    "relevance": 76,
     "directoryListings": [
       {
         "directory": "chatgpt",
@@ -61149,7 +61179,7 @@
       "read-only",
       "oauth"
     ],
-    "relevance": 94,
+    "relevance": 95,
     "directoryListings": [
       {
         "directory": "claude",
@@ -61200,7 +61230,7 @@
       "international-law",
       "oauth"
     ],
-    "relevance": 93,
+    "relevance": 94,
     "directoryListings": [
       {
         "directory": "claude",
@@ -61252,7 +61282,7 @@
       "financial-advisors",
       "oauth"
     ],
-    "relevance": 93,
+    "relevance": 94,
     "directoryListings": [
       {
         "directory": "claude",
@@ -61304,7 +61334,7 @@
       "read-only",
       "oauth"
     ],
-    "relevance": 93,
+    "relevance": 94,
     "directoryListings": [
       {
         "directory": "claude",
@@ -62926,7 +62956,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aa2c81fc7c48191a06e101858e41837"
       }
     ],
-    "relevance": 84,
+    "relevance": 85,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -63026,7 +63056,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b05d2225b4c8191a93b74c1a9db8ebb"
       }
     ],
-    "relevance": 81,
+    "relevance": 82,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63071,7 +63101,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a50cc5595c48191ad4c2651fac1da50"
       }
     ],
-    "relevance": 80,
+    "relevance": 81,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63117,7 +63147,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adfb0f02cf081919b8c4f7a3018bbe3"
       }
     ],
-    "relevance": 71,
+    "relevance": 72,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63162,7 +63192,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0737f750b08191addc29cc4ee0bcd3"
       }
     ],
-    "relevance": 69,
+    "relevance": 71,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63206,7 +63236,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adca3ffba5c8191bcfcd8e7eda68dd8"
       }
     ],
-    "relevance": 69,
+    "relevance": 71,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63251,7 +63281,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae115c746488191a80f72f3067eebf3"
       }
     ],
-    "relevance": 68,
+    "relevance": 69,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63295,7 +63325,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b01abf6cfcc819198f070a126848bac"
       }
     ],
-    "relevance": 67,
+    "relevance": 69,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63339,7 +63369,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b02fce337288191b3b40c8260ed7e04"
       }
     ],
-    "relevance": 64,
+    "relevance": 66,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63383,7 +63413,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aff4dee302c81918f96cd4304d97123"
       }
     ],
-    "relevance": 62,
+    "relevance": 64,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63427,7 +63457,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ad61362bd808191b63e7cad4bab48b3"
       }
     ],
-    "relevance": 61,
+    "relevance": 62,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63474,7 +63504,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b02ee470f288191b5376a86dfb00330"
       }
     ],
-    "relevance": 60,
+    "relevance": 62,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63518,7 +63548,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae1438b79f8819199c65e70d49f6479"
       }
     ],
-    "relevance": 60,
+    "relevance": 61,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63565,7 +63595,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b007d2a7c1c8191a13b1f06a9dd7313"
       }
     ],
-    "relevance": 56,
+    "relevance": 57,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63609,7 +63639,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae38f077be881919deeb5b8a99e4e79"
       }
     ],
-    "relevance": 56,
+    "relevance": 57,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63653,7 +63683,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae1d1696bd081918cb8e03725560889"
       }
     ],
-    "relevance": 56,
+    "relevance": 57,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63700,7 +63730,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae38fae555081919ed1144c87379648"
       }
     ],
-    "relevance": 55,
+    "relevance": 56,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63747,7 +63777,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adde5d38ed08191bb518470c8065a86"
       }
     ],
-    "relevance": 55,
+    "relevance": 56,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63791,7 +63821,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae3903a01488191bcf41f050b91c2c9"
       }
     ],
-    "relevance": 53,
+    "relevance": 54,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -64997,5 +65027,1067 @@
     "logoRetrievedAt": "2026-12-02",
     "logoLicenseNote": "Locally generated RS monogram for a community submission; it is not an official Revenue Scout mark.",
     "homepageUrl": "https://revenuescout.ai/product/agents"
+  },
+  {
+    "id": "yamm",
+    "name": "YAMM",
+    "url": "https://mcp.yamm.com/mcp",
+    "description": "Sends and tracks Gmail mail merges from Google Sheets. Requires YAMM sign-in through OAuth.",
+    "category": "Communication",
+    "tags": [
+      "email",
+      "mail-merge",
+      "gmail",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://yamm.com/help/mcp/"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b09b5a82f8c819192b3eb7ab2d2165e",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b09b5a82f8c819192b3eb7ab2d2165e"
+      },
+      {
+        "directory": "claude",
+        "id": "6eac20ef-fbd9-4fa7-a1fc-70a06f7c73a5",
+        "url": "https://claude.ai/directory/6eac20ef-fbd9-4fa7-a1fc-70a06f7c73a5"
+      }
+    ],
+    "relevance": 62,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-02",
+      "evidenceUrl": "https://yamm.com/help/mcp/"
+    },
+    "caveats": [
+      "The server answered the validator’s MCP 2026-07-28 discovery request with an OAuth HTTP 401. Initialization with MCP 2025-06-18 or 2025-11-25 succeeded without signing in, and a 2025-06-18 session listed five tools. No tool call was verified."
+    ],
+    "homepageUrl": "https://yamm.com",
+    "logoUrl": "/server-logos/yamm.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "merch-maker",
+    "name": "Merch Maker",
+    "url": "https://merchmaker.ai/mcp",
+    "description": "Designs, prices, and orders custom merchandise for teams, events, and individuals.",
+    "category": "Marketplace",
+    "tags": [
+      "merchandise",
+      "design",
+      "shopping"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://github.com/merchmaker-ai/merch-maker-mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af51ddebf188191b0cb3cb2883a7866",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af51ddebf188191b0cb3cb2883a7866"
+      },
+      {
+        "directory": "claude",
+        "id": "connector.53df231d-5b79-4ba1-a152-8e05ccd08cb7",
+        "url": "https://claude.ai/directory/53df231d-5b79-4ba1-a152-8e05ccd08cb7"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "homepageUrl": "https://merchmaker.ai",
+    "logoUrl": "/server-logos/merch-maker.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "hajatek",
+    "name": "Hajatek Store Manager",
+    "url": "https://app.hajatek.com/api/chatgpt/mcp",
+    "description": "Shows which Hajatek merchant store is linked to the connection. Store access requires Hajatek sign-in.",
+    "category": "Marketplace",
+    "tags": [
+      "ecommerce",
+      "store-management"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.hajatek.com/claude"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ac8d2e367788191b71429431a1f438a",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac8d2e367788191b71429431a1f438a"
+      },
+      {
+        "directory": "claude",
+        "id": "befb00c7-bd5d-4e60-b4da-84001aa731f4",
+        "url": "https://claude.ai/directory/befb00c7-bd5d-4e60-b4da-84001aa731f4"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "exactEndpointOnly": true,
+    "caveats": [
+      "This client-specific endpoint is the one Hajatek documents for both Claude and ChatGPT. On December 2, 2026, /api/mcp returned HTTP 401 and /mcp redirected without equivalent discovery.",
+      "On December 2, 2026, MCPTop listed the Claude connector, while Hajatek’s Claude page described the public directory release as pending.",
+      "Anonymous discovery listed only get_connected_store. Hajatek says some store actions, including some reads, stay unavailable until release and store certification is complete.",
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "homepageUrl": "https://www.hajatek.com",
+    "logoUrl": "/server-logos/hajatek.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "advisorworld-reference-data",
+    "name": "AdvisorWorld Reference Data",
+    "url": "https://api.advisorworld.com/mcp",
+    "description": "Compares sourced U.S. state income, retirement-income, estate, and Roth tax reference data, along with Medicaid planning data.",
+    "category": "Reference",
+    "tags": [
+      "tax",
+      "retirement",
+      "united-states"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://advisorworld.com/docs/integrations/tax-reference-mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a96d1655e0c81918ddb1242c674b3c8",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a96d1655e0c81918ddb1242c674b3c8"
+      },
+      {
+        "directory": "claude",
+        "id": "connector.a862f543-3baf-42f2-b75b-db3deb05b1dd",
+        "url": "https://claude.ai/directory/a862f543-3baf-42f2-b75b-db3deb05b1dd"
+      }
+    ],
+    "relevance": 45,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "The endpoint listed 23 tools without sign-in. The ChatGPT listing was recorded from the December 2, 2026 daily snapshot. Its OpenAI release returned HTTP 404, so current ChatGPT availability is unconfirmed."
+    ],
+    "homepageUrl": "https://advisorworld.com",
+    "logoUrl": "/server-logos/advisorworld-reference-data.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "agentability",
+    "name": "Agentability",
+    "url": "https://agentability.org/mcp",
+    "description": "Checks whether AI agents can read and use a public website, and looks up scores in the AI-Readiness Index.",
+    "category": "Analytics",
+    "tags": [
+      "ai-readiness",
+      "website-audit"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://agentability.org/"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0b1dfc73e48191ba8bbe65836b719f",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0b1dfc73e48191ba8bbe65836b719f"
+      },
+      {
+        "directory": "claude",
+        "id": "11bbd65c-5771-4761-b490-fb5ea32f2ad6",
+        "url": "https://claude.ai/directory/11bbd65c-5771-4761-b490-fb5ea32f2ad6"
+      }
+    ],
+    "relevance": 43,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://agentability.org/",
+    "logoUrl": "/server-logos/agentability.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "rula",
+    "name": "Rula",
+    "url": "https://mcp.rula.com/mcp",
+    "description": "Searches Rula mental health providers, accepted insurance, and open appointments, and creates booking links.",
+    "category": "Search",
+    "tags": [
+      "mental-health",
+      "providers",
+      "appointments"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://patientsupport.rula.com/hc/en-us/articles/58516198263323-How-do-I-connect-Rula-to-Claude"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.67aa4f36-9dd8-45fc-b86f-8400eccc40db",
+        "url": "https://claude.ai/directory/67aa4f36-9dd8-45fc-b86f-8400eccc40db"
+      }
+    ],
+    "relevance": 42,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://www.rula.com",
+    "logoUrl": "/server-logos/rula.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "bota",
+    "name": "Bota",
+    "url": "https://mcp.getbota.com/mcp",
+    "description": "Searches and reads Bota voice recordings, transcripts, and summaries. Recordings require Bota sign-in.",
+    "category": "Productivity",
+    "tags": [
+      "recordings",
+      "transcripts",
+      "meetings"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://mcp.getbota.com/.well-known/oauth-protected-resource/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6abae39423a481918572b81bb106de6c",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6abae39423a481918572b81bb106de6c"
+      },
+      {
+        "directory": "claude",
+        "id": "connector.2d05ef9a-29dd-41a9-a6a4-24d1a81edcf4",
+        "url": "https://claude.ai/directory/2d05ef9a-29dd-41a9-a6a4-24d1a81edcf4"
+      }
+    ],
+    "relevance": 28,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "alternativeEndpoints": [
+      {
+        "url": "https://gpjjzrswzd.execute-api.us-east-2.amazonaws.com/mcp",
+        "description": "Endpoint declared by the Bota ChatGPT release. It listed the same five tools and reported version 1.1.0."
+      }
+    ],
+    "caveats": [
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "homepageUrl": "https://getbota.com",
+    "logoUrl": "/server-logos/bota.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "lantern-grants",
+    "name": "Lantern Grants",
+    "url": "https://lanterngrants.com/mcp",
+    "description": "Searches open research grants, fellowships, and prizes and links to each funder’s official page.",
+    "category": "Search",
+    "tags": [
+      "grants",
+      "research-funding"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://lanterngrants.com/ai-assistant"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0ddf8a31288191b689cb04f1b690d6",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0ddf8a31288191b689cb04f1b690d6"
+      },
+      {
+        "directory": "claude",
+        "id": "1f32644c-42c3-484b-bf50-478f12d63acb",
+        "url": "https://claude.ai/directory/1f32644c-42c3-484b-bf50-478f12d63acb"
+      }
+    ],
+    "relevance": 15,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://lanterngrants.com",
+    "logoUrl": "/server-logos/lantern-grants.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "pbj320-nursing-home-research",
+    "name": "PBJ320 Nursing Home Research",
+    "url": "https://www.pbj320.com/mcp/public",
+    "description": "Looks up and compares U.S. nursing home staffing using public CMS data, history, and benchmarks.",
+    "category": "Reference",
+    "tags": [
+      "nursing-homes",
+      "staffing",
+      "cms"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.pbj320.com/agents"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0b689d64888191a3154fa42c19a4a6",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0b689d64888191a3154fa42c19a4a6"
+      },
+      {
+        "directory": "claude",
+        "id": "2e955573-c0a8-4c82-b3ed-51217693ad6b",
+        "url": "https://claude.ai/directory/2e955573-c0a8-4c82-b3ed-51217693ad6b"
+      }
+    ],
+    "relevance": 15,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://www.pbj320.com",
+    "logoUrl": "/server-logos/pbj320-nursing-home-research.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "prooftrail",
+    "name": "ProofTrail",
+    "url": "https://prooftrail.tech/mcp",
+    "description": "Verifies ProofTrail document proofs, compares file fingerprints, and returns the public signing key.",
+    "category": "Security",
+    "tags": [
+      "verification",
+      "documents"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://prooftrail.tech/developers"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0d6142dc688191b749dcb6589e029a",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0d6142dc688191b749dcb6589e029a"
+      },
+      {
+        "directory": "claude",
+        "id": "b18d8e26-c2b3-4bc6-bd55-7f88ab0c10a5",
+        "url": "https://claude.ai/directory/b18d8e26-c2b3-4bc6-bd55-7f88ab0c10a5"
+      }
+    ],
+    "relevance": 8,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://prooftrail.tech",
+    "logoUrl": "/server-logos/prooftrail.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "ansoff-growth-matrix",
+    "name": "Zovo Ansoff Growth Matrix",
+    "url": "https://ansoff-growth-matrix.zovo.one/mcp",
+    "description": "Renders Ansoff product-market growth matrices and scores portfolio risk balance.",
+    "category": "Design",
+    "tags": [
+      "strategy",
+      "diagrams"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://ansoff-growth-matrix.zovo.one/"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0b9fa80e648191abe55e6776becf98",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0b9fa80e648191abe55e6776becf98"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://ansoff-growth-matrix.zovo.one/",
+    "logoUrl": "/server-logos/ansoff-growth-matrix.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "ask-eos",
+    "name": "Ask eOS",
+    "url": "https://ask.eos.esh.com/mcp",
+    "description": "Searches eOS product information, documentation, and API operations.",
+    "category": "Documentation",
+    "tags": [
+      "eos",
+      "api-reference"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b070338e38c81919b56fbeed614df08"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b070338e38c81919b56fbeed614df08",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b070338e38c81919b56fbeed614df08"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://eos.esh.com",
+    "logoUrl": "/server-logos/ask-eos.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "business-model-canvas",
+    "name": "Zovo Business Model Canvas",
+    "url": "https://business-model-canvas.zovo.one/mcp",
+    "description": "Renders nine-block business model canvases and checks them for empty blocks and completeness.",
+    "category": "Design",
+    "tags": [
+      "strategy",
+      "diagrams"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://business-model-canvas.zovo.one/"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0b8987e098819199c67d137e958a8a",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0b8987e098819199c67d137e958a8a"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://business-model-canvas.zovo.one/",
+    "logoUrl": "/server-logos/business-model-canvas.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "conetpass",
+    "name": "ConetPass",
+    "url": "https://app.conetpass.com/mcp",
+    "description": "Finds supported cities and compares ConetPass transport passes, prices, and trip options.",
+    "category": "Search",
+    "tags": [
+      "travel",
+      "transport"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b043959054c8191bcae9375138ffd1b"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b043959054c8191bcae9375138ffd1b",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b043959054c8191bcae9375138ffd1b"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Prices come from a dated price list or product feed. The server does not take payments or change reservations."
+    ],
+    "homepageUrl": "https://conetpass.com/",
+    "logoUrl": "/server-logos/conetpass.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "fieldform-sports",
+    "name": "Fieldform Sports",
+    "url": "https://fieldform.top/api/sports-mcp",
+    "description": "Finds upcoming games by team or league and reads schedules, scores, and pregame estimates.",
+    "category": "Reference",
+    "tags": [
+      "sports",
+      "schedules",
+      "scores"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://fieldform.top/llms.txt"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0a738dff4c8191bc21a8078568f973",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0a738dff4c8191bc21a8078568f973"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://fieldform.top/",
+    "logoUrl": "/server-logos/fieldform-sports.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "jalopermit",
+    "name": "JaloPermit",
+    "url": "https://jalopermit.com/mcp",
+    "description": "Reads oversize and overweight truck permit PDFs and returns a summary with a review link.",
+    "category": "Productivity",
+    "tags": [
+      "trucking",
+      "permits"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0b29ac0f4481918a556b5260bacf1f"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0b29ac0f4481918a556b5260bacf1f",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0b29ac0f4481918a556b5260bacf1f"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "JaloPermit reads PDFs with AI and can be wrong. The issued permit is the only legal authority."
+    ],
+    "homepageUrl": "https://jalopermit.com",
+    "logoUrl": "/server-logos/jalopermit.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "joyful-exhale-guide",
+    "name": "Joyful Exhale Breathing Guide",
+    "url": "https://joyfulexhale.com/mcp",
+    "description": "Finds breathing techniques and situation guides from Joyful Exhale and starts guided breathing exercises.",
+    "category": "Reference",
+    "tags": [
+      "breathing",
+      "wellness"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0a89292eb881919f694d8dfacb9856"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0a89292eb881919f694d8dfacb9856",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0a89292eb881919f694d8dfacb9856"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://joyfulexhale.com/",
+    "logoUrl": "/server-logos/joyful-exhale-guide.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "jp-private-day-tour-planner",
+    "name": "JP Day Tours",
+    "url": "https://mcp.jpairport.com/mcp",
+    "description": "Checks Tokyo to Mount Fuji private car trips and drafts private tour inquiries for Hakone, Kyoto, and Osaka.",
+    "category": "Search",
+    "tags": [
+      "travel",
+      "japan",
+      "tours"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0bac2af06881919f6b5030547900d1"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0bac2af06881919f6b5030547900d1",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0bac2af06881919f6b5030547900d1"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://www.jpairport.com/en/private-charter",
+    "logoUrl": "/server-logos/jp-private-day-tour-planner.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "lantern-scholarships",
+    "name": "Lantern Scholarships",
+    "url": "https://lanternscholarships.com/mcp",
+    "description": "Searches U.S. college scholarships by topic, eligibility, and deadline.",
+    "category": "Search",
+    "tags": [
+      "scholarships",
+      "education"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://lanternscholarships.com/ai-assistant"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0de061618481919b7900e798c6ac77",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0de061618481919b7900e798c6ac77"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://lanternscholarships.com",
+    "logoUrl": "/server-logos/lantern-scholarships.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "mckinsey-7s-diagram",
+    "name": "Zovo McKinsey 7-S Diagram",
+    "url": "https://mckinsey-7s-diagram.zovo.one/mcp",
+    "description": "Renders McKinsey 7-S organizational diagrams and scores alignment across the seven elements.",
+    "category": "Design",
+    "tags": [
+      "strategy",
+      "diagrams"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://mckinsey-7s-diagram.zovo.one/"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0baf779f7c81918607d7847186b338",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0baf779f7c81918607d7847186b338"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://mckinsey-7s-diagram.zovo.one/",
+    "logoUrl": "/server-logos/mckinsey-7s-diagram.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "musicbun-audio-to-midi",
+    "name": "MusicBun Audio to MIDI Converter",
+    "url": "https://midi.musicbun.com/mcp",
+    "description": "Finds the melody in an uploaded audio file and shows its notes on a piano roll.",
+    "category": "Design",
+    "tags": [
+      "music",
+      "audio",
+      "midi"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0da1f5175081918254d0923c16bee6"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0da1f5175081918254d0923c16bee6",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0da1f5175081918254d0923c16bee6"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://musicbun.com/audio-to-midi",
+    "logoUrl": "/server-logos/musicbun-audio-to-midi.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "musicbun-bpm-key-finder",
+    "name": "MusicBun BPM & Key Finder",
+    "url": "https://bpm.musicbun.com/mcp",
+    "description": "Finds the tempo, key, and Camelot code of an uploaded audio file.",
+    "category": "Design",
+    "tags": [
+      "music",
+      "audio",
+      "tempo"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0da1429350819189818d0a85e80365"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0da1429350819189818d0a85e80365",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0da1429350819189818d0a85e80365"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://musicbun.com/bpm-and-key-finder",
+    "logoUrl": "/server-logos/musicbun-bpm-key-finder.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "musicbun-chord-progression-generator",
+    "name": "MusicBun Chord Progression Generator",
+    "url": "https://chords.musicbun.com/mcp",
+    "description": "Shows playable chord progressions and individual chords for piano and guitar.",
+    "category": "Design",
+    "tags": [
+      "music",
+      "chords"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b09696e1b50819182e18b2c0840c69b"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b09696e1b50819182e18b2c0840c69b",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b09696e1b50819182e18b2c0840c69b"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://musicbun.com/chord-progression-generator",
+    "logoUrl": "/server-logos/musicbun-chord-progression-generator.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "musicbun-drum-beat-maker",
+    "name": "MusicBun Drum Beat Maker",
+    "url": "https://drums.musicbun.com/mcp",
+    "description": "Shows editable 16-step drum beats that play in the conversation.",
+    "category": "Design",
+    "tags": [
+      "music",
+      "drums"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0968f74a348191be241869aef3a474"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0968f74a348191be241869aef3a474",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0968f74a348191be241869aef3a474"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://musicbun.com/online-drum-machine",
+    "logoUrl": "/server-logos/musicbun-drum-beat-maker.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "musicbun-online-metronome",
+    "name": "MusicBun Online Metronome",
+    "url": "https://metronome.musicbun.com/mcp",
+    "description": "Shows a metronome for a chosen tempo and time signature.",
+    "category": "Design",
+    "tags": [
+      "music",
+      "metronome"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0da22018d0819192f7065c28666c29"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0da22018d0819192f7065c28666c29",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0da22018d0819192f7065c28666c29"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://musicbun.com/online-metronome",
+    "logoUrl": "/server-logos/musicbun-online-metronome.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "musicbun-slowed-and-reverb",
+    "name": "MusicBun Slowed and Reverb Generator",
+    "url": "https://slowed.musicbun.com/mcp",
+    "description": "Plays an uploaded audio file slowed down with adjustable reverb.",
+    "category": "Design",
+    "tags": [
+      "music",
+      "audio",
+      "effects"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0da1c3a6fc8191afd09f547a543bce"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0da1c3a6fc8191afd09f547a543bce",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0da1c3a6fc8191afd09f547a543bce"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://musicbun.com/slowed-and-reverb-generator",
+    "logoUrl": "/server-logos/musicbun-slowed-and-reverb.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "ratiolab",
+    "name": "RatioLab",
+    "url": "https://ratiolab.digital/api/mcp",
+    "description": "Searches reviewed RatioLab calculators, reads their inputs, and runs calculations.",
+    "category": "Reference",
+    "tags": [
+      "calculators",
+      "math"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0c146d2dd8819198121a15af0649a2"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0c146d2dd8819198121a15af0649a2",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0c146d2dd8819198121a15af0649a2"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://ratiolab.digital/api/mcp/openai",
+        "description": "Endpoint declared by the RatioLab ChatGPT release. It listed the same three calculator tools."
+      }
+    ],
+    "homepageUrl": "https://ratiolab.digital/en",
+    "logoUrl": "/server-logos/ratiolab.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "rightnow",
+    "name": "RightNow",
+    "url": "https://www.rightnowai.co/api/mcp",
+    "description": "Looks up RightNow AI models, prices, dedicated deployments, and data retention.",
+    "category": "AI Infrastructure",
+    "tags": [
+      "models",
+      "gpu",
+      "pricing"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.rightnowai.co/llms.txt"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0c8fbd61a08191b1338815cbfa2e50",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0c8fbd61a08191b1338815cbfa2e50"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://www.rightnowai.co",
+    "logoUrl": "/server-logos/rightnow.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "roboselect360",
+    "name": "RoboSelect360",
+    "url": "https://mcp.roboselect360.com/mcp",
+    "description": "Looks up humanoid robots and supply chain signals, and helps prepare a first pilot.",
+    "category": "Reference",
+    "tags": [
+      "robotics",
+      "procurement"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://mcp.roboselect360.com/.well-known/oauth-protected-resource/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0c2e469e1481918f18c71898ec1c12",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0c2e469e1481918f18c71898ec1c12"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations.",
+      "Some robot analyses require an access right for the requested robot."
+    ],
+    "homepageUrl": "https://roboselect360.com/en/",
+    "logoUrl": "/server-logos/roboselect360.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "steadyscrape-seo-data",
+    "name": "SteadyScrape SEO Data",
+    "url": "https://mcp.steadyscrape.dev/seo/mcp",
+    "description": "Retrieves keyword metrics, Google results and rankings, backlinks, traffic estimates, and YouTube data.",
+    "category": "Analytics",
+    "tags": [
+      "seo",
+      "keywords",
+      "backlinks"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://mcp.steadyscrape.dev/.well-known/oauth-protected-resource/seo/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b0b1d259c488191a05591d0a035b9d5",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0b1d259c488191a05591d0a035b9d5"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Tool discovery works without signing in. The endpoint advertises OAuth for protected operations."
+    ],
+    "homepageUrl": "https://steadyscrape.dev",
+    "logoUrl": "/server-logos/steadyscrape-seo-data.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
   }
 ]
