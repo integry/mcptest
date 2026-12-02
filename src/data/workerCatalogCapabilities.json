@@ -388,6 +388,111 @@
       "items": []
     }
   },
+  "advisorworld-reference-data": {
+    "observedAt": "2026-12-02T12:32:20.521Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 23,
+      "retainedCount": 23,
+      "items": [
+        {
+          "name": "analyze_estate_tax_scenario"
+        },
+        {
+          "name": "analyze_state_tax_scenario"
+        },
+        {
+          "name": "compare_estate_tax"
+        },
+        {
+          "name": "compare_medicaid_planning"
+        },
+        {
+          "name": "compare_roth_transaction_treatments"
+        },
+        {
+          "name": "compare_state_retirement_income_treatments"
+        },
+        {
+          "name": "compare_state_retirement_income_versions"
+        },
+        {
+          "name": "compare_states"
+        },
+        {
+          "name": "compute_state_tax"
+        },
+        {
+          "name": "dataset_info"
+        },
+        {
+          "name": "estate_dataset_info"
+        },
+        {
+          "name": "get_estate_tax_profile"
+        },
+        {
+          "name": "get_medicaid_planning_profile"
+        },
+        {
+          "name": "get_reference_data_status"
+        },
+        {
+          "name": "get_roth_transaction_treatment"
+        },
+        {
+          "name": "get_state_retirement_income_history"
+        },
+        {
+          "name": "get_state_retirement_income_treatment"
+        },
+        {
+          "name": "get_state_tax_history"
+        },
+        {
+          "name": "get_state_tax_profile"
+        },
+        {
+          "name": "medicaid_planning_dataset_info"
+        },
+        {
+          "name": "prepare_relocation_report"
+        },
+        {
+          "name": "retirement_income_dataset_info"
+        },
+        {
+          "name": "roth_transaction_dataset_info"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "federal-roth-transaction-treatment-2026.v1"
+        },
+        {
+          "name": "state-retirement-income-tax-2026.v1"
+        },
+        {
+          "name": "state-retirement-income-tax-2026.v2"
+        },
+        {
+          "name": "state-retirement-income-tax-2026.v3"
+        },
+        {
+          "name": "state-retirement-income-tax-2026.v4"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "aerocell": {
     "observedAt": "2026-11-30T19:22:56.421Z",
     "authentication": "unauthenticated",
@@ -438,6 +543,35 @@
         },
         {
           "name": "report_task_route"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "agentability": {
+    "observedAt": "2026-12-02T12:32:23.785Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "check_site"
+        },
+        {
+          "name": "get_findings"
+        },
+        {
+          "name": "lookup_index"
         }
       ]
     },
@@ -2063,6 +2197,38 @@
       "items": []
     }
   },
+  "airport-transfer-connect": {
+    "observedAt": "2026-12-02T07:25:05.400Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "check_availability"
+        },
+        {
+          "name": "get_quote"
+        },
+        {
+          "name": "get_service_info"
+        },
+        {
+          "name": "request_booking"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "aiwyn-tax": {
     "observedAt": "2026-11-30T19:20:09.058Z",
     "authentication": "unauthenticated",
@@ -2405,6 +2571,36 @@
       ]
     }
   },
+  "ansoff-growth-matrix": {
+    "observedAt": "2026-12-02T12:32:45.084Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "analyze_ansoff_portfolio"
+        },
+        {
+          "name": "generate_ansoff_matrix"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "ansoff-growth-matrix-widget"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "antevo-trademark": {
     "observedAt": "2026-11-30T19:21:12.593Z",
     "authentication": "unauthenticated",
@@ -2554,6 +2750,32 @@
         },
         {
           "name": "summarize"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "app-builder-mobile-web": {
+    "observedAt": "2026-12-02T07:25:02.978Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "check_app_page"
+        },
+        {
+          "name": "create_app_build_link"
         }
       ]
     },
@@ -2939,6 +3161,54 @@
       "observedCount": 0,
       "retainedCount": 0,
       "items": []
+    }
+  },
+  "ask-eos": {
+    "observedAt": "2026-12-02T12:32:47.560Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "browse_eos_docs"
+        },
+        {
+          "name": "find_eos_api_operation"
+        },
+        {
+          "name": "get_eos_doc"
+        },
+        {
+          "name": "get_eos_overview"
+        },
+        {
+          "name": "get_eos_product"
+        },
+        {
+          "name": "list_eos_products"
+        },
+        {
+          "name": "search_eos_docs"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "explain-an-eos-product"
+        },
+        {
+          "name": "plan-an-eos-integration"
+        }
+      ]
     }
   },
   "astralread": {
@@ -4058,6 +4328,64 @@
       "items": []
     }
   },
+  "baseedge-labs-catalog": {
+    "observedAt": "2026-12-02T07:25:02.694Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "export_preset"
+        },
+        {
+          "name": "get_preset"
+        },
+        {
+          "name": "list_presets"
+        },
+        {
+          "name": "list_strategies"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "batch-and-bundle-restaurant-signals": {
+    "observedAt": "2026-12-02T07:25:03.178Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "get_texas_filing"
+        },
+        {
+          "name": "list_texas_filings"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "beforeshare": {
     "observedAt": "2026-11-30T19:23:06.351Z",
     "authentication": "unauthenticated",
@@ -4659,6 +4987,59 @@
       "items": []
     }
   },
+  "bob-tools": {
+    "observedAt": "2026-11-29T21:12:58.218Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 13,
+      "retainedCount": 11,
+      "items": [
+        {
+          "name": "bob_app"
+        },
+        {
+          "name": "bob_company"
+        },
+        {
+          "name": "bob_docs"
+        },
+        {
+          "name": "bob_feedback"
+        },
+        {
+          "name": "bob_fields"
+        },
+        {
+          "name": "bob_files"
+        },
+        {
+          "name": "bob_get_account"
+        },
+        {
+          "name": "bob_images"
+        },
+        {
+          "name": "bob_memory"
+        },
+        {
+          "name": "bob_notify"
+        },
+        {
+          "name": "bob_records"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "boim": {
     "observedAt": "2026-11-30T19:22:58.531Z",
     "authentication": "unauthenticated",
@@ -4690,6 +5071,45 @@
       "observedCount": 0,
       "retainedCount": 0,
       "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "bota": {
+    "observedAt": "2026-12-02T12:32:31.778Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "fetch"
+        },
+        {
+          "name": "get_recording_audio"
+        },
+        {
+          "name": "get_recording_media"
+        },
+        {
+          "name": "list_recordings"
+        },
+        {
+          "name": "search"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Bota card"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -4945,6 +5365,36 @@
       "observedCount": 0,
       "retainedCount": 0,
       "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "business-model-canvas": {
+    "observedAt": "2026-12-02T12:32:49.735Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "analyze_business_model_canvas"
+        },
+        {
+          "name": "generate_business_model_canvas"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "business-model-canvas-widget"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -6761,6 +7211,42 @@
       "observedCount": 0,
       "retainedCount": 0,
       "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "conetpass": {
+    "observedAt": "2026-12-02T12:32:51.703Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "get_conetpass_support"
+        },
+        {
+          "name": "plan_conetpass_itinerary"
+        },
+        {
+          "name": "plan_conetpass_trip"
+        },
+        {
+          "name": "search_conetpass_cities"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "conetpass-explorer"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -9196,6 +9682,42 @@
       "items": []
     }
   },
+  "draw-io": {
+    "observedAt": "2026-11-29T21:12:57.523Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "create_diagram"
+        },
+        {
+          "name": "create_semantic_diagram"
+        },
+        {
+          "name": "get_drawio_reference"
+        },
+        {
+          "name": "search_shapes"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Draw.io Diagram Viewer"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "drawdash": {
     "observedAt": "2026-11-30T19:21:01.824Z",
     "authentication": "unauthenticated",
@@ -9230,7 +9752,7 @@
     }
   },
   "droneclear-thailand": {
-    "observedAt": "2026-11-30T19:21:49.246Z",
+    "observedAt": "2026-12-02T12:33:32.794Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -11408,6 +11930,29 @@
       "items": []
     }
   },
+  "football-on-uk-tv": {
+    "observedAt": "2026-12-02T07:25:03.598Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "list_uk_football_tv"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "foto-foto": {
     "observedAt": "2026-11-30T19:23:00.777Z",
     "authentication": "unauthenticated",
@@ -11733,6 +12278,38 @@
         },
         {
           "name": "update_donation_session"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "game-maker-ai": {
+    "observedAt": "2026-12-02T07:25:03.282Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "check_game_brief"
+        },
+        {
+          "name": "create_game_build_link"
+        },
+        {
+          "name": "make_game_design_doc"
+        },
+        {
+          "name": "plan_game_balance"
         }
       ]
     },
@@ -13465,6 +14042,632 @@
       "items": []
     }
   },
+  "govbot-bills-regulations": {
+    "observedAt": "2026-11-29T21:13:03.507Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 10,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "find_cfr_citation"
+        },
+        {
+          "name": "get_bill_provisions"
+        },
+        {
+          "name": "get_cfr_section_text"
+        },
+        {
+          "name": "get_congress_bill"
+        },
+        {
+          "name": "list_congress_bill_actions"
+        },
+        {
+          "name": "list_congress_bill_summaries"
+        },
+        {
+          "name": "list_congress_bills"
+        },
+        {
+          "name": "search_cfr_text"
+        },
+        {
+          "name": "search_federal_register"
+        },
+        {
+          "name": "search_regulations_gov_documents"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-community-designations": {
+    "observedAt": "2026-11-29T21:13:03.592Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "describe_designations"
+        },
+        {
+          "name": "get_designations_at_point"
+        },
+        {
+          "name": "get_designations_for_address"
+        },
+        {
+          "name": "get_designations_for_tract"
+        },
+        {
+          "name": "list_designated_tracts"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-county-hazards": {
+    "observedAt": "2026-11-29T21:13:00.030Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "get_county_brief"
+        },
+        {
+          "name": "get_county_resilience_profile"
+        },
+        {
+          "name": "get_nfip_community_status"
+        },
+        {
+          "name": "list_county_flood_studies"
+        },
+        {
+          "name": "resolve_place"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-data-catalogs-stats": {
+    "observedAt": "2026-11-29T21:13:00.993Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 10,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "get_acs_local_estimates"
+        },
+        {
+          "name": "get_bls_series"
+        },
+        {
+          "name": "get_datagov_dataset"
+        },
+        {
+          "name": "get_openfema_dataset_fields"
+        },
+        {
+          "name": "get_state_acs_estimates"
+        },
+        {
+          "name": "list_bls_popular_series"
+        },
+        {
+          "name": "list_openfema_datasets"
+        },
+        {
+          "name": "query_openfema_records"
+        },
+        {
+          "name": "search_census_acs_tables"
+        },
+        {
+          "name": "search_datagov_datasets"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-disaster-history": {
+    "observedAt": "2026-11-29T21:13:00.224Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "get_flood_event"
+        },
+        {
+          "name": "list_disaster_declarations"
+        },
+        {
+          "name": "list_hazard_mitigation_subapplications"
+        },
+        {
+          "name": "list_nfip_flood_claims"
+        },
+        {
+          "name": "list_public_assistance_projects"
+        },
+        {
+          "name": "search_flood_events"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-earthquakes-landslides": {
+    "observedAt": "2026-11-29T21:13:00.149Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "get_earthquake_details"
+        },
+        {
+          "name": "list_significant_earthquakes"
+        },
+        {
+          "name": "search_earthquakes_near_point"
+        },
+        {
+          "name": "search_landslides_near_point"
+        },
+        {
+          "name": "summarize_earthquakes_for_area"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-energy-infrastructure": {
+    "observedAt": "2026-11-29T21:13:04.093Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "describe_energy_layers"
+        },
+        {
+          "name": "find_fuel_facilities_near_point"
+        },
+        {
+          "name": "find_pipelines_in_area"
+        },
+        {
+          "name": "find_power_plants_near_point"
+        },
+        {
+          "name": "summarize_generating_capacity"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-environmental-context": {
+    "observedAt": "2026-11-29T21:13:05.471Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "describe_environmental_layers"
+        },
+        {
+          "name": "get_critical_habitat_near_point"
+        },
+        {
+          "name": "get_epa_facilities_near_point"
+        },
+        {
+          "name": "get_epa_facility_compliance"
+        },
+        {
+          "name": "get_site_environmental_summary"
+        },
+        {
+          "name": "get_wetlands_near_point"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-mitigation-plans": {
+    "observedAt": "2026-11-29T21:13:05.601Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "find_plans_for_place"
+        },
+        {
+          "name": "get_plan_data_sources"
+        },
+        {
+          "name": "get_plan_elements"
+        },
+        {
+          "name": "get_plan_profile"
+        },
+        {
+          "name": "search_mitigation_actions"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-organization-records": {
+    "observedAt": "2026-11-29T21:13:03.048Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "find_organization"
+        },
+        {
+          "name": "get_enforcement_records"
+        },
+        {
+          "name": "get_federal_awards"
+        },
+        {
+          "name": "get_organization_record"
+        },
+        {
+          "name": "get_sec_filings_and_financials"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-product-recalls": {
+    "observedAt": "2026-11-29T21:13:02.639Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "decode_vin"
+        },
+        {
+          "name": "get_recall_campaign"
+        },
+        {
+          "name": "list_vehicle_recalls"
+        },
+        {
+          "name": "search_device_recalls"
+        },
+        {
+          "name": "search_drug_recalls"
+        },
+        {
+          "name": "search_food_recalls"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-public-lands-wildfire": {
+    "observedAt": "2026-11-29T21:13:06.276Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "get_fire_perimeter"
+        },
+        {
+          "name": "get_land_manager_at_point"
+        },
+        {
+          "name": "get_protected_areas_at_point"
+        },
+        {
+          "name": "list_active_fire_perimeters"
+        },
+        {
+          "name": "search_protected_areas"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-soils": {
+    "observedAt": "2026-11-29T21:13:03.175Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "get_farmland_classification"
+        },
+        {
+          "name": "get_soil_component_properties"
+        },
+        {
+          "name": "get_soil_interpretation_ratings"
+        },
+        {
+          "name": "get_soil_map_unit_at_point"
+        },
+        {
+          "name": "get_soil_survey_area"
+        },
+        {
+          "name": "summarize_soil_map_units_in_area"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-structure-inventory": {
+    "observedAt": "2026-11-29T21:13:01.595Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "list_structure_fields"
+        },
+        {
+          "name": "sample_structure_records"
+        },
+        {
+          "name": "summarize_structures_in_bounding_box"
+        },
+        {
+          "name": "summarize_structures_in_census_geography"
+        },
+        {
+          "name": "summarize_structures_near_point"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-tides-terrain": {
+    "observedAt": "2026-11-29T21:13:02.869Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "find_tide_stations_near_point"
+        },
+        {
+          "name": "get_ground_elevation_at_point"
+        },
+        {
+          "name": "get_observed_water_levels"
+        },
+        {
+          "name": "get_station_datums"
+        },
+        {
+          "name": "get_tide_predictions"
+        },
+        {
+          "name": "get_watershed_at_point"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "govbot-weather-water-floods": {
+    "observedAt": "2026-11-29T21:13:00.912Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 12,
+      "retainedCount": 12,
+      "items": [
+        {
+          "name": "get_atlas14_rainfall_depth"
+        },
+        {
+          "name": "get_daily_rainfall_estimate"
+        },
+        {
+          "name": "get_flood_study_stream_profile"
+        },
+        {
+          "name": "get_nws_active_alerts_at_point"
+        },
+        {
+          "name": "get_nws_point_forecast"
+        },
+        {
+          "name": "get_river_gauge_metadata"
+        },
+        {
+          "name": "list_county_flood_studies"
+        },
+        {
+          "name": "list_flood_warning_polygons"
+        },
+        {
+          "name": "list_usgs_stream_sites"
+        },
+        {
+          "name": "query_levee_inventory"
+        },
+        {
+          "name": "search_flood_storm_reports"
+        },
+        {
+          "name": "search_ipaws_alert_archive"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "govisit": {
     "observedAt": "2026-11-30T19:19:42.938Z",
     "authentication": "unauthenticated",
@@ -13658,6 +14861,110 @@
           "name": "taxonomy-org-types"
         }
       ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "grantexec-grantgpt": {
+    "observedAt": "2026-12-02T07:25:04.526Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 41,
+      "retainedCount": 28,
+      "items": [
+        {
+          "name": "assess_eligibility"
+        },
+        {
+          "name": "build_application_template"
+        },
+        {
+          "name": "compliance_check"
+        },
+        {
+          "name": "connect_grantexec_account"
+        },
+        {
+          "name": "count_grants"
+        },
+        {
+          "name": "create_application_workplan"
+        },
+        {
+          "name": "create_style_sheet"
+        },
+        {
+          "name": "create_submission_checklist"
+        },
+        {
+          "name": "draft_from_existing_content"
+        },
+        {
+          "name": "draft_resume_from_content"
+        },
+        {
+          "name": "evaluate_criteria"
+        },
+        {
+          "name": "extract_requirements"
+        },
+        {
+          "name": "fetch"
+        },
+        {
+          "name": "format_resume_template"
+        },
+        {
+          "name": "get_euna_grants_resource"
+        },
+        {
+          "name": "get_federal_market_dashboard"
+        },
+        {
+          "name": "get_grant"
+        },
+        {
+          "name": "get_grant_application_context"
+        },
+        {
+          "name": "get_grantgpt_context"
+        },
+        {
+          "name": "get_my_grant_prospects"
+        },
+        {
+          "name": "get_onboarding_question_set"
+        },
+        {
+          "name": "get_pipeline_metrics"
+        },
+        {
+          "name": "get_profile_optimization_report"
+        },
+        {
+          "name": "get_profile_split_drafts"
+        },
+        {
+          "name": "get_us_market_dashboard"
+        },
+        {
+          "name": "grant_exists"
+        },
+        {
+          "name": "list_euna_grants_resources"
+        },
+        {
+          "name": "list_profiles"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     },
     "prompts": {
       "observedCount": 0,
@@ -14059,6 +15366,33 @@
         },
         {
           "name": "results_component"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "hajatek": {
+    "observedAt": "2026-12-02T12:32:17.105Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "get_connected_store"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Hajatek cart and approval card"
         }
       ]
     },
@@ -15311,6 +16645,426 @@
       "items": []
     }
   },
+  "iplugin-2048": {
+    "observedAt": "2026-11-29T21:13:09.288Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "game2048_get_state"
+        },
+        {
+          "name": "game2048_hint"
+        },
+        {
+          "name": "game2048_home"
+        },
+        {
+          "name": "game2048_keep_playing"
+        },
+        {
+          "name": "game2048_move"
+        },
+        {
+          "name": "game2048_start_game"
+        },
+        {
+          "name": "game2048_undo"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "iPlugin 2048 fullscreen board"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-checkers": {
+    "observedAt": "2026-11-29T21:13:09.664Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "checkers_ai_move"
+        },
+        {
+          "name": "checkers_get_state"
+        },
+        {
+          "name": "checkers_home"
+        },
+        {
+          "name": "checkers_play_move"
+        },
+        {
+          "name": "checkers_resign"
+        },
+        {
+          "name": "checkers_start_game"
+        },
+        {
+          "name": "checkers_undo"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "iPlugin Checkers fullscreen board"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-chess": {
+    "observedAt": "2026-11-29T21:13:09.672Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "chess_ai_move"
+        },
+        {
+          "name": "chess_get_state"
+        },
+        {
+          "name": "chess_home"
+        },
+        {
+          "name": "chess_play_move"
+        },
+        {
+          "name": "chess_resign"
+        },
+        {
+          "name": "chess_start_game"
+        },
+        {
+          "name": "chess_undo"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "iPlugin Chess fullscreen board"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-crossword": {
+    "observedAt": "2026-12-02T07:25:08.850Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "crossword_create"
+        },
+        {
+          "name": "crossword_get"
+        },
+        {
+          "name": "crossword_home"
+        },
+        {
+          "name": "crossword_pin"
+        },
+        {
+          "name": "crossword_starter"
+        },
+        {
+          "name": "puzzle_generate"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "iPlugin Crossword fullscreen studio"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-gomoku": {
+    "observedAt": "2026-11-29T21:13:09.794Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "gomoku_ai_move"
+        },
+        {
+          "name": "gomoku_get_state"
+        },
+        {
+          "name": "gomoku_home"
+        },
+        {
+          "name": "gomoku_play_move"
+        },
+        {
+          "name": "gomoku_resign"
+        },
+        {
+          "name": "gomoku_start_game"
+        },
+        {
+          "name": "gomoku_undo"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Gomoku fullscreen board"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-junqi": {
+    "observedAt": "2026-11-29T21:13:10.854Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "junqi_ai_move"
+        },
+        {
+          "name": "junqi_get_state"
+        },
+        {
+          "name": "junqi_home"
+        },
+        {
+          "name": "junqi_play_move"
+        },
+        {
+          "name": "junqi_resign"
+        },
+        {
+          "name": "junqi_start_game"
+        },
+        {
+          "name": "junqi_undo"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "iPlugin Junqi fullscreen field"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-qr-studio": {
+    "observedAt": "2026-12-02T07:25:09.729Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 10,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "qr_create"
+        },
+        {
+          "name": "qr_delete"
+        },
+        {
+          "name": "qr_export"
+        },
+        {
+          "name": "qr_home"
+        },
+        {
+          "name": "qr_list"
+        },
+        {
+          "name": "qr_open"
+        },
+        {
+          "name": "qr_presets"
+        },
+        {
+          "name": "qr_save"
+        },
+        {
+          "name": "qr_state"
+        },
+        {
+          "name": "qr_update"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "QR Studio"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-stocks": {
+    "observedAt": "2026-12-02T07:25:09.672Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 10,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "stocks_history"
+        },
+        {
+          "name": "stocks_home"
+        },
+        {
+          "name": "stocks_markets"
+        },
+        {
+          "name": "stocks_news"
+        },
+        {
+          "name": "stocks_news_analysis_status"
+        },
+        {
+          "name": "stocks_quote"
+        },
+        {
+          "name": "stocks_quotes"
+        },
+        {
+          "name": "stocks_search"
+        },
+        {
+          "name": "stocks_start_news_analysis"
+        },
+        {
+          "name": "stocks_submit_news_analysis"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "iPlugin Stocks fullscreen terminal"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "iplugin-weiqi": {
+    "observedAt": "2026-11-29T21:13:09.348Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "weiqi_ai_move"
+        },
+        {
+          "name": "weiqi_get_state"
+        },
+        {
+          "name": "weiqi_home"
+        },
+        {
+          "name": "weiqi_play_move"
+        },
+        {
+          "name": "weiqi_resign"
+        },
+        {
+          "name": "weiqi_start_game"
+        },
+        {
+          "name": "weiqi_undo"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "iPlugin Weiqi fullscreen board"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "is-it-dns": {
     "observedAt": "2026-11-30T19:22:46.581Z",
     "authentication": "unauthenticated",
@@ -15419,6 +17173,33 @@
       "observedCount": 0,
       "retainedCount": 0,
       "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "jalopermit": {
+    "observedAt": "2026-12-02T12:32:57.284Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "decode_permit"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "decode-permit-card"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -15653,6 +17434,132 @@
       "items": [
         {
           "name": "notepad-editor"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "joyful-exhale-guide": {
+    "observedAt": "2026-12-02T12:32:59.336Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 15,
+      "retainedCount": 15,
+      "items": [
+        {
+          "name": "compare_methods"
+        },
+        {
+          "name": "find_room"
+        },
+        {
+          "name": "get_about_eric"
+        },
+        {
+          "name": "get_book_info"
+        },
+        {
+          "name": "get_for_audience"
+        },
+        {
+          "name": "get_four_weeks_guide"
+        },
+        {
+          "name": "get_free_resources"
+        },
+        {
+          "name": "get_glossary_term"
+        },
+        {
+          "name": "get_research_summary"
+        },
+        {
+          "name": "get_sport_page"
+        },
+        {
+          "name": "get_technique"
+        },
+        {
+          "name": "list_rooms"
+        },
+        {
+          "name": "list_techniques"
+        },
+        {
+          "name": "search_library"
+        },
+        {
+          "name": "start_guided_breath"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "Breath pacer"
+        },
+        {
+          "name": "Comparison table"
+        },
+        {
+          "name": "Four Weeks tracker"
+        },
+        {
+          "name": "Info card"
+        },
+        {
+          "name": "Result list"
+        },
+        {
+          "name": "Room carousel"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "jp-private-day-tour-planner": {
+    "observedAt": "2026-12-02T12:33:03.042Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "assess_fuji_round_trip"
+        },
+        {
+          "name": "draft_charter_quote_request"
+        },
+        {
+          "name": "start_hakone_private_car_quote"
+        },
+        {
+          "name": "start_kyoto_private_day_tour"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "charter-quote"
+        },
+        {
+          "name": "charter-quote-v1"
+        },
+        {
+          "name": "charter-quote-v2"
         }
       ]
     },
@@ -16691,6 +18598,64 @@
       "items": []
     }
   },
+  "lantern-grants": {
+    "observedAt": "2026-12-02T12:32:35.427Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "get_call"
+        },
+        {
+          "name": "list_closing_soon"
+        },
+        {
+          "name": "search_open_calls"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "lantern-scholarships": {
+    "observedAt": "2026-12-02T12:33:05.459Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "get_scholarship"
+        },
+        {
+          "name": "list_closing_soon"
+        },
+        {
+          "name": "search_open_scholarships"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "lastminute": {
     "observedAt": "2026-11-30T19:20:25.321Z",
     "authentication": "unauthenticated",
@@ -17647,6 +19612,150 @@
         },
         {
           "name": "lookunique card (ChatGPT)"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "lorikeet-ai-support-roi": {
+    "observedAt": "2026-12-02T07:25:09.256Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "roi_build_vs_buy"
+        },
+        {
+          "name": "roi_calculate"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Lorikeet AI Support ROI card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "lorikeet-backlog-cost": {
+    "observedAt": "2026-12-02T07:25:11.293Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "backlog_cost"
+        },
+        {
+          "name": "backlog_resolution_time"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Lorikeet Backlog Cost card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "lorikeet-help-center-audit": {
+    "observedAt": "2026-12-02T07:25:12.194Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "helpcenter_audit"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Lorikeet Help Center Audit card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "lorikeet-reply-coach": {
+    "observedAt": "2026-12-02T07:25:13.621Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "reply_draft"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Lorikeet Reply Coach card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "lorikeet-support-staffing": {
+    "observedAt": "2026-12-02T07:25:12.780Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "staffing_coverage_gap"
+        },
+        {
+          "name": "staffing_forecast"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Lorikeet Support Staffing card"
         }
       ]
     },
@@ -18648,6 +20757,36 @@
       "items": []
     }
   },
+  "mckinsey-7s-diagram": {
+    "observedAt": "2026-12-02T12:33:07.670Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "analyze_7s_alignment"
+        },
+        {
+          "name": "generate_7s_diagram"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "mckinsey-7s-diagram-widget"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "mcp-pdf-viewer": {
     "observedAt": "2026-11-30T19:19:50.613Z",
     "authentication": "unauthenticated",
@@ -19384,6 +21523,171 @@
       "items": [
         {
           "name": "Music card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "musicbun-audio-to-midi": {
+    "observedAt": "2026-12-02T12:33:09.272Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "convert_to_midi"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "midi-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "musicbun-bpm-key-finder": {
+    "observedAt": "2026-12-02T12:33:10.839Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "find_bpm_and_key"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "bpm-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "musicbun-chord-progression-generator": {
+    "observedAt": "2026-12-02T12:33:12.397Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "build_progression"
+        },
+        {
+          "name": "show_chord"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "chords-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "musicbun-drum-beat-maker": {
+    "observedAt": "2026-12-02T12:33:13.918Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "program_drums"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "drums-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "musicbun-online-metronome": {
+    "observedAt": "2026-12-02T12:33:15.404Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "start_metronome"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "metronome-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "musicbun-slowed-and-reverb": {
+    "observedAt": "2026-12-02T12:33:17.028Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "slow_and_reverb"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "slowed-card"
         }
       ]
     },
@@ -21027,6 +23331,50 @@
       "items": []
     }
   },
+  "pbj320-nursing-home-research": {
+    "observedAt": "2026-12-02T12:32:39.550Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 8,
+      "retainedCount": 8,
+      "items": [
+        {
+          "name": "compare_facilities"
+        },
+        {
+          "name": "get_data_coverage"
+        },
+        {
+          "name": "get_facility"
+        },
+        {
+          "name": "get_methodology"
+        },
+        {
+          "name": "get_staffing_benchmarks"
+        },
+        {
+          "name": "get_staffing_history"
+        },
+        {
+          "name": "get_staffing_releases"
+        },
+        {
+          "name": "search_facilities"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "permitsnag": {
     "observedAt": "2026-11-30T19:21:58.757Z",
     "authentication": "unauthenticated",
@@ -22073,6 +24421,35 @@
       "items": []
     }
   },
+  "prooftrail": {
+    "observedAt": "2026-12-02T12:32:42.936Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "compare_file_fingerprint"
+        },
+        {
+          "name": "get_signing_key"
+        },
+        {
+          "name": "verify_proof"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "prowler": {
     "observedAt": "2026-11-30T19:19:03.211Z",
     "authentication": "unauthenticated",
@@ -22840,6 +25217,39 @@
       "items": []
     }
   },
+  "ratiolab": {
+    "observedAt": "2026-12-02T12:33:18.579Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "calculate"
+        },
+        {
+          "name": "get_calculator"
+        },
+        {
+          "name": "search_calculators"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "RatioLab calculator"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "realtycrawl": {
     "observedAt": "2026-11-23T18:15:57.394Z",
     "authentication": "unauthenticated",
@@ -23259,6 +25669,38 @@
       "items": []
     }
   },
+  "rightnow": {
+    "observedAt": "2026-12-02T12:33:26.844Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "dedicated"
+        },
+        {
+          "name": "get_model"
+        },
+        {
+          "name": "list_models"
+        },
+        {
+          "name": "retention"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "robodebut": {
     "observedAt": "2026-11-30T19:22:00.241Z",
     "authentication": "unauthenticated",
@@ -23297,6 +25739,122 @@
           "name": "submission_instructions"
         }
       ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "roboselect360": {
+    "observedAt": "2026-12-02T12:33:29.403Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 32,
+      "retainedCount": 32,
+      "items": [
+        {
+          "name": "build_pilot_decision_file"
+        },
+        {
+          "name": "get_access_manifest"
+        },
+        {
+          "name": "get_robot_capabilities"
+        },
+        {
+          "name": "get_robot_support"
+        },
+        {
+          "name": "hardware_compare_robots"
+        },
+        {
+          "name": "hardware_get_block_analysis"
+        },
+        {
+          "name": "hardware_get_dependency_profile"
+        },
+        {
+          "name": "hardware_get_robot"
+        },
+        {
+          "name": "hardware_get_robot_hardware"
+        },
+        {
+          "name": "hardware_get_robot_signals"
+        },
+        {
+          "name": "hardware_get_system_status"
+        },
+        {
+          "name": "hardware_list_robots"
+        },
+        {
+          "name": "hardware_list_signals"
+        },
+        {
+          "name": "mechanical_compare_robots"
+        },
+        {
+          "name": "mechanical_get_block_analysis"
+        },
+        {
+          "name": "mechanical_get_dependency_profile"
+        },
+        {
+          "name": "mechanical_get_robot"
+        },
+        {
+          "name": "mechanical_get_robot_mechanical"
+        },
+        {
+          "name": "mechanical_get_robot_signals"
+        },
+        {
+          "name": "mechanical_get_system_status"
+        },
+        {
+          "name": "mechanical_list_robots"
+        },
+        {
+          "name": "mechanical_list_signals"
+        },
+        {
+          "name": "prepare_pilot"
+        },
+        {
+          "name": "software_compare_robots"
+        },
+        {
+          "name": "software_get_block_analysis"
+        },
+        {
+          "name": "software_get_dependency_profile"
+        },
+        {
+          "name": "software_get_robot"
+        },
+        {
+          "name": "software_get_robot_signals"
+        },
+        {
+          "name": "software_get_robot_software"
+        },
+        {
+          "name": "software_get_system_status"
+        },
+        {
+          "name": "software_list_robots"
+        },
+        {
+          "name": "software_list_signals"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     },
     "prompts": {
       "observedCount": 0,
@@ -23504,6 +26062,45 @@
           "name": "zone_performance_comparison"
         }
       ]
+    }
+  },
+  "rula": {
+    "observedAt": "2026-12-02T12:32:27.045Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "get_provider"
+        },
+        {
+          "name": "get_provider_slots"
+        },
+        {
+          "name": "list_accepted_insurances"
+        },
+        {
+          "name": "search_providers"
+        },
+        {
+          "name": "start_booking"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Rula Booking"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     }
   },
   "samos-e-commerce": {
@@ -23783,6 +26380,114 @@
       "items": []
     }
   },
+  "scenaloom-fdx-converter": {
+    "observedAt": "2026-12-02T07:25:11.609Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "convert_screenplay_file"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "screenplay-page"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "scenaloom-screenplay-formatter": {
+    "observedAt": "2026-12-02T07:25:11.860Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "format_screenplay"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "screenplay-page"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "scenaloom-script-breakdown": {
+    "observedAt": "2026-12-02T07:25:12.135Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "breakdown_script"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "script-table"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "scenaloom-script-timer": {
+    "observedAt": "2026-12-02T07:25:12.319Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "time_script"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "script-table"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "schematik": {
     "observedAt": "2026-11-30T19:22:55.114Z",
     "authentication": "unauthenticated",
@@ -23833,6 +26538,50 @@
         },
         {
           "name": "start_explainer_stream"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "seats-aero": {
+    "observedAt": "2026-11-29T21:12:59.002Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 8,
+      "retainedCount": 8,
+      "items": [
+        {
+          "name": "get_capabilities"
+        },
+        {
+          "name": "get_flight_details"
+        },
+        {
+          "name": "get_flights"
+        },
+        {
+          "name": "list_routes"
+        },
+        {
+          "name": "list_transfer_partners"
+        },
+        {
+          "name": "list_transfer_program_mileage_programs"
+        },
+        {
+          "name": "search_airports"
+        },
+        {
+          "name": "search_help_docs"
         }
       ]
     },
@@ -25351,6 +28100,33 @@
       "items": []
     }
   },
+  "sonicjobs-jobs-and-careers": {
+    "observedAt": "2026-11-29T21:13:00.502Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "job-search"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "job-search"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "soundbreak": {
     "observedAt": "2026-11-30T19:20:05.175Z",
     "authentication": "unauthenticated",
@@ -25995,6 +28771,234 @@
       "items": []
     }
   },
+  "statz-cricket": {
+    "observedAt": "2026-12-02T07:25:13.396Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 10,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "get_head_to_head"
+        },
+        {
+          "name": "get_match_scorecard"
+        },
+        {
+          "name": "get_player_form"
+        },
+        {
+          "name": "get_player_season_stats"
+        },
+        {
+          "name": "get_recent_results"
+        },
+        {
+          "name": "get_standings"
+        },
+        {
+          "name": "get_stat_leaders"
+        },
+        {
+          "name": "get_team_game_by_game"
+        },
+        {
+          "name": "get_upcoming_fixtures"
+        },
+        {
+          "name": "get_venue_stats"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "statz-cricket-board"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "head_to_head"
+        },
+        {
+          "name": "player_form"
+        },
+        {
+          "name": "run_leaders"
+        },
+        {
+          "name": "table"
+        },
+        {
+          "name": "team_game_by_game"
+        },
+        {
+          "name": "whats_on"
+        }
+      ]
+    }
+  },
+  "statz-football": {
+    "observedAt": "2026-11-29T21:12:58.296Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 10,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "get_active_streaks"
+        },
+        {
+          "name": "get_match_leaders"
+        },
+        {
+          "name": "get_player_stat_leaders"
+        },
+        {
+          "name": "get_team_game_by_game"
+        },
+        {
+          "name": "get_team_stat_leaders"
+        },
+        {
+          "name": "get_top_projections"
+        },
+        {
+          "name": "get_upcoming_fixtures"
+        },
+        {
+          "name": "mention_search"
+        },
+        {
+          "name": "open_statz"
+        },
+        {
+          "name": "search"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "statz-board"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "browse"
+        },
+        {
+          "name": "game_by_game"
+        },
+        {
+          "name": "likeliest_winners"
+        },
+        {
+          "name": "most_corners"
+        },
+        {
+          "name": "next_match"
+        },
+        {
+          "name": "shot_streaks"
+        },
+        {
+          "name": "top_scorers"
+        }
+      ]
+    }
+  },
+  "statz-nba": {
+    "observedAt": "2026-12-02T07:25:13.573Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 12,
+      "retainedCount": 12,
+      "items": [
+        {
+          "name": "get_games"
+        },
+        {
+          "name": "get_injuries"
+        },
+        {
+          "name": "get_player"
+        },
+        {
+          "name": "get_player_game_log"
+        },
+        {
+          "name": "get_player_projections"
+        },
+        {
+          "name": "get_player_stat_leaders"
+        },
+        {
+          "name": "get_standings"
+        },
+        {
+          "name": "get_team"
+        },
+        {
+          "name": "get_team_game_by_game"
+        },
+        {
+          "name": "get_team_stat_leaders"
+        },
+        {
+          "name": "open_statz_nba"
+        },
+        {
+          "name": "search"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "statz-nba-board"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "browse"
+        },
+        {
+          "name": "player_season"
+        },
+        {
+          "name": "projected_scorers"
+        },
+        {
+          "name": "scoring_leaders"
+        },
+        {
+          "name": "team_check"
+        },
+        {
+          "name": "tonights_games"
+        }
+      ]
+    }
+  },
   "statz-nfl": {
     "observedAt": "2026-11-30T19:21:43.799Z",
     "authentication": "unauthenticated",
@@ -26069,6 +29073,53 @@
           "name": "week_projections"
         }
       ]
+    }
+  },
+  "steadyscrape-seo-data": {
+    "observedAt": "2026-12-02T12:33:31.031Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 9,
+      "retainedCount": 9,
+      "items": [
+        {
+          "name": "backlinks"
+        },
+        {
+          "name": "domain_overview"
+        },
+        {
+          "name": "google_serp"
+        },
+        {
+          "name": "google_trends"
+        },
+        {
+          "name": "keyword_metrics"
+        },
+        {
+          "name": "rank_check"
+        },
+        {
+          "name": "ranked_keywords"
+        },
+        {
+          "name": "youtube_search"
+        },
+        {
+          "name": "youtube_video"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     }
   },
   "stuon": {
@@ -26505,6 +29556,39 @@
       "observedCount": 0,
       "retainedCount": 0,
       "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "tarotap": {
+    "observedAt": "2026-11-29T21:12:58.702Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "draw_cards"
+        },
+        {
+          "name": "list_spreads"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "draw-cards-widget"
+        },
+        {
+          "name": "draw-cards-widget-previous-1"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -27039,7 +30123,7 @@
     }
   },
   "themesniffer": {
-    "observedAt": "2026-11-30T19:22:42.470Z",
+    "observedAt": "2026-12-02T12:33:34.540Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -27139,6 +30223,56 @@
           "name": "rest-api"
         }
       ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "tinytoolstack": {
+    "observedAt": "2026-12-02T07:25:13.501Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 10,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "base64"
+        },
+        {
+          "name": "hash_text"
+        },
+        {
+          "name": "json_format"
+        },
+        {
+          "name": "jwt_decode"
+        },
+        {
+          "name": "roll_dice"
+        },
+        {
+          "name": "search_tools"
+        },
+        {
+          "name": "slugify"
+        },
+        {
+          "name": "text_stats"
+        },
+        {
+          "name": "url_encode"
+        },
+        {
+          "name": "uuid_generate"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     },
     "prompts": {
       "observedCount": 0,
@@ -27273,6 +30407,74 @@
     },
     "resources": {
       "observedCount": 1,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "toolmatch": {
+    "observedAt": "2026-12-02T07:25:02.973Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "ask_toolmatch"
+        },
+        {
+          "name": "check_video_prompt"
+        },
+        {
+          "name": "create_video_generation_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "results-ui-v2-compat"
+        },
+        {
+          "name": "results-ui-v3"
+        },
+        {
+          "name": "results-ui-v4-compat"
+        },
+        {
+          "name": "results-ui-v5-compat"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "toolmatch-website-builder": {
+    "observedAt": "2026-12-02T07:25:14.112Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "check_site_page"
+        },
+        {
+          "name": "create_site_build_link"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
       "retainedCount": 0,
       "items": []
     },
@@ -27907,6 +31109,47 @@
       "items": []
     }
   },
+  "tunti": {
+    "observedAt": "2026-12-02T07:25:14.107Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "delete_time_entry"
+        },
+        {
+          "name": "get_profile"
+        },
+        {
+          "name": "get_time_summary"
+        },
+        {
+          "name": "list_projects"
+        },
+        {
+          "name": "list_time_entries"
+        },
+        {
+          "name": "log_time_entry"
+        },
+        {
+          "name": "update_time_entry"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "ultimaps-map-maker": {
     "observedAt": "2026-11-30T19:22:42.960Z",
     "authentication": "unauthenticated",
@@ -28235,6 +31478,53 @@
           "name": "Vectorize preview (existing conversations)"
         }
       ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "venmail-assistant-mail": {
+    "observedAt": "2026-12-02T07:25:14.181Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 9,
+      "retainedCount": 9,
+      "items": [
+        {
+          "name": "add_new_business_user"
+        },
+        {
+          "name": "assistant_mail_signup"
+        },
+        {
+          "name": "assistant_mail_verify_otp"
+        },
+        {
+          "name": "business_signup_options"
+        },
+        {
+          "name": "business_trial_email_code"
+        },
+        {
+          "name": "get_new_business_dns"
+        },
+        {
+          "name": "get_new_business_dns_followup"
+        },
+        {
+          "name": "schedule_new_business_dns_followup"
+        },
+        {
+          "name": "start_business_trial"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     },
     "prompts": {
       "observedCount": 0,
@@ -28716,6 +32006,35 @@
         },
         {
           "name": "wait_for_task"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "voiceover-script-writer": {
+    "observedAt": "2026-12-02T07:25:14.180Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "check_spoken_script"
+        },
+        {
+          "name": "check_voiceover_timing"
+        },
+        {
+          "name": "get_voiceover_studio_link"
         }
       ]
     },

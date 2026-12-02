@@ -2867,7 +2867,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-11-30T19:19:08.997Z",
+    "checkedAt": "2026-12-02T12:33:37.173Z",
     "message": "Authentication challenge at https://mcp.shortcut.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://mcp.shortcut.com/mcp",
     "authorizationServers": [
@@ -3108,7 +3108,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-11-30T19:19:13.194Z",
+    "checkedAt": "2026-12-02T12:33:39.684Z",
     "message": "Authentication challenge at https://mcp.elfchatbot.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://mcp.elfchatbot.com/mcp",
     "authorizationServers": [
@@ -6657,7 +6657,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-11-30T19:20:43.953Z",
+    "checkedAt": "2026-12-02T12:33:43.900Z",
     "message": "Authentication challenge at https://cocoagent-service.cocounsel.thomsonreuters.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://cocoagent-service.cocounsel.thomsonreuters.com/mcp",
     "authorizationServers": [
@@ -8912,7 +8912,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateful",
-    "checkedAt": "2026-11-30T19:21:49.794Z",
+    "checkedAt": "2026-12-02T12:33:32.980Z",
     "message": "Negotiated stateful MCP 2025-11-25 at https://www.droneclearthailand.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://www.droneclearthailand.com/mcp",
     "protocolVersion": "2025-11-25"
@@ -10360,7 +10360,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateful",
-    "checkedAt": "2026-11-30T19:22:42.678Z",
+    "checkedAt": "2026-12-02T12:33:34.740Z",
     "message": "Negotiated stateful MCP 2025-06-18 at https://themesniffer.com/api/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://themesniffer.com/api/mcp",
     "protocolVersion": "2025-06-18"
@@ -11877,7 +11877,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-11-30T19:23:22.043Z",
+    "checkedAt": "2026-12-02T12:33:45.419Z",
     "message": "Authentication challenge at https://api.contentsquare.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://api.contentsquare.com/mcp",
     "authorizationServers": [
@@ -17369,6 +17369,1138 @@
     "protocolVersion": "2025-11-25",
     "authorizationServers": [
       "https://theletterpilot.com"
+    ]
+  },
+  {
+    "serverId": "draw-io",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:21.632Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.draw.io/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.draw.io/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "teamwork",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-11-29T21:15:20.818Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.ai.teamwork.com/; detected transport streamable-http; authentication oauth",
+    "validatedUrl": "https://mcp.ai.teamwork.com/",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://teamwork.com"
+    ]
+  },
+  {
+    "serverId": "sonicjobs-jobs-and-careers",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:02.103Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://jobs-and-careers-gpt-app.sonicapply.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://jobs-and-careers-gpt-app.sonicapply.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "seats-aero",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-11-29T21:12:59.193Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://seats.aero/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://seats.aero/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://seats.aero"
+    ]
+  },
+  {
+    "serverId": "termalin",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-11-29T21:15:24.481Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://termal.in/mcp; detected transport streamable-http; authentication oauth",
+    "validatedUrl": "https://termal.in/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://termal.in"
+    ]
+  },
+  {
+    "serverId": "statz-football",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:12:58.700Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://statz.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://statz.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "bob-tools",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:12:58.496Z",
+    "message": "Negotiated stateful MCP 2025-03-26 at https://api.bob.tools/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://api.bob.tools/mcp",
+    "protocolVersion": "2025-03-26",
+    "authorizationServers": [
+      "https://api.bob.tools"
+    ]
+  },
+  {
+    "serverId": "tarotap",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-11-29T21:12:59.197Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://tarotap.com/api/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://tarotap.com/api/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "govbot-disaster-history",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:01.094Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://disasters.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://disasters.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-weather-water-floods",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:01.437Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://water.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://water.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-county-hazards",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:00.916Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://counties.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://counties.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-earthquakes-landslides",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:00.693Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://earthquakes.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://earthquakes.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-structure-inventory",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:02.414Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://structures.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://structures.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-data-catalogs-stats",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:01.495Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://stats.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://stats.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-product-recalls",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:03.761Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://recalls.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://recalls.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-organization-records",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:03.546Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://records.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://records.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-bills-regulations",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:04.013Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://legislation.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://legislation.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-tides-terrain",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:04.022Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://tides.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://tides.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-community-designations",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:04.390Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://designations.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://designations.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-soils",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:03.674Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://soils.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://soils.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-energy-infrastructure",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:04.898Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://energy.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://energy.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-environmental-context",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:05.968Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://environment.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://environment.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-mitigation-plans",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:06.715Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://plans.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://plans.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "govbot-public-lands-wildfire",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:07.404Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://lands.govbot.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://lands.govbot.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "iplugin-2048",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:10.778Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://iplugin.dev/2048/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://iplugin.dev/2048/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "iplugin-checkers",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:11.145Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://iplugin.dev/checkers/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://iplugin.dev/checkers/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "iplugin-chess",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:11.174Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://iplugin.dev/chess/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://iplugin.dev/chess/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "iplugin-gomoku",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:11.282Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://iplugin.dev/gomoku/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://iplugin.dev/gomoku/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "iplugin-junqi",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:12.354Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://iplugin.dev/junqi/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://iplugin.dev/junqi/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "iplugin-weiqi",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-11-29T21:13:10.835Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://iplugin.dev/weiqi/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://iplugin.dev/weiqi/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "baseedge-labs-catalog",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T07:25:02.949Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://baseedgelabs.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://baseedgelabs.ai/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "toolmatch",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:03.056Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://plugin.chat-prompt.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://plugin.chat-prompt.com/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://toolmatch.net"
+    ]
+  },
+  {
+    "serverId": "airport-transfer-connect",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:07.449Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://www.airporttransferconnect.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://www.airporttransferconnect.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "app-builder-mobile-web",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:03.089Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://plugin.chat-prompt.com/subtitles/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://plugin.chat-prompt.com/subtitles/mcp",
+    "protocolVersion": "2025-06-18",
+    "authorizationServers": [
+      "https://toolmatch.net"
+    ]
+  },
+  {
+    "serverId": "batch-and-bundle-restaurant-signals",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:03.300Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.foodserviceobserver.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.foodserviceobserver.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "football-on-uk-tv",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:04.356Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://sportschedule.tv/football-on-uk-tv/mcp.php; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://sportschedule.tv/football-on-uk-tv/mcp.php",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "game-maker-ai",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:03.389Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://plugin.chat-prompt.com/game/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://plugin.chat-prompt.com/game/mcp",
+    "protocolVersion": "2025-06-18",
+    "authorizationServers": [
+      "https://toolmatch.net"
+    ]
+  },
+  {
+    "serverId": "grantexec-grantgpt",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T07:25:05.014Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://platform.grantexec.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://platform.grantexec.com/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://platform.grantexec.com"
+    ]
+  },
+  {
+    "serverId": "iplugin-crossword",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:10.388Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://iplugin.dev/crossword-app/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://iplugin.dev/crossword-app/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "iplugin-qr-studio",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:11.260Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://iplugin.dev/qr/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://iplugin.dev/qr/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "iplugin-stocks",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:11.214Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://iplugin.dev/stocks/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://iplugin.dev/stocks/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "lorikeet-ai-support-roi",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:09.358Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://roi.lorikeet.tools/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://roi.lorikeet.tools/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "lorikeet-backlog-cost",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:11.444Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://backlog.lorikeet.tools/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://backlog.lorikeet.tools/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "lorikeet-help-center-audit",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:12.303Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://helpcenter.lorikeet.tools/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://helpcenter.lorikeet.tools/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "lorikeet-reply-coach",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:13.750Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://reply.lorikeet.tools/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://reply.lorikeet.tools/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "lorikeet-support-staffing",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:12.902Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://staffing.lorikeet.tools/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://staffing.lorikeet.tools/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "scenaloom-fdx-converter",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T07:25:11.709Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://fdx.scenaloom.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://fdx.scenaloom.com/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://scenaloom.com"
+    ]
+  },
+  {
+    "serverId": "scenaloom-screenplay-formatter",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T07:25:11.987Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://formatter.scenaloom.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://formatter.scenaloom.com/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://scenaloom.com"
+    ]
+  },
+  {
+    "serverId": "scenaloom-script-breakdown",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T07:25:12.198Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://breakdown.scenaloom.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://breakdown.scenaloom.com/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://scenaloom.com"
+    ]
+  },
+  {
+    "serverId": "scenaloom-script-timer",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T07:25:12.389Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://timer.scenaloom.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://timer.scenaloom.com/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://scenaloom.com"
+    ]
+  },
+  {
+    "serverId": "statz-cricket",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:13.732Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://statz.ai/cricket/api/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://statz.ai/cricket/api/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "statz-nba",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:13.860Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://statz.ai/nba/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://statz.ai/nba/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "tinytoolstack",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:13.689Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://api.tinytoolstack.com/prd/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://api.tinytoolstack.com/prd/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "toolmatch-website-builder",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:14.235Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://toolmatch.net/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://toolmatch.net/mcp",
+    "protocolVersion": "2025-06-18",
+    "authorizationServers": [
+      "https://toolmatch.net"
+    ]
+  },
+  {
+    "serverId": "tunti",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:14.191Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://app.tunti.app/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://app.tunti.app/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://app.tunti.app"
+    ]
+  },
+  {
+    "serverId": "venmail-assistant-mail",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T07:25:14.732Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://m.venmail.io/api/mcp/assistant-mail; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://m.venmail.io/api/mcp/assistant-mail",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "voiceover-script-writer",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:14.281Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://plugin.chat-prompt.com/m/88e674/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://plugin.chat-prompt.com/m/88e674/mcp",
+    "protocolVersion": "2025-06-18",
+    "authorizationServers": [
+      "https://toolmatch.net"
+    ]
+  },
+  {
+    "serverId": "word-cloud-studio",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T07:25:19.601Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://iplugin.dev/word-cloud/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://iplugin.dev/word-cloud/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "revenuescout",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-02T08:14:04.316Z",
+    "message": "Authentication challenge at https://revenuescout.ai/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://revenuescout.ai/api/mcp",
+    "authorizationServers": [
+      "https://revenuescout.ai/api/mcp/oauth"
+    ]
+  },
+  {
+    "serverId": "yamm",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-02T12:34:10.784Z",
+    "message": "Authentication challenge at https://mcp.yamm.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.yamm.com/mcp",
+    "authorizationServers": [
+      "https://mcp.yamm.com"
+    ]
+  },
+  {
+    "serverId": "merch-maker",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T12:32:13.563Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://merchmaker.ai/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://merchmaker.ai/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://merchmaker.ai"
+    ]
+  },
+  {
+    "serverId": "hajatek",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:32:17.382Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://app.hajatek.com/api/chatgpt/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://app.hajatek.com/api/chatgpt/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://app.hajatek.com"
+    ]
+  },
+  {
+    "serverId": "advisorworld-reference-data",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:32:21.039Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://api.advisorworld.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://api.advisorworld.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "agentability",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:32:23.972Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://agentability.org/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://agentability.org/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "rula",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T12:32:27.827Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.rula.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.rula.com/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "bota",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:32:32.389Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://mcp.getbota.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.getbota.com/mcp",
+    "protocolVersion": "2025-06-18",
+    "authorizationServers": [
+      "https://mcp.getbota.com"
+    ]
+  },
+  {
+    "serverId": "lantern-grants",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T12:32:36.074Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://lanterngrants.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://lanterngrants.com/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "pbj320-nursing-home-research",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:32:40.296Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://www.pbj320.com/mcp/public; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://www.pbj320.com/mcp/public",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "prooftrail",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T12:32:43.602Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://prooftrail.tech/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://prooftrail.tech/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "ansoff-growth-matrix",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T12:32:45.188Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://ansoff-growth-matrix.zovo.one/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://ansoff-growth-matrix.zovo.one/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "ask-eos",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:32:48.304Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://ask.eos.esh.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://ask.eos.esh.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "business-model-canvas",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T12:32:49.935Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://business-model-canvas.zovo.one/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://business-model-canvas.zovo.one/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "conetpass",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:32:51.895Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://app.conetpass.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://app.conetpass.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "fieldform-sports",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T12:32:53.437Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://fieldform.top/api/sports-mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://fieldform.top/api/sports-mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "jalopermit",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:32:57.912Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://jalopermit.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://jalopermit.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "joyful-exhale-guide",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:32:59.565Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://joyfulexhale.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://joyfulexhale.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "jp-private-day-tour-planner",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:33:03.133Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.jpairport.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.jpairport.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "lantern-scholarships",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T12:33:06.220Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://lanternscholarships.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://lanternscholarships.com/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "mckinsey-7s-diagram",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T12:33:07.805Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mckinsey-7s-diagram.zovo.one/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mckinsey-7s-diagram.zovo.one/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "musicbun-audio-to-midi",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:33:09.376Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://midi.musicbun.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://midi.musicbun.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "musicbun-bpm-key-finder",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:33:10.963Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://bpm.musicbun.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://bpm.musicbun.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "musicbun-chord-progression-generator",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:33:12.477Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://chords.musicbun.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://chords.musicbun.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "musicbun-drum-beat-maker",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:33:14.002Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://drums.musicbun.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://drums.musicbun.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "musicbun-online-metronome",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:33:15.507Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://metronome.musicbun.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://metronome.musicbun.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "musicbun-slowed-and-reverb",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:33:17.099Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://slowed.musicbun.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://slowed.musicbun.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "ratiolab",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:33:19.418Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://ratiolab.digital/api/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://ratiolab.digital/api/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "rightnow",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:33:27.459Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://www.rightnowai.co/api/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://www.rightnowai.co/api/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "roboselect360",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:33:29.611Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.roboselect360.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.roboselect360.com/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://auth.roboselect360.com"
+    ]
+  },
+  {
+    "serverId": "steadyscrape-seo-data",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-02T12:33:31.107Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.steadyscrape.dev/seo/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.steadyscrape.dev/seo/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://console-backend.apify.com"
     ]
   }
 ]
