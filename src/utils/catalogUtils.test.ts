@@ -55,7 +55,7 @@ describe('catalog authentication metadata', () => {
       authType: 'oauth',
       requiresOAuth: true,
     });
-    // Scheduled revalidation may record an outage; the auth metadata must survive it.
+    // Scheduled revalidation may record an outage, which must keep the auth type but not claim an observed handshake.
     const online = validation?.status === 'online';
     if (online) expect(validation?.message).toContain('authentication oauth');
     expect(entry).toMatchObject({
@@ -261,7 +261,7 @@ describe('catalog authentication metadata', () => {
     expect(getCatalogEndpointDiagnosticEvidence('https://mcp.upwork.com/custom')).toBeUndefined();
   });
 
-  it('keeps the round-three additions validated and distinct from existing endpoints', () => {
+  it('keeps the round-three additions listed with their evidence and distinct from existing endpoints', () => {
     const addedIds = [
       'basedash', 'beehiiv', 'dart', 'dashthis', 'elfsight', 'gameanalytics',
       'getabstract', 'happyscribe', 'hasdata', 'icons8', 'ifttt', 'jitsu',
@@ -315,14 +315,17 @@ describe('catalog authentication metadata', () => {
     for (const id of addedIds) {
       const entry = catalog.find(server => server.id === id);
       expect(entry, id).toBeDefined();
+      // Reachability is a snapshot that scheduled revalidation refreshes; the catalog must report it as recorded.
+      const validation = catalogValidation.find(result => result.serverId === id);
+      expect(validation, id).toBeDefined();
+      expect(entry?.status, id).toBe(validation?.status);
       expect(entry?.homepageUrl, id).toMatch(/^https:\/\//);
       expect(entry?.registryUrl, id).toMatch(/^https:\/\//);
       const publisherUrl = publisherSources.get(id);
       expect(entry?.listingSource, id).toEqual(publisherUrl
         ? { kind: 'publisher', url: publisherUrl }
         : { kind: 'mcp-registry', url: entry?.registryUrl });
-      const validation = catalogValidation.find(result => result.serverId === id);
-      expect(validation, id).toBeDefined();
+      // The validator records the answering endpoint only for servers it reached.
       if (validation?.status === 'online') expect(validation.validatedUrl, id).toMatch(/^https:\/\//);
     }
     // Query parameters and trailing slashes must not inflate the server count.

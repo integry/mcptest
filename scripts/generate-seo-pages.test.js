@@ -1185,17 +1185,17 @@ describe('server page "Connect it" section', () => {
   });
 
   it('adds the setup location, requirements and client support to the JSON-LD', () => {
-    // Pin the resource inventory: the live one changes with every catalog revalidation.
-    const structuredDataWith = (items) => {
-      const server = context7();
-      const { capabilityInventory } = server;
-      const html = renderServerHtml(indexHtml, {
-        ...server,
-        capabilityInventory: {
-          ...capabilityInventory,
-          resources: { ...capabilityInventory.resources, status: 'complete', observedCount: items.length, retainedCount: items.length, items },
-        },
+    // Client support depends on the advertised capabilities (resources make ChatGPT partial), and scheduled
+    // revalidation refreshes them, so pin the inventories instead of using the live snapshot.
+    const structuredDataWith = (resources) => {
+      const server = structuredClone(context7());
+      const inventory = (items) => ({
+        status: 'complete', observedCount: items.length, retainedCount: items.length, omittedCount: 0, paginationComplete: true, items,
       });
+      Object.assign(server.capabilityInventory, {
+        resources: inventory(resources), resourceTemplates: inventory([]), prompts: inventory([]),
+      });
+      const html = renderServerHtml(indexHtml, server);
       return JSON.parse(html.match(/<script id="server-structured-data"[^>]*>(.*?)<\/script>/)?.[1] || '{}');
     };
     const clientsAt = (data, name) => data.additionalProperty.find((property) => property.name === name)?.value;

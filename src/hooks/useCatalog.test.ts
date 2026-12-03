@@ -191,6 +191,7 @@ describe('catalog query params', () => {
       'Hookr',
       'Kuotia',
       'QuarterWise 1099 Tax Planner',
+      'Quote.Trade MCP Adapter',
       'Ramp Data',
       'Ratehub Mortgage',
       'Réassurez-Moi',
