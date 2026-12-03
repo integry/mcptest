@@ -1185,7 +1185,12 @@ describe('server page "Connect it" section', () => {
   });
 
   it('adds the setup location, requirements and client support to the JSON-LD', () => {
-    const html = renderServerHtml(indexHtml, context7());
+    // Client support depends on the advertised capabilities (resources make ChatGPT partial), and scheduled
+    // revalidation refreshes them, so pin a tools-only server instead of using the live snapshot.
+    const server = structuredClone(context7());
+    const none = { status: 'complete', observedCount: 0, retainedCount: 0, omittedCount: 0, paginationComplete: true, items: [] };
+    Object.assign(server.capabilityInventory, { resources: none, resourceTemplates: none, prompts: none });
+    const html = renderServerHtml(indexHtml, server);
     const structuredData = JSON.parse(html.match(/<script id="server-structured-data"[^>]*>(.*?)<\/script>/)?.[1] || '{}');
     expect(structuredData.installUrl).toBe('https://mcptest.io/servers/context7/#server-connect-title');
     expect(structuredData.softwareRequirements).toMatch(/^An MCP client that connects to Streamable HTTP remote servers, such as Claude Code, /);

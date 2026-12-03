@@ -66131,5 +66131,34 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-12-02",
     "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "quote",
+    "name": "Quote.Trade MCP Adapter",
+    "url": "https://quote.trade/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Provides Quote.Trade crypto market data and trading. Anonymous discovery lists all 25 tool definitions and public market data needs no credentials, but private account and order operations require scoped Quote.Trade credentials.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://quote.trade/for-agents/#hosted-mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/quote.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-11-30",
+    "logoLicenseNote": "Locally generated QT monogram for a community submission; it is not an official Quote.Trade MCP Adapter mark.",
+    "homepageUrl": "https://quote.trade/for-agents/",
+    "caveats": [
+      "Credentials with withdrawal permission can authorize stablecoin withdrawals through this server. Use credentials scoped to the operations you need.",
+      "The hosted adapter receives the supplied API secret and uses it to sign requests to Quote.Trade."
+    ]
   }
 ]
