@@ -925,3 +925,309 @@ Descriptions and caveats state only what these publisher references document. Pr
 ### Queued for later batches
 
 The batch 29 and batch 30 queues are unchanged. Earlier queued additions and corrections, including the queued Zoho CRM hold, stay outside this batch.
+
+## Batch 33 import
+
+The catalog grew from 1,278 to 1,308 records against `c2d06e66`. Matching each supplied directory ID first and then the normalized primary and alternate endpoints found no existing record for the 30 candidates. The additions carry 24 Claude listings, 28 ChatGPT listings and 19 alternative endpoints. SonicJobs Jobs and Careers uses its Claude listing for provenance and Tarotap uses its ChatGPT listing. The other 28 entries use publisher sources. [Tracking issue #788](https://github.com/integry/mcptest/issues/788)
+
+### Endpoint validation
+
+The catalog validator reported all 30 primary URLs online over Streamable HTTP and retained 28 capability inventories. Separate exact-URL probes sent `initialize` with protocol version `2025-11-25`, then `notifications/initialized` and `tools/list` with the negotiated protocol version and session ID when provided. The probes covered all 19 alternatives. They listed tools without running any tool.
+
+| Record | Primary observation | Alternative observation |
+| --- | --- | --- |
+| `teamwork` | Anonymous initialization succeeded. `tools/list` returned HTTP 401. | |
+| `termalin` | Exact initialization with version `2025-11-25` returned an OAuth HTTP 401. The repository validator negotiated MCP `2026-07-28` anonymously without retaining a tool inventory. | The publisher's API-key route `/api/v1/mcp` listed 41 tools anonymously. |
+| `sonicjobs-jobs-and-careers` | The verified endpoint is the client-branded hostname. It listed one tool. | |
+| `statz-football` | Ten tools. `statz-nfl` has its own catalog entry and endpoint. | |
+| `bob-tools` | 13 tools, including `bob_records`. | 13 tools, including `query_records`. |
+| `tarotap` | Two tools. | The Claude route lists the same two tools. |
+| `govbot-energy-infrastructure` | Five tools. | Six tools, including `find_transmission_lines_in_area`. |
+| `govbot-organization-records` | Server name `govbot-records`. | Server name `govbot-records-openai`. Both list the same five tool names. |
+| `govbot-tides-terrain` | Server name `govbot-tides-elevation-watersheds`. | Server name `govbot-tides-terrain`. Both list the same six tool names. |
+| `govbot-environmental-context` | Server name `govbot-environmental-site-context`. | Server name `govbot-environmental-context`. Both list the same six tool names. |
+| Six `iplugin-*` records | Seven tools each. | |
+
+### Existing records
+
+The ranking snapshot reported November 29, 2026 and contained 13,865 unique rows across seven pages. For each catalog ID, take the lowest confirmed 1-based popularity rank and compute `Math.round(100 * (13865 - rank) / 13865)`. Use the snapshot's shared rank for tied popularity values, including ties that cross page boundaries. Excession Labs CVE intelligence is UUID `147dad22-0e40-428d-95bc-32f40de09be8` at rank 7,507, giving 46. Polar has two verified listings, at ranks 1,904 and 3,033, so it gets 86 from rank 1,904. Windsor.ai takes rank 37 from its main connector and rises from 96 to 100. [November 29 ranking API](https://mcptop.com/api/servers/claude?view=popularity&page=1) · [Excession Labs listing and endpoint](https://mcptop.com/server/excession-labs-cve-intelligence) · [Publisher endpoint](https://excessionlabs.ai/cve-intelligence/)
+
+The raw stored-UUID pass reproduced 551 catalog IDs with a different calculated score before endpoint checks. The follow-up also reported 14 explicit missing UUIDs and 127 listed-slug candidates. The queue API still returned HTTP 401, so its candidate lists could not be cross-checked row by row. The counts below come from the public endpoint evidence and the resulting catalog diff against `c2d06e66`. [November 29 queue notes](https://api.gitfix.dev/api/repos/todos/1093db61-60e4-470d-99e6-4dc330f82329) · [Tracking issue #788](https://github.com/integry/mcptest/issues/788)
+
+- For stored Claude IDs, remove the `connector.` prefix and match the literal UUID. For stored workflow connector URLs, check the marketplace slug and workflow ID together and use the UUID from that connector's directory link. Google Drive, Gmail, Google Calendar and Vibe Prospecting resolve this way despite having different slugs in the snapshot. Keep the existing workflow and plugin links.
+- Confirm that the marketplace or MCPTop connector detail page identifies the same service and gives a cataloged primary or alternative endpoint. Ignore trailing slashes for matching. For records that allow endpoint variants, use the catalog's normalization for final `/mcp` or `/sse` segments. Retain query strings so a scoped endpoint does not inherit a different route's score. Komoot and Tineo use the neutral aliases already verified in their catalog caveats. LSEG's Claude route identifies the catalog primary in its OAuth protected-resource metadata. [Claude connector index](https://claude.com/marketplace/connectors-plugins)
+- To recover missing listings, screen snapshot titles, slugs and publisher hosts for the cataloged service. Require that the UUID on the connector detail page matches the snapshot and that the endpoint resolves uniquely to the catalog record. Append the confirmed Claude UUID and directory URL while preserving other directory links and source provenance. Where a marketplace workflow already links to the ranked UUID, its existing link covers the attribution. This pass applied no name-only or publisher-only matches.
+
+| Confirmed evidence for existing records | Listing matches | Changed scores using this match |
+| --- | ---: | ---: |
+| Stored UUID | 542 | 538 |
+| Listed slug with matching marketplace workflow and UUID | 123 | 120 |
+| Marketplace UUID for a stored workflow whose snapshot slug differs | 4 | 1 |
+| Missing listing with verified endpoint | 152 | 148 |
+| **Deduplicated scores changed** | | **807** |
+
+The full batch has **30 additions, 151 attribution changes and 807 relevance changes** on existing records. The attribution changes append 152 Claude memberships. Across 816 existing records with confirmed matches, 148 changed in both fields, giving 810 distinct existing records changed. Relative to the original PR head `fc424c1a`, there are 151 attribution changes and 806 relevance changes, since that head already set Excession Labs to 46. The 34 existing records with unset relevance and no confirmed score remain unset.
+
+#### Unresolved and ambiguous candidates
+
+The following existing Claude listings were held. A displayed route identifies the candidate endpoint that still needs a match to the cataloged endpoint.
+
+| Catalog ID | Candidate or missing evidence |
+| --- | --- |
+| `activecampaign` | `activecampaign` · No concrete endpoint in listing |
+| `apify` | `6ff8e4c0-eeb2-42ef-a08c-c72f838a9fde` · UUID absent from ranking |
+| `blackbaud` | `blackbaud` · Marketplace UUID absent from ranking |
+| `cortellis-regulatory-intelligence` | `01fef5a3-baea-4490-8a31-39b119d1d238` · UUID absent from ranking |
+| `customer-io` | `customer-io` · No concrete endpoint in listing |
+| `datadog` | `datadog` · `https://mcp.datadoghq.com/v1/mcp?toolsets=all,visualizations` |
+| `descript` | `descript` · `https://api.descript.com/v2/mcp/claude` |
+| `dropbox` | `dropbox` · `https://mcp.dropbox.com/claude_app_mcp` |
+| `elevenlabs` | `elevenlabs` · `https://api.elevenlabs.io/v1/mcp-claude-marketplace` |
+| `excalidraw` | `excalidraw-app-demo` · `https://mcp.excalidraw.com/mcp` |
+| `gusto` | `gusto` · `https://mcp.api.gusto.com/anthropic` |
+| `healthex` | `healthex` · Marketplace UUID absent from ranking |
+| `hex` | `hex` · No concrete endpoint in listing |
+| `hubspot` | `hubspot` · `https://mcp.hubspot.com/anthropic` |
+| `klaviyo` | `klaviyo` · `https://mcp.klaviyo.com/mcp?include-mcp-app=true` |
+| `loomi-connect` | `loomi-connect` · No concrete endpoint in listing |
+| `lusha` | `lusha` · `https://mcp.lusha.com/mcp/claude` |
+| `motion-so` | `motion-so` · `https://mcp.motion.so/mcp/anthropic` |
+| `pendo` | `pendo` · No concrete endpoint in listing |
+| `perplexity-computer` | `perplexity-computer` · `https://www.perplexity.ai/rest/computer/mcp/claude` |
+| `plaid-dashboard` | `plaid` · `https://api.dashboard.plaid.com/mcp/sse` |
+| `port` | `port-io` · No concrete endpoint in listing |
+| `retool` | `retool` · `<customer-org-subdomain>.retool.com/mcp` |
+| `salesforce-headless-360` | `salesforce-headless-360` · No concrete endpoint in listing |
+| `smartsheet` | `smartsheet` · No concrete endpoint in listing |
+| `sprouts` | `sprouts` · `https://sprouts-mcp-server.kartikay-dhar.workers.dev/` |
+| `thoughtspot-spotter` | `thoughtspot-spotter` · `https://agent.thoughtspot.app/mcp?api-version=latest` |
+| `tiktok-for-business` | `tiktok-for-business` · `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer-anthropic` |
+
+For missing-listing candidates, leave shared-brand and same-name matches held when the connector points elsewhere or its route cannot be established. The Cloudflare candidate names the bindings server, the DigitalOcean candidate names the combined API, and the Spotify candidate names a Spotify endpoint separate from both Confidence servers. Mapbox's listing is for its main MCP server. The two Trace UUIDs share a snapshot slug, so slug alone cannot distinguish them. The name screening yielded unrelated services for `lianxiaozhi`; its catalog entry stays unchanged.
+
+| Snapshot slug | Catalog IDs held for that candidate | Endpoint reported by listing |
+| --- | --- | --- |
+| `atlassian` | `atlassian` | `https://mcp.atlassian.com/v2/mcp` |
+| `boldtrail` | `boldtrail-backoffice` | `https://api.boldtrail.com/crm/mcp` |
+| `boldtrail-backoffice` | `boldtrail` | `https://my.brokermint.com/api/v1/mcp` |
+| `citysignal` | `citysignal` | `https://citysignalatl.com/mcp` |
+| `cloudflare` | `cloudflare`, `cloudflare-agents-docs`, `cloudflare-ai-gateway`, `cloudflare-audit-logs`, `cloudflare-autorag`, `cloudflare-browser-run`, `cloudflare-casb`, `cloudflare-containers`, `cloudflare-dex`, `cloudflare-docs`, `cloudflare-graphql`, `cloudflare-observability`, `cloudflare-radar`, `cloudflare-workers-builds` | `https://bindings.mcp.cloudflare.com/mcp` |
+| `coingecko` | `coingecko` | `https://mcp.coingecko.com/mcp` |
+| `commonplace` | `commonplace` | `https://commonplace.study/mcp` |
+| `creative-claw` | `creative-claw` | `https://app.creativeclaw.co/mcp/claude` |
+| `cv-builder` | `airp-cv-builder` | `https://cv-builder-relay.flodirka.workers.dev/mcp` |
+| `digitalocean-mcp` | `digitalocean-apps`, `digitalocean-databases`, `digitalocean-droplets` | `https://mcp.digitalocean.com/mcp` |
+| `docusign` | `docusign-developer` | `https://mcp.docusign.com/mcp` |
+| `droneclear-thailand` | `droneclear-thailand` | `https://www.droneclearthailand.com/mcp?src=claude` |
+| `ebooksdepository` | `ebooksdepository` | `https://ebooksdepository.com/mcp` |
+| `elfsight` | `elfsight` | `https://mcp.elfsight.com/mcp` |
+| `firecrawl` | `firecrawl` | `https://mcp.firecrawl.dev/v2/mcp-search` |
+| `front-admin` | `front` | `https://mcp.frontapp.com/admin-mcp` |
+| `getparallel` | `parallel` | `https://api.getparallel.com/mcp` |
+| `higgsfield-inc` | `higgsfield` | `https://claude-mcp.higgsfield.ai/mcp` |
+| `hunter` | `hunter` | `https://mcp.hunter.io/claude` |
+| `hyperframes` | `heygen` | `https://mcp.heygen.com/mcp/hyperframes` |
+| `invideo-editor` | `invideo` | `https://mcp-editor.invideo.io/mcp` |
+| `kivohub` | `kivohub-legislation` | `https://mcp.kivohub.ai/mcp` |
+| `mallary` | `mallary` | `https://mallary.ai/mcp/claude` |
+| `mapbox-mcp` | `mapbox-devkit`, `mapbox-docs` | `https://mcp.mapbox.com/mcp` |
+| `metal` | `metal-fundraising` | `https://mcp.metal.ai/mcp` |
+| `mintlify` | `mintlify-search` | `https://mcp.mintlify.com/` |
+| `parallel-search` | `parallel` | `https://search.parallel.ai/mcp` |
+| `ratedwithai-accessibility-checker` | `ratedwithai` | `https://ratedwithai.com/api/mcp/claude` |
+| `salesforce-headless-360` | `salesforce` | No concrete endpoint in listing |
+| `signal-by-stackenhance` | `signal-by-stackenhance` | `https://stackenhance.com/api/mcp` |
+| `spotify` | `spotify-confidence-docs`, `spotify-confidence-flags` | `https://mcp-gateway-external-pilot.spotify.net/mcp` |
+| `stack-overflow` | `stack-overflow-for-agents` | `https://mcp.stackoverflow.com/` |
+| `statz` | `statz-nfl` | `https://statz.ai/mcp` |
+| `synthflow` | `synthflow-docs` | `https://mcp.synthflow.ai/mcp` |
+| `thoughtspot-spotter` | `thoughtspot-spottercode` | `https://agent.thoughtspot.app/mcp?api-version=latest` |
+| `unusual-whales` | `unusual-whales` | `https://mcp.unusualwhales.com/claude` |
+| `vercel` | `grep` | `https://mcp.vercel.com/` |
+| `wpvibe-ai` | `wpvibe` | `https://mcp.wpvibe.ai/mcp/claude` |
+| `xero` | `xero` | `https://mcp.xero.com/mcp` |
+
+The endpoint-verified listings for `boldtrail`, `boldtrail-backoffice`, `elfsight`, `front` and `metal-fundraising` were applied. Their other candidate listings in the table were held.
+
+The follow-up ran the repository validator on the 30 batch primaries and Excession Labs. All 31 reported online at their cataloged URLs. Teamwork and Termalin were classified as OAuth, with the discovery caveats above.
+
+To verify a local copy of the seven ranking pages, concatenate the rows in page order using the columns `id`, `slug`, `rank` and `value`, separated by tabs and terminated with LF. The result has SHA-256 `b5b7ddd4091f558bec4ff4227ec472b8eebc0c2a1614c51e7c55cc210798a180`.
+
+Run this from the repository root to reproduce the addition list, retained tool counts and existing-record changes. Each changed record reports the previous and revised score and any appended memberships. Run `npm run validate-catalog -- --only <id>` to re-probe an individual primary and `npm run validate-catalog-assets` to validate the logo and provenance fields.
+
+```bash
+node <<'JS'
+const assert = require('node:assert/strict')
+const { execFileSync } = require('node:child_process')
+const catalogAt = ref => JSON.parse(execFileSync(
+  'git', ['show', `${ref}:src/data/serverCatalog.json`], { maxBuffer: 8 * 1024 * 1024 },
+))
+const before = catalogAt('c2d06e66')
+const originalHead = new Map(catalogAt('fc424c1a').map(row => [row.id, row]))
+const after = require('./src/data/serverCatalog.json')
+const validation = new Map(require('./src/data/catalogValidation.json').map(row => [row.serverId, row]))
+const capabilities = require('./src/data/catalogCapabilities.json')
+const previous = new Map(before.map(row => [row.id, row]))
+const current = new Map(after.map(row => [row.id, row]))
+const added = after.filter(row => !previous.has(row.id))
+const changes = []
+
+assert.equal(current.size, after.length)
+for (const old of before) {
+  const row = current.get(old.id)
+  assert.ok(row, old.id)
+  const { directoryListings: oldListings = [], relevance: oldScore, ...oldFields } = old
+  const { directoryListings: newListings = [], relevance: newScore, ...newFields } = row
+  assert.deepEqual(newFields, oldFields, row.id)
+  assert.deepEqual(newListings.slice(0, oldListings.length), oldListings, row.id)
+  const appended = newListings.slice(oldListings.length)
+  for (const listing of appended) {
+    assert.equal(listing.directory, 'claude', row.id)
+    assert.equal(listing.url, `https://claude.ai/directory/${listing.id}`, row.id)
+  }
+  if (appended.length || oldScore !== newScore) {
+    changes.push({
+      id: row.id, appended, oldScore: oldScore ?? null, newScore: newScore ?? null,
+    })
+  }
+}
+const totals = {
+  additions: added.length,
+  attributionChanges: changes.filter(row => row.appended.length).length,
+  appendedMemberships: changes.reduce((sum, row) => sum + row.appended.length, 0),
+  relevanceChanges: changes.filter(row => row.oldScore !== row.newScore).length,
+  relevanceChangesSinceOriginalHead: before.filter(row =>
+    current.get(row.id).relevance !== originalHead.get(row.id).relevance).length,
+  existingRecordsChanged: changes.length,
+  existingRecordsStillUnscored: before.filter(row => current.get(row.id).relevance === undefined).length,
+}
+assert.deepEqual(totals, {
+  additions: 30, attributionChanges: 151, appendedMemberships: 152,
+  relevanceChanges: 807, relevanceChangesSinceOriginalHead: 806,
+  existingRecordsChanged: 810, existingRecordsStillUnscored: 34,
+})
+console.log(totals)
+for (const change of changes) console.log(JSON.stringify(change))
+for (const row of added) {
+  assert.deepEqual(row, originalHead.get(row.id), row.id)
+  const result = validation.get(row.id)
+  assert.equal(result?.status, 'online', row.id)
+  assert.equal(result.validatedUrl, row.url, row.id)
+  console.log([
+    row.id, row.url, row.relevance, result.authType,
+    capabilities[row.id]?.tools.observedCount ?? '(no inventory)',
+    ...row.directoryListings.map(listing => listing.id),
+    ...(row.alternativeEndpoints ?? []).map(endpoint => endpoint.url),
+  ].join('\t'))
+}
+JS
+```
+
+## Batch 35 import
+
+The catalog grew from 1,337 to 1,367 records against `1ce213f6`. Current master supports `client-directory` sources, `directoryListings` and `relevance`. Matching each directory ID and then each normalized primary, browser and alternative URL found no existing record for the 30 candidates. The additions carry 10 Claude listings, 29 ChatGPT listings and two alternative endpoints. Eighteen use publisher sources and 12 use their ChatGPT listing. [Tracking issue #803](https://github.com/integry/mcptest/issues/803)
+
+### Endpoint validation
+
+`npm run validate-catalog -- --only <id>` reported all 30 primaries online on December 2, 2026 and retained 27 capability inventories. Separate probes initialized each primary and both alternatives with MCP `2025-06-18`, sent `notifications/initialized`, and listed tools without calling any. The six updated or extended existing records were also revalidated and stayed online with their stored authentication types.
+
+| Record | Observation |
+| --- | --- |
+| `yamm` | The validator's `server/discover` request with MCP `2026-07-28` returned an OAuth HTTP 401, so the record is stored as OAuth. Initialization with `2025-06-18` or `2025-11-25` succeeded without credentials. A `2025-06-18` session listed five tools. |
+| `merch-maker`, `fieldform-sports` | The validator connected but retained no inventory. The direct probes listed 24 and two tools. Merch Maker's tools declare `oauth2`; `shop.products` also declares `noauth`. |
+| `hajatek` | The primary listed one `oauth2` tool. `/api/mcp` returned HTTP 401 and `/mcp` redirected to an HTML page. Hajatek's guide gives `/api/chatgpt/mcp` for both clients. MCPTop lists the Claude UUID with that endpoint but without a rank, so the ChatGPT baseline of 50 applies. The guide says the Claude directory release is pending. |
+| `advisorworld-reference-data` | 23 tools, matching the Claude endpoint. The ChatGPT release returned HTTP 404. Its attribution comes from the December 2 daily snapshot supplied with the issue, and current availability is unconfirmed. |
+| `bota` | The primary and `https://gpjjzrswzd.execute-api.us-east-2.amazonaws.com/mcp` both report v1.1.0 and the same five tool names. The ChatGPT release names the alternative. |
+| `ratiolab` | The primary and `https://ratiolab.digital/api/mcp/openai` list the same three calculator tools. The ChatGPT release names the alternative. |
+| `merch-maker`, `hajatek`, `bota`, `roboselect360`, `steadyscrape-seo-data` | Anonymous handshakes with advertised OAuth protected-resource metadata, recorded with `alternativeAuthTypes: ["oauth"]`. |
+
+The other 26 ChatGPT releases name the recorded primary. Rula has no ChatGPT listing. Its guide returned HTTP 403 to a plain request but is readable through the Zendesk article API. `fieldform.top/llms.txt` also returned a Cloudflare HTTP 403, so its contents were not rechecked.
+
+### Existing records
+
+Six listings were appended without changing existing sources or listings. The DroneClear listing uses `https://www.droneclearthailand.com/mcp?src=claude`, which returned the same v1.6.0 server and two tools as the catalog primary. Its relevance is 45 (rank 8,052) and ThemeSniffer's is 54 (rank 6,722). The Shortcut, Elfsight, CoCounsel Legal and Contentsquare ChatGPT releases all name the catalog primary.
+
+The MCPTop popularity snapshot is dated December 2, 2026 and has 14,597 unique rows on eight pages. Rows are concatenated in page order with the columns `id`, `slug`, `rank` and `value`, separated by tabs and ending in LF. Their SHA-256 is `0af99660e3ec5a84b50594b0e9bfb374909f5813839960c98c941fada12529a2`. The Claude marketplace page had 1,261 items.
+
+For each stored Claude listing, the UUID was taken from its ID or from the `directoryUrl` of the marketplace item with that `_id`. The best published rank, including ties, gave `Math.round(100 * (14597 - rank) / 14597)`. This produced 283 differences from stored scores. A change was applied only where that listing's marketplace `serverUrl` or MCPTop Connector URL exactly equals a primary, browser or alternative catalog URL, with no normalization.
+
+- **250 applied:** 118 through a marketplace `serverUrl` and 132 through an MCPTop detail page. The [evidence table](catalog-batch-35-relevance-evidence.tsv) gives each record's old and new score, rank, UUID, slug and matched endpoint.
+- **33 held:** listed below. Their scores are unchanged, as are entries without new adoption evidence.
+
+| Catalog ID | Stored → calculated | Rank | Listing endpoint |
+| --- | ---: | ---: | --- |
+| `activecampaign` | 73 → 98 | 350 | No concrete endpoint in listing |
+| `apify` | 65 → 91 | 1,329 | `https://mcp.apify.com/?tools=…&client=claude` |
+| `customer-io` | 81 → 98 | 236 | No concrete endpoint in listing |
+| `dashthis` | 90 → 91 | 1,373 | `https://mcp.dashthis.com/` |
+| `datadog` | 97 → 100 | 37 | `https://mcp.datadoghq.com/v1/mcp?toolsets=all,visualizations` |
+| `descope` | 89 → 90 | 1,492 | `https://mcp.descope.com/` |
+| `descript` | 92 → 99 | 94 | `https://api.descript.com/v2/mcp/claude` |
+| `dropbox` | 96 → 100 | 48 | `https://mcp.dropbox.com/claude_app_mcp` |
+| `elevenlabs` | 98 → 100 | 26 | `https://api.elevenlabs.io/v1/mcp-claude-marketplace` |
+| `excalidraw` | 93 → 99 | 81 | `https://mcp.excalidraw.com/mcp` |
+| `feedhive` | 80 → 81 | 2,769 | `https://mcp.feedhive.com/` |
+| `gameanalytics` | 89 → 90 | 1,458 | `https://mcp.docs.gameanalytics.com/` |
+| `gusto` | 80 → 98 | 254 | `https://mcp.api.gusto.com/anthropic` |
+| `hex` | 85 → 99 | 199 | No concrete endpoint in listing |
+| `hovercode` | 80 → 81 | 2,715 | `https://hovercode.com/mcp` |
+| `hubspot` | 99 → 100 | 10 | `https://mcp.hubspot.com/anthropic` |
+| `klaviyo` | 93 → 99 | 91 | `https://mcp.klaviyo.com/mcp?include-mcp-app=true` |
+| `loomi-connect` | 43 → 94 | 916 | No concrete endpoint in listing |
+| `lseg` | 98 → 99 | 211 | `https://api.analytics.lseg.com/lfa/mcp/server-cl` |
+| `lusha` | 92 → 99 | 105 | `https://mcp.lusha.com/mcp/claude` |
+| `motion-so` | 78 → 98 | 279 | `https://mcp.motion.so/mcp/anthropic` |
+| `pendo` | 90 → 99 | 128 | No concrete endpoint in listing |
+| `perplexity-computer` | 92 → 99 | 93 | `https://www.perplexity.ai/rest/computer/mcp/claude` |
+| `plaid-dashboard` | 63 → 97 | 509 | `https://api.dashboard.plaid.com/mcp/sse` |
+| `port` | 60 → 96 | 580 | No concrete endpoint in listing |
+| `productboard` | 97 → 98 | 356 | `https://mcp.productboard.com/` |
+| `replo` | 88 → 89 | 1,646 | `https://api.replo.app/v1/mcp` |
+| `retool` | 63 → 97 | 509 | `<customer-org-subdomain>.retool.com/mcp` |
+| `salesforce-headless-360` | 98 → 100 | 27 | No concrete endpoint in listing |
+| `smartsheet` | 95 → 100 | 61 | No concrete endpoint in listing |
+| `sprouts` | 50 → 95 | 760 | `https://sprouts-mcp-server.kartikay-dhar.workers.dev/` |
+| `thoughtspot-spotter` | 61 → 96 | 548 | `https://agent.thoughtspot.app/mcp?api-version=latest` |
+| `tiktok-for-business` | 92 → 99 | 99 | `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer-anthropic` |
+
+Melio stays deferred on the validator's HTTP 403. Euromonitor Passport and IDC Quanta stay in the later OAuth queue.
+
+Run this from the repository root to reproduce the changes. It checks the catalog diff against the evidence table and, while MCPTop still serves the December 2 snapshot, the ranks. Compare the `marketplace` rows with the [marketplace](https://claude.com/marketplace/connectors-plugins) and the `mcptop-page` rows with `https://mcptop.com/server/<slug>`.
+
+```bash
+node --input-type=module <<'JS'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+const before = JSON.parse(execFileSync('git', ['show', '1ce213f6:src/data/serverCatalog.json'], { maxBuffer: 2 ** 24 }))
+const after = JSON.parse(readFileSync('src/data/serverCatalog.json', 'utf8'))
+const current = new Map(after.map(row => [row.id, row]))
+const evidence = readFileSync('docs/catalog-batch-35-relevance-evidence.tsv', 'utf8').trim().split('\n').slice(1).map(line => line.split('\t'))
+const ranks = new Map()
+for (let page = 1; page <= 8; page++) {
+  const body = await (await fetch(`https://mcptop.com/api/servers/claude?view=popularity&page=${page}`)).json()
+  if (body.date !== '2026-12-02') { ranks.clear(); console.log(`MCPTop now serves ${body.date}; skipping ranks`); break }
+  for (const row of body.rows) ranks.set(row.id, row.rank)
+}
+const expected = new Map([['droneclear-thailand', 45], ['themesniffer', 54]])
+for (const [id, , score, rank, uuid, , endpoint] of evidence) {
+  const row = current.get(id)
+  const urls = [row.url, row.browserUrl, ...(row.alternativeEndpoints ?? []).map(item => item.url)]
+  assert.ok(urls.includes(endpoint), id)
+  assert.equal(Math.round(100 * (14597 - Number(rank)) / 14597), Number(score), id)
+  if (ranks.size) assert.equal(ranks.get(uuid), Number(rank), id)
+  expected.set(id, Number(score))
+}
+let appended = 0
+for (const old of before) {
+  const { relevance: oldScore, directoryListings: oldListings = [], ...oldRest } = old
+  const { relevance: score, directoryListings: listings = [], ...rest } = current.get(old.id)
+  assert.deepEqual(rest, oldRest, old.id)
+  assert.deepEqual(listings.slice(0, oldListings.length), oldListings, old.id)
+  appended += listings.length - oldListings.length
+  assert.equal(score, expected.get(old.id) ?? oldScore, old.id)
+}
+assert.deepEqual([evidence.length, appended, after.length - before.length], [250, 6, 30])
+console.log('Batch 35 reproduced')
+JS
+```
