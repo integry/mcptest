@@ -81,10 +81,9 @@ const isNoindex = page => page.meta.robots.some(value => /\bnoindex\b/i.test(val
 
 /**
  * Audits dist/. Returns a list of problems (empty when the site is clean) and
- * the parsed sitemap for further checks.
+ * the parsed sitemap for further checks. Pass `site` to reuse a loaded dist/.
  */
-export function auditSite(distDir) {
-  const site = loadSite(distDir);
+export function auditSite(distDir, site = loadSite(distDir)) {
   const problems = [];
   const sitemapPath = path.join(site.root, 'sitemap.xml');
   const robotsPath = path.join(site.root, 'robots.txt');

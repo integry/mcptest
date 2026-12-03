@@ -144,7 +144,8 @@ describe('auditSiteAssistantPage on fixtures', () => {
  * The built site. Needs `npm run build` first, so it runs from
  * `npm run test:site-audit` (CI runs it after the build).
  */
-describe.skipIf(!process.env.SITE_AUDIT)('site assistant audit of dist/', () => {
+// Reads every built page, so its cost grows with the catalog.
+describe.skipIf(!process.env.SITE_AUDIT)('site assistant audit of dist/', { timeout: 30_000 }, () => {
   it('every page carries the assistant once and a policy that allows it', () => {
     const { problems, pages } = auditSiteAssistant(path.join(projectRoot, 'dist'), productionConfig());
     expect(problems).toEqual([]);
