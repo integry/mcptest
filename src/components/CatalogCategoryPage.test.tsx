@@ -49,7 +49,9 @@ afterEach(() => {
   document.body.innerHTML = '';
 });
 
-describe('catalog category pages', () => {
+// These tests render the real catalog (1,300+ rows), so their cost grows with
+// every listing and can exceed the 5s default on a busy CI runner.
+describe('catalog category pages', { timeout: 30_000 }, () => {
   it('renders the Databases page with its generated intro, counts, rows, guides and neighbors', () => {
     const summary = summarizeCatalogCategory(servers, 'Databases');
     const { container } = renderAt('/catalog/databases');

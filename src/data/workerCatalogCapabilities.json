@@ -31526,6 +31526,45 @@
       "items": []
     }
   },
+  "valuedge": {
+    "observedAt": "2026-12-02T19:33:26.263Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "compare_stocks"
+        },
+        {
+          "name": "get_stock_fundamentals"
+        },
+        {
+          "name": "get_stock_technicals"
+        },
+        {
+          "name": "get_stock_valuation"
+        },
+        {
+          "name": "search_securities"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "technical-analysis"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "vectorize": {
     "observedAt": "2026-11-30T19:21:09.571Z",
     "authentication": "unauthenticated",

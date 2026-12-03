@@ -195,6 +195,7 @@ describe('catalog query params', () => {
       'Ramp Data',
       'Ratehub Mortgage',
       'Réassurez-Moi',
+      'Stock Analysis by ValuEdge',
       'TaxAct',
       'Yahoo Finance',
     ]);

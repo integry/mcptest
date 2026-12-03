@@ -66204,5 +66204,36 @@
       "Credentials with withdrawal permission can authorize stablecoin withdrawals through this server. Use credentials scoped to the operations you need.",
       "The hosted adapter receives the supplied API secret and uses it to sign requests to Quote.Trade."
     ]
+  },
+  {
+    "id": "valuedge",
+    "name": "Stock Analysis by ValuEdge",
+    "url": "https://valuedge.app/mcp/stock-analysis",
+    "browserAccess": "proxy-required",
+    "description": "Read-only stock research MCP for company fundamentals, estimated fair value, daily technical indicators, and comparisons. Anonymous access covers ticker discovery; ValuEdge OAuth and plan limits apply to metered research. No trade execution.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://github.com/kkfir13/stock-analysis"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous access covers ticker discovery with search_securities. The valuation, fundamentals, technicals, and comparison tools require ValuEdge OAuth and count against the account's plan limits."
+    ],
+    "logoUrl": "/server-logos/valuedge.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated SA monogram for a community submission; it is not an official Stock Analysis by ValuEdge mark.",
+    "homepageUrl": "https://github.com/kkfir13/stock-analysis"
   }
 ]
