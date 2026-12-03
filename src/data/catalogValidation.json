@@ -17746,6 +17746,20 @@
     "protocolVersion": "2025-11-25"
   },
   {
+    "serverId": "blynkai-incubator",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-02T10:09:32.660Z",
+    "message": "Authentication challenge at https://api.incubator.blynkai.app/v1/health/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.incubator.blynkai.app/v1/health/mcp",
+    "authorizationServers": [
+      "https://api.incubator.blynkai.app"
+    ]
+  },
+  {
     "serverId": "iplugin-weiqi",
     "status": "online",
     "transport": "streamable-http",
@@ -18528,6 +18542,21 @@
     "message": "Negotiated stateful MCP 2025-06-18 at https://quote.trade/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://quote.trade/mcp",
     "protocolVersion": "2025-06-18"
+  },
+  {
+    "serverId": "valuedge",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-02T19:33:51.201Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://valuedge.app/mcp/stock-analysis; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://valuedge.app/mcp/stock-analysis",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://axmttnzfvzsfhcruhmce.supabase.co/auth/v1"
+    ]
   },
   {
     "serverId": "fonsora",

@@ -1186,17 +1186,30 @@ describe('server page "Connect it" section', () => {
 
   it('adds the setup location, requirements and client support to the JSON-LD', () => {
     // Client support depends on the advertised capabilities (resources make ChatGPT partial), and scheduled
-    // revalidation refreshes them, so pin a tools-only server instead of using the live snapshot.
-    const server = structuredClone(context7());
-    const none = { status: 'complete', observedCount: 0, retainedCount: 0, omittedCount: 0, paginationComplete: true, items: [] };
-    Object.assign(server.capabilityInventory, { resources: none, resourceTemplates: none, prompts: none });
-    const html = renderServerHtml(indexHtml, server);
-    const structuredData = JSON.parse(html.match(/<script id="server-structured-data"[^>]*>(.*?)<\/script>/)?.[1] || '{}');
+    // revalidation refreshes them, so pin the inventories instead of using the live snapshot.
+    const structuredDataWith = (resources) => {
+      const server = structuredClone(context7());
+      const inventory = (items) => ({
+        status: 'complete', observedCount: items.length, retainedCount: items.length, omittedCount: 0, paginationComplete: true, items,
+      });
+      Object.assign(server.capabilityInventory, {
+        resources: inventory(resources), resourceTemplates: inventory([]), prompts: inventory([]),
+      });
+      const html = renderServerHtml(indexHtml, server);
+      return JSON.parse(html.match(/<script id="server-structured-data"[^>]*>(.*?)<\/script>/)?.[1] || '{}');
+    };
+    const clientsAt = (data, name) => data.additionalProperty.find((property) => property.name === name)?.value;
+    const structuredData = structuredDataWith([]);
     expect(structuredData.installUrl).toBe('https://mcptest.io/servers/context7/#server-connect-title');
     expect(structuredData.softwareRequirements).toMatch(/^An MCP client that connects to Streamable HTTP remote servers, such as Claude Code, /);
-    const supported = structuredData.additionalProperty.find(({ name }) => name === 'Supported MCP clients');
-    expect(supported.value).toContain('Claude Code');
-    expect(supported.value).toContain('ChatGPT');
+    const supported = clientsAt(structuredData, 'Supported MCP clients');
+    expect(supported).toContain('Claude Code');
+    expect(supported).toContain('ChatGPT');
+
+    // ChatGPT's resource support is limited, so a server that lists resources is only partly supported.
+    const withResource = structuredDataWith([{ name: 'example', uri: 'example://resource' }]);
+    expect(clientsAt(withResource, 'Supported MCP clients')).not.toContain('ChatGPT');
+    expect(clientsAt(withResource, 'Partially supported MCP clients')).toContain('ChatGPT');
   });
 
   it('keeps the section small enough for every catalog server', () => {

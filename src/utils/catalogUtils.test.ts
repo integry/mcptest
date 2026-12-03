@@ -309,6 +309,9 @@ describe('catalog authentication metadata', () => {
     ]);
     const catalog = getCatalogServers();
     expect(addedIds.length).toBeGreaterThanOrEqual(60);
+    // Scheduled revalidation may record outages for a few servers, not for most of them.
+    const offlineIds = addedIds.filter(id => catalog.find(server => server.id === id)?.status !== 'online');
+    expect(offlineIds.length, offlineIds.join(', ')).toBeLessThanOrEqual(addedIds.length * 0.1);
     for (const id of addedIds) {
       const entry = catalog.find(server => server.id === id);
       expect(entry, id).toBeDefined();

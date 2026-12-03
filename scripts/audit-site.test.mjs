@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { auditSite, isBlockedByRobots, parseRobots, parseSitemap } from './audit-site.mjs';
 import { checkSite, loadSite } from './check-links.mjs';
 
@@ -109,19 +109,24 @@ describe('auditSite on fixtures', () => {
  * `npm run test:site-audit` (CI runs it after the build) rather than with the
  * unit tests.
  */
-describe.skipIf(!process.env.SITE_AUDIT)('sitemap, robots and canonical audit of dist/', () => {
+describe.skipIf(!process.env.SITE_AUDIT)('sitemap, robots and canonical audit of dist/', { timeout: 30_000 }, () => {
   const distDir = path.join(projectRoot, 'dist');
+  // Parsing dist/ takes seconds and grows with every catalog listing, so the tests share one read-only copy.
+  let site;
+  beforeAll(() => {
+    site = loadSite(distDir);
+  }, 60_000);
 
   it('has one canonical URL per page, matching og:url and the sitemap, and robots.txt blocks none of them', () => {
-    const { problems } = auditSite(distDir);
+    const { problems } = auditSite(distDir, site);
     expect(problems).toEqual([]);
   });
 
   it('dates guides by lastReviewed and server pages by their latest catalog validation', () => {
-    const { sitemap } = auditSite(distDir);
+    const { sitemap } = auditSite(distDir, site);
     const lastmod = new Map(sitemap.map(entry => [new URL(entry.loc).pathname, entry.lastmod]));
     // Every guide: the HTML and Markdown pages under learn/ and docs/ that show a review date.
-    const guides = [...loadSite(distDir).pages.keys()].filter(file => /^(learn|docs)\/[^/]+\/index\.html$/.test(file));
+    const guides = [...site.pages.keys()].filter(file => /^(learn|docs)\/[^/]+\/index\.html$/.test(file));
     let dated = 0;
     for (const file of guides) {
       const reviewed = fs.readFileSync(path.join(distDir, file), 'utf8').match(/Last reviewed <time datetime="(\d{4}-\d{2}-\d{2})"/)?.[1];
@@ -142,7 +147,6 @@ describe.skipIf(!process.env.SITE_AUDIT)('sitemap, robots and canonical audit of
   });
 
   it('serves a noindex 404 page and lists every prerendered page as a known route', () => {
-    const site = loadSite(distDir);
     expect(site.pages.get('404.html').meta.robots).toEqual(['noindex']);
     for (const { loc } of parseSitemap(fs.readFileSync(path.join(distDir, 'sitemap.xml'), 'utf8'))) {
       expect(site.routes.exact.has(new URL(loc).pathname), loc).toBe(true);
@@ -167,6 +171,6 @@ describe.skipIf(!process.env.SITE_AUDIT)('sitemap, robots and canonical audit of
   });
 
   it('has no broken internal links', () => {
-    expect(checkSite(loadSite(distDir)).errors).toEqual([]);
+    expect(checkSite(site).errors).toEqual([]);
   });
 });
