@@ -1231,3 +1231,44 @@ assert.deepEqual([evidence.length, appended, after.length - before.length], [250
 console.log('Batch 35 reproduced')
 JS
 ```
+
+## Batch 36 import
+
+The catalog grew from 1,369 to 1,399 records against `2826c4a1`. The issue compared with `f3a9a009` (1,368 records, expected result 1,398); the Quote.Trade submission merged in between accounts for the difference. Current master supports `client-directory` sources, `directoryListings` and `relevance`. Matching each directory ID and then each normalized primary, browser and alternative URL found no existing record for the 30 candidates. The additions carry 30 Claude listings, 17 ChatGPT listings and one alternative endpoint. Twenty-eight use publisher sources and two use their Claude listing. [Tracking issue #806](https://github.com/integry/mcptest/issues/806)
+
+### Endpoint validation
+
+`npm run validate-catalog -- --only <id>` reported all 30 primaries online on December 3, 2026 and retained 22 capability inventories. Separate probes initialized each primary with MCP `2025-06-18`, sent `notifications/initialized`, and listed tools without calling any; all 30 succeeded without credentials. The eight extended records were also revalidated and stayed online with their stored authentication types.
+
+| Record | Observation |
+| --- | --- |
+| `omie`, `tripsy`, `seocrawl-ai`, `memoryplugin`, `dataslayer`, `coffee-and-contracts` | The validator's MCP `2026-07-28` request received an OAuth HTTP 401, so the records are stored as OAuth. MCP `2025-06-18` sessions listed 7, 54, 108, 15, 16 and 23 tools. |
+| `rankedin` | The validator received a bearer HTTP 401 without OAuth metadata. A `2025-06-18` session listed seven tools. RankedIn documents OAuth for its Claude connector, recorded as an alternative. Both directories list it as LinkedIn Career Intelligence. |
+| `dex-personal-crm` | The validator connected but retained no inventory. The direct probe listed 79 tools. |
+| `have-i-been-pwned` | Public catalog tools declare `noauth`. Account, domain and stealer-log tools declare `oauth2`. |
+| `resumenext-resume-skills` | The Claude primary and `https://skills.resumenext.io/api/chatgpt/resume-skills/mcp` report the same server and two tools. The ChatGPT release names the alternative. `/api/resume-skills/mcp`, `/api/claude/mcp` and `/api/mcp` returned HTTP 404; POST to `/mcp` returned HTTP 405. |
+| `levels-fyi` | The ChatGPT release names `https://mcp.levels.fyi/?client=openai-plugin`, the neutral root with a client query. Both listed the same number of tools (30). |
+| `mathify-claude` | `/mcp/claude` listed `get_mathify_animation` and `mathify_math_assistant`. The ChatGPT server at `/mcp` listed only the first, so its listing is omitted. |
+| `vivideo-prompt-generator` | Two prompt tools. The ChatGPT listing is omitted because the issue records a different inventory. |
+| `partnership-leaders-research` | The [cross-listing guide](https://partnershipleaders.com/post/partnership-leaders-research-setup-instructions/) covers Claude and ChatGPT. |
+
+All 30 MCPTop detail pages name the recorded primary, and all 30 supplied scores match the snapshot below. All 17 ChatGPT listings are enabled and listed. The ones that expose an endpoint in their release name the recorded primary, except ResumeNext and Levels.fyi as described above and Keyword Tool, whose release gives its guide URL. The releases for `rankedin`, `partnership-leaders-research`, `tripsy`, `seocrawl-ai`, `tipranks-financial-data`, `dex-personal-crm` and `dataslayer` expose none. The publisher pages for `streamline-icons` (HTTP 429) and `memoryplugin` (HTTP 403) could not be rechecked. The Workable guide returned HTTP 403 but its Zendesk API copy names the primary.
+
+### Existing records
+
+Eight listings were appended without changing existing listings or sources.
+
+| Record | Listing | Relevance | Evidence |
+| --- | --- | ---: | --- |
+| `boim` | Claude | 71 | Rank 4,345; MCPTop names `https://boim.io/api/mcp`. |
+| `kivohub-legislation` | Claude | 73 | Rank 4,034; MCPTop names `https://leis.kivohub.ai/mcp`. |
+| `expenseos` | Claude, as PuraFi Expenses | 85 | Rank 2,180; MCPTop names `https://mcp.purafi.ai/mcp`. |
+| `vapi` | Claude | 50 | Unranked. The ID is absent from the MCPTop snapshot and the marketplace page, and the Claude directory page returned HTTP 403, so the mapping is recorded as supplied in the issue. |
+| `flickdirect` | ChatGPT | 50 (was 60) | The release names `https://connect.flickdirect.com/mcp`. ChatGPT usage totals are private. |
+| `vianexus-vast` | ChatGPT | 94 | The release names `https://vast.blueskyapi.com/vianexus/mcp`. |
+| `scribe-capture` | ChatGPT | 96 | The release names the combined alternative `https://mcp.scribe.com/mcp`. |
+| `pocketsmith-complete-access` | Claude | 97 | MCPTop names the read-only alternative. Its own rank (2,312) does not affect the Complete Access score. |
+
+The MCPTop popularity snapshot is dated December 3, 2026 and has 14,930 unique rows on eight pages. Applying the batch 35 method, `Math.round(100 * (14930 - rank) / 14930)`, reproduced all 117 supplied scores. For every row, the listing's marketplace `serverUrl` exactly equals a primary, browser or alternative catalog URL. The [evidence table](catalog-batch-36-relevance-evidence.tsv) gives each old and new score, rank, UUID, slug and matched endpoint.
+
+The 35 unconfirmed revisions and 27 unscored records in the issue are outside this update. Galaxus awaits its ChatGPT directory ID. Melio, Euromonitor Passport and IDC Quanta remain deferred.
