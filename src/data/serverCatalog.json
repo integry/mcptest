@@ -64055,6 +64055,50 @@
     "homepageUrl": "https://iplugin.dev/junqi.html"
   },
   {
+    "id": "blynkai-incubator",
+    "name": "Telo Health by BlynkAI",
+    "url": "https://api.incubator.blynkai.app/v1/health/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Telo exposes read-only queries for user-authorized Apple Health data synced to Telo, including sleep, activity, workouts and readiness scores. It uses OAuth with a pairing code generated in the iPhone app.",
+    "category": "Analytics",
+    "tags": [
+      "analytics",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://telo.blynkai.app/apple-health-mcp/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-02",
+      "evidenceUrl": "https://telo.blynkai.app/apple-health-mcp/"
+    },
+    "caveats": [
+      "Requires the Telo app on an iPhone with Apple Health syncing allowed. During authorization, open Telo → Settings → AI Assistant Access on the iPhone, generate a pairing code and enter it on the Telo authorization page. See the publisher's setup guide: https://telo.blynkai.app/apple-health-mcp/",
+      "Queries return only records the iPhone app has already synced to Telo; a query does not trigger a sync.",
+      "The authorization server (https://api.incubator.blynkai.app) advertises dynamic client registration at https://api.incubator.blynkai.app/oauth/register for public clients with PKCE (S256), and the server asks for the health:read scope. Registration and sign-in were not tested through mcptest: the endpoint returned HTTP 401 with OAuth protected-resource metadata, and the signed-in handshake and tool list are unverified."
+    ],
+    "logoUrl": "/server-logos/blynkai-incubator.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-01",
+    "logoLicenseNote": "Locally generated TH monogram for a community submission; it is not an official Telo Health by BlynkAI mark.",
+    "homepageUrl": "https://telo.blynkai.app/apple-health-mcp/"
+  },
+  {
     "id": "iplugin-weiqi",
     "name": "iPlugin Weiqi",
     "url": "https://iplugin.dev/weiqi/mcp",
