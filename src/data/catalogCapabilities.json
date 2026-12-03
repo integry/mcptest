@@ -64897,6 +64897,376 @@
       ]
     }
   },
+  "fonsora": {
+    "version": 1,
+    "observedAt": "2026-12-03T03:47:04.405Z",
+    "provenance": {
+      "testedEndpoint": "https://fonsora.net/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 10,
+      "retainedCount": 10,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "get_batch",
+          "description": "Get up to 20 active edition manifests in order, with per-item status.",
+          "input": [
+            {
+              "name": "ids",
+              "type": "array",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_edition",
+          "description": "Get the edition's source metadata.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_geographies",
+          "description": "Find active regional codes, bilingual names, extents and edition links.",
+          "input": [
+            {
+              "name": "bbox",
+              "type": "string",
+              "description": "West,south,east,north in OGC:CRS84 degrees.",
+              "required": false
+            },
+            {
+              "name": "geo",
+              "type": "string",
+              "description": "ISO subdivision code from get_geographies.",
+              "required": false
+            },
+            {
+              "name": "lang",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "q",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_manifest",
+          "description": "Get file checksums, download access and reuse terms.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_profile",
+          "description": "Inspect an open CSV column’s exact completeness, distinct nonempty count and numeric bounds.",
+          "input": [
+            {
+              "name": "column",
+              "type": "string",
+              "description": "Exact CSV column name.",
+              "required": true
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "sha256",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_rows",
+          "description": "Read open CSV rows. Use column with eq for exact text, or with as and inclusive range bounds. Use sha256 to pin later pages. The result includes CSV and NDJSON download links for the selected rows.",
+          "input": [
+            {
+              "name": "as",
+              "type": "string",
+              "description": "Range type. Period matches overlapping calendar years, quarters, months or days.",
+              "required": false
+            },
+            {
+              "name": "column",
+              "type": "string",
+              "description": "Exact CSV column name.",
+              "required": false
+            },
+            {
+              "name": "eq",
+              "type": "string",
+              "description": "Exact cell text. An empty string matches an empty cell.",
+              "required": false
+            },
+            {
+              "name": "fields",
+              "type": "string",
+              "description": "Comma-separated CSV column names.",
+              "required": false
+            },
+            {
+              "name": "gte",
+              "type": "string",
+              "description": "Inclusive lower bound as text.",
+              "required": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "lte",
+              "type": "string",
+              "description": "Inclusive upper bound as text.",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "order",
+              "type": "string",
+              "description": "Order all typed matches before paging. Ties retain CSV order.",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "object",
+              "description": "Combined row query. See /agents/#advanced-rows.",
+              "required": false
+            },
+            {
+              "name": "sha256",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_schema",
+          "description": "Read the ordered CSV fields and their revision-pinned profile links for an open edition.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "lang",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "q",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "sha256",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_values",
+          "description": "List distinct values and their row counts for one open CSV column, most frequent first.",
+          "input": [
+            {
+              "name": "column",
+              "type": "string",
+              "description": "Exact CSV column name.",
+              "required": true
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "sha256",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_versions",
+          "description": "List current and verified predecessor file revisions with directional links.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "revision",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "search_editions",
+          "description": "Search or enumerate editions. Use limit=0 for counts and facets. Use sort=id and after for forward crawling. Select files and manifest for download URLs, checksums and terms.",
+          "input": [
+            {
+              "name": "access",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "after",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "bbox",
+              "type": "string",
+              "description": "West,south,east,north in OGC:CRS84 degrees.",
+              "required": false
+            },
+            {
+              "name": "changeKind",
+              "type": "string",
+              "description": "Select which change date to filter or sort.",
+              "required": false
+            },
+            {
+              "name": "collection",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "fields",
+              "type": "string",
+              "description": "Comma-separated result fields, such as identifier,access,files,manifest.",
+              "required": false
+            },
+            {
+              "name": "geo",
+              "type": "string",
+              "description": "ISO subdivision code from get_geographies.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "maxRows",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "minRows",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "modifiedBefore",
+              "type": "string",
+              "description": "Exclusive UTC date or timestamp of material edition change.",
+              "required": false
+            },
+            {
+              "name": "modifiedSince",
+              "type": "string",
+              "description": "Inclusive UTC date or timestamp of material edition change.",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "q",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "sort",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "football-games-results-scores": {
     "version": 1,
     "observedAt": "2026-11-30T19:21:02.377Z",

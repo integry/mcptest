@@ -66160,5 +66160,30 @@
       "Credentials with withdrawal permission can authorize stablecoin withdrawals through this server. Use credentials scoped to the operations you need.",
       "The hosted adapter receives the supplied API secret and uses it to sign requests to Quote.Trade."
     ]
+  },
+  {
+    "id": "fonsora",
+    "name": "Fonsora Data Catalog",
+    "url": "https://fonsora.net/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Find public data for questions about housing, energy and the environment. Search dataset editions, inspect the source and reuse terms, and retrieve available CSV or Parquet files. The public endpoint works without an API key.",
+    "category": "Analytics",
+    "tags": [
+      "analytics",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://fonsora.net/agents/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/fonsora.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-03",
+    "logoLicenseNote": "Locally generated FD monogram for a community submission; it is not an official Fonsora Data Catalog mark.",
+    "homepageUrl": "https://fonsora.net/agents/"
   }
 ]
