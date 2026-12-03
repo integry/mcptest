@@ -1254,6 +1254,83 @@ The catalog grew from 1,369 to 1,399 records against `2826c4a1`. The issue compa
 
 All 30 MCPTop detail pages name the recorded primary, and all 30 supplied scores match the snapshot below. All 17 ChatGPT listings are enabled and listed. The ones that expose an endpoint in their release name the recorded primary, except ResumeNext and Levels.fyi as described above and Keyword Tool, whose release gives its guide URL. The releases for `rankedin`, `partnership-leaders-research`, `tripsy`, `seocrawl-ai`, `tipranks-financial-data`, `dex-personal-crm` and `dataslayer` expose none. The publisher pages for `streamline-icons` (HTTP 429) and `memoryplugin` (HTTP 403) could not be rechecked. The Workable guide returned HTTP 403 but its Zendesk API copy names the primary.
 
+### Capability inventories
+
+`src/data/workerCatalogCapabilities.json` is byte-for-byte the output of `scripts/worker-capabilities.cjs` for the full `src/data/catalogCapabilities.json`. Against `2826c4a1`, the full file adds 22 inventories and refreshes `boim`, `expenseos` and `kivohub-legislation`; it removes none. All 596 inventories pass `validateCapabilityInventory`.
+
+The projection applies no limit. It keeps each retained tool, resource and prompt name in order with `observedCount` and `retainedCount`, plus `observedAt` and `authentication`. It drops descriptions, arguments, `outputSchema`, status, omission and pagination fields, provenance and resource templates. Consumers therefore report the observed total while names cover only retained items.
+
+The full file does not store JSON Schemas either. `src/utils/capabilityInventory.ts` keeps top-level argument names, simple types, descriptions and required flags, plus whether a tool declares an output schema. Nested properties, enums and other keywords are not kept. Its limits are 100 items and 32,000 bytes per section, 96,000 bytes per inventory, 32 arguments per item, and 600-character descriptions. A section is `partial` when anything was omitted or sanitized, so `partial` can occur with `omittedCount` 0.
+
+On December 3, 2026, fresh anonymous listings reproduced every section of all 25 inventories exactly. Six sections omit items:
+
+| Section | Observed | Retained | Cause |
+| --- | ---: | ---: | --- |
+| `answerthis` tools | 68 | 46 | 32,000-byte limit: 31,548 bytes retained, 32,210 with the next tool |
+| `cometchat` tools | 54 | 45 | 32,000-byte limit: 31,071 retained, 32,021 with the next |
+| `scholar-feed` tools | 27 | 24 | 32,000-byte limit: 24,932 retained, 32,132 with the next |
+| `tipranks-financial-data` tools | 71 | 38 | 32,000-byte limit: 31,763 retained, 32,548 with the next |
+| `have-i-been-pwned` resources | 1,064 | 100 | 100-item limit |
+| `streamline-icons` resources | 8 | 1 | Seven names are `skill://` URIs, which the sanitizer rejects |
+
+Byte counts use the section's final metadata. The other sections omit nothing. Run this from the repository root after `npm ci`, on Node.js 22.18 or later. With `LIVE=1` it also lists (never calls) tools on the 25 servers; leave it unset to check only the stored files.
+
+```bash
+LIVE=1 node --input-type=module <<'JS'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
+const require = createRequire(`${process.cwd()}/scripts/validate-catalog.js`)
+const worker = require('./worker-capabilities.cjs')
+const { createCapabilityInventory, validateCapabilityInventory } = await import(`${process.cwd()}/src/utils/capabilityInventory.ts`)
+const methods = { 'tools/list': 'tools', 'resources/list': 'resources', 'resources/templates/list': 'resourceTemplates', 'prompts/list': 'prompts' }
+const sections = Object.values(methods)
+const base = JSON.parse(execFileSync('git', ['show', '2826c4a1:src/data/catalogCapabilities.json'], { maxBuffer: 2 ** 25 }))
+const full = JSON.parse(readFileSync(worker.capabilitiesPath, 'utf8'))
+const stored = readFileSync(worker.workerCapabilitiesPath, 'utf8')
+assert.equal(stored, worker.serializeWorkerCapabilities(full))
+const slim = JSON.parse(stored)
+for (const [id, inventory] of Object.entries(full)) {
+  validateCapabilityInventory(inventory)
+  for (const key of ['tools', 'resources', 'prompts']) {
+    assert.deepEqual(slim[id][key], { observedCount: inventory[key].observedCount, retainedCount: inventory[key].retainedCount, items: inventory[key].items.map(({ name }) => ({ name })) }, id)
+  }
+}
+const changed = Object.keys(full).filter(id => JSON.stringify(full[id]) !== JSON.stringify(base[id]))
+const omitted = changed.flatMap(id => sections.filter(key => full[id][key].omittedCount).map(key => `${id} ${key} ${full[id][key].observedCount}/${full[id][key].retainedCount}`))
+console.log({ inventories: Object.keys(full).length, added: changed.filter(id => !base[id]).length, refreshed: changed.filter(id => base[id]), removed: Object.keys(base).filter(id => !full[id]).length, omitted })
+if (!process.env.LIVE) process.exit()
+const { Client, StreamableHTTPClientTransport } = require('@modelcontextprotocol/client')
+const { discoverPublicInventory } = require('./validate-catalog.js')
+const size = value => Buffer.byteLength(JSON.stringify(value))
+const check = async id => {
+  const endpoint = full[id].provenance.testedEndpoint
+  const client = new Client({ name: 'mcptest-catalog-validator', version: '1.0.0' })
+  await client.connect(new StreamableHTTPClientTransport(new URL(endpoint)), { timeout: 20_000 })
+  const raw = {}
+  const request = async (call, ...rest) => {
+    const page = await client.request(call, ...rest)
+    ;(raw[methods[call.method]] ??= []).push(...(page?.[methods[call.method]] ?? []))
+    return page
+  }
+  const live = await discoverPublicInventory({ request }, endpoint, 20_000)
+  console.log(id, sections.map(key => `${key}:${live && JSON.stringify(live[key]) === JSON.stringify(full[id][key]) ? 'same' : 'DIFFERENT'}`).join(' '))
+  for (const key of live ? sections.filter(name => live[name].omittedCount) : []) {
+    const items = raw[key].map(value => createCapabilityInventory({
+      testedEndpoint: endpoint, route: 'direct', authentication: 'unauthenticated', discovered: { [key]: [value] },
+      statuses: Object.fromEntries(sections.map(name => [name, 'complete'])),
+    })[key].items[0])
+    const safe = [...new Map(items.filter(Boolean).reverse().map(value => [value.name.toLowerCase(), value])).values()].sort((a, b) => a.name.localeCompare(b.name, 'en-US'))
+    const next = live[key].retainedCount + 1
+    console.log(`  ${key}`, { observed: items.length, rejected: items.filter(value => !value).length, unique: safe.length, retained: next - 1, bytes: size(live[key]), bytesWithNext: next <= Math.min(safe.length, 100) ? size({ ...live[key], items: safe.slice(0, next) }) : null })
+  }
+}
+await Promise.all(changed.map(id => check(id).catch(error => console.log(id, 'ERROR', error.message))))
+process.exit()
+JS
+```
+
 ### Existing records
 
 Eight listings were appended without changing existing listings or sources.
@@ -1269,6 +1346,66 @@ Eight listings were appended without changing existing listings or sources.
 | `scribe-capture` | ChatGPT | 96 | The release names the combined alternative `https://mcp.scribe.com/mcp`. |
 | `pocketsmith-complete-access` | Claude | 97 | MCPTop names the read-only alternative. Its own rank (2,312) does not affect the Complete Access score. |
 
-The MCPTop popularity snapshot is dated December 3, 2026 and has 14,930 unique rows on eight pages. Applying the batch 35 method, `Math.round(100 * (14930 - rank) / 14930)`, reproduced all 117 supplied scores. For every row, the listing's marketplace `serverUrl` exactly equals a primary, browser or alternative catalog URL. The [evidence table](catalog-batch-36-relevance-evidence.tsv) gives each old and new score, rank, UUID, slug and matched endpoint.
+The MCPTop popularity snapshot is dated December 3, 2026 and has 14,930 unique rows on eight pages. Applying the batch 35 method, `Math.round(100 * (14930 - rank) / 14930)`, reproduced all 117 supplied scores. The rows, serialized as in batch 35, have SHA-256 `d166662eee06f96915cd9ccbc5bb39c4de792fc8499d44e47b38309c24dd1f01`.
+
+Each endpoint below exactly equals a primary, browser or alternative catalog URL, with no normalization. The [evidence table](catalog-batch-36-relevance-evidence.tsv) gives each old and new score, rank, UUID, slug, matched endpoint and source.
+
+- **59 `marketplace` rows:** the marketplace item has the stored listing ID as its `_id`, the row's UUID in its `directoryUrl`, and the matched endpoint as its `serverUrl`.
+- **58 `mcptop-page` rows, including Hajatek (50 → 8):** the stored Claude listing ID is the row's UUID. That UUID has no marketplace item, so there is no `serverUrl`; the MCPTop detail page contains the UUID and gives the matched endpoint as its Connector URL. The import labelled these rows `marketplace` with endpoint `None`. The pages were read on December 3, 2026, after that import.
+
+No row is unverified and no score changed as a result. MCPTop pages also agree with 57 of the marketplace rows; `gocardless` and `reclaim-ai` differ there only by a trailing slash.
+
+Run this from the repository root. Ranks are skipped once MCPTop serves a later snapshot. The marketplace and MCPTop pages are live, so their checks can also change.
+
+```bash
+node --input-type=module <<'JS'
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+const before = new Map(JSON.parse(execFileSync('git', ['show', '2826c4a1:src/data/serverCatalog.json'], { maxBuffer: 2 ** 24 })).map(row => [row.id, row]))
+const after = new Map(JSON.parse(readFileSync('src/data/serverCatalog.json', 'utf8')).map(row => [row.id, row]))
+const evidence = readFileSync('docs/catalog-batch-36-relevance-evidence.tsv', 'utf8').trim().split('\n').slice(1).map(line => line.split('\t'))
+const ranks = new Map()
+const lines = []
+for (let page = 1; page <= 8; page++) {
+  const body = await (await fetch(`https://mcptop.com/api/servers/claude?view=popularity&page=${page}`)).json()
+  if (body.date !== '2026-12-03') { ranks.clear(); console.log(`MCPTop now serves ${body.date}; skipping ranks`); break }
+  for (const row of body.rows) { ranks.set(row.id, row); lines.push(`${row.id}\t${row.slug}\t${row.rank}\t${row.value}\n`) }
+}
+if (ranks.size) assert.equal(createHash('sha256').update(lines.join('')).digest('hex'), 'd166662eee06f96915cd9ccbc5bb39c4de792fc8499d44e47b38309c24dd1f01')
+const html = await (await fetch('https://claude.com/marketplace/connectors-plugins')).text()
+const market = [...html.matchAll(/self\.__next_f\.push\((\[1,"(?:\\.|[^"\\])*"\])\)/g)].map(match => JSON.parse(match[1])[1]).join('')
+const item = uuid => {
+  const at = market.indexOf(`"directoryUrl":"https://claude.ai/directory/${uuid}"`)
+  if (at < 0) return undefined
+  const text = market.slice(market.lastIndexOf('{"_id":"', at), at)
+  return { id: text.match(/"_id":"([^"]+)"/)[1], url: text.match(/"serverUrl":"([^"]+)"/)?.[1] }
+}
+const counts = {}
+for (const [id, old, score, rank, uuid, slug, endpoint, source] of evidence) {
+  const row = after.get(id)
+  const claude = row.directoryListings.filter(listing => listing.directory === 'claude').map(listing => listing.id)
+  assert.deepEqual([before.get(id).relevance, row.relevance], [Number(old), Number(score)], id)
+  assert.equal(Math.round(100 * (14930 - Number(rank)) / 14930), Number(score), id)
+  assert.ok([row.url, row.browserUrl, ...(row.alternativeEndpoints ?? []).map(entry => entry.url)].includes(endpoint), id)
+  if (ranks.size) assert.deepEqual([ranks.get(uuid).rank, ranks.get(uuid).slug], [Number(rank), slug], id)
+  const listed = item(uuid)
+  if (source === 'marketplace') {
+    assert.ok(claude.includes(listed.id), id)
+    assert.equal(listed.url, endpoint, id)
+  } else {
+    assert.equal(listed, undefined, id)
+    assert.ok(claude.includes(uuid), id)
+    const page = await (await fetch(`https://mcptop.com/server/${slug}`)).text()
+    assert.ok(page.includes(uuid), id)
+    assert.equal(page.match(/Connector URL<\/dt><dd[^>]*><span[^>]*>([^<]*)</)?.[1].replaceAll('&amp;', '&'), endpoint, id)
+  }
+  counts[source] = (counts[source] ?? 0) + 1
+}
+assert.deepEqual(counts, { marketplace: 59, 'mcptop-page': 58 })
+console.log('Batch 36 scores reproduced', counts)
+JS
+```
 
 The 35 unconfirmed revisions and 27 unscored records in the issue are outside this update. Galaxus awaits its ChatGPT directory ID. Melio, Euromonitor Passport and IDC Quanta remain deferred.
