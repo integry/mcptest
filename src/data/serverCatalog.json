@@ -58399,6 +58399,48 @@
     "homepageUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.makimmigration%2Fmak-immigration-source-guide/versions/0.1.0"
   },
   {
+    "id": "cloudgpu",
+    "name": "CloudGPU MCP",
+    "url": "https://cloudgpu.app/mcp",
+    "browserAccess": "direct",
+    "description": "CloudGPU MCP lets AI agents look up GPU availability, request cost estimates, and run GPU jobs within approved budgets and time limits. The shared remote endpoint uses Streamable HTTP and OAuth.",
+    "category": "AI Infrastructure",
+    "tags": [
+      "ai-infrastructure",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://cloudgpu.app/en/docs/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-02",
+      "evidenceUrl": "https://cloudgpu.app/.well-known/oauth-authorization-server"
+    },
+    "caveats": [
+      "The OAuth authorization server advertises dynamic client registration. Registration through hosted mcptest, a signed-in MCP session and the tool inventory remain unverified."
+    ],
+    "logoUrl": "/server-logos/cloudgpu.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-02",
+    "logoLicenseNote": "Locally generated CM monogram for a community submission; it is not an official CloudGPU MCP mark.",
+    "homepageUrl": "https://cloudgpu.app/en/docs/mcp"
+  },
+  {
     "id": "crypto-com",
     "name": "Crypto.com Market Data",
     "url": "https://mcp.crypto.com/market-data/mcp",
