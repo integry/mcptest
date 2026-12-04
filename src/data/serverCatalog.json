@@ -66235,5 +66235,31 @@
     "logoRetrievedAt": "2026-12-02",
     "logoLicenseNote": "Locally generated SA monogram for a community submission; it is not an official Stock Analysis by ValuEdge mark.",
     "homepageUrl": "https://github.com/kkfir13/stock-analysis"
+  },
+  {
+    "id": "overdrivelab",
+    "name": "Overdrive Lab",
+    "url": "https://mcp.overdrivelab.com/mcp",
+    "browserAccess": "direct",
+    "description": "Research, write, review, schedule and rotate social posts with Overdrive Lab. The server uses OAuth and requires an accepted Founding Beta account. Applicants join a waitlist and receive details, including any usage costs, if selected.",
+    "category": "Automation",
+    "tags": [
+      "automation",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://overdrivelab.com/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/overdrivelab.png",
+    "logoSourceUrl": "https://overdrivelab.com/apple-icon",
+    "logoSourceKind": "official-brand",
+    "logoRetrievedAt": "2026-12-04",
+    "logoLicenseNote": "Overdrive Lab mark from the publisher's brand asset page on overdrivelab.com, as stated by the submitter; trademark rights remain with the publisher.",
+    "homepageUrl": "https://overdrivelab.com/"
   }
 ]

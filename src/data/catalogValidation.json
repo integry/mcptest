@@ -18557,5 +18557,19 @@
     "authorizationServers": [
       "https://axmttnzfvzsfhcruhmce.supabase.co/auth/v1"
     ]
+  },
+  {
+    "serverId": "overdrivelab",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-04T12:06:10.632Z",
+    "message": "Authentication challenge at https://mcp.overdrivelab.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.overdrivelab.com/mcp",
+    "authorizationServers": [
+      "https://mcp.overdrivelab.com"
+    ]
   }
 ]
