@@ -11867,6 +11867,71 @@
       ]
     }
   },
+  "fonsora": {
+    "observedAt": "2026-12-04T00:09:20.818Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 15,
+      "retainedCount": 15,
+      "items": [
+        {
+          "name": "get_analysis"
+        },
+        {
+          "name": "get_areas"
+        },
+        {
+          "name": "get_batch"
+        },
+        {
+          "name": "get_bundle"
+        },
+        {
+          "name": "get_dictionary"
+        },
+        {
+          "name": "get_edition"
+        },
+        {
+          "name": "get_geographies"
+        },
+        {
+          "name": "get_manifest"
+        },
+        {
+          "name": "get_profile"
+        },
+        {
+          "name": "get_rows"
+        },
+        {
+          "name": "get_schema"
+        },
+        {
+          "name": "get_values"
+        },
+        {
+          "name": "get_versions"
+        },
+        {
+          "name": "get_vintage"
+        },
+        {
+          "name": "search_editions"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "football-games-results-scores": {
     "observedAt": "2026-11-30T19:21:02.377Z",
     "authentication": "unauthenticated",

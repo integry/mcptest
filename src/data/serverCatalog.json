@@ -66235,5 +66235,30 @@
     "logoRetrievedAt": "2026-12-02",
     "logoLicenseNote": "Locally generated SA monogram for a community submission; it is not an official Stock Analysis by ValuEdge mark.",
     "homepageUrl": "https://github.com/kkfir13/stock-analysis"
+  },
+  {
+    "id": "fonsora",
+    "name": "Fonsora Data Catalog",
+    "url": "https://fonsora.net/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Find public data for questions about housing, energy and the environment. Search dataset editions, inspect the source and reuse terms, and retrieve available CSV or Parquet files. The public endpoint works without an API key.",
+    "category": "Analytics",
+    "tags": [
+      "analytics",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://fonsora.net/agents/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/fonsora.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-03",
+    "logoLicenseNote": "Locally generated FD monogram for a community submission; it is not an official Fonsora Data Catalog mark.",
+    "homepageUrl": "https://fonsora.net/agents/"
   }
 ]
