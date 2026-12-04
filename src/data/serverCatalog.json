@@ -12743,7 +12743,7 @@
     "id": "flickdirect",
     "name": "FlickDirect Connect: Movie MCP Server",
     "url": "https://connect.flickdirect.com/mcp",
-    "description": "Read-only movie MCP server for FlickDirect movie and TV facts, available country dates and ratings, site-wide news and review previews, podcasts, streaming and deals. Free access with no authentication.",
+    "description": "Read-only movie MCP server for FlickDirect movie and TV facts, available country dates and ratings, site-wide news and review previews, podcasts and published streaming links. Free access with no authentication.",
     "seoDescription": "Free Movie MCP Server from FlickDirect Connect for movie facts, news, reviews, regional release dates and ratings, podcasts and original coverage links.",
     "category": "Reference",
     "tags": [
