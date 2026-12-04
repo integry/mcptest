@@ -511,6 +511,8 @@ const getServerSetupPhrases = (server: CatalogServer): string[] => {
         : `${clients.slice(0, -1).join(', ')} and ${clients[clients.length - 1]}`;
       return `Setup for ${list}.`;
     }),
+    // Shortest fallback, for long names and hosts.
+    `Setup for ${names[0]}.`,
   ];
 };
 
