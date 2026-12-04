@@ -11867,6 +11867,41 @@
       ]
     }
   },
+  "foolfishgames": {
+    "observedAt": "2026-12-04T08:35:54.436Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "get_game"
+        },
+        {
+          "name": "get_guide"
+        },
+        {
+          "name": "recommend_games"
+        },
+        {
+          "name": "search_games"
+        },
+        {
+          "name": "search_guides"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "football-games-results-scores": {
     "observedAt": "2026-11-30T19:21:02.377Z",
     "authentication": "unauthenticated",

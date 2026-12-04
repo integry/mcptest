@@ -18557,5 +18557,17 @@
     "authorizationServers": [
       "https://axmttnzfvzsfhcruhmce.supabase.co/auth/v1"
     ]
+  },
+  {
+    "serverId": "foolfishgames",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-04T08:35:55.038Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://foolfishgames.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://foolfishgames.com/mcp",
+    "protocolVersion": "2026-07-28"
   }
 ]

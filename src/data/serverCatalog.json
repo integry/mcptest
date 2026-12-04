@@ -66235,5 +66235,30 @@
     "logoRetrievedAt": "2026-12-02",
     "logoLicenseNote": "Locally generated SA monogram for a community submission; it is not an official Stock Analysis by ValuEdge mark.",
     "homepageUrl": "https://github.com/kkfir13/stock-analysis"
+  },
+  {
+    "id": "foolfishgames",
+    "name": "FoolFish Games MCP",
+    "url": "https://foolfishgames.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Search the public FoolFish Games catalog and retrieve game details, controls, and gameplay guides. The five read-only tools use Streamable HTTP and need no authentication.",
+    "category": "Search",
+    "tags": [
+      "search",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://foolfishgames.com/ai-game-tools/mcp/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/foolfishgames.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-04",
+    "logoLicenseNote": "Locally generated FG monogram for a community submission; it is not an official FoolFish Games MCP mark.",
+    "homepageUrl": "https://foolfishgames.com/ai-game-tools/mcp/"
   }
 ]
