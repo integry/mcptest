@@ -11868,14 +11868,26 @@
     }
   },
   "fonsora": {
-    "observedAt": "2026-12-03T03:47:04.405Z",
+    "observedAt": "2026-12-04T00:09:20.818Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 10,
-      "retainedCount": 10,
+      "observedCount": 15,
+      "retainedCount": 15,
       "items": [
         {
+          "name": "get_analysis"
+        },
+        {
+          "name": "get_areas"
+        },
+        {
           "name": "get_batch"
+        },
+        {
+          "name": "get_bundle"
+        },
+        {
+          "name": "get_dictionary"
         },
         {
           "name": "get_edition"
@@ -11900,6 +11912,9 @@
         },
         {
           "name": "get_versions"
+        },
+        {
+          "name": "get_vintage"
         },
         {
           "name": "search_editions"
