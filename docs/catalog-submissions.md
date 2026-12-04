@@ -1353,58 +1353,107 @@ Each endpoint below exactly equals a primary, browser or alternative catalog URL
 - **59 `marketplace` rows:** the marketplace item has the stored listing ID as its `_id`, the row's UUID in its `directoryUrl`, and the matched endpoint as its `serverUrl`.
 - **58 `mcptop-page` rows, including Hajatek (50 → 8):** the stored Claude listing ID is the row's UUID. That UUID has no marketplace item, so there is no `serverUrl`; the MCPTop detail page contains the UUID and gives the matched endpoint as its Connector URL. The import labelled these rows `marketplace` with endpoint `None`. The pages were read on December 3, 2026, after that import.
 
-No row is unverified and no score changed as a result. MCPTop pages also agree with 57 of the marketplace rows; `gocardless` and `reclaim-ai` differ there only by a trailing slash.
+#### External evidence audit
 
-Run this from the repository root. Ranks are skipped once MCPTop serves a later snapshot. The marketplace and MCPTop pages are live, so their checks can also change.
+On December 4, 2026 all 117 rows were checked again against the external sources, which are cited per row in the table:
+
+| Column | Meaning |
+| --- | --- |
+| `rank_source` | MCPTop page whose embedded, dated popularity history (up to 90 days) gives the December 3 rank. |
+| `endpoint_source` | For `marketplace` rows, the Wayback capture of the Claude marketplace from 2026-12-03 06:49:55 UTC; otherwise the MCPTop page. |
+| `publisher_source` | Publisher page, repository or publisher-submitted registry record checked for the endpoint. |
+| `publisher_check` | `exact`: the source contains the exact URL. `root-slash`: it contains the URL without the final slash of an empty path. `not-found`: none of the publisher sources tried served the URL. `blocked-http-403`: the source refused the request. |
+| `uuid_source` | `marketplace`: a first-party listing ties the UUID to the endpoint. `mcptop-only`: no marketplace item exists and only MCPTop publicly ties them. |
+
+Results:
+
+- **Ranks:** all 117 page histories give the recorded December 3 rank, and each December 4 API rank plus its `rankDelta1d` gives the same value. All 117 pages stated a total of 14,930, so all scores reproduce. The API had moved to December 4 (15,233 rows) and takes no date, so the December 3 total and the full-snapshot SHA-256 above can no longer be reproduced from it. The page totals will roll over too; no archived copy of them was found.
+- **Marketplace endpoints:** all 59 match exactly in both the archived and live pages. Publisher sources repeat 47 exactly and three (`gocardless`, `loops`, `reclaim-ai`) without the final slash.
+- **Marketplace rows without publisher confirmation (9):** `advisorworld-reference-data`, `chargebee`, `fitch-solutions`, `kpler`, `military-veteran-family-assistant` and `orion-advisor-solutions` are `not-found`. `cube-software`, `rula` and `triple-whale` are `blocked-http-403`. These rest on the marketplace `serverUrl`.
+- **MCPTop rows:** all 58 Connector URLs match, and all 58 have publisher evidence for the endpoint: 57 exact and `teamwork` without the final slash. You.com's documentation returned HTTP 403, so its row cites the publisher's repository README.
+- **Limit of the 58:** the publisher sources do not name the Claude UUID, the 58 UUIDs are absent from the archived and live marketplace pages, a sampled Claude directory page returned HTTP 403, and `api.anthropic.com/mcp-registry/v0/servers` returned no records. Hence they are marked `mcptop-only`: first-party confirmation of the UUID-to-endpoint link could not be obtained.
+- **MCPTop and marketplace rows:** the pages repeat 55 exactly, differ by the final slash for `gocardless` and `reclaim-ai`, and no longer show a Connector URL for `attentive` and `chargebee`.
+
+No row lacks public endpoint evidence, and no score changed.
+
+Run this from the repository root. It checks the recorded rank, both endpoint sources and every `exact` or `root-slash` publisher source. Live pages can change, MCPTop drops history after 90 days, and publishers may rate-limit; failures are listed rather than skipped.
 
 ```bash
 node --input-type=module <<'JS'
 import assert from 'node:assert/strict'
-import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 const before = new Map(JSON.parse(execFileSync('git', ['show', '2826c4a1:src/data/serverCatalog.json'], { maxBuffer: 2 ** 24 })).map(row => [row.id, row]))
 const after = new Map(JSON.parse(readFileSync('src/data/serverCatalog.json', 'utf8')).map(row => [row.id, row]))
-const evidence = readFileSync('docs/catalog-batch-36-relevance-evidence.tsv', 'utf8').trim().split('\n').slice(1).map(line => line.split('\t'))
-const ranks = new Map()
-const lines = []
-for (let page = 1; page <= 8; page++) {
-  const body = await (await fetch(`https://mcptop.com/api/servers/claude?view=popularity&page=${page}`)).json()
-  if (body.date !== '2026-12-03') { ranks.clear(); console.log(`MCPTop now serves ${body.date}; skipping ranks`); break }
-  for (const row of body.rows) { ranks.set(row.id, row); lines.push(`${row.id}\t${row.slug}\t${row.rank}\t${row.value}\n`) }
+const [header, ...lines] = readFileSync('docs/catalog-batch-36-relevance-evidence.tsv', 'utf8').trim().split('\n').map(line => line.split('\t'))
+const rows = lines.map(line => Object.fromEntries(header.map((name, index) => [name, line[index]])))
+const cache = new Map()
+const get = url => {
+  if (!cache.has(url)) cache.set(url, (async () => {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        const response = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0' }, signal: AbortSignal.timeout(60000) })
+        if (response.ok) return await response.text()
+        throw new Error(`HTTP ${response.status}`)
+      } catch (error) {
+        if (attempt === 3) throw new Error(`${url}: ${error.message}`)
+        await new Promise(resolve => setTimeout(resolve, 2000 * attempt))
+      }
+    }
+  })())
+  return cache.get(url)
 }
-if (ranks.size) assert.equal(createHash('sha256').update(lines.join('')).digest('hex'), 'd166662eee06f96915cd9ccbc5bb39c4de792fc8499d44e47b38309c24dd1f01')
-const html = await (await fetch('https://claude.com/marketplace/connectors-plugins')).text()
-const market = [...html.matchAll(/self\.__next_f\.push\((\[1,"(?:\\.|[^"\\])*"\])\)/g)].map(match => JSON.parse(match[1])[1]).join('')
-const item = uuid => {
+const flight = html => [...html.matchAll(/self\.__next_f\.push\((\[1,"(?:\\.|[^"\\])*"\])\)/g)].map(match => JSON.parse(match[1])[1]).join('')
+const item = (market, uuid) => {
   const at = market.indexOf(`"directoryUrl":"https://claude.ai/directory/${uuid}"`)
   if (at < 0) return undefined
   const text = market.slice(market.lastIndexOf('{"_id":"', at), at)
   return { id: text.match(/"_id":"([^"]+)"/)[1], url: text.match(/"serverUrl":"([^"]+)"/)?.[1] }
 }
+const unescape = text => text.replaceAll('\\/', '/').replaceAll('&amp;', '&').replaceAll('&#x2F;', '/').replaceAll('&#47;', '/')
+const names = (text, url) => new RegExp(url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w/?&=.-]*[\\w/?=])').test(unescape(text))
+const archive = rows.find(row => row.evidence === 'marketplace').endpoint_source
+const markets = [flight(await get(archive)), flight(await get('https://claude.com/marketplace/connectors-plugins'))]
 const counts = {}
-for (const [id, old, score, rank, uuid, slug, endpoint, source] of evidence) {
-  const row = after.get(id)
-  const claude = row.directoryListings.filter(listing => listing.directory === 'claude').map(listing => listing.id)
-  assert.deepEqual([before.get(id).relevance, row.relevance], [Number(old), Number(score)], id)
-  assert.equal(Math.round(100 * (14930 - Number(rank)) / 14930), Number(score), id)
-  assert.ok([row.url, row.browserUrl, ...(row.alternativeEndpoints ?? []).map(entry => entry.url)].includes(endpoint), id)
-  if (ranks.size) assert.deepEqual([ranks.get(uuid).rank, ranks.get(uuid).slug], [Number(rank), slug], id)
-  const listed = item(uuid)
-  if (source === 'marketplace') {
-    assert.ok(claude.includes(listed.id), id)
-    assert.equal(listed.url, endpoint, id)
-  } else {
-    assert.equal(listed, undefined, id)
-    assert.ok(claude.includes(uuid), id)
-    const page = await (await fetch(`https://mcptop.com/server/${slug}`)).text()
-    assert.ok(page.includes(uuid), id)
-    assert.equal(page.match(/Connector URL<\/dt><dd[^>]*><span[^>]*>([^<]*)</)?.[1].replaceAll('&amp;', '&'), endpoint, id)
-  }
-  counts[source] = (counts[source] ?? 0) + 1
+const failures = []
+const check = async (id, name, run) => {
+  try { await run() } catch (error) { failures.push(`${id} ${name}: ${error.message.split('\n')[0]}`) }
 }
-assert.deepEqual(counts, { marketplace: 59, 'mcptop-page': 58 })
-console.log('Batch 36 scores reproduced', counts)
+for (const row of rows) {
+  const { catalog_id: id, claude_uuid: uuid, matched_endpoint: endpoint, evidence, publisher_check: status } = row
+  const record = after.get(id)
+  const claude = record.directoryListings.filter(listing => listing.directory === 'claude').map(listing => listing.id)
+  await check(id, 'catalog', () => {
+    assert.deepEqual([before.get(id).relevance, record.relevance], [Number(row.old), Number(row.new)])
+    assert.equal(Math.round(100 * (14930 - Number(row.rank)) / 14930), Number(row.new))
+    assert.ok([record.url, record.browserUrl, ...(record.alternativeEndpoints ?? []).map(entry => entry.url)].includes(endpoint))
+  })
+  await check(id, 'rank', async () => {
+    const page = await get(row.rank_source)
+    const panel = flight(page).match(/"label":"Rank by popularity","value":.*?"trace":(\[[^\]]*\]).*?"dates":(\[[^\]]*\])/)
+    assert.equal(JSON.parse(panel[1])[JSON.parse(panel[2]).indexOf('2026-12-03')], Number(row.rank))
+    assert.ok(page.includes(uuid))
+  })
+  for (const market of markets) await check(id, 'marketplace', () => {
+    const listed = item(market, uuid)
+    if (evidence !== 'marketplace') return assert.equal(listed, undefined)
+    assert.ok(claude.includes(listed.id))
+    assert.equal(listed.url, endpoint)
+  })
+  if (evidence === 'mcptop-page') await check(id, 'connector', async () => {
+    assert.ok(claude.includes(uuid))
+    assert.equal((await get(row.endpoint_source)).match(/Connector URL<\/dt><dd[^>]*><span[^>]*>([^<]*)</)?.[1].replaceAll('&amp;', '&'), endpoint)
+  })
+  if (status === 'exact' || status === 'root-slash') await check(id, 'publisher', async () => {
+    const found = names(await get(row.publisher_source), status === 'exact' ? endpoint : endpoint.replace(/\/$/, ''))
+    assert.ok(found, `${row.publisher_source} does not name ${endpoint}`)
+  })
+  const key = `${evidence} ${status} ${row.uuid_source}`
+  counts[key] = (counts[key] ?? 0) + 1
+}
+console.log(counts)
+console.log(failures.length ? failures.join('\n') : 'Batch 36 external evidence reproduced')
+process.exitCode = failures.length ? 1 : 0
 JS
 ```
 
