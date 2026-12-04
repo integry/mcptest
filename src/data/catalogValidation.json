@@ -18559,6 +18559,18 @@
     ]
   },
   {
+    "serverId": "fonsora",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-04T00:09:21.046Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://fonsora.net/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://fonsora.net/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
     "serverId": "foolfishgames",
     "status": "online",
     "transport": "streamable-http",
