@@ -18996,6 +18996,20 @@
     "protocolVersion": "2026-07-28"
   },
   {
+    "serverId": "mimikflow",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-04T18:00:51.060Z",
+    "message": "Authentication challenge at https://mimikflow.com/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mimikflow.com/api/mcp",
+    "authorizationServers": [
+      "https://mimikflow.com"
+    ]
+  },
+  {
     "serverId": "cloudbrowser",
     "status": "online",
     "transport": "streamable-http",
