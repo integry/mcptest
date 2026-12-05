@@ -68407,6 +68407,173 @@
       "items": []
     }
   },
+  "foolfishgames": {
+    "version": 1,
+    "observedAt": "2026-12-04T08:35:54.436Z",
+    "provenance": {
+      "testedEndpoint": "https://foolfishgames.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 5,
+      "retainedCount": 5,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "get_game",
+          "description": "Get the factual description, complete published instructions, controls, supported devices, and primary guide links for one game. Accepts a title, public slug or stable catalog ID.",
+          "input": [
+            {
+              "name": "game",
+              "type": "string",
+              "description": "Game title, public slug or catalog ID, e.g. fish-sudoku-idle or sizeitup.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_guide",
+          "description": "Read the published guide or article text, section headings, tips and canonical links. Use search_guides to find its slug first.",
+          "input": [
+            {
+              "name": "slug",
+              "type": "string",
+              "description": "Published blog slug, e.g. fish-sudoku-idle-guide.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "recommend_games",
+          "description": "Find browser games matching stated gameplay preferences and device. Each result explains its catalog matches. Matches catalog text and optional exact category/tags; ordering is relevance then title, not popularity or an editorial rating.",
+          "input": [
+            {
+              "name": "category",
+              "type": "string",
+              "description": "Exact catalog category, e.g. puzzle, card, board, clicker.",
+              "required": false
+            },
+            {
+              "name": "device",
+              "type": "string",
+              "description": "A supported device listed by the game publisher; not a guarantee for every browser.",
+              "required": false
+            },
+            {
+              "name": "exclude",
+              "type": "array",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "preferences",
+              "type": "string",
+              "description": "A concise gameplay preference, e.g. idle or sudoku. Use a short phrase rather than a full question.",
+              "required": true
+            },
+            {
+              "name": "tags",
+              "type": "array",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "search_games",
+          "description": "Search full-release browser games by title or gameplay. Returns canonical play-page links and related primary guides. Empty query lists games alphabetically; results do not represent popularity.",
+          "input": [
+            {
+              "name": "category",
+              "type": "string",
+              "description": "Exact catalog category, e.g. puzzle, card, board, clicker.",
+              "required": false
+            },
+            {
+              "name": "device",
+              "type": "string",
+              "description": "A supported device listed by the game publisher; not a guarantee for every browser.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Words from the game title, genre or gameplay, e.g. sudoku, idle, rngdle, size it up.",
+              "required": false
+            },
+            {
+              "name": "tags",
+              "type": "array",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "search_guides",
+          "description": "Find published FoolFish Games guides and articles by topic. Optional game slug matches the primary game only; linked recommendations are not counted as walkthroughs.",
+          "input": [
+            {
+              "name": "game",
+              "type": "string",
+              "description": "Optional public game slug, e.g. fish-sudoku-idle.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Words from the game title, genre or gameplay, e.g. sudoku, idle, rngdle, size it up.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "football-games-results-scores": {
     "version": 1,
     "observedAt": "2026-11-30T19:21:02.377Z",

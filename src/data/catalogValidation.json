@@ -18984,6 +18984,18 @@
     "protocolVersion": "2025-11-25"
   },
   {
+    "serverId": "foolfishgames",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-04T08:35:55.038Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://foolfishgames.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://foolfishgames.com/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
     "serverId": "overdrivelab",
     "status": "online",
     "transport": "unknown",
