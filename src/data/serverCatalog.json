@@ -67602,6 +67602,32 @@
     "homepageUrl": "https://foolfishgames.com/ai-game-tools/mcp/"
   },
   {
+    "id": "overdrivelab",
+    "name": "Overdrive Lab",
+    "url": "https://mcp.overdrivelab.com/mcp",
+    "browserAccess": "direct",
+    "description": "Research, write, review, schedule and rotate social posts with Overdrive Lab. The server uses OAuth and requires an accepted Founding Beta account. Applicants join a waitlist and receive details, including any usage costs, if selected.",
+    "category": "Automation",
+    "tags": [
+      "automation",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://overdrivelab.com/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/overdrivelab.png",
+    "logoSourceUrl": "https://overdrivelab.com/apple-icon",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-04",
+    "logoLicenseNote": "Overdrive Lab site icon served from overdrivelab.com; trademark rights remain with the publisher.",
+    "homepageUrl": "https://overdrivelab.com/"
+  },
+  {
     "id": "cloudbrowser",
     "name": "Cloudbrowser",
     "url": "https://cloudbrowser.tv/mcp",
