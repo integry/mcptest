@@ -67648,5 +67648,49 @@
     "logoRetrievedAt": "2026-12-04",
     "logoLicenseNote": "MimikFlow mark from the publisher's official mimikflow-mcp repository; trademark rights remain with MimikFlow.",
     "homepageUrl": "https://mimikflow.com"
+  },
+  {
+    "id": "cloudbrowser",
+    "name": "Cloudbrowser",
+    "url": "https://cloudbrowser.tv/mcp",
+    "description": "Lists Chrome browsers in the connected workspace and attaches Playwright tools to a selected running browser. Workspace tool calls require a scoped API token or a registered OAuth client.",
+    "category": "Automation",
+    "tags": [
+      "browser-automation",
+      "chrome",
+      "playwright",
+      "bearer-token"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://cloudbrowser.tv/docs/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "bearer-token",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "requiredHeaders": [
+      {
+        "name": "Authorization",
+        "description": "Cloudbrowser MCP API token. Use browsers:read to list workspace browsers.",
+        "valueTemplate": "Bearer <CLOUDBROWSER_API_TOKEN>",
+        "required": true,
+        "secret": true
+      }
+    ],
+    "exactEndpointOnly": true,
+    "logoUrl": "/server-logos/cloudbrowser.png",
+    "logoSourceUrl": "https://cloudbrowser.tv/media/stripe-icon.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-04",
+    "logoLicenseNote": "Official Cloudbrowser site icon. Trademark rights remain with Cloudbrowser.",
+    "homepageUrl": "https://cloudbrowser.tv/",
+    "caveats": [
+      "Initialize and tools/list are available without credentials. A request to list workspace browsers requires browsers:read.",
+      "Browser operations require browsers:operate and a selected running browser. Hosted Playwright navigation currently allows cloudbrowser.tv.",
+      "For OAuth, use a registered client with an exact callback URI, PKCE and the Cloudbrowser MCP audience. Hosted mcptest OAuth has not been verified."
+    ]
   }
 ]
