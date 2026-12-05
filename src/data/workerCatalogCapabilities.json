@@ -6850,6 +6850,83 @@
       "items": []
     }
   },
+  "cloudbrowser": {
+    "observedAt": "2026-12-04T20:04:44.440Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 19,
+      "retainedCount": 19,
+      "items": [
+        {
+          "name": "browser_click"
+        },
+        {
+          "name": "browser_drag"
+        },
+        {
+          "name": "browser_fill_form"
+        },
+        {
+          "name": "browser_handle_dialog"
+        },
+        {
+          "name": "browser_hover"
+        },
+        {
+          "name": "browser_inspect"
+        },
+        {
+          "name": "browser_list_tabs"
+        },
+        {
+          "name": "browser_navigate"
+        },
+        {
+          "name": "browser_navigate_back"
+        },
+        {
+          "name": "browser_press_key"
+        },
+        {
+          "name": "browser_select_option"
+        },
+        {
+          "name": "browser_snapshot"
+        },
+        {
+          "name": "browser_tabs"
+        },
+        {
+          "name": "browser_take_screenshot"
+        },
+        {
+          "name": "browser_type"
+        },
+        {
+          "name": "browser_wait_for"
+        },
+        {
+          "name": "cloudbrowser_manage_browser"
+        },
+        {
+          "name": "cloudbrowser_select_browser"
+        },
+        {
+          "name": "list_browsers"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "cloudflare-agents-docs": {
     "observedAt": "2026-11-30T19:18:55.275Z",
     "authentication": "unauthenticated",
