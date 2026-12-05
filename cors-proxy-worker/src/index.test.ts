@@ -1773,6 +1773,46 @@ describe('hosted issuer-bound OAuth registration route', () => {
     expect(resolveHostname).toHaveBeenCalledTimes(2);
   });
 
+  it('accepts only the exact CDN-mirrored mcptest.io logo for CSP-restricted consent screens', async () => {
+    const cdnLogoBody = { ...registrationBody, logo_uri: 'https://i0.wp.com/mcptest.io/logo.png' };
+    const forwardedBodies: unknown[] = [];
+    const fetchImpl = vi.fn(async (request: Request): Promise<Response> => {
+      if (request.url === discoveryUrl) return metadataResponse();
+      forwardedBodies.push(await request.json());
+      return new Response(JSON.stringify({
+        ...cdnLogoBody,
+        client_id: 'cdn-logo-client',
+        client_secret: 'cdn-logo-secret',
+        client_secret_expires_at: 0,
+      }), { status: 201, headers: { 'Content-Type': 'application/json' } });
+    });
+    const dependencies = {
+      fetchImpl,
+      resolveHostname: async () => ['203.0.114.10'],
+      verifyToken: async () => 'user-1',
+    };
+
+    const accepted = await handleOAuthRegistrationRequest(
+      registrationRequest(JSON.stringify(cdnLogoBody)),
+      { FIREBASE_PROJECT_ID: 'test-project' },
+      dependencies
+    );
+    expect(accepted.status).toBe(201);
+    expect(forwardedBodies).toEqual([cdnLogoBody]);
+
+    fetchImpl.mockClear();
+    const rejected = await handleOAuthRegistrationRequest(
+      registrationRequest(JSON.stringify({
+        ...registrationBody,
+        logo_uri: 'https://i0.wp.com/attacker.example/logo.png',
+      })),
+      { FIREBASE_PROJECT_ID: 'test-project' },
+      dependencies
+    );
+    expect(rejected.status).toBeGreaterThanOrEqual(400);
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
   it('relays the literal Stripe response when Stripe assigns the omitted mcp scope', async () => {
     const stripeIssuer = 'https://access.stripe.com/mcp';
     const stripeDiscoveryUrl = 'https://access.stripe.com/.well-known/oauth-authorization-server/mcp';
