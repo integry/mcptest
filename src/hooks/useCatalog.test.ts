@@ -196,7 +196,9 @@ describe('catalog query params', () => {
       'Ratehub Mortgage',
       'Réassurez-Moi',
       'Stock Analysis by ValuEdge',
+      'Stocklake',
       'TaxAct',
+      'TipRanks Financial Data',
       'Yahoo Finance',
     ]);
     expect(view.location.pathname).toBe('/catalog/finance');

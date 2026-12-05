@@ -2730,7 +2730,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-11-30T19:19:07.096Z",
+    "checkedAt": "2026-12-03T00:23:47.961Z",
     "message": "Authentication challenge at https://mcp.vapi.ai/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://mcp.vapi.ai/mcp",
     "authorizationServers": [
@@ -3040,7 +3040,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateless",
-    "checkedAt": "2026-11-30T19:19:11.542Z",
+    "checkedAt": "2026-12-03T00:23:51.169Z",
     "message": "Negotiated stateless MCP 2026-07-28 at https://connect.flickdirect.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://connect.flickdirect.com/mcp",
     "protocolVersion": "2026-07-28"
@@ -9842,7 +9842,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateful",
-    "checkedAt": "2026-11-30T19:22:26.705Z",
+    "checkedAt": "2026-12-03T00:23:40.786Z",
     "message": "Negotiated stateful MCP 2025-11-25 at https://leis.kivohub.ai/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://leis.kivohub.ai/mcp",
     "protocolVersion": "2025-11-25"
@@ -10477,7 +10477,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateful",
-    "checkedAt": "2026-11-30T19:22:45.539Z",
+    "checkedAt": "2026-12-03T00:23:45.304Z",
     "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.purafi.ai/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
     "validatedUrl": "https://mcp.purafi.ai/mcp",
     "protocolVersion": "2025-11-25",
@@ -10960,7 +10960,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateless",
-    "checkedAt": "2026-11-30T19:22:58.760Z",
+    "checkedAt": "2026-12-03T00:23:35.413Z",
     "message": "Negotiated stateless MCP 2026-07-28 at https://boim.io/api/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://boim.io/api/mcp",
     "protocolVersion": "2026-07-28"
@@ -13170,7 +13170,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-11-30T19:23:39.433Z",
+    "checkedAt": "2026-12-03T00:24:00.951Z",
     "message": "Authentication challenge at https://mcp.pocketsmith.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://mcp.pocketsmith.com/mcp",
     "authorizationServers": [
@@ -14077,7 +14077,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-11-30T19:23:51.239Z",
+    "checkedAt": "2026-12-03T00:23:57.551Z",
     "message": "Authentication challenge at https://mcp.scribe.com/capture/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://mcp.scribe.com/capture/mcp",
     "authorizationServers": [
@@ -15986,7 +15986,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-11-30T19:24:20.093Z",
+    "checkedAt": "2026-12-03T00:23:54.094Z",
     "message": "Authentication challenge at https://vast.blueskyapi.com/vianexus/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://vast.blueskyapi.com/vianexus/mcp",
     "authorizationServers": [
@@ -17746,20 +17746,6 @@
     "protocolVersion": "2025-11-25"
   },
   {
-    "serverId": "blynkai-incubator",
-    "status": "online",
-    "transport": "unknown",
-    "authType": "oauth",
-    "requiresOAuth": true,
-    "protocolEra": "unknown",
-    "checkedAt": "2026-12-02T10:09:32.660Z",
-    "message": "Authentication challenge at https://api.incubator.blynkai.app/v1/health/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
-    "validatedUrl": "https://api.incubator.blynkai.app/v1/health/mcp",
-    "authorizationServers": [
-      "https://api.incubator.blynkai.app"
-    ]
-  },
-  {
     "serverId": "iplugin-weiqi",
     "status": "online",
     "transport": "streamable-http",
@@ -18544,6 +18530,433 @@
     "protocolVersion": "2025-06-18"
   },
   {
+    "serverId": "have-i-been-pwned",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-03T00:21:05.816Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://haveibeenpwned.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://haveibeenpwned.com/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://haveibeenpwned.com/"
+    ]
+  },
+  {
+    "serverId": "omie",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-03T00:21:11.874Z",
+    "message": "Authentication challenge at https://api.omie.com.br/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.omie.com.br/mcp",
+    "authorizationServers": [
+      "https://app.omie.com.br"
+    ]
+  },
+  {
+    "serverId": "rankedin",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "bearer-token",
+    "requiresOAuth": false,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-03T00:21:16.038Z",
+    "message": "Authentication challenge at https://rankedin.app/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication bearer-token",
+    "validatedUrl": "https://rankedin.app/api/mcp"
+  },
+  {
+    "serverId": "vivideo-prompt-generator",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:21:19.828Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://prompts.vivideo.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://prompts.vivideo.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "partnership-leaders-research",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:21:25.957Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://si-research-dashboard-production-25d8.up.railway.app/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://si-research-dashboard-production-25d8.up.railway.app/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://zjujifbvcypjlzaaifxd.supabase.co/auth/v1"
+    ]
+  },
+  {
+    "serverId": "tripsy",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-03T00:21:29.829Z",
+    "message": "Authentication challenge at https://mcp.tripsy.app/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.tripsy.app/",
+    "authorizationServers": [
+      "https://my.tripsy.app"
+    ]
+  },
+  {
+    "serverId": "aquent-job-search",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:21:35.875Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://jobs.mcp.skill.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://jobs.mcp.skill.com/mcp",
+    "protocolVersion": "2025-06-18"
+  },
+  {
+    "serverId": "keyword-tool-guest",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:21:41.492Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.keywordtool.io/guest; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.keywordtool.io/guest",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://keywordtool.io"
+    ]
+  },
+  {
+    "serverId": "streamline-icons",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:21:47.389Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://public-api.streamlinehq.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://public-api.streamlinehq.com/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://public-api.streamlinehq.com"
+    ]
+  },
+  {
+    "serverId": "clipkit",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:21:53.998Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://www.clipkit.dev/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://www.clipkit.dev/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "seocrawl-ai",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-03T00:21:57.181Z",
+    "message": "Authentication challenge at https://mcp.seocrawl.ai/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.seocrawl.ai/",
+    "authorizationServers": [
+      "https://app.seocrawl.ai"
+    ]
+  },
+  {
+    "serverId": "stocklake",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-03T00:22:01.127Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://api.stocklake.dev/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://api.stocklake.dev/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://api.stocklake.dev"
+    ]
+  },
+  {
+    "serverId": "tipranks-financial-data",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-03T00:22:05.479Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.tipranks.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.tipranks.com/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://mcp.tipranks.com"
+    ]
+  },
+  {
+    "serverId": "levels-fyi",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-03T00:22:10.430Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.levels.fyi/; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.levels.fyi/",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://mcp.levels.fyi/"
+    ]
+  },
+  {
+    "serverId": "cometchat",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:22:14.322Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.cometchat.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.cometchat.com/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://mcp.cometchat.com/"
+    ]
+  },
+  {
+    "serverId": "resumenext-resume-skills",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:22:20.977Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://resumenext.io/api/claude/resume-skills/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://resumenext.io/api/claude/resume-skills/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "dex-personal-crm",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-03T00:22:26.023Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.getdex.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.getdex.com/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://mcp.getdex.com/"
+    ]
+  },
+  {
+    "serverId": "mathify-claude",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:22:30.823Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mathify.dev/mcp/claude; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mathify.dev/mcp/claude",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "memoryplugin",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-03T00:22:35.536Z",
+    "message": "Authentication challenge at https://www.memoryplugin.com/api/mcp/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://www.memoryplugin.com/api/mcp/mcp",
+    "authorizationServers": [
+      "https://www.memoryplugin.com"
+    ]
+  },
+  {
+    "serverId": "llm-skillhub",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-03T00:22:42.185Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://api.llmskillhub.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://api.llmskillhub.com/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "jobs-by-workable",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:22:46.526Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://jobs.workable.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://jobs.workable.com/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://jobs.workable.com"
+    ]
+  },
+  {
+    "serverId": "scholar-feed",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:22:52.540Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.scholarfeed.org/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.scholarfeed.org/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://axqpptygcrgyxftzaeka.supabase.co/auth/v1"
+    ]
+  },
+  {
+    "serverId": "veltra-activities",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:23:00.911Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://ai.veltra.com/veltra/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://ai.veltra.com/veltra/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://ai.veltra.com"
+    ]
+  },
+  {
+    "serverId": "ppt-depot",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:23:05.691Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://pptdepot.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://pptdepot.com/mcp",
+    "protocolVersion": "2025-06-18"
+  },
+  {
+    "serverId": "dataslayer",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-03T00:23:09.098Z",
+    "message": "Authentication challenge at https://agents.dataslayer.ai/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://agents.dataslayer.ai/mcp",
+    "authorizationServers": [
+      "https://agents.dataslayer.ai"
+    ]
+  },
+  {
+    "serverId": "openjobs",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:23:15.061Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://openjobshq.com/api/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://openjobshq.com/api/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "answerthis",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-03T00:23:19.830Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://api.answerthis.io/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://api.answerthis.io/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://api.answerthis.io"
+    ]
+  },
+  {
+    "serverId": "heistclips",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-03T00:23:23.962Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://heistclips.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://heistclips.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "coffee-and-contracts",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-03T00:23:28.479Z",
+    "message": "Authentication challenge at https://api.coffeecontracts.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.coffeecontracts.com/mcp",
+    "authorizationServers": [
+      "https://api.coffeecontracts.com"
+    ]
+  },
+  {
+    "serverId": "justicelibre",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-03T00:23:31.721Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://justicelibre.org/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://justicelibre.org/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://justicelibre.org"
+    ]
+  },
+  {
+    "serverId": "blynkai-incubator",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-02T10:09:32.660Z",
+    "message": "Authentication challenge at https://api.incubator.blynkai.app/v1/health/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.incubator.blynkai.app/v1/health/mcp",
+    "authorizationServers": [
+      "https://api.incubator.blynkai.app"
+    ]
+  },
+  {
     "serverId": "valuedge",
     "status": "online",
     "transport": "streamable-http",
@@ -18569,6 +18982,18 @@
     "message": "Negotiated stateful MCP 2025-11-25 at https://fonsora.net/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://fonsora.net/mcp",
     "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "foolfishgames",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-04T08:35:55.038Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://foolfishgames.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://foolfishgames.com/mcp",
+    "protocolVersion": "2026-07-28"
   },
   {
     "serverId": "mimikflow",
