@@ -19008,5 +19008,20 @@
     "authorizationServers": [
       "https://mcp.overdrivelab.com"
     ]
+  },
+  {
+    "serverId": "cloudbrowser",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "bearer-token",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-04T20:04:44.782Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://cloudbrowser.tv/mcp; detected transport streamable-http; authentication bearer-token",
+    "validatedUrl": "https://cloudbrowser.tv/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://dev-diy2sxf42y3ec54t.us.auth0.com/"
+    ]
   }
 ]
