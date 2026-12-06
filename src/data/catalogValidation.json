@@ -19009,5 +19009,20 @@
     "authorizationServers": [
       "https://dev-diy2sxf42y3ec54t.us.auth0.com/"
     ]
+  },
+  {
+    "serverId": "sololemonx",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-06T00:30:13.399Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://sololemonx.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://sololemonx.com/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://sololemonx.com"
+    ]
   }
 ]
