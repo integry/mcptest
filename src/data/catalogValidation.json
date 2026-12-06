@@ -19009,5 +19009,17 @@
     "authorizationServers": [
       "https://dev-diy2sxf42y3ec54t.us.auth0.com/"
     ]
+  },
+  {
+    "serverId": "sololemonx-wall",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-06T00:29:27.646Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://wall.sololemonx.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://wall.sololemonx.com/mcp",
+    "protocolVersion": "2026-07-28"
   }
 ]
