@@ -22,6 +22,6 @@
     "wrangler": "^4.169.0"
   },
   "dependencies": {
-    "@cfworker/json-schema": "^4.1.6"
+    "@cfworker/json-schema": "^4.1.8"
   }
 }
