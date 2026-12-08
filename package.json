@@ -37,7 +37,7 @@
     "deploy-worker": "wrangler deploy"
   },
   "dependencies": {
-    "@cfworker/json-schema": "^4.1.6",
+    "@cfworker/json-schema": "^4.1.8",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@modelcontextprotocol/client": "^2.4.0",
@@ -61,19 +61,19 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@lhci/cli": "^0.16.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1",
     "jsdom": "^31.0.1",
     "rollup-plugin-visualizer": "^7.3.0",
-    "satori": "^0.63.2",
+    "satori": "^0.64.3",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0",
+    "vite": "^8.4.1",
     "vite-node": "^6.0.0",
     "vitest": "^5.1.2",
     "wrangler": "^4.171.0"
