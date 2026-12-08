@@ -30405,6 +30405,91 @@
       ]
     }
   },
+  "staarreleasedtests": {
+    "observedAt": "2026-12-08T20:47:43.896Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 16,
+      "retainedCount": 16,
+      "items": [
+        {
+          "name": "find_district_or_school"
+        },
+        {
+          "name": "find_tests"
+        },
+        {
+          "name": "finish_practice"
+        },
+        {
+          "name": "get_district_results"
+        },
+        {
+          "name": "get_question_stats"
+        },
+        {
+          "name": "get_school_results"
+        },
+        {
+          "name": "get_standards"
+        },
+        {
+          "name": "get_state_results"
+        },
+        {
+          "name": "get_test"
+        },
+        {
+          "name": "list_practice_modes"
+        },
+        {
+          "name": "rank_districts"
+        },
+        {
+          "name": "score_answers"
+        },
+        {
+          "name": "show_question"
+        },
+        {
+          "name": "show_result"
+        },
+        {
+          "name": "start_practice"
+        },
+        {
+          "name": "study_plan"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "practice-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "full_practice_test"
+        },
+        {
+          "name": "official_test"
+        },
+        {
+          "name": "quick_check"
+        },
+        {
+          "name": "study_plan"
+        }
+      ]
+    }
+  },
   "stashiro": {
     "observedAt": "2026-11-30T19:22:16.822Z",
     "authentication": "unauthenticated",

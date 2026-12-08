@@ -19009,5 +19009,17 @@
     "authorizationServers": [
       "https://dev-diy2sxf42y3ec54t.us.auth0.com/"
     ]
+  },
+  {
+    "serverId": "staarreleasedtests",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-08T20:47:44.209Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://staarreleasedtests.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://staarreleasedtests.com/mcp",
+    "protocolVersion": "2025-06-18"
   }
 ]
