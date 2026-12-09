@@ -67644,5 +67644,31 @@
       "Browser operations require browsers:operate and a selected running browser. Hosted Playwright navigation currently allows cloudbrowser.tv.",
       "For OAuth, use a registered client with an exact callback URI, PKCE and the Cloudbrowser MCP audience. Hosted mcptest OAuth has not been verified."
     ]
+  },
+  {
+    "id": "postcliq",
+    "name": "PostCliq",
+    "url": "https://app.postcliq.com/v1/mcp",
+    "browserAccess": "proxy-required",
+    "description": "PostCliq checks public websites for conversion issues. Get a website health score, Google speed data and up to three issues to fix first, with evidence and a practical fix for each. Remote MCP server over Streamable HTTP, no sign-in.",
+    "category": "Analytics",
+    "tags": [
+      "analytics",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://postcliq.com/?utm_source=mcptest&utm_medium=directory&utm_campaign=mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/postcliq.png",
+    "logoSourceUrl": "https://postcliq.com/brand/mark-256.png",
+    "logoSourceKind": "official-brand",
+    "logoRetrievedAt": "2026-12-09",
+    "logoLicenseNote": "PostCliq mark from the publisher's brand asset page on postcliq.com, as stated by the submitter; trademark rights remain with the publisher.",
+    "homepageUrl": "https://postcliq.com/?utm_source=mcptest&utm_medium=directory&utm_campaign=mcp"
   }
 ]

@@ -143621,6 +143621,74 @@
       "items": []
     }
   },
+  "postcliq": {
+    "version": 1,
+    "observedAt": "2026-12-09T07:01:43.540Z",
+    "provenance": {
+      "testedEndpoint": "https://app.postcliq.com/v1/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "check_website",
+          "description": "Run a PostCliq quick look at a public website and return what it found: a website health score, Google speed data, what a visitor sees first, and the top three issues that stop visitors becoming enquiries, each with the evidence, why it matters and the fix. Reads up to ten public pages; no sign-in. Takes up to a minute. The result also appears on a public page on postcliq.com for that website.",
+          "input": [
+            {
+              "name": "website",
+              "type": "string",
+              "description": "The public website to check: a domain or address, for example \"example.com.au\".",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_website_check",
+          "description": "Return the most recent PostCliq quick look for a public website without running a new one. Use it to collect a check that was still running, or to read an earlier result.",
+          "input": [
+            {
+              "name": "website",
+              "type": "string",
+              "description": "The public website to check: a domain or address, for example \"example.com.au\".",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "postlyra": {
     "version": 1,
     "observedAt": "2026-11-30T19:21:22.123Z",
