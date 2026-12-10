@@ -67659,7 +67659,7 @@
     ],
     "listingSource": {
       "kind": "community-submission",
-      "url": "https://postcliq.com/?utm_source=mcptest&utm_medium=directory&utm_campaign=mcp"
+      "url": "https://postcliq.com/"
     },
     "transport": "streamable-http",
     "requiresOAuth": false,
@@ -67669,6 +67669,6 @@
     "logoSourceKind": "official-brand",
     "logoRetrievedAt": "2026-12-09",
     "logoLicenseNote": "PostCliq mark from the publisher's brand asset page on postcliq.com, as stated by the submitter; trademark rights remain with the publisher.",
-    "homepageUrl": "https://postcliq.com/?utm_source=mcptest&utm_medium=directory&utm_campaign=mcp"
+    "homepageUrl": "https://postcliq.com/"
   }
 ]
