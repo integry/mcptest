@@ -67646,6 +67646,31 @@
     ]
   },
   {
+    "id": "sololemonx",
+    "name": "Solo Lemon MCP for Ukrainian Founder News",
+    "url": "https://sololemonx.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Search Ukrainian founder news, micro-SaaS guides, and archived solo lemon. Telegram posts. Read published material and find source URLs with search_publications and get_publication. The public Streamable HTTP endpoint is read-only and requires no key or account.",
+    "category": "Reference",
+    "tags": [
+      "reference",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://sololemonx.com/en/mcp-guide"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/sololemonx.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-06",
+    "logoLicenseNote": "Locally generated SL monogram for a community submission; it is not an official Solo Lemon MCP for Ukrainian Founder News mark.",
+    "homepageUrl": "https://sololemonx.com/en/mcp-guide"
+  },
+  {
     "id": "sololemonx-wall",
     "name": "Wall MCP for Independent Products",
     "url": "https://wall.sololemonx.com/mcp",

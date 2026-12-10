@@ -29911,18 +29911,18 @@
       "items": []
     }
   },
-  "sololemonx-wall": {
-    "observedAt": "2026-12-06T00:29:25.063Z",
+  "sololemonx": {
+    "observedAt": "2026-12-06T00:30:12.493Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
       "retainedCount": 2,
       "items": [
         {
-          "name": "get_project"
+          "name": "get_publication"
         },
         {
-          "name": "search_projects"
+          "name": "search_publications"
         }
       ]
     },
@@ -35390,6 +35390,32 @@
         },
         {
           "name": "search_catalog"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "sololemonx-wall": {
+    "observedAt": "2026-12-06T00:29:25.063Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "get_project"
+        },
+        {
+          "name": "search_projects"
         }
       ]
     },

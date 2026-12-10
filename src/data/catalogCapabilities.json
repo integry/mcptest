@@ -166832,11 +166832,11 @@
       "items": []
     }
   },
-  "sololemonx-wall": {
+  "sololemonx": {
     "version": 1,
-    "observedAt": "2026-12-06T00:29:25.063Z",
+    "observedAt": "2026-12-06T00:30:12.493Z",
     "provenance": {
-      "testedEndpoint": "https://wall.sololemonx.com/mcp",
+      "testedEndpoint": "https://sololemonx.com/mcp",
       "route": "direct"
     },
     "authentication": "unauthenticated",
@@ -166848,16 +166848,16 @@
       "paginationComplete": true,
       "items": [
         {
-          "name": "get_project",
-          "description": "Read one live project by the slug from search_projects or its Wall page URL path.",
+          "name": "get_publication",
+          "description": "Read the published Markdown of a solo lemon. news article, guide or channel post. Use source and slug from search_publications.",
           "input": [
             {
-              "name": "locale",
+              "name": "slug",
               "type": "string",
-              "required": false
+              "required": true
             },
             {
-              "name": "slug",
+              "name": "source",
               "type": "string",
               "required": true
             }
@@ -166865,22 +166865,12 @@
           "outputSchema": true
         },
         {
-          "name": "search_projects",
-          "description": "Find live Wall projects by name, description, or website. Set category to the category key from a result. Omit query to browse newest projects.",
+          "name": "search_publications",
+          "description": "Find published solo lemon. news, guides or archived channel posts by a literal phrase in their title, summary or tags. Omit query for the latest publications and source to combine both archives.",
           "input": [
-            {
-              "name": "category",
-              "type": "string",
-              "required": false
-            },
             {
               "name": "limit",
               "type": "integer",
-              "required": false
-            },
-            {
-              "name": "locale",
-              "type": "string",
               "required": false
             },
             {
@@ -166890,6 +166880,11 @@
             },
             {
               "name": "query",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "source",
               "type": "string",
               "required": false
             }
@@ -196548,6 +196543,97 @@
             }
           ],
           "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "sololemonx-wall": {
+    "version": 1,
+    "observedAt": "2026-12-06T00:29:25.063Z",
+    "provenance": {
+      "testedEndpoint": "https://wall.sololemonx.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "get_project",
+          "description": "Read one live project by the slug from search_projects or its Wall page URL path.",
+          "input": [
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "slug",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search_projects",
+          "description": "Find live Wall projects by name, description, or website. Set category to the category key from a result. Omit query to browse newest projects.",
+          "input": [
+            {
+              "name": "category",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
         }
       ]
     },
