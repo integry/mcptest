@@ -29911,6 +29911,32 @@
       "items": []
     }
   },
+  "sololemonx": {
+    "observedAt": "2026-12-06T00:30:12.493Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "get_publication"
+        },
+        {
+          "name": "search_publications"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "sommeliers-window": {
     "observedAt": "2026-11-30T19:21:42.369Z",
     "authentication": "unauthenticated",
