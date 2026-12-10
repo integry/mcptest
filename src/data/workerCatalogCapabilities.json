@@ -4989,6 +4989,32 @@
       "items": []
     }
   },
+  "blen-clinicaltrials-explorer": {
+    "observedAt": "2026-12-10T12:20:06.679Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "describe_schema"
+        },
+        {
+          "name": "search_api"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "blockscout": {
     "observedAt": "2026-11-30T19:19:59.598Z",
     "authentication": "unauthenticated",
@@ -6090,11 +6116,11 @@
     }
   },
   "citellm": {
-    "observedAt": "2026-11-30T19:20:25.523Z",
+    "observedAt": "2026-12-10T12:24:41.916Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 15,
-      "retainedCount": 15,
+      "observedCount": 16,
+      "retainedCount": 16,
       "items": [
         {
           "name": "citellm_delete_pdf"
@@ -6119,6 +6145,9 @@
         },
         {
           "name": "citellm_read_pdf"
+        },
+        {
+          "name": "citellm_read_pdf_link"
         },
         {
           "name": "citellm_read_pdf_pages"
@@ -20734,6 +20763,101 @@
       "items": []
     }
   },
+  "linkly": {
+    "observedAt": "2026-12-10T12:20:38.303Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 25,
+      "retainedCount": 25,
+      "items": [
+        {
+          "name": "batchDeleteLinks"
+        },
+        {
+          "name": "create_domain"
+        },
+        {
+          "name": "create_link"
+        },
+        {
+          "name": "delete_domain"
+        },
+        {
+          "name": "delete_link"
+        },
+        {
+          "name": "export_clicks"
+        },
+        {
+          "name": "get_analytics"
+        },
+        {
+          "name": "get_analytics_by"
+        },
+        {
+          "name": "get_clicks"
+        },
+        {
+          "name": "get_link"
+        },
+        {
+          "name": "list_domains"
+        },
+        {
+          "name": "list_link_webhooks"
+        },
+        {
+          "name": "list_links"
+        },
+        {
+          "name": "list_webhooks"
+        },
+        {
+          "name": "list_workspaces"
+        },
+        {
+          "name": "ping"
+        },
+        {
+          "name": "search_links"
+        },
+        {
+          "name": "subscribe_link_webhook"
+        },
+        {
+          "name": "subscribe_webhook"
+        },
+        {
+          "name": "test_authentication"
+        },
+        {
+          "name": "unsubscribe_link_webhook"
+        },
+        {
+          "name": "unsubscribe_webhook"
+        },
+        {
+          "name": "update_domain_favicon"
+        },
+        {
+          "name": "update_link"
+        },
+        {
+          "name": "update_workspace"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "lissa-soundscapes": {
     "observedAt": "2026-11-30T19:21:36.083Z",
     "authentication": "unauthenticated",
@@ -30347,6 +30471,46 @@
       ]
     }
   },
+  "speakcad-slicer": {
+    "observedAt": "2026-12-10T12:20:41.795Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "authorize_slice"
+        },
+        {
+          "name": "edit_file"
+        },
+        {
+          "name": "find_printer"
+        },
+        {
+          "name": "prepare_slice"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "SpeakCAD slicer"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "slice_for_my_printer"
+        }
+      ]
+    }
+  },
   "sportsapis-dev": {
     "observedAt": "2026-11-30T19:22:51.457Z",
     "authentication": "unauthenticated",
@@ -33639,14 +33803,17 @@
     }
   },
   "valuedge": {
-    "observedAt": "2026-12-02T19:33:26.263Z",
+    "observedAt": "2026-12-10T12:24:02.406Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 5,
-      "retainedCount": 5,
+      "observedCount": 7,
+      "retainedCount": 7,
       "items": [
         {
           "name": "compare_stocks"
+        },
+        {
+          "name": "get_feedback_permission"
         },
         {
           "name": "get_stock_fundamentals"
@@ -33659,6 +33826,9 @@
         },
         {
           "name": "search_securities"
+        },
+        {
+          "name": "send_feedback"
         }
       ]
     },
@@ -33668,6 +33838,540 @@
       "items": [
         {
           "name": "technical-analysis"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "valuedge-broker-sync": {
+    "observedAt": "2026-12-10T12:21:18.844Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "analyze_brokerage_portfolio"
+        },
+        {
+          "name": "get_brokerage_activity"
+        },
+        {
+          "name": "get_brokerage_connections"
+        },
+        {
+          "name": "get_brokerage_portfolio"
+        },
+        {
+          "name": "get_feedback_permission"
+        },
+        {
+          "name": "list_supported_brokerages"
+        },
+        {
+          "name": "send_feedback"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "valuedge-congress-insider-stock-tracker": {
+    "observedAt": "2026-12-10T12:22:29.809Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 8,
+      "retainedCount": 8,
+      "items": [
+        {
+          "name": "analyze_stock_ownership"
+        },
+        {
+          "name": "get_congress_trades"
+        },
+        {
+          "name": "get_feedback_permission"
+        },
+        {
+          "name": "get_insider_trades"
+        },
+        {
+          "name": "get_latest_congress_trades"
+        },
+        {
+          "name": "get_latest_insider_trades"
+        },
+        {
+          "name": "get_my_plan_status"
+        },
+        {
+          "name": "send_feedback"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "valuedge-portfolio-tracker": {
+    "observedAt": "2026-12-10T12:21:33.365Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 9,
+      "retainedCount": 9,
+      "items": [
+        {
+          "name": "analyze_my_portfolio"
+        },
+        {
+          "name": "edit_my_portfolio_transaction"
+        },
+        {
+          "name": "get_feedback_permission"
+        },
+        {
+          "name": "get_my_portfolio"
+        },
+        {
+          "name": "list_my_portfolio_transactions"
+        },
+        {
+          "name": "record_my_portfolio_transaction"
+        },
+        {
+          "name": "remove_my_portfolio_holding"
+        },
+        {
+          "name": "remove_my_portfolio_transaction"
+        },
+        {
+          "name": "send_feedback"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "valuedge-quant-stock-research": {
+    "observedAt": "2026-12-10T12:22:03.022Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "compare_stocks"
+        },
+        {
+          "name": "get_feedback_permission"
+        },
+        {
+          "name": "get_stock_valuation"
+        },
+        {
+          "name": "screen_stocks"
+        },
+        {
+          "name": "send_feedback"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "valuedge-stock-market-news-data": {
+    "observedAt": "2026-12-10T12:21:16.058Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 12,
+      "retainedCount": 12,
+      "items": [
+        {
+          "name": "explain_stock_movement"
+        },
+        {
+          "name": "get_feedback_permission"
+        },
+        {
+          "name": "get_historical_stock_prices"
+        },
+        {
+          "name": "get_market_briefing"
+        },
+        {
+          "name": "get_market_movers"
+        },
+        {
+          "name": "get_my_portfolio_news"
+        },
+        {
+          "name": "get_stock_market_data"
+        },
+        {
+          "name": "get_stock_market_news"
+        },
+        {
+          "name": "get_stock_news"
+        },
+        {
+          "name": "get_stock_quotes"
+        },
+        {
+          "name": "search_securities"
+        },
+        {
+          "name": "send_feedback"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "stock-market-news-data"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "valuedge-stock-research-portfolio": {
+    "observedAt": "2026-12-10T12:20:45.477Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 33,
+      "retainedCount": 33,
+      "items": [
+        {
+          "name": "add_to_my_watchlist"
+        },
+        {
+          "name": "analyze_my_portfolio"
+        },
+        {
+          "name": "analyze_trading_performance"
+        },
+        {
+          "name": "compare_stocks"
+        },
+        {
+          "name": "create_my_watchlist"
+        },
+        {
+          "name": "discover_trading_strategies"
+        },
+        {
+          "name": "edit_my_portfolio_transaction"
+        },
+        {
+          "name": "get_backtest_result"
+        },
+        {
+          "name": "get_closed_trades"
+        },
+        {
+          "name": "get_dividend_calendar"
+        },
+        {
+          "name": "get_feedback_permission"
+        },
+        {
+          "name": "get_my_dividend_tracker"
+        },
+        {
+          "name": "get_my_plan_status"
+        },
+        {
+          "name": "get_my_portfolio"
+        },
+        {
+          "name": "get_my_smart_alerts"
+        },
+        {
+          "name": "get_my_watchlist"
+        },
+        {
+          "name": "get_stock_fundamentals"
+        },
+        {
+          "name": "get_stock_technicals"
+        },
+        {
+          "name": "get_stock_valuation"
+        },
+        {
+          "name": "list_my_portfolio_transactions"
+        },
+        {
+          "name": "list_my_watchlists"
+        },
+        {
+          "name": "list_saved_backtests"
+        },
+        {
+          "name": "manage_my_smart_alert_monitoring"
+        },
+        {
+          "name": "preview_backtest"
+        },
+        {
+          "name": "record_my_portfolio_transaction"
+        },
+        {
+          "name": "remove_from_my_watchlist"
+        },
+        {
+          "name": "remove_my_portfolio_holding"
+        },
+        {
+          "name": "remove_my_portfolio_transaction"
+        },
+        {
+          "name": "rename_my_watchlist"
+        },
+        {
+          "name": "run_backtest"
+        },
+        {
+          "name": "screen_stocks"
+        },
+        {
+          "name": "search_securities"
+        },
+        {
+          "name": "send_feedback"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "technical-analysis"
+        },
+        {
+          "name": "trading-journal-backtesting"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "valuedge-stock-screener": {
+    "observedAt": "2026-12-10T12:20:10.222Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "get_feedback_permission"
+        },
+        {
+          "name": "screen_stocks"
+        },
+        {
+          "name": "send_feedback"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "valuedge-stock-watchlist": {
+    "observedAt": "2026-12-10T12:21:35.439Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 8,
+      "retainedCount": 8,
+      "items": [
+        {
+          "name": "add_to_my_watchlist"
+        },
+        {
+          "name": "create_my_watchlist"
+        },
+        {
+          "name": "get_feedback_permission"
+        },
+        {
+          "name": "get_my_watchlist"
+        },
+        {
+          "name": "list_my_watchlists"
+        },
+        {
+          "name": "remove_from_my_watchlist"
+        },
+        {
+          "name": "rename_my_watchlist"
+        },
+        {
+          "name": "send_feedback"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "valuedge-technical-analysis": {
+    "observedAt": "2026-12-10T12:20:48.603Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "get_feedback_permission"
+        },
+        {
+          "name": "get_stock_technicals"
+        },
+        {
+          "name": "search_securities"
+        },
+        {
+          "name": "send_feedback"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "technical-analysis"
+        },
+        {
+          "name": "valuedge-technical-analysis"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "valuedge-trading-journal-backtesting": {
+    "observedAt": "2026-12-10T12:22:50.677Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 15,
+      "retainedCount": 15,
+      "items": [
+        {
+          "name": "analyze_trading_performance"
+        },
+        {
+          "name": "discover_trading_strategies"
+        },
+        {
+          "name": "edit_my_portfolio_transaction"
+        },
+        {
+          "name": "get_backtest_result"
+        },
+        {
+          "name": "get_closed_trades"
+        },
+        {
+          "name": "get_feedback_permission"
+        },
+        {
+          "name": "get_my_portfolio"
+        },
+        {
+          "name": "list_my_portfolio_transactions"
+        },
+        {
+          "name": "list_saved_backtests"
+        },
+        {
+          "name": "preview_backtest"
+        },
+        {
+          "name": "record_my_portfolio_transaction"
+        },
+        {
+          "name": "remove_my_portfolio_transaction"
+        },
+        {
+          "name": "run_backtest"
+        },
+        {
+          "name": "search_securities"
+        },
+        {
+          "name": "send_feedback"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "trading-journal-backtesting"
         }
       ]
     },
@@ -35193,6 +35897,47 @@
           "name": "note-preview-v2"
         }
       ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "xlsx-formula-checker": {
+    "observedAt": "2026-12-10T12:20:03.048Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "xlsx_calculate_workbook"
+        },
+        {
+          "name": "xlsx_capabilities"
+        },
+        {
+          "name": "xlsx_check_workbook"
+        },
+        {
+          "name": "xlsx_formula_help"
+        },
+        {
+          "name": "xlsx_inspect_workbook"
+        },
+        {
+          "name": "xlsx_read_range"
+        },
+        {
+          "name": "xlsx_run_scenario"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     },
     "prompts": {
       "observedCount": 0,
