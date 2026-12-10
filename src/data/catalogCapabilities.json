@@ -166900,6 +166900,92 @@
       "items": []
     }
   },
+  "sololemonx": {
+    "version": 1,
+    "observedAt": "2026-12-06T00:30:12.493Z",
+    "provenance": {
+      "testedEndpoint": "https://sololemonx.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "get_publication",
+          "description": "Read the published Markdown of a solo lemon. news article, guide or channel post. Use source and slug from search_publications.",
+          "input": [
+            {
+              "name": "slug",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search_publications",
+          "description": "Find published solo lemon. news, guides or archived channel posts by a literal phrase in their title, summary or tags. Omit query for the latest publications and source to combine both archives.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "sommeliers-window": {
     "version": 1,
     "observedAt": "2026-11-30T19:21:42.369Z",
