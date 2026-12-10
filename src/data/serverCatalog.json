@@ -67717,5 +67717,31 @@
     "logoRetrievedAt": "2026-12-06",
     "logoLicenseNote": "Locally generated SL monogram for a community submission; it is not an official Solo Lemon MCP for Ukrainian Founder News mark.",
     "homepageUrl": "https://sololemonx.com/en/mcp-guide"
+  },
+  {
+    "id": "postcliq",
+    "name": "PostCliq",
+    "url": "https://app.postcliq.com/v1/mcp",
+    "browserAccess": "proxy-required",
+    "description": "PostCliq checks public websites for conversion issues. Get a website health score, Google speed data and up to three issues to fix first, with evidence and a practical fix for each. Remote MCP server over Streamable HTTP, no sign-in.",
+    "category": "Analytics",
+    "tags": [
+      "analytics",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://postcliq.com/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/postcliq.png",
+    "logoSourceUrl": "https://postcliq.com/brand/mark-256.png",
+    "logoSourceKind": "official-brand",
+    "logoRetrievedAt": "2026-12-09",
+    "logoLicenseNote": "PostCliq mark from the publisher's brand asset page on postcliq.com, as stated by the submitter; trademark rights remain with the publisher.",
+    "homepageUrl": "https://postcliq.com/"
   }
 ]

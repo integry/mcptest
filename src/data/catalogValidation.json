@@ -19038,5 +19038,17 @@
     "authorizationServers": [
       "https://sololemonx.com"
     ]
+  },
+  {
+    "serverId": "postcliq",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-09T07:01:45.173Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://app.postcliq.com/v1/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://app.postcliq.com/v1/mcp",
+    "protocolVersion": "2025-11-25"
   }
 ]
