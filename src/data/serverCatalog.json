@@ -67794,5 +67794,34 @@
     "logoRetrievedAt": "2026-12-09",
     "logoLicenseNote": "PostCliq mark from the publisher's brand asset page on postcliq.com, as stated by the submitter; trademark rights remain with the publisher.",
     "homepageUrl": "https://postcliq.com/"
+  },
+  {
+    "id": "getyoutubetranscript",
+    "name": "GetYouTubeTranscript",
+    "url": "https://getyoutubetranscript.com/api/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Reads YouTube data: timestamped transcripts in any caption language, AI-generated transcripts for videos without captions, video details and comments, channels, playlists and YouTube search. Tool discovery works anonymously; tool calls require signing in to a getyoutubetranscript.com account through OAuth.",
+    "category": "Search",
+    "tags": [
+      "search",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://getyoutubetranscript.com/youtube-mcp-server"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/getyoutubetranscript.png",
+    "logoSourceUrl": "https://getyoutubetranscript.com/images/logo.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Official GetYouTubeTranscript site logo from getyoutubetranscript.com, the same mark as its favicon; trademark rights remain with GetYouTubeTranscript.",
+    "homepageUrl": "https://getyoutubetranscript.com/youtube-mcp-server",
+    "caveats": [
+      "In the 2026-12-10 check, anonymous Streamable HTTP initialization (MCP 2025-11-25) and tools/list succeeded and listed 16 tools, but tools/call returned HTTP 401 with an OAuth Bearer challenge. The catalog validator records the OAuth challenge because the endpoint also returns HTTP 401 to the anonymous GET stream request."
+    ]
   }
 ]

@@ -19079,5 +19079,19 @@
     "message": "Negotiated stateful MCP 2025-11-25 at https://app.postcliq.com/v1/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://app.postcliq.com/v1/mcp",
     "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "getyoutubetranscript",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T10:10:49.169Z",
+    "message": "Authentication challenge at https://getyoutubetranscript.com/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://getyoutubetranscript.com/api/mcp",
+    "authorizationServers": [
+      "https://getyoutubetranscript.com/api/auth"
+    ]
   }
 ]
