@@ -67646,11 +67646,36 @@
     ]
   },
   {
+    "id": "sololemonx",
+    "name": "Solo Lemon MCP for Ukrainian Founder News",
+    "url": "https://sololemonx.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Search Ukrainian founder news, micro-SaaS guides, and archived solo lemon. Telegram posts. Read published material and find source URLs with search_publications and get_publication. The public Streamable HTTP endpoint is read-only and requires no key or account.",
+    "category": "Reference",
+    "tags": [
+      "reference",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://sololemonx.com/en/mcp-guide"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/sololemonx.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-06",
+    "logoLicenseNote": "Locally generated SL monogram for a community submission; it is not an official Solo Lemon MCP for Ukrainian Founder News mark.",
+    "homepageUrl": "https://sololemonx.com/en/mcp-guide"
+  },
+  {
     "id": "getyoutubetranscript",
     "name": "GetYouTubeTranscript",
     "url": "https://getyoutubetranscript.com/api/mcp",
     "browserAccess": "proxy-required",
-    "description": "Read YouTube from your agent: timestamped transcripts in any caption language, AI transcripts for videos without captions, video details, comments, channels, playlists and YouTube search.",
+    "description": "Reads YouTube data: timestamped transcripts in any caption language, AI-generated transcripts for videos without captions, video details and comments, channels, playlists and YouTube search. Tool discovery works anonymously; tool calls require signing in to a getyoutubetranscript.com account through OAuth.",
     "category": "Search",
     "tags": [
       "search",
@@ -67664,10 +67689,14 @@
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
-    "logoUrl": "/server-logos/getyoutubetranscript.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-12-08",
-    "logoLicenseNote": "Locally generated GE monogram for a community submission; it is not an official GetYouTubeTranscript mark.",
-    "homepageUrl": "https://getyoutubetranscript.com/youtube-mcp-server"
+    "logoUrl": "/server-logos/getyoutubetranscript.png",
+    "logoSourceUrl": "https://getyoutubetranscript.com/images/logo.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Official GetYouTubeTranscript site logo from getyoutubetranscript.com, the same mark as its favicon; trademark rights remain with GetYouTubeTranscript.",
+    "homepageUrl": "https://getyoutubetranscript.com/youtube-mcp-server",
+    "caveats": [
+      "In the 2026-12-10 check, anonymous Streamable HTTP initialization (MCP 2025-11-25) and tools/list succeeded and listed 16 tools, but tools/call returned HTTP 401 with an OAuth Bearer challenge. The catalog validator records the OAuth challenge because the endpoint also returns HTTP 401 to the anonymous GET stream request."
+    ]
   }
 ]

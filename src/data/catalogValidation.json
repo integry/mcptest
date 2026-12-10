@@ -19011,13 +19011,28 @@
     ]
   },
   {
+    "serverId": "sololemonx",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-06T00:30:13.399Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://sololemonx.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://sololemonx.com/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://sololemonx.com"
+    ]
+  },
+  {
     "serverId": "getyoutubetranscript",
     "status": "online",
     "transport": "unknown",
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-12-08T13:37:57.556Z",
+    "checkedAt": "2026-12-10T10:10:49.169Z",
     "message": "Authentication challenge at https://getyoutubetranscript.com/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://getyoutubetranscript.com/api/mcp",
     "authorizationServers": [
