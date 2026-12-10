@@ -67647,6 +67647,32 @@
     "homepageUrl": "https://foolfishgames.com/ai-game-tools/mcp/"
   },
   {
+    "id": "overdrivelab",
+    "name": "Overdrive Lab",
+    "url": "https://mcp.overdrivelab.com/mcp",
+    "browserAccess": "direct",
+    "description": "Research, write, review, schedule and rotate social posts with Overdrive Lab. The server uses OAuth and requires an accepted Founding Beta account. Applicants join a waitlist and receive details, including any usage costs, if selected.",
+    "category": "Automation",
+    "tags": [
+      "automation",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://overdrivelab.com/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/overdrivelab.png",
+    "logoSourceUrl": "https://overdrivelab.com/apple-icon",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-04",
+    "logoLicenseNote": "Overdrive Lab site icon served from overdrivelab.com; trademark rights remain with the publisher.",
+    "homepageUrl": "https://overdrivelab.com/"
+  },
+  {
     "id": "mimikflow",
     "name": "MimikFlow",
     "url": "https://mimikflow.com/api/mcp",
@@ -67762,6 +67788,31 @@
     "logoRetrievedAt": "2026-12-06",
     "logoLicenseNote": "Locally generated SL monogram for a community submission; it is not an official Solo Lemon MCP for Ukrainian Founder News mark.",
     "homepageUrl": "https://sololemonx.com/en/mcp-guide"
+  },
+  {
+    "id": "sololemonx-wall",
+    "name": "Wall MCP for Independent Products",
+    "url": "https://wall.sololemonx.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Find independently built products by name, category, or use case. Read project details and follow original website and app store links. Tools: search_projects and get_project. The public Streamable HTTP endpoint is read-only and requires no key or account.",
+    "category": "Search",
+    "tags": [
+      "search",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://wall.sololemonx.com/en/mcp-guide"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/sololemonx-wall.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-06",
+    "logoLicenseNote": "Locally generated WM monogram for a community submission; it is not an official Wall MCP for Independent Products mark.",
+    "homepageUrl": "https://wall.sololemonx.com/en/mcp-guide"
   },
   {
     "id": "postcliq",
@@ -69259,5 +69310,34 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-12-10",
     "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "getyoutubetranscript",
+    "name": "GetYouTubeTranscript",
+    "url": "https://getyoutubetranscript.com/api/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Reads YouTube data: timestamped transcripts in any caption language, AI-generated transcripts for videos without captions, video details and comments, channels, playlists and YouTube search. Tool discovery works anonymously; tool calls require signing in to a getyoutubetranscript.com account through OAuth.",
+    "category": "Search",
+    "tags": [
+      "search",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://getyoutubetranscript.com/youtube-mcp-server"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/getyoutubetranscript.png",
+    "logoSourceUrl": "https://getyoutubetranscript.com/images/logo.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Official GetYouTubeTranscript site logo from getyoutubetranscript.com, the same mark as its favicon; trademark rights remain with GetYouTubeTranscript.",
+    "homepageUrl": "https://getyoutubetranscript.com/youtube-mcp-server",
+    "caveats": [
+      "In the 2026-12-10 check, anonymous Streamable HTTP initialization (MCP 2025-11-25) and tools/list succeeded and listed 16 tools, but tools/call returned HTTP 401 with an OAuth Bearer challenge. The catalog validator records the OAuth challenge because the endpoint also returns HTTP 401 to the anonymous GET stream request."
+    ]
   }
 ]
