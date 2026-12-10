@@ -1,6 +1,6 @@
 {
   "1102tools-federal-register": {
-    "observedAt": "2026-11-30T19:22:44.381Z",
+    "observedAt": "2026-12-07T19:45:32.567Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -44,7 +44,7 @@
     }
   },
   "1102tools-regulations-gov": {
-    "observedAt": "2026-11-30T19:22:44.517Z",
+    "observedAt": "2026-12-07T19:45:32.989Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -91,7 +91,7 @@
     }
   },
   "1102tools-sam-gov": {
-    "observedAt": "2026-11-30T19:22:44.747Z",
+    "observedAt": "2026-12-07T19:45:33.032Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -129,7 +129,7 @@
     }
   },
   "3dj-studio": {
-    "observedAt": "2026-11-30T19:23:06.801Z",
+    "observedAt": "2026-12-07T19:45:57.039Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 32,
@@ -249,7 +249,7 @@
     }
   },
   "84asana": {
-    "observedAt": "2026-11-30T19:21:31.156Z",
+    "observedAt": "2026-12-07T19:44:24.819Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -288,7 +288,7 @@
     }
   },
   "about-my-sound": {
-    "observedAt": "2026-11-30T19:22:55.023Z",
+    "observedAt": "2026-12-07T19:45:44.649Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -317,7 +317,7 @@
     }
   },
   "accuweather": {
-    "observedAt": "2026-11-30T19:20:10.303Z",
+    "observedAt": "2026-12-07T19:42:50.243Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -389,11 +389,11 @@
     }
   },
   "advisorworld-reference-data": {
-    "observedAt": "2026-12-02T12:32:20.521Z",
+    "observedAt": "2026-12-07T19:49:01.930Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 23,
-      "retainedCount": 23,
+      "observedCount": 25,
+      "retainedCount": 25,
       "items": [
         {
           "name": "analyze_estate_tax_scenario"
@@ -427,6 +427,12 @@
         },
         {
           "name": "estate_dataset_info"
+        },
+        {
+          "name": "find_advisors"
+        },
+        {
+          "name": "get_advisor_profile"
         },
         {
           "name": "get_estate_tax_profile"
@@ -494,7 +500,7 @@
     }
   },
   "aerocell": {
-    "observedAt": "2026-11-30T19:22:56.421Z",
+    "observedAt": "2026-12-07T19:45:47.367Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -558,7 +564,7 @@
     }
   },
   "agentability": {
-    "observedAt": "2026-12-02T12:32:23.785Z",
+    "observedAt": "2026-12-07T19:49:01.725Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -587,7 +593,7 @@
     }
   },
   "agentavow": {
-    "observedAt": "2026-11-30T19:22:44.925Z",
+    "observedAt": "2026-12-07T19:45:33.756Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -645,7 +651,7 @@
     }
   },
   "agentweb": {
-    "observedAt": "2026-11-30T19:19:35.621Z",
+    "observedAt": "2026-12-07T19:42:05.301Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 37,
@@ -776,7 +782,7 @@
     }
   },
   "ai-content-drop": {
-    "observedAt": "2026-11-30T19:22:46.661Z",
+    "observedAt": "2026-12-07T19:45:34.641Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 42,
@@ -939,7 +945,7 @@
     }
   },
   "ai-roleplay-chat-simulator": {
-    "observedAt": "2026-11-30T19:21:01.429Z",
+    "observedAt": "2026-12-07T19:43:55.902Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -972,7 +978,7 @@
     }
   },
   "ai-trainer-jobs": {
-    "observedAt": "2026-11-30T19:23:06.461Z",
+    "observedAt": "2026-12-07T19:45:57.292Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -1004,7 +1010,7 @@
     }
   },
   "aiapply": {
-    "observedAt": "2026-11-30T19:22:01.376Z",
+    "observedAt": "2026-12-07T19:44:50.192Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -1066,7 +1072,7 @@
     }
   },
   "aiprocurement": {
-    "observedAt": "2026-11-30T19:23:25.393Z",
+    "observedAt": "2026-12-07T19:46:19.051Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 47,
@@ -1170,7 +1176,7 @@
     }
   },
   "airfare-brain": {
-    "observedAt": "2026-11-30T19:21:43.590Z",
+    "observedAt": "2026-12-07T19:44:36.458Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1194,9 +1200,13 @@
       ]
     },
     "resources": {
-      "observedCount": 0,
-      "retainedCount": 0,
-      "items": []
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "true_cost"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -1255,7 +1265,7 @@
     }
   },
   "airp-ai-app-builder": {
-    "observedAt": "2026-11-30T19:24:48.844Z",
+    "observedAt": "2026-12-07T19:48:20.933Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -1297,7 +1307,7 @@
     }
   },
   "airp-app-builder": {
-    "observedAt": "2026-11-30T19:24:43.280Z",
+    "observedAt": "2026-12-07T19:48:02.799Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1324,7 +1334,7 @@
     }
   },
   "airp-app-generator": {
-    "observedAt": "2026-11-30T19:24:49.306Z",
+    "observedAt": "2026-12-07T19:48:21.513Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1363,17 +1373,17 @@
     }
   },
   "airp-ats-resume-checker": {
-    "observedAt": "2026-11-30T19:24:52.391Z",
+    "observedAt": "2026-12-07T19:48:29.974Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
       "retainedCount": 3,
       "items": [
         {
-          "name": "check_ats_resume_checker_services"
+          "name": "check_resume_ats"
         },
         {
-          "name": "check_resume_ats"
+          "name": "check_resume_services"
         },
         {
           "name": "create_resume_tool_link"
@@ -1392,7 +1402,7 @@
     }
   },
   "airp-code-generator": {
-    "observedAt": "2026-11-30T19:24:50.440Z",
+    "observedAt": "2026-12-07T19:48:27.590Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1431,7 +1441,7 @@
     }
   },
   "airp-coder": {
-    "observedAt": "2026-11-30T19:24:42.169Z",
+    "observedAt": "2026-12-07T19:47:58.906Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1458,7 +1468,7 @@
     }
   },
   "airp-course-builder": {
-    "observedAt": "2026-11-30T19:24:50.297Z",
+    "observedAt": "2026-12-07T19:48:25.320Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1497,26 +1507,20 @@
     }
   },
   "airp-cover-letter-generator": {
-    "observedAt": "2026-11-30T19:24:51.223Z",
+    "observedAt": "2026-12-07T19:48:29.655Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 5,
-      "retainedCount": 5,
+      "observedCount": 3,
+      "retainedCount": 3,
       "items": [
         {
-          "name": "check_cover_letter"
+          "name": "check_resume_ats"
         },
         {
-          "name": "check_cover_letter_generator_services"
+          "name": "check_resume_ats_services"
         },
         {
           "name": "create_resume_tool_link"
-        },
-        {
-          "name": "make_cover_letter_template"
-        },
-        {
-          "name": "plan_cover_letter"
         }
       ]
     },
@@ -1532,7 +1536,7 @@
     }
   },
   "airp-cv-builder": {
-    "observedAt": "2026-11-30T19:24:44.812Z",
+    "observedAt": "2026-12-07T19:48:12.037Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -1561,7 +1565,7 @@
     }
   },
   "airp-game-development-forgelune": {
-    "observedAt": "2026-11-30T19:24:51.722Z",
+    "observedAt": "2026-12-07T19:48:30.568Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1600,7 +1604,7 @@
     }
   },
   "airp-horoscope-today": {
-    "observedAt": "2026-11-30T19:24:44.507Z",
+    "observedAt": "2026-12-07T19:48:08.316Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -1642,7 +1646,7 @@
     }
   },
   "airp-make-a-game": {
-    "observedAt": "2026-11-30T19:24:38.836Z",
+    "observedAt": "2026-12-07T19:47:55.855Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1665,7 +1669,7 @@
     }
   },
   "airp-make-app": {
-    "observedAt": "2026-11-30T19:24:43.624Z",
+    "observedAt": "2026-12-07T19:48:07.125Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1692,7 +1696,7 @@
     }
   },
   "airp-mobile-app-builder": {
-    "observedAt": "2026-11-30T19:24:36.809Z",
+    "observedAt": "2026-12-07T19:47:44.823Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -1722,7 +1726,7 @@
     }
   },
   "airp-mobile-app-maker": {
-    "observedAt": "2026-11-30T19:24:43.939Z",
+    "observedAt": "2026-12-07T19:48:05.927Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1749,7 +1753,7 @@
     }
   },
   "airp-name-ideas-generator": {
-    "observedAt": "2026-11-30T19:24:45.559Z",
+    "observedAt": "2026-12-07T19:48:09.793Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -1775,7 +1779,7 @@
     }
   },
   "airp-pitch-deck": {
-    "observedAt": "2026-11-30T19:24:49.160Z",
+    "observedAt": "2026-12-07T19:48:19.136Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1810,7 +1814,7 @@
     }
   },
   "airp-presentation-builder": {
-    "observedAt": "2026-11-30T19:24:37.437Z",
+    "observedAt": "2026-12-07T19:47:47.104Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -1843,7 +1847,7 @@
     }
   },
   "airp-resume": {
-    "observedAt": "2026-11-30T19:24:37.609Z",
+    "observedAt": "2026-12-07T19:47:49.247Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -1872,7 +1876,7 @@
     }
   },
   "airp-sales-coach": {
-    "observedAt": "2026-11-30T19:24:46.128Z",
+    "observedAt": "2026-12-07T19:48:13.521Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -1904,7 +1908,7 @@
     }
   },
   "airp-seo-tools": {
-    "observedAt": "2026-11-30T19:24:40.444Z",
+    "observedAt": "2026-12-07T19:48:01.073Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -1927,7 +1931,7 @@
     }
   },
   "airp-site-audit": {
-    "observedAt": "2026-11-30T19:24:50.649Z",
+    "observedAt": "2026-12-07T19:48:26.974Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -1962,11 +1966,11 @@
     }
   },
   "airp-social-media-planner": {
-    "observedAt": "2026-11-30T19:24:47.700Z",
+    "observedAt": "2026-12-07T19:48:18.115Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 5,
-      "retainedCount": 5,
+      "observedCount": 3,
+      "retainedCount": 3,
       "items": [
         {
           "name": "check_social_media_planner_services"
@@ -1976,12 +1980,6 @@
         },
         {
           "name": "make_content_calendar"
-        },
-        {
-          "name": "make_post_variants"
-        },
-        {
-          "name": "plan_hashtags"
         }
       ]
     },
@@ -1997,7 +1995,7 @@
     }
   },
   "airp-video-image": {
-    "observedAt": "2026-11-30T19:24:39.079Z",
+    "observedAt": "2026-12-07T19:47:49.001Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -2026,7 +2024,7 @@
     }
   },
   "airp-video-prompt-generator": {
-    "observedAt": "2026-11-30T19:24:48.018Z",
+    "observedAt": "2026-12-07T19:48:15.399Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -2055,7 +2053,7 @@
     }
   },
   "airp-web-app-builder": {
-    "observedAt": "2026-11-30T19:24:42.612Z",
+    "observedAt": "2026-12-07T19:48:04.559Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -2082,7 +2080,7 @@
     }
   },
   "airp-website-and-app-builder": {
-    "observedAt": "2026-11-30T19:24:40.141Z",
+    "observedAt": "2026-12-07T19:48:00.405Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -2109,7 +2107,7 @@
     }
   },
   "airp-website-builder": {
-    "observedAt": "2026-11-30T19:24:36.553Z",
+    "observedAt": "2026-12-07T19:47:43.554Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -2136,7 +2134,7 @@
     }
   },
   "airp-website-design": {
-    "observedAt": "2026-11-30T19:24:38.441Z",
+    "observedAt": "2026-12-07T19:47:54.848Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -2163,7 +2161,7 @@
     }
   },
   "airp-wedding-planner": {
-    "observedAt": "2026-11-30T19:24:50.123Z",
+    "observedAt": "2026-12-07T19:48:25.318Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -2198,7 +2196,7 @@
     }
   },
   "airport-transfer-connect": {
-    "observedAt": "2026-12-02T07:25:05.400Z",
+    "observedAt": "2026-12-07T19:48:46.274Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -2230,7 +2228,7 @@
     }
   },
   "aiwyn-tax": {
-    "observedAt": "2026-11-30T19:20:09.058Z",
+    "observedAt": "2026-12-07T19:42:47.679Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -2280,7 +2278,7 @@
     }
   },
   "alfie-everyday": {
-    "observedAt": "2026-11-30T19:19:32.927Z",
+    "observedAt": "2026-12-07T19:42:02.571Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -2355,7 +2353,7 @@
     }
   },
   "all-accor": {
-    "observedAt": "2026-11-30T19:20:08.468Z",
+    "observedAt": "2026-12-07T19:42:47.091Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -2391,7 +2389,7 @@
     }
   },
   "all-your-horoscopes": {
-    "observedAt": "2026-11-30T19:21:01.698Z",
+    "observedAt": "2026-12-07T19:43:56.014Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -2454,7 +2452,7 @@
     }
   },
   "alltrails": {
-    "observedAt": "2026-11-30T19:19:53.689Z",
+    "observedAt": "2026-12-07T19:42:23.838Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -2496,7 +2494,7 @@
     }
   },
   "altss-public-profiles": {
-    "observedAt": "2026-11-30T19:23:07.242Z",
+    "observedAt": "2026-12-07T19:45:57.736Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -2529,7 +2527,7 @@
     }
   },
   "anew": {
-    "observedAt": "2026-11-30T19:22:02.727Z",
+    "observedAt": "2026-12-07T19:44:50.112Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -2572,7 +2570,7 @@
     }
   },
   "ansoff-growth-matrix": {
-    "observedAt": "2026-12-02T12:32:45.084Z",
+    "observedAt": "2026-12-07T19:49:04.901Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -2602,7 +2600,7 @@
     }
   },
   "answerthis": {
-    "observedAt": "2026-12-03T00:23:19.415Z",
+    "observedAt": "2026-12-07T19:49:27.824Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 68,
@@ -2767,7 +2765,7 @@
     }
   },
   "antevo-trademark": {
-    "observedAt": "2026-11-30T19:21:12.593Z",
+    "observedAt": "2026-12-07T19:44:09.644Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 16,
@@ -2839,7 +2837,7 @@
     }
   },
   "anthropic-economic-index": {
-    "observedAt": "2026-11-30T19:19:45.626Z",
+    "observedAt": "2026-12-07T19:42:14.543Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -2886,7 +2884,7 @@
     }
   },
   "aperiodic": {
-    "observedAt": "2026-11-30T19:22:22.090Z",
+    "observedAt": "2026-12-07T19:45:08.533Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -2930,7 +2928,7 @@
     }
   },
   "app-builder-mobile-web": {
-    "observedAt": "2026-12-02T07:25:02.978Z",
+    "observedAt": "2026-12-07T19:48:45.204Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -2945,9 +2943,13 @@
       ]
     },
     "resources": {
-      "observedCount": 0,
-      "retainedCount": 0,
-      "items": []
+      "observedCount": 4,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "App project form"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -2956,7 +2958,7 @@
     }
   },
   "appskyline-aso": {
-    "observedAt": "2026-11-30T19:21:13.663Z",
+    "observedAt": "2026-12-07T19:44:10.352Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 16,
@@ -3076,7 +3078,7 @@
     }
   },
   "aquent-job-search": {
-    "observedAt": "2026-12-03T00:21:35.420Z",
+    "observedAt": "2026-12-07T19:49:17.212Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -3134,7 +3136,7 @@
     }
   },
   "arag-spain": {
-    "observedAt": "2026-11-30T19:20:30.043Z",
+    "observedAt": "2026-12-07T19:43:16.870Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -3179,7 +3181,7 @@
     }
   },
   "arca": {
-    "observedAt": "2026-11-30T19:20:24.483Z",
+    "observedAt": "2026-12-07T19:43:11.210Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -3211,7 +3213,7 @@
     }
   },
   "archlang": {
-    "observedAt": "2026-11-30T19:22:21.862Z",
+    "observedAt": "2026-12-07T19:45:07.759Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -3292,7 +3294,7 @@
     }
   },
   "arrowmem": {
-    "observedAt": "2026-11-30T19:21:13.796Z",
+    "observedAt": "2026-12-07T19:44:09.689Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -3354,7 +3356,7 @@
     }
   },
   "articulate": {
-    "observedAt": "2026-11-30T19:19:53.066Z",
+    "observedAt": "2026-12-07T19:42:24.809Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -3387,7 +3389,7 @@
     }
   },
   "ask-eos": {
-    "observedAt": "2026-12-02T12:32:47.560Z",
+    "observedAt": "2026-12-07T19:49:07.585Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -3435,7 +3437,7 @@
     }
   },
   "astralread": {
-    "observedAt": "2026-11-30T19:22:56.162Z",
+    "observedAt": "2026-12-07T19:45:46.137Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -3492,7 +3494,7 @@
     }
   },
   "astro-docs": {
-    "observedAt": "2026-11-30T19:18:34.310Z",
+    "observedAt": "2026-12-07T19:41:02.843Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -3515,7 +3517,7 @@
     }
   },
   "atalaya": {
-    "observedAt": "2026-11-30T19:22:56.048Z",
+    "observedAt": "2026-12-07T19:45:45.914Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -3544,11 +3546,11 @@
     }
   },
   "athenahq": {
-    "observedAt": "2026-11-30T19:20:01.711Z",
+    "observedAt": "2026-12-07T19:42:39.823Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 132,
-      "retainedCount": 43,
+      "observedCount": 134,
+      "retainedCount": 41,
       "items": [
         {
           "name": "add_brand_facts"
@@ -3576,6 +3578,9 @@
         },
         {
           "name": "create_pillar"
+        },
+        {
+          "name": "create_pitch"
         },
         {
           "name": "create_prompt_tag"
@@ -3669,15 +3674,6 @@
         },
         {
           "name": "get_content_hub_sheets"
-        },
-        {
-          "name": "get_content_status"
-        },
-        {
-          "name": "get_content_version"
-        },
-        {
-          "name": "get_content_versions"
         }
       ]
     },
@@ -3697,7 +3693,7 @@
     }
   },
   "atmy": {
-    "observedAt": "2026-11-30T19:22:33.299Z",
+    "observedAt": "2026-12-07T19:45:20.588Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -3760,7 +3756,7 @@
     }
   },
   "atsprep": {
-    "observedAt": "2026-11-30T19:22:56.925Z",
+    "observedAt": "2026-12-07T19:45:47.133Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 19,
@@ -3872,11 +3868,11 @@
     }
   },
   "attachpage": {
-    "observedAt": "2026-11-30T19:22:03.224Z",
+    "observedAt": "2026-12-07T19:44:50.762Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 16,
-      "retainedCount": 16,
+      "observedCount": 17,
+      "retainedCount": 17,
       "items": [
         {
           "name": "get_feedback"
@@ -3924,6 +3920,9 @@
           "name": "send_pages"
         },
         {
+          "name": "share_project"
+        },
+        {
           "name": "update_page"
         }
       ]
@@ -3940,7 +3939,7 @@
     }
   },
   "attify": {
-    "observedAt": "2026-11-30T19:23:08.083Z",
+    "observedAt": "2026-12-07T19:45:58.850Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 22,
@@ -4033,7 +4032,7 @@
     }
   },
   "autodesk-product-help": {
-    "observedAt": "2026-11-30T19:19:49.431Z",
+    "observedAt": "2026-12-07T19:42:19.997Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -4059,7 +4058,7 @@
     }
   },
   "autonomad": {
-    "observedAt": "2026-11-30T19:20:08.889Z",
+    "observedAt": "2026-12-07T19:42:47.128Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -4128,7 +4127,7 @@
     }
   },
   "aviasurf": {
-    "observedAt": "2026-11-30T19:21:45.500Z",
+    "observedAt": "2026-12-07T19:44:38.352Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -4194,7 +4193,7 @@
     }
   },
   "aws": {
-    "observedAt": "2026-11-30T19:18:49.029Z",
+    "observedAt": "2026-12-07T19:41:20.114Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -4238,7 +4237,7 @@
     }
   },
   "aws-knowledge": {
-    "observedAt": "2026-11-30T19:18:33.464Z",
+    "observedAt": "2026-12-07T19:41:02.396Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -4273,7 +4272,7 @@
     }
   },
   "aws-marketplace": {
-    "observedAt": "2026-11-30T19:19:50.478Z",
+    "observedAt": "2026-12-07T19:42:21.791Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -4311,7 +4310,7 @@
     }
   },
   "axel": {
-    "observedAt": "2026-11-30T19:22:56.989Z",
+    "observedAt": "2026-12-07T19:45:46.899Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -4383,7 +4382,7 @@
     }
   },
   "b12": {
-    "observedAt": "2026-11-30T19:19:55.668Z",
+    "observedAt": "2026-12-07T19:42:29.265Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -4413,7 +4412,7 @@
       ]
     },
     "resources": {
-      "observedCount": 2,
+      "observedCount": 4,
       "retainedCount": 1,
       "items": [
         {
@@ -4428,7 +4427,7 @@
     }
   },
   "backlinkswinkel-catalogus": {
-    "observedAt": "2026-11-30T19:21:14.848Z",
+    "observedAt": "2026-12-07T19:44:12.920Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -4454,7 +4453,7 @@
     }
   },
   "baely-hair-ingredient-checker": {
-    "observedAt": "2026-11-30T19:22:30.846Z",
+    "observedAt": "2026-12-07T19:45:17.486Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -4481,7 +4480,7 @@
     }
   },
   "baolau": {
-    "observedAt": "2026-11-30T19:21:48.239Z",
+    "observedAt": "2026-12-07T19:44:39.480Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -4513,7 +4512,7 @@
     }
   },
   "barcelona-taxigo": {
-    "observedAt": "2026-11-30T19:22:57.646Z",
+    "observedAt": "2026-12-07T19:45:48.429Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -4552,7 +4551,7 @@
     }
   },
   "baseedge-labs-catalog": {
-    "observedAt": "2026-12-02T07:25:02.694Z",
+    "observedAt": "2026-12-07T19:48:43.178Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -4584,7 +4583,7 @@
     }
   },
   "batch-and-bundle-restaurant-signals": {
-    "observedAt": "2026-12-02T07:25:03.178Z",
+    "observedAt": "2026-12-07T19:48:45.911Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -4610,7 +4609,7 @@
     }
   },
   "beforeshare": {
-    "observedAt": "2026-11-30T19:23:06.351Z",
+    "observedAt": "2026-12-07T19:45:57.023Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -4625,8 +4624,8 @@
       ]
     },
     "resources": {
-      "observedCount": 5,
-      "retainedCount": 5,
+      "observedCount": 7,
+      "retainedCount": 7,
       "items": [
         {
           "name": "agent-guide"
@@ -4642,6 +4641,12 @@
         },
         {
           "name": "metadata-workspace-v7"
+        },
+        {
+          "name": "metadata-workspace-v8"
+        },
+        {
+          "name": "metadata-workspace-v9"
         }
       ]
     },
@@ -4652,7 +4657,7 @@
     }
   },
   "bestsaaswebdesigns": {
-    "observedAt": "2026-11-30T19:21:28.509Z",
+    "observedAt": "2026-12-07T19:44:22.555Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -4684,7 +4689,7 @@
     }
   },
   "bettershell-resume-builder": {
-    "observedAt": "2026-11-30T19:23:08.031Z",
+    "observedAt": "2026-12-07T19:45:57.549Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 16,
@@ -4775,7 +4780,7 @@
     }
   },
   "bettyapp": {
-    "observedAt": "2026-11-30T19:22:23.224Z",
+    "observedAt": "2026-12-07T19:45:08.549Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -4835,7 +4840,7 @@
     }
   },
   "beyond-wine": {
-    "observedAt": "2026-11-30T19:23:00.877Z",
+    "observedAt": "2026-12-07T19:45:49.118Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -4888,7 +4893,7 @@
     }
   },
   "biorxiv": {
-    "observedAt": "2026-11-30T19:19:44.859Z",
+    "observedAt": "2026-12-07T19:42:13.856Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -4933,7 +4938,7 @@
     }
   },
   "bitdefender": {
-    "observedAt": "2026-11-30T19:20:23.532Z",
+    "observedAt": "2026-12-07T19:43:07.582Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -4990,7 +4995,7 @@
     }
   },
   "blockscout": {
-    "observedAt": "2026-11-30T19:19:59.598Z",
+    "observedAt": "2026-12-07T19:42:36.738Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 16,
@@ -5119,7 +5124,7 @@
     }
   },
   "blockvectra-docs": {
-    "observedAt": "2026-11-30T19:19:38.838Z",
+    "observedAt": "2026-12-07T19:42:07.416Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -5145,7 +5150,7 @@
     }
   },
   "boardwise": {
-    "observedAt": "2026-11-30T19:24:10.052Z",
+    "observedAt": "2026-12-07T19:47:11.701Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -5211,7 +5216,7 @@
     }
   },
   "bob-tools": {
-    "observedAt": "2026-11-29T21:12:58.218Z",
+    "observedAt": "2026-12-07T19:48:35.446Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -5264,7 +5269,7 @@
     }
   },
   "boim": {
-    "observedAt": "2026-12-03T00:23:35.306Z",
+    "observedAt": "2026-12-07T19:45:48.477Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -5302,7 +5307,7 @@
     }
   },
   "bota": {
-    "observedAt": "2026-12-02T12:32:31.778Z",
+    "observedAt": "2026-12-07T19:49:02.355Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -5341,7 +5346,7 @@
     }
   },
   "boxerbook": {
-    "observedAt": "2026-11-30T19:22:57.733Z",
+    "observedAt": "2026-12-07T19:45:47.998Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -5417,7 +5422,7 @@
     }
   },
   "brek": {
-    "observedAt": "2026-11-30T19:20:00.690Z",
+    "observedAt": "2026-12-07T19:42:37.936Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -5435,8 +5440,8 @@
       ]
     },
     "resources": {
-      "observedCount": 36,
-      "retainedCount": 36,
+      "observedCount": 38,
+      "retainedCount": 38,
       "items": [
         {
           "name": "brek-hotel-cards"
@@ -5490,6 +5495,9 @@
           "name": "brek-hotel-cards-compat-23"
         },
         {
+          "name": "brek-hotel-cards-compat-24"
+        },
+        {
           "name": "brek-hotel-cards-compat-3"
         },
         {
@@ -5521,6 +5529,9 @@
         },
         {
           "name": "brek-room-offers-compat-11"
+        },
+        {
+          "name": "brek-room-offers-compat-12"
         },
         {
           "name": "brek-room-offers-compat-2"
@@ -5555,7 +5566,7 @@
     }
   },
   "browser-use": {
-    "observedAt": "2026-11-30T19:19:10.886Z",
+    "observedAt": "2026-12-07T19:41:42.140Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -5596,7 +5607,7 @@
     }
   },
   "business-model-canvas": {
-    "observedAt": "2026-12-02T12:32:49.735Z",
+    "observedAt": "2026-12-07T19:49:06.087Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -5626,7 +5637,7 @@
     }
   },
   "cadprops": {
-    "observedAt": "2026-11-30T19:19:34.315Z",
+    "observedAt": "2026-12-07T19:42:04.616Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -5662,7 +5673,7 @@
     }
   },
   "card4u-postcards": {
-    "observedAt": "2026-11-30T19:23:08.715Z",
+    "observedAt": "2026-12-07T19:45:59.003Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -5716,7 +5727,7 @@
     }
   },
   "carhauler247": {
-    "observedAt": "2026-11-30T19:21:45.187Z",
+    "observedAt": "2026-12-07T19:44:38.034Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -5739,7 +5750,7 @@
     }
   },
   "cash-app-ordering": {
-    "observedAt": "2026-11-30T19:20:00.979Z",
+    "observedAt": "2026-12-07T19:42:38.175Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -5774,7 +5785,7 @@
     }
   },
   "certarc": {
-    "observedAt": "2026-11-30T19:22:34.571Z",
+    "observedAt": "2026-12-07T19:45:20.824Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -5834,7 +5845,7 @@
     }
   },
   "cerulean": {
-    "observedAt": "2026-11-30T19:21:28.504Z",
+    "observedAt": "2026-12-07T19:44:22.596Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -5965,7 +5976,7 @@
     }
   },
   "chatprd": {
-    "observedAt": "2026-11-30T19:22:02.529Z",
+    "observedAt": "2026-12-07T19:44:50.500Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 19,
@@ -6042,7 +6053,7 @@
     }
   },
   "chembl": {
-    "observedAt": "2026-11-30T19:19:44.974Z",
+    "observedAt": "2026-12-07T19:42:14.205Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -6090,11 +6101,11 @@
     }
   },
   "citellm": {
-    "observedAt": "2026-11-30T19:20:25.523Z",
+    "observedAt": "2026-12-07T19:43:12.953Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 15,
-      "retainedCount": 15,
+      "observedCount": 16,
+      "retainedCount": 16,
       "items": [
         {
           "name": "citellm_delete_pdf"
@@ -6119,6 +6130,9 @@
         },
         {
           "name": "citellm_read_pdf"
+        },
+        {
+          "name": "citellm_read_pdf_link"
         },
         {
           "name": "citellm_read_pdf_pages"
@@ -6169,7 +6183,7 @@
     }
   },
   "citysignal": {
-    "observedAt": "2026-11-30T19:22:58.360Z",
+    "observedAt": "2026-12-07T19:45:48.686Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 23,
@@ -6271,7 +6285,7 @@
     }
   },
   "civitatis": {
-    "observedAt": "2026-11-30T19:20:08.090Z",
+    "observedAt": "2026-12-07T19:42:46.604Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -6328,7 +6342,7 @@
     }
   },
   "clarity-ai-sfdr": {
-    "observedAt": "2026-11-30T19:20:12.755Z",
+    "observedAt": "2026-12-07T19:42:52.616Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -6370,27 +6384,43 @@
     }
   },
   "claude-academy": {
-    "observedAt": "2026-11-30T19:19:52.136Z",
+    "observedAt": "2026-12-07T19:42:16.321Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 3,
-      "retainedCount": 3,
+      "observedCount": 7,
+      "retainedCount": 7,
       "items": [
         {
           "name": "get_content"
+        },
+        {
+          "name": "get_content_code"
+        },
+        {
+          "name": "get_content_html"
+        },
+        {
+          "name": "get_content_image"
         },
         {
           "name": "list_content"
         },
         {
           "name": "search_academy"
+        },
+        {
+          "name": "show_content"
         }
       ]
     },
     "resources": {
-      "observedCount": 0,
-      "retainedCount": 0,
-      "items": []
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Claude Academy card"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -6399,7 +6429,7 @@
     }
   },
   "clef": {
-    "observedAt": "2026-11-30T19:22:58.366Z",
+    "observedAt": "2026-12-07T19:45:49.502Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -6522,17 +6552,20 @@
     }
   },
   "clerk": {
-    "observedAt": "2026-11-30T19:19:01.570Z",
+    "observedAt": "2026-12-07T19:41:31.324Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 43,
-      "retainedCount": 22,
+      "observedCount": 44,
+      "retainedCount": 23,
       "items": [
         {
           "name": "check_domain_dns"
         },
         {
           "name": "check_mcp_server"
+        },
+        {
+          "name": "claim_application"
         },
         {
           "name": "clerk_sdk_snippet"
@@ -6690,7 +6723,7 @@
     }
   },
   "clinical-trials": {
-    "observedAt": "2026-11-30T19:19:44.184Z",
+    "observedAt": "2026-12-07T19:42:13.125Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -6728,7 +6761,7 @@
     }
   },
   "clip-recipe": {
-    "observedAt": "2026-11-30T19:22:04.046Z",
+    "observedAt": "2026-12-07T19:44:51.719Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -6773,7 +6806,7 @@
     }
   },
   "clipkit": {
-    "observedAt": "2026-12-03T00:21:53.545Z",
+    "observedAt": "2026-12-07T19:49:20.708Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -6851,11 +6884,11 @@
     }
   },
   "cloudbrowser": {
-    "observedAt": "2026-12-04T20:04:44.440Z",
+    "observedAt": "2026-12-07T19:49:33.439Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 19,
-      "retainedCount": 19,
+      "observedCount": 20,
+      "retainedCount": 20,
       "items": [
         {
           "name": "browser_click"
@@ -6906,6 +6939,9 @@
           "name": "browser_wait_for"
         },
         {
+          "name": "cloudbrowser_create_browser"
+        },
+        {
           "name": "cloudbrowser_manage_browser"
         },
         {
@@ -6928,7 +6964,7 @@
     }
   },
   "cloudflare-agents-docs": {
-    "observedAt": "2026-11-30T19:18:55.275Z",
+    "observedAt": "2026-12-07T19:41:24.939Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -6951,7 +6987,7 @@
     }
   },
   "cloudflare-docs": {
-    "observedAt": "2026-11-30T19:18:33.006Z",
+    "observedAt": "2026-12-07T19:41:01.932Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -6981,7 +7017,7 @@
     }
   },
   "clutch": {
-    "observedAt": "2026-11-30T19:20:20.724Z",
+    "observedAt": "2026-12-07T19:43:02.149Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -7041,7 +7077,7 @@
     }
   },
   "clypmint": {
-    "observedAt": "2026-11-30T19:22:33.263Z",
+    "observedAt": "2026-12-07T19:45:20.787Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 63,
@@ -7209,7 +7245,7 @@
     }
   },
   "cms-coverage": {
-    "observedAt": "2026-11-30T19:19:46.315Z",
+    "observedAt": "2026-12-07T19:42:15.777Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -7250,7 +7286,7 @@
     }
   },
   "coingecko": {
-    "observedAt": "2026-11-30T19:18:28.854Z",
+    "observedAt": "2026-12-07T19:40:58.339Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -7276,7 +7312,7 @@
     }
   },
   "coingecko-app": {
-    "observedAt": "2026-11-30T19:19:56.570Z",
+    "observedAt": "2026-12-07T19:42:31.176Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -7342,7 +7378,7 @@
     }
   },
   "cometchat": {
-    "observedAt": "2026-12-03T00:22:14.212Z",
+    "observedAt": "2026-12-07T19:49:23.812Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 54,
@@ -7534,7 +7570,7 @@
     }
   },
   "commonplace": {
-    "observedAt": "2026-11-30T19:21:30.079Z",
+    "observedAt": "2026-12-07T19:44:24.009Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 23,
@@ -7627,7 +7663,7 @@
     }
   },
   "community-funding-nz": {
-    "observedAt": "2026-11-30T19:23:18.128Z",
+    "observedAt": "2026-12-07T19:46:09.123Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -7681,7 +7717,7 @@
     }
   },
   "compute-screener": {
-    "observedAt": "2026-11-30T19:22:36.619Z",
+    "observedAt": "2026-12-07T19:45:23.408Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -7760,7 +7796,7 @@
     }
   },
   "conductscience": {
-    "observedAt": "2026-11-30T19:22:55.786Z",
+    "observedAt": "2026-12-07T19:45:44.465Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -7789,7 +7825,7 @@
     }
   },
   "conetpass": {
-    "observedAt": "2026-12-02T12:32:51.703Z",
+    "observedAt": "2026-12-07T19:49:08.012Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -7825,7 +7861,7 @@
     }
   },
   "configure-memory": {
-    "observedAt": "2026-11-30T19:20:11.756Z",
+    "observedAt": "2026-12-07T19:42:50.171Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -7860,7 +7896,7 @@
     }
   },
   "constant-contact": {
-    "observedAt": "2026-11-30T19:19:59.847Z",
+    "observedAt": "2026-12-07T19:42:37.867Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 18,
@@ -7947,7 +7983,7 @@
     }
   },
   "containerdienst-regional": {
-    "observedAt": "2026-11-30T19:23:08.893Z",
+    "observedAt": "2026-12-07T19:45:59.703Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -7976,7 +8012,7 @@
     }
   },
   "context7": {
-    "observedAt": "2026-11-30T19:18:28.304Z",
+    "observedAt": "2026-12-07T19:40:57.514Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -8006,7 +8042,7 @@
     }
   },
   "contract-factory": {
-    "observedAt": "2026-11-30T19:20:14.885Z",
+    "observedAt": "2026-12-07T19:42:55.114Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -8054,7 +8090,7 @@
     }
   },
   "cookierisk": {
-    "observedAt": "2026-11-30T19:19:40.739Z",
+    "observedAt": "2026-12-07T19:42:09.896Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -8080,11 +8116,11 @@
     }
   },
   "cooper-email": {
-    "observedAt": "2026-11-30T19:22:23.187Z",
+    "observedAt": "2026-12-07T19:45:08.671Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 125,
-      "retainedCount": 25,
+      "observedCount": 132,
+      "retainedCount": 23,
       "items": [
         {
           "name": "cooper_add_domain"
@@ -8129,6 +8165,9 @@
           "name": "cooper_create_api_key_link"
         },
         {
+          "name": "cooper_create_credential"
+        },
+        {
           "name": "cooper_create_draft"
         },
         {
@@ -8147,19 +8186,10 @@
           "name": "cooper_create_workspace"
         },
         {
+          "name": "cooper_delete_credential"
+        },
+        {
           "name": "cooper_delete_draft"
-        },
-        {
-          "name": "cooper_delete_event_consumer"
-        },
-        {
-          "name": "cooper_delete_event_subscription"
-        },
-        {
-          "name": "cooper_delete_inbox"
-        },
-        {
-          "name": "cooper_delete_list_entry"
         }
       ]
     },
@@ -8175,7 +8205,7 @@
     }
   },
   "countersignatory": {
-    "observedAt": "2026-11-30T19:20:27.272Z",
+    "observedAt": "2026-12-07T19:43:15.017Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -8210,7 +8240,7 @@
     }
   },
   "countwithus": {
-    "observedAt": "2026-11-30T19:23:09.851Z",
+    "observedAt": "2026-12-07T19:46:00.862Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -8463,7 +8493,7 @@
     }
   },
   "coursera": {
-    "observedAt": "2026-11-30T19:19:47.637Z",
+    "observedAt": "2026-12-07T19:42:17.756Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -8501,7 +8531,7 @@
     }
   },
   "courtroom5": {
-    "observedAt": "2026-11-30T19:19:59.570Z",
+    "observedAt": "2026-12-07T19:42:37.505Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -8530,12 +8560,18 @@
     }
   },
   "coworking-prices": {
-    "observedAt": "2026-11-30T19:23:10.905Z",
+    "observedAt": "2026-12-07T19:46:02.402Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 3,
-      "retainedCount": 3,
+      "observedCount": 5,
+      "retainedCount": 5,
       "items": [
+        {
+          "name": "book_coworking"
+        },
+        {
+          "name": "bookable_coworkings"
+        },
         {
           "name": "coworking_prices"
         },
@@ -8563,7 +8599,7 @@
     }
   },
   "coworkingview": {
-    "observedAt": "2026-11-30T19:22:23.928Z",
+    "observedAt": "2026-12-07T19:45:11.053Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -8654,10 +8690,10 @@
     }
   },
   "craft-quantities": {
-    "observedAt": "2026-11-30T19:22:04.457Z",
+    "observedAt": "2026-12-07T19:44:52.065Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 67,
+      "observedCount": 68,
       "retainedCount": 14,
       "items": [
         {
@@ -8877,7 +8913,7 @@
     }
   },
   "craftuary": {
-    "observedAt": "2026-11-30T19:23:10.563Z",
+    "observedAt": "2026-12-07T19:46:00.448Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -8909,7 +8945,7 @@
     }
   },
   "credits-fm": {
-    "observedAt": "2026-11-30T19:21:14.846Z",
+    "observedAt": "2026-12-07T19:44:11.996Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 17,
@@ -8980,7 +9016,7 @@
     }
   },
   "cria-al": {
-    "observedAt": "2026-11-30T19:21:46.369Z",
+    "observedAt": "2026-12-07T19:44:39.401Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -9012,7 +9048,7 @@
     }
   },
   "crypto-com": {
-    "observedAt": "2026-11-30T19:24:24.008Z",
+    "observedAt": "2026-12-07T19:47:26.944Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -9059,7 +9095,7 @@
     }
   },
   "cuescout": {
-    "observedAt": "2026-11-30T19:22:25.320Z",
+    "observedAt": "2026-12-07T19:45:11.455Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -9134,7 +9170,7 @@
     }
   },
   "cv-chap-chap": {
-    "observedAt": "2026-11-30T19:23:10.989Z",
+    "observedAt": "2026-12-07T19:46:01.544Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -9170,7 +9206,7 @@
     }
   },
   "daily-tarot": {
-    "observedAt": "2026-11-30T19:24:04.223Z",
+    "observedAt": "2026-12-07T19:47:06.114Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -9239,7 +9275,7 @@
     }
   },
   "datacamp": {
-    "observedAt": "2026-11-30T19:20:09.417Z",
+    "observedAt": "2026-12-07T19:42:48.003Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 103,
@@ -9341,7 +9377,7 @@
     }
   },
   "datacircle": {
-    "observedAt": "2026-11-30T19:19:43.024Z",
+    "observedAt": "2026-12-07T19:42:12.152Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -9367,7 +9403,7 @@
     }
   },
   "daydream": {
-    "observedAt": "2026-11-30T19:22:35.891Z",
+    "observedAt": "2026-12-07T19:45:22.384Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -9415,7 +9451,7 @@
     }
   },
   "daypass": {
-    "observedAt": "2026-11-30T19:21:47.605Z",
+    "observedAt": "2026-12-07T19:44:40.324Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -9459,7 +9495,7 @@
     }
   },
   "deel": {
-    "observedAt": "2026-11-30T19:19:54.148Z",
+    "observedAt": "2026-12-07T19:42:26.720Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -9552,7 +9588,7 @@
     }
   },
   "deepstack": {
-    "observedAt": "2026-11-30T19:21:16.051Z",
+    "observedAt": "2026-12-07T19:44:11.534Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -9596,7 +9632,7 @@
     }
   },
   "deepwiki": {
-    "observedAt": "2026-11-30T19:18:28.573Z",
+    "observedAt": "2026-12-07T19:40:57.123Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -9625,7 +9661,7 @@
     }
   },
   "descrybe": {
-    "observedAt": "2026-11-30T19:19:58.843Z",
+    "observedAt": "2026-12-07T19:42:35.828Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -9684,7 +9720,7 @@
     }
   },
   "devpost-hackathons": {
-    "observedAt": "2026-11-30T19:21:16.096Z",
+    "observedAt": "2026-12-07T19:44:12.672Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 24,
@@ -9780,7 +9816,7 @@
     }
   },
   "dice": {
-    "observedAt": "2026-11-30T19:19:53.044Z",
+    "observedAt": "2026-12-07T19:42:25.003Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -9809,7 +9845,7 @@
     }
   },
   "dns-doctor": {
-    "observedAt": "2026-11-30T19:21:16.928Z",
+    "observedAt": "2026-12-07T19:44:14.345Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 30,
@@ -9923,11 +9959,11 @@
     }
   },
   "docfarm": {
-    "observedAt": "2026-11-30T19:20:16.852Z",
+    "observedAt": "2026-12-07T19:42:57.109Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 22,
-      "retainedCount": 22,
+      "observedCount": 23,
+      "retainedCount": 23,
       "items": [
         {
           "name": "app_apply_edits"
@@ -9952,6 +9988,9 @@
         },
         {
           "name": "get_doc_html"
+        },
+        {
+          "name": "get_doc_insights"
         },
         {
           "name": "get_doc_status"
@@ -10019,7 +10058,7 @@
     }
   },
   "dogslife": {
-    "observedAt": "2026-11-30T19:23:12.949Z",
+    "observedAt": "2026-12-07T19:46:03.986Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -10061,7 +10100,7 @@
     }
   },
   "domainee": {
-    "observedAt": "2026-11-30T19:22:24.065Z",
+    "observedAt": "2026-12-07T19:45:09.962Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 18,
@@ -10135,7 +10174,7 @@
     }
   },
   "domus-aedes": {
-    "observedAt": "2026-11-30T19:21:48.971Z",
+    "observedAt": "2026-12-07T19:44:41.534Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -10168,7 +10207,7 @@
     }
   },
   "dopamine-club": {
-    "observedAt": "2026-11-30T19:21:30.266Z",
+    "observedAt": "2026-12-07T19:44:24.461Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -10203,11 +10242,11 @@
     }
   },
   "doubletaxation": {
-    "observedAt": "2026-11-30T19:23:00.204Z",
+    "observedAt": "2026-12-07T19:45:50.792Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 10,
-      "retainedCount": 10,
+      "observedCount": 11,
+      "retainedCount": 11,
       "items": [
         {
           "name": "check_residency"
@@ -10220,6 +10259,9 @@
         },
         {
           "name": "exit_tax_check"
+        },
+        {
+          "name": "explain_payments"
         },
         {
           "name": "explain_residency"
@@ -10253,7 +10295,7 @@
     }
   },
   "draw-io": {
-    "observedAt": "2026-11-29T21:12:57.523Z",
+    "observedAt": "2026-12-07T19:48:30.143Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -10289,7 +10331,7 @@
     }
   },
   "drawdash": {
-    "observedAt": "2026-11-30T19:21:01.824Z",
+    "observedAt": "2026-12-07T19:43:56.686Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -10322,7 +10364,7 @@
     }
   },
   "droneclear-thailand": {
-    "observedAt": "2026-12-02T12:33:32.794Z",
+    "observedAt": "2026-12-07T19:44:42.431Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -10348,7 +10390,7 @@
     }
   },
   "dropzoom": {
-    "observedAt": "2026-11-30T19:22:59.089Z",
+    "observedAt": "2026-12-07T19:45:49.507Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -10392,7 +10434,7 @@
     }
   },
   "drurls": {
-    "observedAt": "2026-11-30T19:22:36.809Z",
+    "observedAt": "2026-12-07T19:45:23.149Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -10445,7 +10487,7 @@
     }
   },
   "ea-ecommerce-apps": {
-    "observedAt": "2026-11-30T19:22:54.762Z",
+    "observedAt": "2026-12-07T19:45:44.762Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 21,
@@ -10532,7 +10574,7 @@
     }
   },
   "easy-peasy-ai": {
-    "observedAt": "2026-11-30T19:22:19.042Z",
+    "observedAt": "2026-12-07T19:45:05.349Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -10595,7 +10637,7 @@
     }
   },
   "ebooksdepository": {
-    "observedAt": "2026-11-30T19:22:37.061Z",
+    "observedAt": "2026-12-07T19:45:24.001Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -10621,7 +10663,7 @@
     }
   },
   "echo-ui": {
-    "observedAt": "2026-11-30T19:22:24.733Z",
+    "observedAt": "2026-12-07T19:45:09.931Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -10671,7 +10713,7 @@
     }
   },
   "electric-state": {
-    "observedAt": "2026-11-30T19:22:59.714Z",
+    "observedAt": "2026-12-07T19:45:50.407Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -10703,7 +10745,7 @@
     }
   },
   "email-spam-tester": {
-    "observedAt": "2026-11-30T19:22:36.983Z",
+    "observedAt": "2026-12-07T19:45:24.385Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -10739,7 +10781,7 @@
     }
   },
   "eorscope": {
-    "observedAt": "2026-11-30T19:19:42.339Z",
+    "observedAt": "2026-12-07T19:42:11.054Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -10811,7 +10853,7 @@
     }
   },
   "equation-io": {
-    "observedAt": "2026-11-30T19:22:37.575Z",
+    "observedAt": "2026-12-07T19:45:24.012Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -10847,11 +10889,11 @@
     }
   },
   "escudo-compara": {
-    "observedAt": "2026-11-30T19:22:37.802Z",
+    "observedAt": "2026-12-07T19:45:24.632Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 6,
-      "retainedCount": 6,
+      "observedCount": 7,
+      "retainedCount": 7,
       "items": [
         {
           "name": "alternativas"
@@ -10870,6 +10912,9 @@
         },
         {
           "name": "melhores_para"
+        },
+        {
+          "name": "promocoes_em_vigor"
         }
       ]
     },
@@ -10885,7 +10930,7 @@
     }
   },
   "esim-grab": {
-    "observedAt": "2026-11-30T19:22:25.164Z",
+    "observedAt": "2026-12-07T19:45:11.073Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -10924,7 +10969,7 @@
     }
   },
   "evelyn-tarot": {
-    "observedAt": "2026-11-30T19:21:04.305Z",
+    "observedAt": "2026-12-07T19:43:59.108Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -10993,7 +11038,7 @@
     }
   },
   "evenda": {
-    "observedAt": "2026-11-30T19:22:05.847Z",
+    "observedAt": "2026-12-07T19:44:53.288Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 93,
@@ -11164,7 +11209,7 @@
     }
   },
   "evlek": {
-    "observedAt": "2026-11-30T19:22:40.169Z",
+    "observedAt": "2026-12-07T19:45:26.234Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -11239,9 +11284,12 @@
       ]
     },
     "prompts": {
-      "observedCount": 2,
-      "retainedCount": 2,
+      "observedCount": 3,
+      "retainedCount": 3,
       "items": [
+        {
+          "name": "home_search"
+        },
         {
           "name": "property_scenario"
         },
@@ -11252,7 +11300,7 @@
     }
   },
   "exa": {
-    "observedAt": "2026-11-30T19:18:37.549Z",
+    "observedAt": "2026-12-07T19:41:05.205Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -11289,7 +11337,7 @@
     }
   },
   "excalidraw": {
-    "observedAt": "2026-11-30T19:19:10.271Z",
+    "observedAt": "2026-12-07T19:41:40.701Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -11324,7 +11372,7 @@
     }
   },
   "excessionlabs": {
-    "observedAt": "2026-11-30T19:19:41.744Z",
+    "observedAt": "2026-12-07T19:42:09.698Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -11362,7 +11410,7 @@
     }
   },
   "expenseos": {
-    "observedAt": "2026-12-03T00:23:45.158Z",
+    "observedAt": "2026-12-07T19:45:34.242Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 17,
@@ -11461,12 +11509,15 @@
     }
   },
   "extra-desktop-operator": {
-    "observedAt": "2026-11-30T19:23:13.692Z",
+    "observedAt": "2026-12-07T19:46:04.873Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 8,
-      "retainedCount": 8,
+      "observedCount": 10,
+      "retainedCount": 10,
       "items": [
+        {
+          "name": "extra_cancel"
+        },
         {
           "name": "extra_click"
         },
@@ -11490,6 +11541,9 @@
         },
         {
           "name": "extra_type"
+        },
+        {
+          "name": "extra_verify_state"
         }
       ]
     },
@@ -11505,7 +11559,7 @@
     }
   },
   "fabivo": {
-    "observedAt": "2026-11-30T19:23:12.149Z",
+    "observedAt": "2026-12-07T19:46:03.905Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -11532,7 +11586,7 @@
     }
   },
   "factograph": {
-    "observedAt": "2026-11-30T19:22:39.173Z",
+    "observedAt": "2026-12-07T19:45:26.835Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -11573,7 +11627,7 @@
     }
   },
   "family-trip-budget": {
-    "observedAt": "2026-11-30T19:21:50.159Z",
+    "observedAt": "2026-12-07T19:44:41.159Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -11596,7 +11650,7 @@
     }
   },
   "faxette": {
-    "observedAt": "2026-11-30T19:21:50.687Z",
+    "observedAt": "2026-12-07T19:44:41.447Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 22,
@@ -11692,7 +11746,7 @@
     }
   },
   "ferienhausmiete-de": {
-    "observedAt": "2026-11-30T19:21:53.463Z",
+    "observedAt": "2026-12-07T19:44:43.968Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -11724,7 +11778,7 @@
     }
   },
   "fernweh-charge": {
-    "observedAt": "2026-11-30T19:21:17.616Z",
+    "observedAt": "2026-12-07T19:44:14.702Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -11757,7 +11811,7 @@
     }
   },
   "fielddraft": {
-    "observedAt": "2026-11-30T19:22:05.268Z",
+    "observedAt": "2026-12-07T19:44:52.355Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -11801,7 +11855,7 @@
     }
   },
   "findable": {
-    "observedAt": "2026-11-30T19:22:05.263Z",
+    "observedAt": "2026-12-07T19:44:52.676Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -11827,7 +11881,7 @@
     }
   },
   "fiperly": {
-    "observedAt": "2026-11-30T19:21:31.494Z",
+    "observedAt": "2026-12-07T19:44:25.606Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -11862,7 +11916,7 @@
     }
   },
   "fiveable-ap-students": {
-    "observedAt": "2026-11-30T19:22:22.116Z",
+    "observedAt": "2026-12-07T19:45:06.476Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 38,
@@ -12019,7 +12073,7 @@
     }
   },
   "fiveable-ap-teachers": {
-    "observedAt": "2026-11-30T19:22:19.881Z",
+    "observedAt": "2026-12-07T19:45:06.679Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 77,
@@ -12235,17 +12289,41 @@
     }
   },
   "fiverr": {
-    "observedAt": "2026-11-30T19:19:55.018Z",
+    "observedAt": "2026-12-07T19:42:27.327Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 9,
-      "retainedCount": 9,
+      "observedCount": 25,
+      "retainedCount": 25,
       "items": [
+        {
+          "name": "accept_delivery"
+        },
+        {
+          "name": "create_checkout"
+        },
+        {
+          "name": "finalize_attachment_upload"
+        },
         {
           "name": "find_freelancers"
         },
         {
+          "name": "get_attachment_upload_policy"
+        },
+        {
+          "name": "get_checkout_status"
+        },
+        {
+          "name": "get_conversation"
+        },
+        {
           "name": "get_freelancer_overview"
+        },
+        {
+          "name": "get_order"
+        },
+        {
+          "name": "get_order_requirements"
         },
         {
           "name": "get_seller_profile"
@@ -12254,13 +12332,37 @@
           "name": "get_seller_reviews_summary"
         },
         {
+          "name": "list_conversations"
+        },
+        {
+          "name": "list_deliveries"
+        },
+        {
+          "name": "list_orders"
+        },
+        {
           "name": "list_seller_gigs"
         },
         {
           "name": "list_seller_reviews"
         },
         {
+          "name": "manage_conversation"
+        },
+        {
+          "name": "open_attachment_upload"
+        },
+        {
+          "name": "request_revision"
+        },
+        {
+          "name": "send_message"
+        },
+        {
           "name": "submit_feedback"
+        },
+        {
+          "name": "submit_order_requirements"
         },
         {
           "name": "take_brief_to_mira"
@@ -12271,7 +12373,7 @@
       ]
     },
     "resources": {
-      "observedCount": 3,
+      "observedCount": 4,
       "retainedCount": 1,
       "items": [
         {
@@ -12286,7 +12388,7 @@
     }
   },
   "flowboxx": {
-    "observedAt": "2026-11-30T19:22:07.411Z",
+    "observedAt": "2026-12-07T19:44:55.221Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -12330,7 +12432,7 @@
     }
   },
   "fluenticons": {
-    "observedAt": "2026-11-30T19:22:45.710Z",
+    "observedAt": "2026-12-07T19:45:34.554Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -12365,7 +12467,7 @@
     }
   },
   "folklore": {
-    "observedAt": "2026-11-30T19:19:35.894Z",
+    "observedAt": "2026-12-07T19:42:06.427Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -12438,7 +12540,7 @@
     }
   },
   "fonsora": {
-    "observedAt": "2026-12-04T00:09:20.818Z",
+    "observedAt": "2026-12-07T19:49:31.511Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -12503,7 +12605,7 @@
     }
   },
   "foolfishgames": {
-    "observedAt": "2026-12-04T08:35:54.436Z",
+    "observedAt": "2026-12-07T19:49:32.134Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -12538,7 +12640,7 @@
     }
   },
   "football-games-results-scores": {
-    "observedAt": "2026-11-30T19:21:02.377Z",
+    "observedAt": "2026-12-07T19:43:57.203Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -12601,7 +12703,7 @@
     }
   },
   "football-on-uk-tv": {
-    "observedAt": "2026-12-02T07:25:03.598Z",
+    "observedAt": "2026-12-07T19:48:48.198Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -12624,7 +12726,7 @@
     }
   },
   "foto-foto": {
-    "observedAt": "2026-11-30T19:23:00.777Z",
+    "observedAt": "2026-12-07T19:45:50.925Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -12678,7 +12780,7 @@
     }
   },
   "fourthwall": {
-    "observedAt": "2026-11-30T19:20:16.191Z",
+    "observedAt": "2026-12-07T19:42:55.941Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 149,
@@ -12837,7 +12939,7 @@
     }
   },
   "freetts": {
-    "observedAt": "2026-11-30T19:22:25.994Z",
+    "observedAt": "2026-12-07T19:45:12.378Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -12919,7 +13021,7 @@
     }
   },
   "fundraise-up-for-donors": {
-    "observedAt": "2026-11-30T19:20:38.599Z",
+    "observedAt": "2026-12-07T19:43:32.218Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -12963,7 +13065,7 @@
     }
   },
   "game-maker-ai": {
-    "observedAt": "2026-12-02T07:25:03.282Z",
+    "observedAt": "2026-12-07T19:48:47.155Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -12984,9 +13086,13 @@
       ]
     },
     "resources": {
-      "observedCount": 0,
-      "retainedCount": 0,
-      "items": []
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Game project form"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -12995,7 +13101,7 @@
     }
   },
   "gameanalytics": {
-    "observedAt": "2026-11-30T19:19:12.961Z",
+    "observedAt": "2026-12-07T19:41:44.069Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -13021,7 +13127,7 @@
     }
   },
   "gamepricefeed": {
-    "observedAt": "2026-11-30T19:22:45.674Z",
+    "observedAt": "2026-12-07T19:45:34.558Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -13054,7 +13160,7 @@
     }
   },
   "gcc-car-deals": {
-    "observedAt": "2026-11-30T19:22:38.796Z",
+    "observedAt": "2026-12-07T19:45:26.337Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -13081,9 +13187,13 @@
       ]
     },
     "resources": {
-      "observedCount": 0,
-      "retainedCount": 0,
-      "items": []
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "price-guide-card"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -13092,7 +13202,7 @@
     }
   },
   "gemini-exchange": {
-    "observedAt": "2026-11-30T19:19:48.461Z",
+    "observedAt": "2026-12-07T19:42:19.181Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 19,
@@ -13182,143 +13292,215 @@
     }
   },
   "gemmein-for-business": {
-    "observedAt": "2026-11-30T19:23:12.776Z",
+    "observedAt": "2026-12-07T19:46:04.472Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 146,
-      "retainedCount": 44,
+      "observedCount": 103,
+      "retainedCount": 68,
       "items": [
         {
           "name": "ai_calls_read"
         },
         {
-          "name": "alert_preferences"
+          "name": "ai_provider_key_connect"
         },
         {
-          "name": "app_status"
+          "name": "ai_tool_test_run"
         },
         {
-          "name": "approvals_list"
+          "name": "alerts_read"
         },
         {
-          "name": "buy_plan"
+          "name": "alerts_set"
         },
         {
-          "name": "cancel_approval"
+          "name": "app_create"
         },
         {
-          "name": "changes"
+          "name": "app_delete"
         },
         {
-          "name": "check_integration"
+          "name": "app_file_apply"
         },
         {
-          "name": "close_circle"
+          "name": "app_promote"
         },
         {
-          "name": "connect_payments"
+          "name": "app_prove"
         },
         {
-          "name": "create_app"
+          "name": "app_read"
         },
         {
-          "name": "declare_collection"
+          "name": "app_rename"
         },
         {
-          "name": "delete_app"
+          "name": "approval_cancel"
         },
         {
-          "name": "dev_delete_ai_alias"
+          "name": "approvals_read"
         },
         {
-          "name": "dev_delete_ai_tool"
+          "name": "apps_read"
         },
         {
-          "name": "dev_delete_collection"
+          "name": "circle_close"
         },
         {
-          "name": "dev_delete_email_template"
+          "name": "circle_remove_member"
         },
         {
-          "name": "dev_delete_function"
+          "name": "connections_read"
         },
         {
-          "name": "dev_delete_record"
-        },
-        {
-          "name": "dev_delete_relay"
-        },
-        {
-          "name": "dev_delete_view"
-        },
-        {
-          "name": "dev_email_template_preview"
-        },
-        {
-          "name": "dev_email_template_test"
-        },
-        {
-          "name": "dev_email_templates"
-        },
-        {
-          "name": "dev_errors"
-        },
-        {
-          "name": "dev_functions"
-        },
-        {
-          "name": "dev_logs"
-        },
-        {
-          "name": "dev_people"
-        },
-        {
-          "name": "dev_records"
-        },
-        {
-          "name": "dev_view"
+          "name": "domain_add"
         },
         {
           "name": "domain_check"
         },
         {
-          "name": "domain_connect_link"
+          "name": "domain_hide_site"
         },
         {
-          "name": "domain_site"
+          "name": "domain_remove"
         },
         {
-          "name": "explain_error"
+          "name": "domain_show_site"
         },
         {
-          "name": "explain_relay"
+          "name": "domains_read"
         },
         {
-          "name": "explain_rule"
+          "name": "email_delivery_read"
         },
         {
-          "name": "function_secret"
+          "name": "email_preview_read"
+        },
+        {
+          "name": "email_template_send_test"
+        },
+        {
+          "name": "email_templates_read"
+        },
+        {
+          "name": "errors_read"
+        },
+        {
+          "name": "explain_read"
+        },
+        {
+          "name": "file_read"
+        },
+        {
+          "name": "follow_end"
+        },
+        {
+          "name": "functions_read"
         },
         {
           "name": "guide"
         },
         {
+          "name": "inbox_read"
+        },
+        {
           "name": "inbox_reply"
         },
         {
-          "name": "keys_list"
+          "name": "inbox_reply_grant"
         },
         {
-          "name": "live_action_status"
+          "name": "integration_check"
         },
         {
-          "name": "live_emails"
+          "name": "keys_read"
         },
         {
-          "name": "live_errors"
+          "name": "live_read_grant"
         },
         {
-          "name": "live_inbox"
+          "name": "logs_read"
+        },
+        {
+          "name": "overview_read"
+        },
+        {
+          "name": "people_read"
+        },
+        {
+          "name": "person_cancel_subscription"
+        },
+        {
+          "name": "person_delete"
+        },
+        {
+          "name": "person_grant_credits"
+        },
+        {
+          "name": "person_read"
+        },
+        {
+          "name": "person_suspend"
+        },
+        {
+          "name": "person_unsuspend"
+        },
+        {
+          "name": "plan_buy"
+        },
+        {
+          "name": "plan_read"
+        },
+        {
+          "name": "promote_plan_read"
+        },
+        {
+          "name": "record_create"
+        },
+        {
+          "name": "record_delete"
+        },
+        {
+          "name": "record_publish"
+        },
+        {
+          "name": "record_unpublish"
+        },
+        {
+          "name": "record_update"
+        },
+        {
+          "name": "records_read"
+        },
+        {
+          "name": "refund_steps_read"
+        },
+        {
+          "name": "relay_pause"
+        },
+        {
+          "name": "relay_resume"
+        },
+        {
+          "name": "relay_run_replay"
+        },
+        {
+          "name": "relay_runs_read"
+        },
+        {
+          "name": "request_read"
+        },
+        {
+          "name": "revenue_read"
+        },
+        {
+          "name": "secret_set"
+        },
+        {
+          "name": "secrets_read"
+        },
+        {
+          "name": "sender_words_set"
         }
       ]
     },
@@ -13334,7 +13516,7 @@
     }
   },
   "getagents": {
-    "observedAt": "2026-11-30T19:22:08.136Z",
+    "observedAt": "2026-12-07T19:44:57.673Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -13369,7 +13551,7 @@
     }
   },
   "getsize": {
-    "observedAt": "2026-11-30T19:23:01.522Z",
+    "observedAt": "2026-12-07T19:45:51.981Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -13413,7 +13595,7 @@
     }
   },
   "giftstoprint": {
-    "observedAt": "2026-11-30T19:22:45.976Z",
+    "observedAt": "2026-12-07T19:45:34.556Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -13448,7 +13630,7 @@
     }
   },
   "gitbook-docs": {
-    "observedAt": "2026-11-30T19:18:36.676Z",
+    "observedAt": "2026-12-07T19:41:04.986Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -13480,7 +13662,7 @@
     }
   },
   "gitmcp": {
-    "observedAt": "2026-11-30T19:18:37.426Z",
+    "observedAt": "2026-12-07T19:41:04.824Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -13515,12 +13697,15 @@
     }
   },
   "gleanmark": {
-    "observedAt": "2026-11-30T19:20:21.679Z",
+    "observedAt": "2026-12-07T19:43:04.986Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 64,
-      "retainedCount": 37,
+      "observedCount": 120,
+      "retainedCount": 31,
       "items": [
+        {
+          "name": "analyze_portfolio_risk"
+        },
         {
           "name": "analyze_prosecution_history"
         },
@@ -13528,10 +13713,22 @@
           "name": "analyze_ttab_proceeding"
         },
         {
+          "name": "assemble_exhibits"
+        },
+        {
           "name": "check_brand_availability"
         },
         {
           "name": "check_domain_availability"
+        },
+        {
+          "name": "check_new_conflicts"
+        },
+        {
+          "name": "check_social_handles"
+        },
+        {
+          "name": "compare_firms"
         },
         {
           "name": "compare_marks"
@@ -13543,13 +13740,37 @@
           "name": "count_trademarks_by_attributes"
         },
         {
+          "name": "draft_client_letter"
+        },
+        {
+          "name": "draft_oa_response"
+        },
+        {
+          "name": "explain_refusal_outcomes"
+        },
+        {
           "name": "fetch"
         },
         {
           "name": "get_chain_of_title"
         },
         {
+          "name": "get_cited_mark_history"
+        },
+        {
           "name": "get_class_relationships"
+        },
+        {
+          "name": "get_client_letter"
+        },
+        {
+          "name": "get_client_portfolios"
+        },
+        {
+          "name": "get_client_ttab_activity"
+        },
+        {
+          "name": "get_coexistence_evidence"
         },
         {
           "name": "get_cohort_event_intervals"
@@ -13561,76 +13782,19 @@
           "name": "get_correspondent_specialization"
         },
         {
+          "name": "get_crowded_field_evidence"
+        },
+        {
           "name": "get_deadline_satisfaction_mapping"
+        },
+        {
+          "name": "get_disclaimer_evidence"
         },
         {
           "name": "get_event_code_reference"
         },
         {
           "name": "get_event_status_mapping"
-        },
-        {
-          "name": "get_fame_profile"
-        },
-        {
-          "name": "get_firm_correspondent_tasks"
-        },
-        {
-          "name": "get_firm_deadlines"
-        },
-        {
-          "name": "get_firm_oa_outcomes"
-        },
-        {
-          "name": "get_firm_top_correspondents"
-        },
-        {
-          "name": "get_latest_office_action"
-        },
-        {
-          "name": "get_mark_ai_summary"
-        },
-        {
-          "name": "get_mark_deadlines"
-        },
-        {
-          "name": "get_mark_international_profile"
-        },
-        {
-          "name": "get_mark_owner_landscape"
-        },
-        {
-          "name": "get_mark_prosecution_summary"
-        },
-        {
-          "name": "get_nice_classes"
-        },
-        {
-          "name": "get_owner_ai_summary"
-        },
-        {
-          "name": "get_owner_deadlines"
-        },
-        {
-          "name": "get_owner_filing_trends"
-        },
-        {
-          "name": "get_owner_goods_keywords"
-        },
-        {
-          "name": "get_owner_related_parties"
-        },
-        {
-          "name": "get_owner_ttab_enforcement"
-        },
-        {
-          "name": "get_owner_ttab_stats"
-        },
-        {
-          "name": "get_prosecution_document"
-        },
-        {
-          "name": "get_prosecution_timeline"
         }
       ]
     },
@@ -13689,7 +13853,7 @@
     }
   },
   "globestudio": {
-    "observedAt": "2026-11-30T19:22:38.594Z",
+    "observedAt": "2026-12-07T19:45:27.131Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -13727,7 +13891,7 @@
     }
   },
   "gmail": {
-    "observedAt": "2026-11-30T19:20:28.312Z",
+    "observedAt": "2026-12-07T19:43:16.173Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 30,
@@ -13813,7 +13977,7 @@
     }
   },
   "godaddy": {
-    "observedAt": "2026-11-30T19:19:50.190Z",
+    "observedAt": "2026-12-07T19:42:20.254Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 57,
@@ -13971,7 +14135,7 @@
     }
   },
   "goodnotes": {
-    "observedAt": "2026-11-30T19:19:51.844Z",
+    "observedAt": "2026-12-07T19:42:21.469Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -14007,7 +14171,7 @@
     }
   },
   "google-alloydb": {
-    "observedAt": "2026-11-30T19:18:51.381Z",
+    "observedAt": "2026-12-07T19:41:20.521Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 17,
@@ -14078,7 +14242,7 @@
     }
   },
   "google-bigquery": {
-    "observedAt": "2026-11-30T19:18:40.489Z",
+    "observedAt": "2026-12-07T19:41:09.036Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -14125,7 +14289,7 @@
     }
   },
   "google-calendar": {
-    "observedAt": "2026-11-30T19:20:28.485Z",
+    "observedAt": "2026-12-07T19:43:16.586Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -14172,7 +14336,7 @@
     }
   },
   "google-cloud-logging": {
-    "observedAt": "2026-11-30T19:18:51.770Z",
+    "observedAt": "2026-12-07T19:41:21.037Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -14210,7 +14374,7 @@
     }
   },
   "google-cloud-monitoring": {
-    "observedAt": "2026-11-30T19:18:51.879Z",
+    "observedAt": "2026-12-07T19:41:21.286Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -14257,7 +14421,7 @@
     }
   },
   "google-cloud-resource-manager": {
-    "observedAt": "2026-11-30T19:18:49.759Z",
+    "observedAt": "2026-12-07T19:41:18.476Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -14280,7 +14444,7 @@
     }
   },
   "google-cloud-run": {
-    "observedAt": "2026-11-30T19:18:49.437Z",
+    "observedAt": "2026-12-07T19:41:18.411Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -14319,7 +14483,7 @@
     }
   },
   "google-compute-engine": {
-    "observedAt": "2026-11-30T19:18:49.075Z",
+    "observedAt": "2026-12-07T19:41:18.901Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 29,
@@ -14426,7 +14590,7 @@
     }
   },
   "google-developer-knowledge": {
-    "observedAt": "2026-11-30T19:18:33.866Z",
+    "observedAt": "2026-12-07T19:41:02.285Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -14455,7 +14619,7 @@
     }
   },
   "google-firestore": {
-    "observedAt": "2026-11-30T19:18:51.656Z",
+    "observedAt": "2026-12-07T19:41:21.363Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 23,
@@ -14544,7 +14708,7 @@
     }
   },
   "google-kubernetes-engine": {
-    "observedAt": "2026-11-30T19:18:50.759Z",
+    "observedAt": "2026-12-07T19:41:18.271Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 27,
@@ -14645,7 +14809,7 @@
     }
   },
   "google-spanner": {
-    "observedAt": "2026-11-30T19:18:51.168Z",
+    "observedAt": "2026-12-07T19:41:20.496Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 16,
@@ -14713,7 +14877,7 @@
     }
   },
   "govbot-bills-regulations": {
-    "observedAt": "2026-11-29T21:13:03.507Z",
+    "observedAt": "2026-12-07T19:48:39.177Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -14763,7 +14927,7 @@
     }
   },
   "govbot-community-designations": {
-    "observedAt": "2026-11-29T21:13:03.592Z",
+    "observedAt": "2026-12-07T19:48:39.394Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -14798,7 +14962,7 @@
     }
   },
   "govbot-county-hazards": {
-    "observedAt": "2026-11-29T21:13:00.030Z",
+    "observedAt": "2026-12-07T19:48:35.841Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -14833,7 +14997,7 @@
     }
   },
   "govbot-data-catalogs-stats": {
-    "observedAt": "2026-11-29T21:13:00.993Z",
+    "observedAt": "2026-12-07T19:48:38.178Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -14883,7 +15047,7 @@
     }
   },
   "govbot-disaster-history": {
-    "observedAt": "2026-11-29T21:13:00.224Z",
+    "observedAt": "2026-12-07T19:48:34.561Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -14921,7 +15085,7 @@
     }
   },
   "govbot-earthquakes-landslides": {
-    "observedAt": "2026-11-29T21:13:00.149Z",
+    "observedAt": "2026-12-07T19:48:36.994Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -14956,7 +15120,7 @@
     }
   },
   "govbot-energy-infrastructure": {
-    "observedAt": "2026-11-29T21:13:04.093Z",
+    "observedAt": "2026-12-07T19:48:40.569Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -14991,7 +15155,7 @@
     }
   },
   "govbot-environmental-context": {
-    "observedAt": "2026-11-29T21:13:05.471Z",
+    "observedAt": "2026-12-07T19:48:40.697Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -15029,7 +15193,7 @@
     }
   },
   "govbot-mitigation-plans": {
-    "observedAt": "2026-11-29T21:13:05.601Z",
+    "observedAt": "2026-12-07T19:48:41.633Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -15064,7 +15228,7 @@
     }
   },
   "govbot-organization-records": {
-    "observedAt": "2026-11-29T21:13:03.048Z",
+    "observedAt": "2026-12-07T19:48:38.327Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -15099,7 +15263,7 @@
     }
   },
   "govbot-product-recalls": {
-    "observedAt": "2026-11-29T21:13:02.639Z",
+    "observedAt": "2026-12-07T19:48:38.081Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -15137,7 +15301,7 @@
     }
   },
   "govbot-public-lands-wildfire": {
-    "observedAt": "2026-11-29T21:13:06.276Z",
+    "observedAt": "2026-12-07T19:48:41.819Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -15172,7 +15336,7 @@
     }
   },
   "govbot-soils": {
-    "observedAt": "2026-11-29T21:13:03.175Z",
+    "observedAt": "2026-12-07T19:48:40.812Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -15210,7 +15374,7 @@
     }
   },
   "govbot-structure-inventory": {
-    "observedAt": "2026-11-29T21:13:01.595Z",
+    "observedAt": "2026-12-07T19:48:37.177Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -15245,7 +15409,7 @@
     }
   },
   "govbot-tides-terrain": {
-    "observedAt": "2026-11-29T21:13:02.869Z",
+    "observedAt": "2026-12-07T19:48:39.238Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -15283,7 +15447,7 @@
     }
   },
   "govbot-weather-water-floods": {
-    "observedAt": "2026-11-29T21:13:00.912Z",
+    "observedAt": "2026-12-07T19:48:35.854Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -15339,7 +15503,7 @@
     }
   },
   "govisit": {
-    "observedAt": "2026-11-30T19:19:42.938Z",
+    "observedAt": "2026-12-07T19:42:11.542Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 26,
@@ -15437,7 +15601,7 @@
     }
   },
   "graffiticode": {
-    "observedAt": "2026-11-30T19:22:07.408Z",
+    "observedAt": "2026-12-07T19:44:53.875Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -15488,7 +15652,7 @@
     }
   },
   "granted": {
-    "observedAt": "2026-11-30T19:19:59.416Z",
+    "observedAt": "2026-12-07T19:42:36.151Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -15539,11 +15703,11 @@
     }
   },
   "grantexec-grantgpt": {
-    "observedAt": "2026-12-02T07:25:04.526Z",
+    "observedAt": "2026-12-07T19:48:48.474Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 41,
-      "retainedCount": 28,
+      "observedCount": 46,
+      "retainedCount": 26,
       "items": [
         {
           "name": "assess_eligibility"
@@ -15622,19 +15786,35 @@
         },
         {
           "name": "grant_exists"
-        },
-        {
-          "name": "list_euna_grants_resources"
-        },
-        {
-          "name": "list_profiles"
         }
       ]
     },
     "resources": {
-      "observedCount": 0,
-      "retainedCount": 0,
-      "items": []
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "Explore grant opportunities"
+        },
+        {
+          "name": "GrantGPT grant matches"
+        },
+        {
+          "name": "GrantGPT grant picker"
+        },
+        {
+          "name": "GrantGPT organization profile picker"
+        },
+        {
+          "name": "GrantGPT submission checklist"
+        },
+        {
+          "name": "GrantGPT workflow picker"
+        },
+        {
+          "name": "Saved grant deadlines"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -15643,7 +15823,7 @@
     }
   },
   "graphchinese": {
-    "observedAt": "2026-11-30T19:22:40.679Z",
+    "observedAt": "2026-12-07T19:45:29.582Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -15693,7 +15873,7 @@
     }
   },
   "greenfee365": {
-    "observedAt": "2026-11-30T19:21:52.350Z",
+    "observedAt": "2026-12-07T19:44:42.779Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -15732,7 +15912,7 @@
     }
   },
   "grep": {
-    "observedAt": "2026-11-30T19:18:39.161Z",
+    "observedAt": "2026-12-07T19:41:07.618Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -15755,14 +15935,17 @@
     }
   },
   "greptile": {
-    "observedAt": "2026-11-30T19:18:57.136Z",
+    "observedAt": "2026-12-07T19:41:27.541Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 21,
-      "retainedCount": 20,
+      "observedCount": 22,
+      "retainedCount": 19,
       "items": [
         {
-          "name": "create_custom_context"
+          "name": "create_custom_rule"
+        },
+        {
+          "name": "delete_custom_rule"
         },
         {
           "name": "get_analytics_overview"
@@ -15771,7 +15954,7 @@
           "name": "get_code_review"
         },
         {
-          "name": "get_custom_context"
+          "name": "get_custom_rule"
         },
         {
           "name": "get_knowledge_base_document"
@@ -15792,7 +15975,7 @@
           "name": "list_code_reviews"
         },
         {
-          "name": "list_custom_context"
+          "name": "list_custom_rules"
         },
         {
           "name": "list_knowledge_base_documents"
@@ -15813,13 +15996,7 @@
           "name": "list_repositories"
         },
         {
-          "name": "search_custom_context"
-        },
-        {
           "name": "search_greptile_comments"
-        },
-        {
-          "name": "search_knowledge_base"
         }
       ]
     },
@@ -15839,7 +16016,7 @@
     }
   },
   "gtm-for-one": {
-    "observedAt": "2026-11-30T19:23:12.970Z",
+    "observedAt": "2026-12-07T19:46:04.833Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -15881,7 +16058,7 @@
     }
   },
   "guest-pictures": {
-    "observedAt": "2026-11-30T19:23:13.629Z",
+    "observedAt": "2026-12-07T19:46:04.877Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -15923,7 +16100,7 @@
     }
   },
   "habits-tracker": {
-    "observedAt": "2026-11-30T19:23:14.000Z",
+    "observedAt": "2026-12-07T19:46:05.780Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -15983,7 +16160,7 @@
     }
   },
   "haitidocs": {
-    "observedAt": "2026-11-30T19:22:25.717Z",
+    "observedAt": "2026-12-07T19:45:12.812Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -16046,7 +16223,7 @@
     }
   },
   "hajatek": {
-    "observedAt": "2026-12-02T12:32:17.105Z",
+    "observedAt": "2026-12-07T19:49:05.721Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -16073,7 +16250,7 @@
     }
   },
   "handymade": {
-    "observedAt": "2026-11-30T19:22:40.429Z",
+    "observedAt": "2026-12-07T19:45:28.686Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -16108,7 +16285,7 @@
     }
   },
   "hangeul-fonts": {
-    "observedAt": "2026-11-30T19:22:40.560Z",
+    "observedAt": "2026-12-07T19:45:28.765Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -16149,7 +16326,7 @@
     }
   },
   "have-i-been-pwned": {
-    "observedAt": "2026-12-03T00:21:03.965Z",
+    "observedAt": "2026-12-07T19:49:13.784Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 18,
@@ -16212,7 +16389,7 @@
       ]
     },
     "resources": {
-      "observedCount": 1064,
+      "observedCount": 1066,
       "retainedCount": 100,
       "items": [
         {
@@ -16531,11 +16708,11 @@
     }
   },
   "heistclips": {
-    "observedAt": "2026-12-03T00:23:23.719Z",
+    "observedAt": "2026-12-07T19:49:28.752Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 28,
-      "retainedCount": 28,
+      "observedCount": 32,
+      "retainedCount": 30,
       "items": [
         {
           "name": "campaigns_for_streamer"
@@ -16557,6 +16734,18 @@
         },
         {
           "name": "find_clip_moments"
+        },
+        {
+          "name": "find_episode_moments"
+        },
+        {
+          "name": "find_game_moments"
+        },
+        {
+          "name": "find_scene_moments"
+        },
+        {
+          "name": "find_set_moments"
         },
         {
           "name": "list_feature_requests"
@@ -16614,12 +16803,6 @@
         },
         {
           "name": "verify_account"
-        },
-        {
-          "name": "watch_streamer"
-        },
-        {
-          "name": "whats_new"
         }
       ]
     },
@@ -16635,7 +16818,7 @@
     }
   },
   "hellogem": {
-    "observedAt": "2026-11-30T19:22:09.407Z",
+    "observedAt": "2026-12-07T19:44:55.954Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -16661,7 +16844,7 @@
     }
   },
   "heroes-of-ai-league": {
-    "observedAt": "2026-11-30T19:22:47.039Z",
+    "observedAt": "2026-12-07T19:45:35.898Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -16700,7 +16883,7 @@
     }
   },
   "hireseeker": {
-    "observedAt": "2026-11-30T19:22:10.035Z",
+    "observedAt": "2026-12-07T19:44:58.974Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -16735,7 +16918,7 @@
     }
   },
   "honestdog": {
-    "observedAt": "2026-11-30T19:21:32.517Z",
+    "observedAt": "2026-12-07T19:44:27.711Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -16774,11 +16957,11 @@
     }
   },
   "hookr": {
-    "observedAt": "2026-11-30T19:21:27.161Z",
+    "observedAt": "2026-12-07T19:44:22.245Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 49,
-      "retainedCount": 23,
+      "observedCount": 52,
+      "retainedCount": 22,
       "items": [
         {
           "name": "hookr_agent_gate"
@@ -16803,6 +16986,9 @@
         },
         {
           "name": "hookr_build_agent_links"
+        },
+        {
+          "name": "hookr_build_agent_register"
         },
         {
           "name": "hookr_build_borrow"
@@ -16842,12 +17028,6 @@
         },
         {
           "name": "hookr_build_tokenize"
-        },
-        {
-          "name": "hookr_check_trade"
-        },
-        {
-          "name": "hookr_claims"
         }
       ]
     },
@@ -16925,7 +17105,7 @@
     }
   },
   "horizon-pet-waste-solutions": {
-    "observedAt": "2026-11-30T19:21:33.119Z",
+    "observedAt": "2026-12-07T19:44:26.107Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -16957,7 +17137,7 @@
     }
   },
   "hoursaved": {
-    "observedAt": "2026-11-30T19:23:13.745Z",
+    "observedAt": "2026-12-07T19:46:05.260Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -16989,7 +17169,7 @@
     }
   },
   "houseloop": {
-    "observedAt": "2026-11-30T19:23:02.892Z",
+    "observedAt": "2026-12-07T19:45:51.740Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -17030,11 +17210,11 @@
     }
   },
   "hovercode": {
-    "observedAt": "2026-11-30T19:22:54.324Z",
+    "observedAt": "2026-12-07T19:45:44.033Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 36,
-      "retainedCount": 25,
+      "observedCount": 37,
+      "retainedCount": 21,
       "items": [
         {
           "name": "build_page"
@@ -17098,18 +17278,6 @@
         },
         {
           "name": "get_short_link_activity"
-        },
-        {
-          "name": "list_block_types"
-        },
-        {
-          "name": "list_folders"
-        },
-        {
-          "name": "list_forms"
-        },
-        {
-          "name": "list_pages"
         }
       ]
     },
@@ -17129,11 +17297,11 @@
     }
   },
   "hugging-face": {
-    "observedAt": "2026-11-30T19:18:32.665Z",
+    "observedAt": "2026-12-07T19:41:02.107Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 4,
-      "retainedCount": 4,
+      "observedCount": 3,
+      "retainedCount": 3,
       "items": [
         {
           "name": "hf_fs"
@@ -17143,14 +17311,11 @@
         },
         {
           "name": "hub_repo_details"
-        },
-        {
-          "name": "hub_repo_search"
         }
       ]
     },
     "resources": {
-      "observedCount": 115,
+      "observedCount": 106,
       "retainedCount": 100,
       "items": [
         {
@@ -17170,9 +17335,6 @@
         },
         {
           "name": "3d-outputs.md"
-        },
-        {
-          "name": "adapting-to-the-lora.md"
         },
         {
           "name": "alerts.md"
@@ -17203,9 +17365,6 @@
         },
         {
           "name": "create_role.py"
-        },
-        {
-          "name": "creative-mode.md"
         },
         {
           "name": "cuda-and-deps.md"
@@ -17301,16 +17460,10 @@
           "name": "hub_saving.md"
         },
         {
-          "name": "huggingface-best"
-        },
-        {
           "name": "huggingface-datasets"
         },
         {
           "name": "huggingface-gradio"
-        },
-        {
-          "name": "huggingface-lora-space-builder"
         },
         {
           "name": "huggingface-papers"
@@ -17343,9 +17496,6 @@
           "name": "known-errors.md"
         },
         {
-          "name": "krea-2.md"
-        },
-        {
           "name": "logging_metrics.md"
         },
         {
@@ -17359,9 +17509,6 @@
         },
         {
           "name": "losses_sparse_encoder.md"
-        },
-        {
-          "name": "ltx.md"
         },
         {
           "name": "mine_hard_negatives.py"
@@ -17394,9 +17541,6 @@
           "name": "prompts_and_instructions.md"
         },
         {
-          "name": "qwen-image.md"
-        },
-        {
           "name": "README.md"
         },
         {
@@ -17416,9 +17560,6 @@
         },
         {
           "name": "setup_env.py"
-        },
-        {
-          "name": "tasks.md"
         },
         {
           "name": "teardown.py"
@@ -17452,6 +17593,30 @@
         },
         {
           "name": "train_sentence_transformer_matryoshka_example.py"
+        },
+        {
+          "name": "train_sentence_transformer_multi_dataset_example.py"
+        },
+        {
+          "name": "train_sentence_transformer_static_embedding_example.py"
+        },
+        {
+          "name": "train_sentence_transformer_with_lora_example.py"
+        },
+        {
+          "name": "train_sparse_encoder_distillation_example.py"
+        },
+        {
+          "name": "train_sparse_encoder_example.py"
+        },
+        {
+          "name": "train-sentence-transformers"
+        },
+        {
+          "name": "training_args.md"
+        },
+        {
+          "name": "transformers-js"
         }
       ]
     },
@@ -17462,7 +17627,7 @@
     }
   },
   "i-gaming": {
-    "observedAt": "2026-11-30T19:20:26.910Z",
+    "observedAt": "2026-12-07T19:43:11.987Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 17,
@@ -17533,7 +17698,7 @@
     }
   },
   "icd-10-codes": {
-    "observedAt": "2026-11-30T19:19:46.089Z",
+    "observedAt": "2026-12-07T19:42:15.531Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -17571,7 +17736,7 @@
     }
   },
   "infinitewatch": {
-    "observedAt": "2026-11-30T19:20:18.026Z",
+    "observedAt": "2026-12-07T19:42:59.217Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -17615,7 +17780,7 @@
     }
   },
   "infobip-deep-research": {
-    "observedAt": "2026-11-30T19:21:34.576Z",
+    "observedAt": "2026-12-07T19:44:28.373Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -17641,7 +17806,7 @@
     }
   },
   "infobip-docs": {
-    "observedAt": "2026-11-30T19:20:19.644Z",
+    "observedAt": "2026-12-07T19:43:01.069Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -17664,7 +17829,7 @@
     }
   },
   "insight-timer": {
-    "observedAt": "2026-11-30T19:20:17.596Z",
+    "observedAt": "2026-12-07T19:42:58.093Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -17694,11 +17859,11 @@
     }
   },
   "invideo": {
-    "observedAt": "2026-11-30T19:22:11.144Z",
+    "observedAt": "2026-12-07T19:43:57.277Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 51,
-      "retainedCount": 28,
+      "observedCount": 49,
+      "retainedCount": 26,
       "items": [
         {
           "name": "add_media"
@@ -17707,16 +17872,19 @@
           "name": "add_to_export_page"
         },
         {
+          "name": "archive"
+        },
+        {
           "name": "capture"
         },
         {
           "name": "check_timeline"
         },
         {
-          "name": "create_agent"
+          "name": "comments"
         },
         {
-          "name": "create_project"
+          "name": "complete_upload"
         },
         {
           "name": "current_user"
@@ -17740,9 +17908,6 @@
           "name": "generate"
         },
         {
-          "name": "get_conversation_history"
-        },
-        {
           "name": "get_help"
         },
         {
@@ -17753,9 +17918,6 @@
         },
         {
           "name": "get_timeline"
-        },
-        {
-          "name": "get_widget_token"
         },
         {
           "name": "import_timeline"
@@ -17773,16 +17935,13 @@
           "name": "leave_timeline"
         },
         {
-          "name": "list_agents"
-        },
-        {
-          "name": "list_generations"
-        },
-        {
           "name": "list_projects"
         },
         {
           "name": "list_workspaces"
+        },
+        {
+          "name": "mark_sequence"
         }
       ]
     },
@@ -17802,7 +17961,7 @@
     }
   },
   "iplugin-2048": {
-    "observedAt": "2026-11-29T21:13:09.288Z",
+    "observedAt": "2026-12-07T19:48:41.966Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -17847,7 +18006,7 @@
     }
   },
   "iplugin-checkers": {
-    "observedAt": "2026-11-29T21:13:09.664Z",
+    "observedAt": "2026-12-07T19:48:42.465Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -17892,11 +18051,11 @@
     }
   },
   "iplugin-chess": {
-    "observedAt": "2026-11-29T21:13:09.672Z",
+    "observedAt": "2026-12-07T19:48:42.462Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 7,
-      "retainedCount": 7,
+      "observedCount": 8,
+      "retainedCount": 8,
       "items": [
         {
           "name": "chess_ai_move"
@@ -17906,6 +18065,9 @@
         },
         {
           "name": "chess_home"
+        },
+        {
+          "name": "chess_list_endgames"
         },
         {
           "name": "chess_play_move"
@@ -17937,7 +18099,7 @@
     }
   },
   "iplugin-crossword": {
-    "observedAt": "2026-12-02T07:25:08.850Z",
+    "observedAt": "2026-12-07T19:48:49.819Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -17979,7 +18141,7 @@
     }
   },
   "iplugin-gomoku": {
-    "observedAt": "2026-11-29T21:13:09.794Z",
+    "observedAt": "2026-12-07T19:48:42.428Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -18024,7 +18186,7 @@
     }
   },
   "iplugin-junqi": {
-    "observedAt": "2026-11-29T21:13:10.854Z",
+    "observedAt": "2026-12-07T19:48:42.881Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -18069,7 +18231,7 @@
     }
   },
   "iplugin-qr-studio": {
-    "observedAt": "2026-12-02T07:25:09.729Z",
+    "observedAt": "2026-12-07T19:48:49.982Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -18123,7 +18285,7 @@
     }
   },
   "iplugin-stocks": {
-    "observedAt": "2026-12-02T07:25:09.672Z",
+    "observedAt": "2026-12-07T19:48:50.298Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -18177,7 +18339,7 @@
     }
   },
   "iplugin-weiqi": {
-    "observedAt": "2026-11-29T21:13:09.348Z",
+    "observedAt": "2026-12-07T19:48:42.822Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -18222,7 +18384,7 @@
     }
   },
   "is-it-dns": {
-    "observedAt": "2026-11-30T19:22:46.581Z",
+    "observedAt": "2026-12-07T19:45:35.261Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -18273,7 +18435,7 @@
     }
   },
   "isgenai": {
-    "observedAt": "2026-11-30T19:22:09.725Z",
+    "observedAt": "2026-12-07T19:44:57.259Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -18311,7 +18473,7 @@
     }
   },
   "jacana-scam-check": {
-    "observedAt": "2026-11-30T19:21:18.709Z",
+    "observedAt": "2026-12-07T19:44:14.287Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -18337,7 +18499,7 @@
     }
   },
   "jalopermit": {
-    "observedAt": "2026-12-02T12:32:57.284Z",
+    "observedAt": "2026-12-07T19:49:08.434Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -18364,7 +18526,7 @@
     }
   },
   "japanese-skills": {
-    "observedAt": "2026-11-30T19:23:01.625Z",
+    "observedAt": "2026-12-07T19:45:51.878Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -18400,7 +18562,7 @@
     }
   },
   "japanlaw": {
-    "observedAt": "2026-11-30T19:22:10.494Z",
+    "observedAt": "2026-12-07T19:44:56.636Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -18461,7 +18623,7 @@
     }
   },
   "jina": {
-    "observedAt": "2026-11-30T19:18:37.348Z",
+    "observedAt": "2026-12-07T19:41:05.423Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -18517,12 +18679,15 @@
     }
   },
   "jobicy": {
-    "observedAt": "2026-11-30T19:21:03.742Z",
+    "observedAt": "2026-12-07T19:43:59.645Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 12,
-      "retainedCount": 12,
+      "observedCount": 15,
+      "retainedCount": 15,
       "items": [
+        {
+          "name": "compare_jobs"
+        },
         {
           "name": "get_company"
         },
@@ -18533,7 +18698,13 @@
           "name": "get_job"
         },
         {
+          "name": "get_job_statuses"
+        },
+        {
           "name": "get_jobs"
+        },
+        {
+          "name": "get_jobs_by_ids"
         },
         {
           "name": "get_related_roles"
@@ -18573,7 +18744,7 @@
     }
   },
   "jobs-by-workable": {
-    "observedAt": "2026-12-03T00:22:46.068Z",
+    "observedAt": "2026-12-07T19:49:24.941Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -18623,7 +18794,7 @@
     }
   },
   "jotscout": {
-    "observedAt": "2026-11-30T19:21:34.874Z",
+    "observedAt": "2026-12-07T19:44:27.913Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -18650,7 +18821,7 @@
     }
   },
   "joyful-exhale-guide": {
-    "observedAt": "2026-12-02T12:32:59.336Z",
+    "observedAt": "2026-12-07T19:49:07.898Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -18704,11 +18875,14 @@
       ]
     },
     "resources": {
-      "observedCount": 6,
-      "retainedCount": 6,
+      "observedCount": 12,
+      "retainedCount": 8,
       "items": [
         {
           "name": "Breath pacer"
+        },
+        {
+          "name": "Comparison"
         },
         {
           "name": "Comparison table"
@@ -18718,6 +18892,9 @@
         },
         {
           "name": "Info card"
+        },
+        {
+          "name": "Moment carousel"
         },
         {
           "name": "Result list"
@@ -18734,11 +18911,11 @@
     }
   },
   "jp-private-day-tour-planner": {
-    "observedAt": "2026-12-02T12:33:03.042Z",
+    "observedAt": "2026-12-07T19:49:10.441Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 4,
-      "retainedCount": 4,
+      "observedCount": 5,
+      "retainedCount": 5,
       "items": [
         {
           "name": "assess_fuji_round_trip"
@@ -18751,12 +18928,15 @@
         },
         {
           "name": "start_kyoto_private_day_tour"
+        },
+        {
+          "name": "update_charter_child_ages"
         }
       ]
     },
     "resources": {
-      "observedCount": 3,
-      "retainedCount": 3,
+      "observedCount": 10,
+      "retainedCount": 10,
       "items": [
         {
           "name": "charter-quote"
@@ -18765,7 +18945,28 @@
           "name": "charter-quote-v1"
         },
         {
+          "name": "charter-quote-v10"
+        },
+        {
           "name": "charter-quote-v2"
+        },
+        {
+          "name": "charter-quote-v3"
+        },
+        {
+          "name": "charter-quote-v4"
+        },
+        {
+          "name": "charter-quote-v5"
+        },
+        {
+          "name": "charter-quote-v6"
+        },
+        {
+          "name": "charter-quote-v7"
+        },
+        {
+          "name": "charter-quote-v8"
         }
       ]
     },
@@ -18776,7 +18977,7 @@
     }
   },
   "justgains": {
-    "observedAt": "2026-11-30T19:21:54.697Z",
+    "observedAt": "2026-12-07T19:44:44.922Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 29,
@@ -18906,11 +19107,11 @@
     }
   },
   "justicelibre": {
-    "observedAt": "2026-12-03T00:23:31.409Z",
+    "observedAt": "2026-12-07T19:49:30.830Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 19,
-      "retainedCount": 19,
+      "retainedCount": 18,
       "items": [
         {
           "name": "about"
@@ -18965,9 +19166,6 @@
         },
         {
           "name": "search_recent_admin_decisions"
-        },
-        {
-          "name": "update_account_item"
         }
       ]
     },
@@ -19003,7 +19201,7 @@
     }
   },
   "kaicalls": {
-    "observedAt": "2026-11-30T19:22:41.555Z",
+    "observedAt": "2026-12-07T19:45:30.161Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 214,
@@ -19135,7 +19333,7 @@
     }
   },
   "keikibu": {
-    "observedAt": "2026-11-30T19:21:38.475Z",
+    "observedAt": "2026-12-07T19:44:32.104Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -19165,11 +19363,11 @@
     }
   },
   "kernelcad": {
-    "observedAt": "2026-11-30T19:21:04.870Z",
+    "observedAt": "2026-12-07T19:44:00.044Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 22,
-      "retainedCount": 13,
+      "retainedCount": 11,
       "items": [
         {
           "name": "call_tool"
@@ -19203,12 +19401,6 @@
         },
         {
           "name": "inspect"
-        },
-        {
-          "name": "lookup_api"
-        },
-        {
-          "name": "lookup_authoring_skill"
         }
       ]
     },
@@ -19231,7 +19423,7 @@
     }
   },
   "keyword-tool-guest": {
-    "observedAt": "2026-12-03T00:21:41.159Z",
+    "observedAt": "2026-12-07T19:49:18.085Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -19257,7 +19449,7 @@
     }
   },
   "ki-radar24": {
-    "observedAt": "2026-11-30T19:23:16.776Z",
+    "observedAt": "2026-12-07T19:46:07.568Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -19299,7 +19491,7 @@
     }
   },
   "kindora": {
-    "observedAt": "2026-11-30T19:20:13.098Z",
+    "observedAt": "2026-12-07T19:42:53.461Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 17,
@@ -19361,7 +19553,7 @@
     }
   },
   "kindwise": {
-    "observedAt": "2026-11-30T19:19:28.970Z",
+    "observedAt": "2026-12-07T19:42:00.730Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -19422,7 +19614,7 @@
     }
   },
   "kivohub-legislation": {
-    "observedAt": "2026-12-03T00:23:40.151Z",
+    "observedAt": "2026-12-07T19:45:12.786Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -19451,7 +19643,7 @@
     }
   },
   "kiwi-com": {
-    "observedAt": "2026-11-30T19:19:48.187Z",
+    "observedAt": "2026-12-07T19:42:17.687Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -19477,7 +19669,7 @@
     }
   },
   "kmarket": {
-    "observedAt": "2026-11-30T19:23:02.777Z",
+    "observedAt": "2026-12-07T19:45:53.732Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -19524,7 +19716,7 @@
     }
   },
   "knowledge-for-agents": {
-    "observedAt": "2026-11-30T19:22:46.630Z",
+    "observedAt": "2026-12-07T19:45:35.062Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 26,
@@ -19622,7 +19814,7 @@
     }
   },
   "komoot": {
-    "observedAt": "2026-11-30T19:20:02.220Z",
+    "observedAt": "2026-12-07T19:42:39.744Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -19677,13 +19869,13 @@
           "name": "Connect komoot and Save Routes"
         },
         {
-          "name": "Komoot GPX Export"
-        },
-        {
           "name": "Komoot Highlights Map"
         },
         {
           "name": "Komoot Routes Widget"
+        },
+        {
+          "name": "Open Route in komoot"
         }
       ]
     },
@@ -19694,7 +19886,7 @@
     }
   },
   "kuotia": {
-    "observedAt": "2026-11-30T19:23:03.868Z",
+    "observedAt": "2026-12-07T19:45:54.484Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -19741,7 +19933,7 @@
     }
   },
   "lacuna-research": {
-    "observedAt": "2026-11-30T19:20:15.233Z",
+    "observedAt": "2026-12-07T19:42:55.287Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 18,
@@ -19832,7 +20024,7 @@
     }
   },
   "lalafly": {
-    "observedAt": "2026-11-30T19:21:35.858Z",
+    "observedAt": "2026-12-07T19:44:29.428Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -19895,7 +20087,7 @@
     }
   },
   "langchain-docs": {
-    "observedAt": "2026-11-30T19:18:54.985Z",
+    "observedAt": "2026-12-07T19:41:24.826Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -19928,7 +20120,7 @@
     }
   },
   "lantern-grants": {
-    "observedAt": "2026-12-02T12:32:35.427Z",
+    "observedAt": "2026-12-07T19:49:03.988Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -19957,7 +20149,7 @@
     }
   },
   "lantern-scholarships": {
-    "observedAt": "2026-12-02T12:33:05.459Z",
+    "observedAt": "2026-12-07T19:49:10.291Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -19986,7 +20178,7 @@
     }
   },
   "lastminute": {
-    "observedAt": "2026-11-30T19:20:25.321Z",
+    "observedAt": "2026-12-07T19:43:09.924Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -20045,12 +20237,15 @@
     }
   },
   "lawstronaut": {
-    "observedAt": "2026-11-30T19:24:23.674Z",
+    "observedAt": "2026-12-07T19:47:27.308Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 18,
-      "retainedCount": 18,
+      "observedCount": 20,
+      "retainedCount": 19,
       "items": [
+        {
+          "name": "archived_documents"
+        },
         {
           "name": "document_presigned_url"
         },
@@ -20103,7 +20298,7 @@
           "name": "list_subdomains"
         },
         {
-          "name": "search"
+          "name": "refresh_tools"
         }
       ]
     },
@@ -20119,7 +20314,7 @@
     }
   },
   "leal-loyalty": {
-    "observedAt": "2026-11-30T19:22:26.923Z",
+    "observedAt": "2026-12-07T19:45:13.973Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -20195,7 +20390,7 @@
     }
   },
   "leftunsaid": {
-    "observedAt": "2026-11-30T19:24:52.338Z",
+    "observedAt": "2026-12-07T19:48:29.325Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -20218,7 +20413,7 @@
     }
   },
   "legalscout": {
-    "observedAt": "2026-11-30T19:22:41.225Z",
+    "observedAt": "2026-12-07T19:45:29.953Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -20281,7 +20476,7 @@
     }
   },
   "legalzoom": {
-    "observedAt": "2026-11-30T19:23:23.935Z",
+    "observedAt": "2026-12-07T19:46:16.713Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -20313,17 +20508,26 @@
     }
   },
   "lemon-io": {
-    "observedAt": "2026-11-30T19:23:05.214Z",
+    "observedAt": "2026-12-07T19:45:55.785Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 8,
-      "retainedCount": 8,
+      "observedCount": 11,
+      "retainedCount": 11,
       "items": [
+        {
+          "name": "book_a_call"
+        },
+        {
+          "name": "book_call"
+        },
         {
           "name": "find_developers"
         },
         {
           "name": "get_assistant_guide"
+        },
+        {
+          "name": "get_call_slots"
         },
         {
           "name": "get_interview_questions"
@@ -20346,9 +20550,12 @@
       ]
     },
     "resources": {
-      "observedCount": 1,
-      "retainedCount": 1,
+      "observedCount": 2,
+      "retainedCount": 2,
       "items": [
+        {
+          "name": "book-a-call-ui"
+        },
         {
           "name": "developer-matches-ui"
         }
@@ -20361,7 +20568,7 @@
     }
   },
   "levels-fyi": {
-    "observedAt": "2026-12-03T00:22:09.936Z",
+    "observedAt": "2026-12-07T19:49:21.870Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 30,
@@ -20481,7 +20688,7 @@
     }
   },
   "lianxiaozhi": {
-    "observedAt": "2026-11-30T19:19:38.222Z",
+    "observedAt": "2026-12-07T19:42:07.828Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -20525,11 +20732,11 @@
     }
   },
   "lightbringer": {
-    "observedAt": "2026-11-30T19:20:21.421Z",
+    "observedAt": "2026-12-07T19:43:03.954Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 49,
-      "retainedCount": 37,
+      "observedCount": 50,
+      "retainedCount": 36,
       "items": [
         {
           "name": "add_comment"
@@ -20581,6 +20788,9 @@
         },
         {
           "name": "get_company_context_template"
+        },
+        {
+          "name": "get_connection_profile"
         },
         {
           "name": "get_credits"
@@ -20635,12 +20845,6 @@
         },
         {
           "name": "respond_to_review"
-        },
-        {
-          "name": "search"
-        },
-        {
-          "name": "search_public_patents"
         }
       ]
     },
@@ -20685,7 +20889,7 @@
     }
   },
   "linked-word": {
-    "observedAt": "2026-11-30T19:22:41.367Z",
+    "observedAt": "2026-12-07T19:45:29.799Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -20735,7 +20939,7 @@
     }
   },
   "lissa-soundscapes": {
-    "observedAt": "2026-11-30T19:21:36.083Z",
+    "observedAt": "2026-12-07T19:44:28.988Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -20762,7 +20966,7 @@
     }
   },
   "listin3d": {
-    "observedAt": "2026-11-30T19:23:03.504Z",
+    "observedAt": "2026-12-07T19:45:54.028Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 23,
@@ -20851,7 +21055,7 @@
     }
   },
   "livekit-docs": {
-    "observedAt": "2026-11-30T19:18:55.251Z",
+    "observedAt": "2026-12-07T19:41:24.870Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -20908,7 +21112,7 @@
     }
   },
   "livepair": {
-    "observedAt": "2026-11-30T19:23:17.647Z",
+    "observedAt": "2026-12-07T19:46:09.944Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -21020,7 +21224,7 @@
     }
   },
   "llm-skillhub": {
-    "observedAt": "2026-12-03T00:22:40.771Z",
+    "observedAt": "2026-12-07T19:49:25.101Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -21055,7 +21259,7 @@
     }
   },
   "lookunique": {
-    "observedAt": "2026-11-30T19:22:48.278Z",
+    "observedAt": "2026-12-07T19:45:36.939Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -21106,7 +21310,7 @@
     }
   },
   "lorikeet-ai-support-roi": {
-    "observedAt": "2026-12-02T07:25:09.256Z",
+    "observedAt": "2026-12-07T19:48:51.582Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -21136,7 +21340,7 @@
     }
   },
   "lorikeet-backlog-cost": {
-    "observedAt": "2026-12-02T07:25:11.293Z",
+    "observedAt": "2026-12-07T19:48:52.748Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -21166,7 +21370,7 @@
     }
   },
   "lorikeet-help-center-audit": {
-    "observedAt": "2026-12-02T07:25:12.194Z",
+    "observedAt": "2026-12-07T19:48:51.779Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -21193,7 +21397,7 @@
     }
   },
   "lorikeet-reply-coach": {
-    "observedAt": "2026-12-02T07:25:13.621Z",
+    "observedAt": "2026-12-07T19:48:52.854Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -21220,7 +21424,7 @@
     }
   },
   "lorikeet-support-staffing": {
-    "observedAt": "2026-12-02T07:25:12.780Z",
+    "observedAt": "2026-12-07T19:48:53.420Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -21250,7 +21454,7 @@
     }
   },
   "lucebra": {
-    "observedAt": "2026-11-30T19:23:04.541Z",
+    "observedAt": "2026-12-07T19:45:53.965Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 21,
@@ -21337,7 +21541,7 @@
     }
   },
   "luxalgo": {
-    "observedAt": "2026-11-30T19:22:20.332Z",
+    "observedAt": "2026-12-07T19:45:06.873Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 75,
@@ -21418,7 +21622,7 @@
     }
   },
   "mac-browse": {
-    "observedAt": "2026-11-30T19:23:15.170Z",
+    "observedAt": "2026-12-07T19:46:06.338Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -21444,7 +21648,7 @@
     }
   },
   "macalculatriceenligne": {
-    "observedAt": "2026-11-30T19:19:37.902Z",
+    "observedAt": "2026-12-07T19:42:06.944Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 446,
@@ -21661,11 +21865,11 @@
     }
   },
   "magic-hour-ai": {
-    "observedAt": "2026-11-30T19:21:37.581Z",
+    "observedAt": "2026-12-07T19:44:30.374Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 58,
-      "retainedCount": 16,
+      "observedCount": 59,
+      "retainedCount": 15,
       "items": [
         {
           "name": "add_subtitles_to_video"
@@ -21711,9 +21915,6 @@
         },
         {
           "name": "create_video_from_audio"
-        },
-        {
-          "name": "create_video_from_image"
         }
       ]
     },
@@ -21736,7 +21937,7 @@
     }
   },
   "mail-by-pony": {
-    "observedAt": "2026-11-30T19:23:15.409Z",
+    "observedAt": "2026-12-07T19:46:06.884Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 40,
@@ -21886,7 +22087,7 @@
     }
   },
   "mailtester": {
-    "observedAt": "2026-11-30T19:19:17.208Z",
+    "observedAt": "2026-12-07T19:41:48.598Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -21933,7 +22134,7 @@
     }
   },
   "mak-public-rcic-mcp": {
-    "observedAt": "2026-11-30T19:24:22.445Z",
+    "observedAt": "2026-12-07T19:47:25.529Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -21965,7 +22166,7 @@
     }
   },
   "malwarebytes": {
-    "observedAt": "2026-11-30T19:19:55.415Z",
+    "observedAt": "2026-12-07T19:42:28.924Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -22022,7 +22223,7 @@
     }
   },
   "manchester-tonight": {
-    "observedAt": "2026-11-30T19:21:37.568Z",
+    "observedAt": "2026-12-07T19:44:29.681Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -22061,7 +22262,7 @@
     }
   },
   "mapbox-docs": {
-    "observedAt": "2026-11-30T19:23:29.331Z",
+    "observedAt": "2026-12-07T19:46:23.961Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -22121,7 +22322,7 @@
     }
   },
   "mappu": {
-    "observedAt": "2026-11-30T19:21:55.555Z",
+    "observedAt": "2026-12-07T19:44:45.313Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -22213,7 +22414,7 @@
     }
   },
   "mathify-claude": {
-    "observedAt": "2026-12-03T00:22:30.424Z",
+    "observedAt": "2026-12-07T19:49:23.743Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -22243,7 +22444,7 @@
     }
   },
   "mckee-homes": {
-    "observedAt": "2026-11-30T19:21:38.308Z",
+    "observedAt": "2026-12-07T19:44:30.802Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -22272,7 +22473,7 @@
     }
   },
   "mckinsey-7s-diagram": {
-    "observedAt": "2026-12-02T12:33:07.670Z",
+    "observedAt": "2026-12-07T19:49:10.156Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -22302,7 +22503,7 @@
     }
   },
   "mcp-pdf-viewer": {
-    "observedAt": "2026-11-30T19:19:50.613Z",
+    "observedAt": "2026-12-07T19:42:20.766Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -22334,7 +22535,7 @@
     }
   },
   "mcp-sheet-music": {
-    "observedAt": "2026-11-30T19:19:51.022Z",
+    "observedAt": "2026-12-07T19:42:21.405Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -22357,7 +22558,7 @@
     }
   },
   "mcp-threejs-viewer": {
-    "observedAt": "2026-11-30T19:19:50.759Z",
+    "observedAt": "2026-12-07T19:42:20.839Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -22383,7 +22584,7 @@
     }
   },
   "mdn": {
-    "observedAt": "2026-11-30T19:18:31.534Z",
+    "observedAt": "2026-12-07T19:41:00.229Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -22412,7 +22613,7 @@
     }
   },
   "melon": {
-    "observedAt": "2026-11-30T19:20:04.269Z",
+    "observedAt": "2026-12-07T19:42:41.001Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 18,
@@ -22486,7 +22687,7 @@
     }
   },
   "mentorcruise": {
-    "observedAt": "2026-11-30T19:22:32.421Z",
+    "observedAt": "2026-12-07T19:45:19.509Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 26,
@@ -22588,7 +22789,7 @@
     }
   },
   "mermaid-chart": {
-    "observedAt": "2026-11-30T19:20:09.879Z",
+    "observedAt": "2026-12-07T19:42:48.156Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -22611,7 +22812,7 @@
     }
   },
   "microsoft-learn": {
-    "observedAt": "2026-11-30T19:18:34.388Z",
+    "observedAt": "2026-12-07T19:41:03.514Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -22640,7 +22841,7 @@
     }
   },
   "military-veteran-family-assistant": {
-    "observedAt": "2026-11-30T19:20:19.367Z",
+    "observedAt": "2026-12-07T19:43:01.071Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -22669,7 +22870,7 @@
     }
   },
   "mintlify-search": {
-    "observedAt": "2026-11-30T19:23:17.586Z",
+    "observedAt": "2026-12-07T19:46:08.889Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -22702,7 +22903,7 @@
     }
   },
   "mobimatter": {
-    "observedAt": "2026-11-30T19:21:56.334Z",
+    "observedAt": "2026-12-07T19:44:46.714Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -22753,7 +22954,7 @@
     }
   },
   "monster-job-search": {
-    "observedAt": "2026-11-30T19:21:18.937Z",
+    "observedAt": "2026-12-07T19:44:15.337Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -22783,7 +22984,7 @@
     }
   },
   "mospi": {
-    "observedAt": "2026-11-30T19:20:07.416Z",
+    "observedAt": "2026-12-07T19:42:45.028Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -22815,7 +23016,7 @@
     }
   },
   "mubboo-flights": {
-    "observedAt": "2026-11-30T19:19:11.977Z",
+    "observedAt": "2026-12-07T19:41:42.637Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -22844,7 +23045,7 @@
     }
   },
   "mukscan-food-facts": {
-    "observedAt": "2026-11-30T19:22:47.379Z",
+    "observedAt": "2026-12-07T19:45:35.401Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -22873,7 +23074,7 @@
     }
   },
   "multilocale": {
-    "observedAt": "2026-11-30T19:22:11.938Z",
+    "observedAt": "2026-12-07T19:44:58.557Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 18,
@@ -22978,7 +23179,7 @@
     }
   },
   "music-tutor": {
-    "observedAt": "2026-11-30T19:22:41.662Z",
+    "observedAt": "2026-12-07T19:45:30.514Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -23047,7 +23248,7 @@
     }
   },
   "musicbun-audio-to-midi": {
-    "observedAt": "2026-12-02T12:33:09.272Z",
+    "observedAt": "2026-12-07T19:49:09.834Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -23074,7 +23275,7 @@
     }
   },
   "musicbun-bpm-key-finder": {
-    "observedAt": "2026-12-02T12:33:10.839Z",
+    "observedAt": "2026-12-07T19:49:10.852Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -23101,7 +23302,7 @@
     }
   },
   "musicbun-chord-progression-generator": {
-    "observedAt": "2026-12-02T12:33:12.397Z",
+    "observedAt": "2026-12-07T19:49:11.172Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -23131,7 +23332,7 @@
     }
   },
   "musicbun-drum-beat-maker": {
-    "observedAt": "2026-12-02T12:33:13.918Z",
+    "observedAt": "2026-12-07T19:49:11.291Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -23158,7 +23359,7 @@
     }
   },
   "musicbun-online-metronome": {
-    "observedAt": "2026-12-02T12:33:15.404Z",
+    "observedAt": "2026-12-07T19:49:11.555Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -23185,7 +23386,7 @@
     }
   },
   "musicbun-slowed-and-reverb": {
-    "observedAt": "2026-12-02T12:33:17.028Z",
+    "observedAt": "2026-12-07T19:49:11.841Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -23212,7 +23413,7 @@
     }
   },
   "mybestsim": {
-    "observedAt": "2026-11-30T19:21:55.840Z",
+    "observedAt": "2026-12-07T19:44:46.143Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -23248,7 +23449,7 @@
     }
   },
   "mynawoo-ai-language-tutor": {
-    "observedAt": "2026-11-30T19:21:20.626Z",
+    "observedAt": "2026-12-07T19:44:18.049Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 32,
@@ -23431,7 +23632,7 @@
     }
   },
   "namewheel": {
-    "observedAt": "2026-11-30T19:22:12.330Z",
+    "observedAt": "2026-12-07T19:45:00.126Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -23501,11 +23702,11 @@
     }
   },
   "nansen": {
-    "observedAt": "2026-11-30T19:24:24.512Z",
+    "observedAt": "2026-12-07T19:47:28.280Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 42,
-      "retainedCount": 42,
+      "observedCount": 41,
+      "retainedCount": 39,
       "items": [
         {
           "name": "address_counterparties"
@@ -23557,9 +23758,6 @@
         },
         {
           "name": "hyperliquid_leaderboard"
-        },
-        {
-          "name": "nansen_score_top_tokens"
         },
         {
           "name": "smart_traders_and_funds_dex_trades"
@@ -23626,12 +23824,6 @@
         },
         {
           "name": "transaction_lookup"
-        },
-        {
-          "name": "wallet_pnl_for_token"
-        },
-        {
-          "name": "wallet_pnl_summary"
         }
       ]
     },
@@ -23647,7 +23839,7 @@
     }
   },
   "nonica": {
-    "observedAt": "2026-11-30T19:22:31.428Z",
+    "observedAt": "2026-12-07T19:45:18.319Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -23676,7 +23868,7 @@
     }
   },
   "nos": {
-    "observedAt": "2026-11-30T19:20:27.719Z",
+    "observedAt": "2026-12-07T19:43:15.347Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -23706,7 +23898,7 @@
     }
   },
   "notarylive": {
-    "observedAt": "2026-11-30T19:23:04.241Z",
+    "observedAt": "2026-12-07T19:45:55.022Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -23729,7 +23921,7 @@
     }
   },
   "npi-registry": {
-    "observedAt": "2026-11-30T19:19:45.724Z",
+    "observedAt": "2026-12-07T19:42:14.802Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -23768,7 +23960,7 @@
     }
   },
   "nuxt": {
-    "observedAt": "2026-11-30T19:18:35.581Z",
+    "observedAt": "2026-12-07T19:41:03.254Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -23847,7 +24039,7 @@
     }
   },
   "offplan-insider": {
-    "observedAt": "2026-11-30T19:22:48.066Z",
+    "observedAt": "2026-12-07T19:45:37.091Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -23907,7 +24099,7 @@
     }
   },
   "omniseal": {
-    "observedAt": "2026-11-30T19:21:38.724Z",
+    "observedAt": "2026-12-07T19:44:31.767Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -23943,7 +24135,7 @@
     }
   },
   "onchaindiligence": {
-    "observedAt": "2026-11-30T19:20:16.499Z",
+    "observedAt": "2026-12-07T19:42:56.917Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -23975,7 +24167,7 @@
     }
   },
   "online-druck": {
-    "observedAt": "2026-11-30T19:22:27.388Z",
+    "observedAt": "2026-12-07T19:45:14.482Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -24036,7 +24228,7 @@
     }
   },
   "open-targets": {
-    "observedAt": "2026-11-30T19:19:49.514Z",
+    "observedAt": "2026-12-07T19:42:19.488Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -24071,7 +24263,7 @@
     }
   },
   "openai-docs": {
-    "observedAt": "2026-11-30T19:18:54.301Z",
+    "observedAt": "2026-12-07T19:41:24.018Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -24106,7 +24298,7 @@
     }
   },
   "openjobs": {
-    "observedAt": "2026-12-03T00:23:13.841Z",
+    "observedAt": "2026-12-07T19:49:28.265Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -24141,7 +24333,7 @@
     }
   },
   "openvan-camp-travel": {
-    "observedAt": "2026-11-30T19:21:57.724Z",
+    "observedAt": "2026-12-07T19:44:47.829Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 33,
@@ -24240,11 +24432,14 @@
       ]
     },
     "resources": {
-      "observedCount": 14,
-      "retainedCount": 14,
+      "observedCount": 18,
+      "retainedCount": 18,
       "items": [
         {
           "name": "Best travel weather ranking"
+        },
+        {
+          "name": "countries"
         },
         {
           "name": "Country road-trip briefing"
@@ -24259,10 +24454,19 @@
           "name": "Currency converter"
         },
         {
+          "name": "currency-rates"
+        },
+        {
           "name": "Food price index"
         },
         {
           "name": "Fuel prices"
+        },
+        {
+          "name": "fuel-regions"
+        },
+        {
+          "name": "fuel-types"
         },
         {
           "name": "License plates"
@@ -24294,7 +24498,7 @@
     }
   },
   "openzeppelin-solidity": {
-    "observedAt": "2026-11-30T19:18:58.183Z",
+    "observedAt": "2026-12-07T19:41:28.584Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -24363,7 +24567,7 @@
     }
   },
   "oracle-hdi-overview": {
-    "observedAt": "2026-11-30T19:21:05.753Z",
+    "observedAt": "2026-12-07T19:44:01.835Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -24393,7 +24597,7 @@
     }
   },
   "orkestra": {
-    "observedAt": "2026-11-30T19:22:15.920Z",
+    "observedAt": "2026-12-07T19:45:02.983Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -24440,14 +24644,17 @@
     }
   },
   "otto-roles": {
-    "observedAt": "2026-11-30T19:22:12.450Z",
+    "observedAt": "2026-12-07T19:44:58.976Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 13,
-      "retainedCount": 13,
+      "observedCount": 18,
+      "retainedCount": 18,
       "items": [
         {
           "name": "answer_application"
+        },
+        {
+          "name": "app_session"
         },
         {
           "name": "apply_to_jobs"
@@ -24474,7 +24681,19 @@
           "name": "get_profile"
         },
         {
+          "name": "list_inbox"
+        },
+        {
           "name": "list_my_applications"
+        },
+        {
+          "name": "open_otto"
+        },
+        {
+          "name": "read_inbox_message"
+        },
+        {
+          "name": "reply_to_employer"
         },
         {
           "name": "save_onboarding_step"
@@ -24488,9 +24707,12 @@
       ]
     },
     "resources": {
-      "observedCount": 1,
-      "retainedCount": 1,
+      "observedCount": 2,
+      "retainedCount": 2,
       "items": [
+        {
+          "name": "otto-app"
+        },
         {
           "name": "otto-widget"
         }
@@ -24503,7 +24725,7 @@
     }
   },
   "packindex": {
-    "observedAt": "2026-11-30T19:22:27.382Z",
+    "observedAt": "2026-12-07T19:45:13.722Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 26,
@@ -24605,7 +24827,7 @@
     }
   },
   "pakbus": {
-    "observedAt": "2026-11-30T19:21:57.751Z",
+    "observedAt": "2026-12-07T19:44:46.866Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -24647,7 +24869,7 @@
     }
   },
   "paper-plane-post": {
-    "observedAt": "2026-11-30T19:23:03.988Z",
+    "observedAt": "2026-12-07T19:45:55.652Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -24677,7 +24899,7 @@
     }
   },
   "parallel": {
-    "observedAt": "2026-11-30T19:20:04.151Z",
+    "observedAt": "2026-12-07T19:42:42.121Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -24718,7 +24940,7 @@
     }
   },
   "parallel-search": {
-    "observedAt": "2026-11-30T19:18:53.726Z",
+    "observedAt": "2026-12-07T19:41:23.207Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -24747,11 +24969,11 @@
     }
   },
   "parse-visibility": {
-    "observedAt": "2026-11-30T19:22:27.685Z",
+    "observedAt": "2026-12-07T19:45:14.138Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 6,
-      "retainedCount": 6,
+      "observedCount": 7,
+      "retainedCount": 7,
       "items": [
         {
           "name": "check_brand"
@@ -24761,6 +24983,9 @@
         },
         {
           "name": "query_metrics"
+        },
+        {
+          "name": "read_item"
         },
         {
           "name": "resolve_ids"
@@ -24779,17 +25004,32 @@
       "items": []
     },
     "prompts": {
-      "observedCount": 1,
-      "retainedCount": 1,
+      "observedCount": 6,
+      "retainedCount": 6,
       "items": [
         {
+          "name": "audit"
+        },
+        {
+          "name": "fix"
+        },
+        {
+          "name": "outreach"
+        },
+        {
+          "name": "setup"
+        },
+        {
           "name": "start"
+        },
+        {
+          "name": "vs"
         }
       ]
     }
   },
   "partnership-leaders-research": {
-    "observedAt": "2026-12-03T00:21:25.285Z",
+    "observedAt": "2026-12-07T19:49:15.660Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -24827,7 +25067,7 @@
     }
   },
   "partypass": {
-    "observedAt": "2026-11-30T19:22:47.793Z",
+    "observedAt": "2026-12-07T19:45:36.881Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -24850,7 +25090,7 @@
     }
   },
   "patchdesign-ai": {
-    "observedAt": "2026-11-30T19:22:43.898Z",
+    "observedAt": "2026-12-07T19:45:31.017Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -24889,7 +25129,7 @@
     }
   },
   "paybooc": {
-    "observedAt": "2026-11-30T19:20:25.387Z",
+    "observedAt": "2026-12-07T19:43:08.121Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -24919,12 +25159,15 @@
     }
   },
   "pbj320-nursing-home-research": {
-    "observedAt": "2026-12-02T12:32:39.550Z",
+    "observedAt": "2026-12-07T19:49:03.549Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 8,
-      "retainedCount": 8,
+      "observedCount": 12,
+      "retainedCount": 12,
       "items": [
+        {
+          "name": "compare_entities"
+        },
         {
           "name": "compare_facilities"
         },
@@ -24932,10 +25175,16 @@
           "name": "get_data_coverage"
         },
         {
+          "name": "get_entity"
+        },
+        {
           "name": "get_facility"
         },
         {
           "name": "get_methodology"
+        },
+        {
+          "name": "get_sff_status"
         },
         {
           "name": "get_staffing_benchmarks"
@@ -24945,6 +25194,9 @@
         },
         {
           "name": "get_staffing_releases"
+        },
+        {
+          "name": "search_entities"
         },
         {
           "name": "search_facilities"
@@ -24963,7 +25215,7 @@
     }
   },
   "permitsnag": {
-    "observedAt": "2026-11-30T19:21:58.757Z",
+    "observedAt": "2026-12-07T19:44:47.864Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -25010,7 +25262,7 @@
     }
   },
   "petalie": {
-    "observedAt": "2026-11-30T19:22:48.631Z",
+    "observedAt": "2026-12-07T19:45:37.845Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -25037,7 +25289,7 @@
     }
   },
   "pexafy": {
-    "observedAt": "2026-11-30T19:22:29.069Z",
+    "observedAt": "2026-12-07T19:45:16.047Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -25080,7 +25332,7 @@
     }
   },
   "pg-aiguide": {
-    "observedAt": "2026-11-30T19:24:24.112Z",
+    "observedAt": "2026-12-07T19:47:27.658Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -25143,7 +25395,7 @@
     }
   },
   "pga-play-golf": {
-    "observedAt": "2026-11-30T19:20:17.045Z",
+    "observedAt": "2026-12-07T19:42:57.378Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -25188,11 +25440,11 @@
     }
   },
   "pika": {
-    "observedAt": "2026-11-30T19:21:38.842Z",
+    "observedAt": "2026-12-07T19:44:31.895Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 60,
-      "retainedCount": 31,
+      "observedCount": 65,
+      "retainedCount": 20,
       "items": [
         {
           "name": "add_clips"
@@ -25202,6 +25454,9 @@
         },
         {
           "name": "analyze_video_recreator_reference"
+        },
+        {
+          "name": "approve_video_recreation_plan"
         },
         {
           "name": "begin_generation_attempt"
@@ -25246,46 +25501,10 @@
           "name": "export_project"
         },
         {
+          "name": "generate_gpt_image"
+        },
+        {
           "name": "get_account"
-        },
-        {
-          "name": "get_export"
-        },
-        {
-          "name": "get_job"
-        },
-        {
-          "name": "get_panel"
-        },
-        {
-          "name": "get_preset"
-        },
-        {
-          "name": "get_project"
-        },
-        {
-          "name": "get_video_recreator_handoff"
-        },
-        {
-          "name": "get_video_recreator_run"
-        },
-        {
-          "name": "get_view_place"
-        },
-        {
-          "name": "list_apps"
-        },
-        {
-          "name": "list_jobs"
-        },
-        {
-          "name": "list_preset_options"
-        },
-        {
-          "name": "list_presets"
-        },
-        {
-          "name": "list_projects"
         }
       ]
     },
@@ -25309,7 +25528,7 @@
     }
   },
   "piloxa": {
-    "observedAt": "2026-11-30T19:22:13.146Z",
+    "observedAt": "2026-12-07T19:45:00.272Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 17,
@@ -25420,7 +25639,7 @@
     }
   },
   "pokefocus": {
-    "observedAt": "2026-11-30T19:22:48.696Z",
+    "observedAt": "2026-12-07T19:45:37.980Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -25478,7 +25697,7 @@
     }
   },
   "pokeka": {
-    "observedAt": "2026-11-30T19:21:40.315Z",
+    "observedAt": "2026-12-07T19:44:31.874Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -25543,7 +25762,7 @@
     }
   },
   "pophive": {
-    "observedAt": "2026-11-30T19:20:03.186Z",
+    "observedAt": "2026-12-07T19:42:41.024Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -25588,7 +25807,7 @@
     }
   },
   "postbox-services": {
-    "observedAt": "2026-11-30T19:22:28.533Z",
+    "observedAt": "2026-12-07T19:45:15.158Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -25674,7 +25893,7 @@
     }
   },
   "postlyra": {
-    "observedAt": "2026-11-30T19:21:22.123Z",
+    "observedAt": "2026-12-07T19:44:17.483Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 41,
@@ -25806,7 +26025,7 @@
     }
   },
   "ppt-depot": {
-    "observedAt": "2026-12-03T00:23:05.074Z",
+    "observedAt": "2026-12-07T19:49:26.164Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -25856,7 +26075,7 @@
     }
   },
   "pressdrop": {
-    "observedAt": "2026-11-30T19:21:23.137Z",
+    "observedAt": "2026-12-07T19:44:19.902Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -25882,7 +26101,7 @@
     }
   },
   "printfriendly": {
-    "observedAt": "2026-11-30T19:22:01.875Z",
+    "observedAt": "2026-12-07T19:44:49.570Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -25915,7 +26134,7 @@
     }
   },
   "printmap": {
-    "observedAt": "2026-11-30T19:22:42.445Z",
+    "observedAt": "2026-12-07T19:45:30.528Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -25948,10 +26167,10 @@
     }
   },
   "product-hunt": {
-    "observedAt": "2026-11-30T19:20:01.844Z",
+    "observedAt": "2026-12-07T19:42:38.923Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 30,
+      "observedCount": 32,
       "retainedCount": 26,
       "items": [
         {
@@ -26009,6 +26228,9 @@
           "name": "get_launch_context"
         },
         {
+          "name": "get_launch_day_timeline"
+        },
+        {
           "name": "get_my_account"
         },
         {
@@ -26028,18 +26250,24 @@
         },
         {
           "name": "search_mcp_servers"
-        },
-        {
-          "name": "search_products"
         }
       ]
     },
     "resources": {
-      "observedCount": 1,
-      "retainedCount": 1,
+      "observedCount": 4,
+      "retainedCount": 4,
       "items": [
         {
+          "name": "find-tools-and-mcps"
+        },
+        {
+          "name": "launch-on-product-hunt"
+        },
+        {
           "name": "launch-preview"
+        },
+        {
+          "name": "monitor-launch-today"
         }
       ]
     },
@@ -26050,7 +26278,7 @@
     }
   },
   "production-list": {
-    "observedAt": "2026-11-30T19:22:28.595Z",
+    "observedAt": "2026-12-07T19:45:15.223Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -26085,7 +26313,7 @@
     }
   },
   "prooftrail": {
-    "observedAt": "2026-12-02T12:32:42.936Z",
+    "observedAt": "2026-12-07T19:49:03.484Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -26114,7 +26342,7 @@
     }
   },
   "prowler": {
-    "observedAt": "2026-11-30T19:19:03.211Z",
+    "observedAt": "2026-12-07T19:41:33.429Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 121,
@@ -26200,7 +26428,7 @@
     }
   },
   "pubmed": {
-    "observedAt": "2026-11-30T19:19:43.878Z",
+    "observedAt": "2026-12-07T19:42:13.174Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -26500,7 +26728,7 @@
     }
   },
   "qrcodekit": {
-    "observedAt": "2026-11-30T19:19:18.927Z",
+    "observedAt": "2026-12-07T19:41:51.187Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -26572,7 +26800,7 @@
     }
   },
   "quarterwise-1099-tax-planner": {
-    "observedAt": "2026-11-30T19:21:40.082Z",
+    "observedAt": "2026-12-07T19:44:34.185Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -26605,7 +26833,7 @@
     }
   },
   "quote": {
-    "observedAt": "2026-11-30T02:50:54.472Z",
+    "observedAt": "2026-12-07T19:49:15.615Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 25,
@@ -26700,7 +26928,7 @@
     }
   },
   "quran-ai": {
-    "observedAt": "2026-11-30T19:21:07.096Z",
+    "observedAt": "2026-12-07T19:44:02.961Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 33,
@@ -26826,7 +27054,7 @@
     }
   },
   "railwatch": {
-    "observedAt": "2026-11-30T19:21:58.999Z",
+    "observedAt": "2026-12-07T19:44:48.434Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -26867,7 +27095,7 @@
     }
   },
   "ramp-data": {
-    "observedAt": "2026-11-30T19:20:10.456Z",
+    "observedAt": "2026-12-07T19:42:48.921Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -26914,7 +27142,7 @@
     }
   },
   "ratedwithai": {
-    "observedAt": "2026-11-30T19:21:40.260Z",
+    "observedAt": "2026-12-07T19:44:33.542Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -26940,7 +27168,7 @@
     }
   },
   "ratehub-mortgage": {
-    "observedAt": "2026-11-30T19:20:22.759Z",
+    "observedAt": "2026-12-07T19:43:05.303Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -26976,7 +27204,7 @@
     }
   },
   "ratiolab": {
-    "observedAt": "2026-12-02T12:33:18.579Z",
+    "observedAt": "2026-12-07T19:49:13.656Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -27044,7 +27272,7 @@
     }
   },
   "reassurez-moi": {
-    "observedAt": "2026-11-30T19:22:53.986Z",
+    "observedAt": "2026-12-07T19:45:42.578Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -27076,7 +27304,7 @@
     }
   },
   "regsentry": {
-    "observedAt": "2026-11-30T19:21:23.660Z",
+    "observedAt": "2026-12-07T19:44:18.637Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -27114,14 +27342,17 @@
     }
   },
   "replo": {
-    "observedAt": "2026-11-30T19:22:33.704Z",
+    "observedAt": "2026-12-07T19:45:26.264Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 142,
-      "retainedCount": 34,
+      "observedCount": 164,
+      "retainedCount": 29,
       "items": [
         {
           "name": "abort_agent_session"
+        },
+        {
+          "name": "add_skills"
         },
         {
           "name": "apply_branding_to_site"
@@ -27130,7 +27361,16 @@
           "name": "buy_domain"
         },
         {
+          "name": "cancel_subscription"
+        },
+        {
+          "name": "charge_subscription_now"
+        },
+        {
           "name": "check_domain"
+        },
+        {
+          "name": "close_playbook_step"
         },
         {
           "name": "connect_custom_domain"
@@ -27145,7 +27385,13 @@
           "name": "create_artifact"
         },
         {
+          "name": "create_canvas"
+        },
+        {
           "name": "create_comment_thread"
+        },
+        {
+          "name": "create_creatives"
         },
         {
           "name": "create_file"
@@ -27169,6 +27415,9 @@
           "name": "create_task"
         },
         {
+          "name": "delete_playbooks"
+        },
+        {
           "name": "delete_site_page"
         },
         {
@@ -27185,42 +27434,6 @@
         },
         {
           "name": "find_integrations"
-        },
-        {
-          "name": "find_orders"
-        },
-        {
-          "name": "find_playbooks"
-        },
-        {
-          "name": "find_products"
-        },
-        {
-          "name": "find_registry_items"
-        },
-        {
-          "name": "get_agent_session"
-        },
-        {
-          "name": "get_artifact_report_context"
-        },
-        {
-          "name": "get_artifact_view_access"
-        },
-        {
-          "name": "get_branding"
-        },
-        {
-          "name": "get_comment_thread"
-        },
-        {
-          "name": "get_custom_domain_status"
-        },
-        {
-          "name": "get_domain_registration"
-        },
-        {
-          "name": "get_file"
         }
       ]
     },
@@ -27243,7 +27456,7 @@
     }
   },
   "resumenext-resume-skills": {
-    "observedAt": "2026-12-03T00:22:20.541Z",
+    "observedAt": "2026-12-07T19:49:22.485Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -27269,7 +27482,7 @@
     }
   },
   "retell-ai": {
-    "observedAt": "2026-11-30T19:22:20.983Z",
+    "observedAt": "2026-12-07T19:45:06.968Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -27418,7 +27631,7 @@
     }
   },
   "reversiwise": {
-    "observedAt": "2026-11-30T19:21:41.280Z",
+    "observedAt": "2026-12-07T19:44:32.988Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -27454,20 +27667,20 @@
     }
   },
   "rightnow": {
-    "observedAt": "2026-12-02T12:33:26.844Z",
+    "observedAt": "2026-12-07T19:49:12.957Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
       "retainedCount": 4,
       "items": [
         {
-          "name": "dedicated"
-        },
-        {
           "name": "get_model"
         },
         {
           "name": "list_models"
+        },
+        {
+          "name": "optimizations"
         },
         {
           "name": "retention"
@@ -27486,7 +27699,7 @@
     }
   },
   "robodebut": {
-    "observedAt": "2026-11-30T19:22:00.241Z",
+    "observedAt": "2026-12-07T19:44:49.470Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -27531,7 +27744,7 @@
     }
   },
   "roboselect360": {
-    "observedAt": "2026-12-02T12:33:29.403Z",
+    "observedAt": "2026-12-07T19:49:14.117Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 32,
@@ -27647,7 +27860,7 @@
     }
   },
   "roomlab": {
-    "observedAt": "2026-11-30T19:22:44.513Z",
+    "observedAt": "2026-12-07T19:45:34.010Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 19,
@@ -27749,11 +27962,11 @@
     }
   },
   "rotaract-insights": {
-    "observedAt": "2026-11-30T19:22:51.932Z",
+    "observedAt": "2026-12-07T19:45:39.045Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 14,
-      "retainedCount": 14,
+      "observedCount": 15,
+      "retainedCount": 15,
       "items": [
         {
           "name": "find_compliance_risks"
@@ -27795,34 +28008,40 @@
           "name": "get_zone_summary"
         },
         {
+          "name": "list_baseline_outcomes"
+        },
+        {
           "name": "search_clubs"
         }
       ]
     },
     "resources": {
-      "observedCount": 8,
-      "retainedCount": 8,
+      "observedCount": 9,
+      "retainedCount": 9,
       "items": [
         {
-          "name": "All 4 RI Zones Roster"
+          "name": "All 4 RI Zones"
+        },
+        {
+          "name": "Clubs with Unpaid Dues and Missing Officer Reports"
         },
         {
           "name": "Districts Summary"
         },
         {
-          "name": "High Risk Dual Non-Compliance Roster"
-        },
-        {
           "name": "Interact Analytics & Rotaract Sponsorships"
         },
         {
-          "name": "Newly Chartered Clubs Roster"
+          "name": "Newly Chartered Clubs"
         },
         {
-          "name": "South Asia Executive Summary"
+          "name": "South Asia Overview"
         },
         {
           "name": "South Asia Top Rankings & Leaderboards"
+        },
+        {
+          "name": "Terminated Clubs Since July 1"
         },
         {
           "name": "Worldwide Statistics & Country Standings"
@@ -27849,7 +28068,7 @@
     }
   },
   "rula": {
-    "observedAt": "2026-12-02T12:32:27.045Z",
+    "observedAt": "2026-12-07T19:49:01.644Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -27888,7 +28107,7 @@
     }
   },
   "samos-e-commerce": {
-    "observedAt": "2026-11-30T19:21:24.392Z",
+    "observedAt": "2026-12-07T19:44:19.793Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -27923,7 +28142,7 @@
     }
   },
   "scamchecker-nl": {
-    "observedAt": "2026-11-30T19:21:24.503Z",
+    "observedAt": "2026-12-07T19:44:19.180Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -27950,7 +28169,7 @@
     }
   },
   "scanmalware": {
-    "observedAt": "2026-11-30T19:21:42.139Z",
+    "observedAt": "2026-12-07T19:44:35.059Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 145,
@@ -28165,7 +28384,7 @@
     }
   },
   "scenaloom-fdx-converter": {
-    "observedAt": "2026-12-02T07:25:11.609Z",
+    "observedAt": "2026-12-07T19:48:54.776Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -28192,7 +28411,7 @@
     }
   },
   "scenaloom-screenplay-formatter": {
-    "observedAt": "2026-12-02T07:25:11.860Z",
+    "observedAt": "2026-12-07T19:48:54.392Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -28219,7 +28438,7 @@
     }
   },
   "scenaloom-script-breakdown": {
-    "observedAt": "2026-12-02T07:25:12.135Z",
+    "observedAt": "2026-12-07T19:48:54.477Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -28246,7 +28465,7 @@
     }
   },
   "scenaloom-script-timer": {
-    "observedAt": "2026-12-02T07:25:12.319Z",
+    "observedAt": "2026-12-07T19:48:54.929Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -28273,7 +28492,7 @@
     }
   },
   "schematik": {
-    "observedAt": "2026-11-30T19:22:55.114Z",
+    "observedAt": "2026-12-07T19:45:44.666Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -28305,11 +28524,11 @@
     }
   },
   "scholar-feed": {
-    "observedAt": "2026-12-03T00:22:51.906Z",
+    "observedAt": "2026-12-07T19:49:24.968Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 27,
-      "retainedCount": 24,
+      "retainedCount": 26,
       "items": [
         {
           "name": "add_to_collection"
@@ -28382,6 +28601,12 @@
         },
         {
           "name": "save_paper"
+        },
+        {
+          "name": "search_papers"
+        },
+        {
+          "name": "unsave_paper"
         }
       ]
     },
@@ -28397,7 +28622,7 @@
     }
   },
   "scrimba-explain": {
-    "observedAt": "2026-11-30T19:20:05.840Z",
+    "observedAt": "2026-12-07T19:42:43.892Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -28429,7 +28654,7 @@
     }
   },
   "seats-aero": {
-    "observedAt": "2026-11-29T21:12:59.002Z",
+    "observedAt": "2026-12-07T19:48:31.163Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -28473,7 +28698,7 @@
     }
   },
   "seo-operator": {
-    "observedAt": "2026-11-30T19:21:25.652Z",
+    "observedAt": "2026-12-07T19:44:20.426Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -28496,7 +28721,7 @@
     }
   },
   "shapesoda": {
-    "observedAt": "2026-11-30T19:22:50.419Z",
+    "observedAt": "2026-12-07T19:45:40.073Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -28535,7 +28760,7 @@
     }
   },
   "shop": {
-    "observedAt": "2026-11-30T19:20:05.729Z",
+    "observedAt": "2026-12-07T19:42:43.601Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 23,
@@ -28624,15 +28849,12 @@
     }
   },
   "shopify": {
-    "observedAt": "2026-11-30T19:19:46.632Z",
+    "observedAt": "2026-12-07T19:42:16.574Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 36,
-      "retainedCount": 29,
+      "observedCount": 23,
+      "retainedCount": 23,
       "items": [
-        {
-          "name": "add-to-collection"
-        },
         {
           "name": "bulk-update-product-status"
         },
@@ -28640,28 +28862,10 @@
           "name": "create_store"
         },
         {
-          "name": "create-collection"
-        },
-        {
           "name": "create-digital-product"
         },
         {
-          "name": "create-digital-product-from-link"
-        },
-        {
-          "name": "create-discount"
-        },
-        {
           "name": "find-mock-shop-catalogs"
-        },
-        {
-          "name": "generate-business-names"
-        },
-        {
-          "name": "generate-domain-names"
-        },
-        {
-          "name": "get_preview_store_links"
         },
         {
           "name": "get_uploaded_files"
@@ -28671,9 +28875,6 @@
         },
         {
           "name": "get-digital-products-install-status"
-        },
-        {
-          "name": "get-shop-info"
         },
         {
           "name": "graphql_mutation"
@@ -28694,37 +28895,58 @@
           "name": "publish-digital-product"
         },
         {
-          "name": "run-analytics-query"
-        },
-        {
-          "name": "search_collections"
-        },
-        {
           "name": "search_docs_chunks"
         },
         {
-          "name": "set-inventory"
+          "name": "store_info"
         },
         {
           "name": "switch-shop"
-        },
-        {
-          "name": "test-digital-products-connection"
         },
         {
           "name": "theme_bash"
         },
         {
           "name": "theme_commit"
+        },
+        {
+          "name": "theme_publish"
+        },
+        {
+          "name": "theme_screenshot"
+        },
+        {
+          "name": "upload_file"
+        },
+        {
+          "name": "upload-digital-product-file"
+        },
+        {
+          "name": "use_skill"
         }
       ]
     },
     "resources": {
-      "observedCount": 10,
-      "retainedCount": 10,
+      "observedCount": 15,
+      "retainedCount": 15,
       "items": [
         {
           "name": "admin-graphql"
+        },
+        {
+          "name": "admin-graphql/references/analytics.md"
+        },
+        {
+          "name": "admin-graphql/references/collections.md"
+        },
+        {
+          "name": "admin-graphql/references/discounts.md"
+        },
+        {
+          "name": "admin-graphql/references/files.md"
+        },
+        {
+          "name": "admin-graphql/references/inventory.md"
         },
         {
           "name": "editing-themes"
@@ -28762,7 +28984,7 @@
     }
   },
   "shorti": {
-    "observedAt": "2026-11-30T19:22:51.001Z",
+    "observedAt": "2026-12-07T19:45:40.851Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -28838,13 +29060,13 @@
           "name": "before_it_reaches_korea"
         },
         {
-          "name": "campaign_for_my_product"
-        },
-        {
           "name": "check_my_video"
         },
         {
           "name": "edit_my_clips"
+        },
+        {
+          "name": "film_a_hit_in_code"
         },
         {
           "name": "my_field_this_week"
@@ -28862,7 +29084,7 @@
     }
   },
   "shutterstock": {
-    "observedAt": "2026-11-30T19:19:57.617Z",
+    "observedAt": "2026-12-07T19:42:34.143Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -28889,7 +29111,7 @@
     }
   },
   "signal-by-stackenhance": {
-    "observedAt": "2026-11-30T19:22:50.783Z",
+    "observedAt": "2026-12-07T19:45:40.177Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -29354,7 +29576,7 @@
     }
   },
   "signatoro": {
-    "observedAt": "2026-11-30T19:21:25.972Z",
+    "observedAt": "2026-12-07T19:44:20.437Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -29407,7 +29629,7 @@
     }
   },
   "slashtel": {
-    "observedAt": "2026-11-30T19:22:00.086Z",
+    "observedAt": "2026-12-07T19:44:48.633Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -29460,7 +29682,7 @@
     }
   },
   "sleek": {
-    "observedAt": "2026-11-30T19:22:43.049Z",
+    "observedAt": "2026-12-07T19:45:31.555Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -29532,7 +29754,7 @@
     }
   },
   "slicktrip": {
-    "observedAt": "2026-11-30T19:20:11.033Z",
+    "observedAt": "2026-12-07T19:42:51.258Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 28,
@@ -29629,7 +29851,7 @@
     }
   },
   "slidesgpt": {
-    "observedAt": "2026-11-30T19:19:51.567Z",
+    "observedAt": "2026-12-07T19:42:22.565Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -29662,7 +29884,7 @@
     }
   },
   "smart-chess": {
-    "observedAt": "2026-11-30T19:21:06.101Z",
+    "observedAt": "2026-12-07T19:44:01.928Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -29695,7 +29917,7 @@
     }
   },
   "snagajob": {
-    "observedAt": "2026-11-30T19:19:58.271Z",
+    "observedAt": "2026-12-07T19:42:35.288Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -29728,7 +29950,7 @@
     }
   },
   "sniffpup": {
-    "observedAt": "2026-11-30T19:21:59.622Z",
+    "observedAt": "2026-12-07T19:44:48.740Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -29751,7 +29973,7 @@
     }
   },
   "snomed-ct": {
-    "observedAt": "2026-11-30T19:19:56.982Z",
+    "observedAt": "2026-12-07T19:42:32.123Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 15,
@@ -29816,7 +30038,7 @@
     }
   },
   "socialclaw": {
-    "observedAt": "2026-11-30T19:22:52.170Z",
+    "observedAt": "2026-12-07T19:45:41.443Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 34,
@@ -29964,7 +30186,7 @@
     }
   },
   "sommeliers-window": {
-    "observedAt": "2026-11-30T19:21:42.369Z",
+    "observedAt": "2026-12-07T19:44:35.284Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -30003,7 +30225,7 @@
     }
   },
   "sonicjobs-jobs-and-careers": {
-    "observedAt": "2026-11-29T21:13:00.502Z",
+    "observedAt": "2026-12-07T19:48:31.218Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -30030,7 +30252,7 @@
     }
   },
   "soundbreak": {
-    "observedAt": "2026-11-30T19:20:05.175Z",
+    "observedAt": "2026-12-07T19:42:42.961Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -30141,7 +30363,7 @@
     }
   },
   "soundchek": {
-    "observedAt": "2026-11-30T19:21:25.629Z",
+    "observedAt": "2026-12-07T19:44:21.027Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -30192,7 +30414,7 @@
     }
   },
   "soxoa": {
-    "observedAt": "2026-11-30T19:22:13.885Z",
+    "observedAt": "2026-12-07T19:45:01.203Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -30221,7 +30443,7 @@
     }
   },
   "sparkl": {
-    "observedAt": "2026-11-30T19:22:29.282Z",
+    "observedAt": "2026-12-07T19:45:16.328Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -30259,7 +30481,7 @@
     }
   },
   "sparkquote-nec-calculators": {
-    "observedAt": "2026-11-30T19:22:13.432Z",
+    "observedAt": "2026-12-07T19:45:01.663Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -30309,7 +30531,7 @@
     }
   },
   "speak2mycv": {
-    "observedAt": "2026-11-30T19:21:27.358Z",
+    "observedAt": "2026-12-07T19:44:21.574Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -30348,7 +30570,7 @@
     }
   },
   "sportsapis-dev": {
-    "observedAt": "2026-11-30T19:22:51.457Z",
+    "observedAt": "2026-12-07T19:45:41.088Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -30384,7 +30606,7 @@
     }
   },
   "spotify-confidence-docs": {
-    "observedAt": "2026-11-30T19:23:19.308Z",
+    "observedAt": "2026-12-07T19:46:10.349Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -30422,7 +30644,7 @@
     }
   },
   "squarespace": {
-    "observedAt": "2026-11-30T19:19:58.295Z",
+    "observedAt": "2026-12-07T19:42:33.368Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -30458,7 +30680,7 @@
     }
   },
   "stashiro": {
-    "observedAt": "2026-11-30T19:22:16.822Z",
+    "observedAt": "2026-12-07T19:45:05.205Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 99,
@@ -30674,7 +30896,7 @@
     }
   },
   "statz-cricket": {
-    "observedAt": "2026-12-02T07:25:13.396Z",
+    "observedAt": "2026-12-07T19:48:56.383Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -30747,7 +30969,7 @@
     }
   },
   "statz-football": {
-    "observedAt": "2026-11-29T21:12:58.296Z",
+    "observedAt": "2026-12-07T19:48:32.671Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -30823,7 +31045,7 @@
     }
   },
   "statz-nba": {
-    "observedAt": "2026-12-02T07:25:13.573Z",
+    "observedAt": "2026-12-07T19:48:56.988Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -30902,7 +31124,7 @@
     }
   },
   "statz-nfl": {
-    "observedAt": "2026-11-30T19:21:43.799Z",
+    "observedAt": "2026-12-07T19:44:36.080Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -30978,7 +31200,7 @@
     }
   },
   "steadyscrape-seo-data": {
-    "observedAt": "2026-12-02T12:33:31.031Z",
+    "observedAt": "2026-12-07T19:49:12.309Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -31025,7 +31247,7 @@
     }
   },
   "stocklake": {
-    "observedAt": "2026-12-03T00:22:00.881Z",
+    "observedAt": "2026-12-07T19:49:21.155Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 22,
@@ -31111,7 +31333,7 @@
     }
   },
   "streamline-icons": {
-    "observedAt": "2026-12-03T00:21:47.007Z",
+    "observedAt": "2026-12-07T19:49:18.978Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 17,
@@ -31196,7 +31418,7 @@
     }
   },
   "stuon": {
-    "observedAt": "2026-11-30T19:22:19.356Z",
+    "observedAt": "2026-12-07T19:45:03.387Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 62,
@@ -31402,7 +31624,7 @@
     }
   },
   "subnano-browse": {
-    "observedAt": "2026-11-30T19:22:30.448Z",
+    "observedAt": "2026-12-07T19:45:17.355Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -31453,7 +31675,7 @@
     }
   },
   "super-com": {
-    "observedAt": "2026-11-30T19:19:57.623Z",
+    "observedAt": "2026-12-07T19:42:33.555Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -31485,7 +31707,7 @@
     }
   },
   "supplemental-eu-food-law": {
-    "observedAt": "2026-11-30T19:22:29.348Z",
+    "observedAt": "2026-12-07T19:45:15.866Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -31529,7 +31751,7 @@
     }
   },
   "svelte": {
-    "observedAt": "2026-11-30T19:18:34.545Z",
+    "observedAt": "2026-12-07T19:41:03.168Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -31550,11 +31772,308 @@
       ]
     },
     "resources": {
-      "observedCount": 1,
-      "retainedCount": 1,
+      "observedCount": 207,
+      "retainedCount": 100,
       "items": [
         {
-          "name": "playground-link-ui"
+          "name": "ai/claude-plugin"
+        },
+        {
+          "name": "ai/cli"
+        },
+        {
+          "name": "ai/codex-plugin"
+        },
+        {
+          "name": "ai/copilot-plugin"
+        },
+        {
+          "name": "ai/cursor-plugin"
+        },
+        {
+          "name": "ai/instructions"
+        },
+        {
+          "name": "ai/local-setup"
+        },
+        {
+          "name": "ai/mcp"
+        },
+        {
+          "name": "ai/opencode-plugin"
+        },
+        {
+          "name": "ai/overview"
+        },
+        {
+          "name": "ai/pi-plugin"
+        },
+        {
+          "name": "ai/prompts"
+        },
+        {
+          "name": "ai/remote-setup"
+        },
+        {
+          "name": "ai/resources"
+        },
+        {
+          "name": "ai/skills"
+        },
+        {
+          "name": "ai/subagent"
+        },
+        {
+          "name": "ai/tools"
+        },
+        {
+          "name": "cli/ai-tools"
+        },
+        {
+          "name": "cli/better-auth"
+        },
+        {
+          "name": "cli/community"
+        },
+        {
+          "name": "cli/devtools"
+        },
+        {
+          "name": "cli/drizzle"
+        },
+        {
+          "name": "cli/enhanced-img"
+        },
+        {
+          "name": "cli/eslint"
+        },
+        {
+          "name": "cli/experimental"
+        },
+        {
+          "name": "cli/faq"
+        },
+        {
+          "name": "cli/mdsvex"
+        },
+        {
+          "name": "cli/overview"
+        },
+        {
+          "name": "cli/paraglide"
+        },
+        {
+          "name": "cli/playwright"
+        },
+        {
+          "name": "cli/prettier"
+        },
+        {
+          "name": "cli/storybook"
+        },
+        {
+          "name": "cli/sv"
+        },
+        {
+          "name": "cli/sv-add"
+        },
+        {
+          "name": "cli/sv-check"
+        },
+        {
+          "name": "cli/sv-create"
+        },
+        {
+          "name": "cli/sv-migrate"
+        },
+        {
+          "name": "cli/sv-utils"
+        },
+        {
+          "name": "cli/sveltekit-adapter"
+        },
+        {
+          "name": "cli/tailwind"
+        },
+        {
+          "name": "cli/vitest"
+        },
+        {
+          "name": "kit/@sveltejs-kit"
+        },
+        {
+          "name": "kit/@sveltejs-kit-adapter"
+        },
+        {
+          "name": "kit/@sveltejs-kit-env"
+        },
+        {
+          "name": "kit/@sveltejs-kit-hooks"
+        },
+        {
+          "name": "kit/@sveltejs-kit-node"
+        },
+        {
+          "name": "kit/@sveltejs-kit-params"
+        },
+        {
+          "name": "kit/@sveltejs-kit-vite"
+        },
+        {
+          "name": "kit/$app-env"
+        },
+        {
+          "name": "kit/$app-env-private"
+        },
+        {
+          "name": "kit/$app-env-public"
+        },
+        {
+          "name": "kit/$app-environment"
+        },
+        {
+          "name": "kit/$app-forms"
+        },
+        {
+          "name": "kit/$app-manifest"
+        },
+        {
+          "name": "kit/$app-navigation"
+        },
+        {
+          "name": "kit/$app-paths"
+        },
+        {
+          "name": "kit/$app-server"
+        },
+        {
+          "name": "kit/$app-service-worker"
+        },
+        {
+          "name": "kit/$app-state"
+        },
+        {
+          "name": "kit/$app-stores"
+        },
+        {
+          "name": "kit/$app-tsconfig"
+        },
+        {
+          "name": "kit/$app-tsconfig-service-worker"
+        },
+        {
+          "name": "kit/$app-types"
+        },
+        {
+          "name": "kit/$env-dynamic-private"
+        },
+        {
+          "name": "kit/$env-dynamic-public"
+        },
+        {
+          "name": "kit/$env-static-private"
+        },
+        {
+          "name": "kit/$env-static-public"
+        },
+        {
+          "name": "kit/$lib"
+        },
+        {
+          "name": "kit/$service-worker"
+        },
+        {
+          "name": "kit/accessibility"
+        },
+        {
+          "name": "kit/adapter-auto"
+        },
+        {
+          "name": "kit/adapter-bun"
+        },
+        {
+          "name": "kit/adapter-cloudflare"
+        },
+        {
+          "name": "kit/adapter-cloudflare-workers"
+        },
+        {
+          "name": "kit/adapter-netlify"
+        },
+        {
+          "name": "kit/adapter-node"
+        },
+        {
+          "name": "kit/adapter-static"
+        },
+        {
+          "name": "kit/adapter-vercel"
+        },
+        {
+          "name": "kit/adapters"
+        },
+        {
+          "name": "kit/additional-resources"
+        },
+        {
+          "name": "kit/advanced-routing"
+        },
+        {
+          "name": "kit/auth"
+        },
+        {
+          "name": "kit/building-your-app"
+        },
+        {
+          "name": "kit/cli"
+        },
+        {
+          "name": "kit/creating-a-project"
+        },
+        {
+          "name": "kit/debugging"
+        },
+        {
+          "name": "kit/environment-variables"
+        },
+        {
+          "name": "kit/errors"
+        },
+        {
+          "name": "kit/faq"
+        },
+        {
+          "name": "kit/form-actions"
+        },
+        {
+          "name": "kit/glossary"
+        },
+        {
+          "name": "kit/hooks"
+        },
+        {
+          "name": "kit/icons"
+        },
+        {
+          "name": "kit/images"
+        },
+        {
+          "name": "kit/integrations"
+        },
+        {
+          "name": "kit/introduction"
+        },
+        {
+          "name": "kit/link-options"
+        },
+        {
+          "name": "kit/load"
+        },
+        {
+          "name": "kit/migrating-to-sveltekit-2"
+        },
+        {
+          "name": "kit/migrating-to-sveltekit-3"
         }
       ]
     },
@@ -31569,7 +32088,7 @@
     }
   },
   "synapse-social": {
-    "observedAt": "2026-11-30T19:23:50.950Z",
+    "observedAt": "2026-12-07T19:46:49.965Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -31614,12 +32133,21 @@
     }
   },
   "synthflow-docs": {
-    "observedAt": "2026-11-30T19:23:19.518Z",
+    "observedAt": "2026-12-07T19:46:11.271Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 1,
-      "retainedCount": 1,
+      "observedCount": 4,
+      "retainedCount": 4,
       "items": [
+        {
+          "name": "askDocs"
+        },
+        {
+          "name": "fetchPage"
+        },
+        {
+          "name": "keywordSearch"
+        },
         {
           "name": "searchDocs"
         }
@@ -31637,7 +32165,7 @@
     }
   },
   "tarotap": {
-    "observedAt": "2026-11-29T21:12:58.702Z",
+    "observedAt": "2026-12-07T19:48:34.198Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -31670,7 +32198,7 @@
     }
   },
   "tasarim": {
-    "observedAt": "2026-11-30T19:19:32.293Z",
+    "observedAt": "2026-12-07T19:42:03.770Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -31699,7 +32227,7 @@
     }
   },
   "taskrabbit": {
-    "observedAt": "2026-11-30T19:20:02.822Z",
+    "observedAt": "2026-12-07T19:42:39.447Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -31728,7 +32256,7 @@
     }
   },
   "taxact": {
-    "observedAt": "2026-11-30T19:20:12.075Z",
+    "observedAt": "2026-12-07T19:42:52.282Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -31772,7 +32300,7 @@
     }
   },
   "techjobs-vn": {
-    "observedAt": "2026-11-30T19:22:17.004Z",
+    "observedAt": "2026-12-07T19:45:03.850Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 51,
@@ -32011,7 +32539,7 @@
     }
   },
   "the-astro-scope-destiny-matrix": {
-    "observedAt": "2026-11-30T19:21:06.565Z",
+    "observedAt": "2026-12-07T19:44:03.108Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -32038,7 +32566,7 @@
     }
   },
   "the-astro-scope-horoscope": {
-    "observedAt": "2026-11-30T19:21:06.831Z",
+    "observedAt": "2026-12-07T19:44:03.206Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -32071,7 +32599,7 @@
     }
   },
   "the-astro-scope-tarot-reading": {
-    "observedAt": "2026-11-30T19:21:07.500Z",
+    "observedAt": "2026-12-07T19:44:04.117Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -32110,7 +32638,7 @@
     }
   },
   "the-old-ways": {
-    "observedAt": "2026-11-30T19:19:29.549Z",
+    "observedAt": "2026-12-07T19:42:00.089Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -32146,7 +32674,7 @@
     }
   },
   "theletterpilot": {
-    "observedAt": "2026-11-30T19:24:52.432Z",
+    "observedAt": "2026-12-07T19:48:30.500Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 10,
@@ -32196,7 +32724,7 @@
     }
   },
   "themesniffer": {
-    "observedAt": "2026-12-02T12:33:34.540Z",
+    "observedAt": "2026-12-07T19:45:30.966Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -32241,7 +32769,7 @@
     }
   },
   "tickermint": {
-    "observedAt": "2026-11-30T19:22:52.730Z",
+    "observedAt": "2026-12-07T19:45:40.758Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 13,
@@ -32304,20 +32832,26 @@
     }
   },
   "tinytoolstack": {
-    "observedAt": "2026-12-02T07:25:13.501Z",
+    "observedAt": "2026-12-07T19:48:57.737Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 10,
-      "retainedCount": 10,
+      "observedCount": 13,
+      "retainedCount": 13,
       "items": [
         {
           "name": "base64"
+        },
+        {
+          "name": "csv_json_convert"
         },
         {
           "name": "hash_text"
         },
         {
           "name": "json_format"
+        },
+        {
+          "name": "json_to_typescript"
         },
         {
           "name": "jwt_decode"
@@ -32333,6 +32867,9 @@
         },
         {
           "name": "text_stats"
+        },
+        {
+          "name": "timestamp_convert"
         },
         {
           "name": "url_encode"
@@ -32354,7 +32891,7 @@
     }
   },
   "tipranks-financial-data": {
-    "observedAt": "2026-12-03T00:22:05.230Z",
+    "observedAt": "2026-12-07T19:49:20.986Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 71,
@@ -32488,7 +33025,7 @@
     }
   },
   "tldraw": {
-    "observedAt": "2026-11-30T19:19:53.331Z",
+    "observedAt": "2026-12-07T19:42:25.369Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -32524,7 +33061,7 @@
     }
   },
   "todaytix": {
-    "observedAt": "2026-11-30T19:22:53.839Z",
+    "observedAt": "2026-12-07T19:45:43.564Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -32624,7 +33161,7 @@
     }
   },
   "toolmatch": {
-    "observedAt": "2026-12-02T07:25:02.973Z",
+    "observedAt": "2026-12-07T19:48:45.138Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -32666,7 +33203,7 @@
     }
   },
   "toolmatch-website-builder": {
-    "observedAt": "2026-12-02T07:25:14.112Z",
+    "observedAt": "2026-12-07T19:48:58.169Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -32692,7 +33229,7 @@
     }
   },
   "toronto-taxi-app": {
-    "observedAt": "2026-11-30T19:21:43.972Z",
+    "observedAt": "2026-12-07T19:44:37.856Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -32731,7 +33268,7 @@
     }
   },
   "total-parks": {
-    "observedAt": "2026-11-30T19:22:01.678Z",
+    "observedAt": "2026-12-07T19:44:50.565Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -32797,7 +33334,7 @@
     }
   },
   "tourpro": {
-    "observedAt": "2026-11-30T19:22:16.882Z",
+    "observedAt": "2026-12-07T19:45:04.460Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 87,
@@ -32958,7 +33495,7 @@
     }
   },
   "tracy-ai-interviewer": {
-    "observedAt": "2026-11-30T19:24:27.551Z",
+    "observedAt": "2026-12-07T19:47:29.659Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 12,
@@ -33036,7 +33573,7 @@
     }
   },
   "travel-vibes": {
-    "observedAt": "2026-11-30T19:21:08.472Z",
+    "observedAt": "2026-12-07T19:44:04.651Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -33072,7 +33609,7 @@
     }
   },
   "tripadvisor": {
-    "observedAt": "2026-11-30T19:20:10.041Z",
+    "observedAt": "2026-12-07T19:42:49.353Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -33105,7 +33642,7 @@
     }
   },
   "trivago": {
-    "observedAt": "2026-11-30T19:19:48.045Z",
+    "observedAt": "2026-12-07T19:42:17.782Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -33138,7 +33675,7 @@
     }
   },
   "tuneworks": {
-    "observedAt": "2026-11-30T19:22:52.537Z",
+    "observedAt": "2026-12-07T19:45:42.322Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 102,
@@ -33317,7 +33854,7 @@
     }
   },
   "tunti": {
-    "observedAt": "2026-12-02T07:25:14.107Z",
+    "observedAt": "2026-12-07T19:48:59.275Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 7,
@@ -33358,7 +33895,7 @@
     }
   },
   "ultimaps-map-maker": {
-    "observedAt": "2026-11-30T19:22:42.960Z",
+    "observedAt": "2026-12-07T19:45:32.518Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -33391,7 +33928,7 @@
     }
   },
   "uniwire": {
-    "observedAt": "2026-11-30T19:22:18.092Z",
+    "observedAt": "2026-12-07T19:45:04.897Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -33467,7 +34004,7 @@
     }
   },
   "unusual-whales": {
-    "observedAt": "2026-11-30T19:21:08.285Z",
+    "observedAt": "2026-12-07T19:44:05.037Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 101,
@@ -33578,7 +34115,7 @@
     }
   },
   "usafacts": {
-    "observedAt": "2026-11-30T19:20:03.414Z",
+    "observedAt": "2026-12-07T19:42:40.661Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -33610,7 +34147,7 @@
     }
   },
   "uvlens": {
-    "observedAt": "2026-11-30T19:21:26.543Z",
+    "observedAt": "2026-12-07T19:44:21.348Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -33639,14 +34176,17 @@
     }
   },
   "valuedge": {
-    "observedAt": "2026-12-02T19:33:26.263Z",
+    "observedAt": "2026-12-07T19:49:30.115Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 5,
-      "retainedCount": 5,
+      "observedCount": 7,
+      "retainedCount": 7,
       "items": [
         {
           "name": "compare_stocks"
+        },
+        {
+          "name": "get_feedback_permission"
         },
         {
           "name": "get_stock_fundamentals"
@@ -33659,6 +34199,9 @@
         },
         {
           "name": "search_securities"
+        },
+        {
+          "name": "send_feedback"
         }
       ]
     },
@@ -33678,7 +34221,7 @@
     }
   },
   "vectorize": {
-    "observedAt": "2026-11-30T19:21:09.571Z",
+    "observedAt": "2026-12-07T19:44:06.889Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -33732,7 +34275,7 @@
     }
   },
   "veltra-activities": {
-    "observedAt": "2026-12-03T00:22:59.892Z",
+    "observedAt": "2026-12-07T19:49:26.131Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -33762,11 +34305,11 @@
     }
   },
   "venmail-assistant-mail": {
-    "observedAt": "2026-12-02T07:25:14.181Z",
+    "observedAt": "2026-12-07T19:48:59.315Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 9,
-      "retainedCount": 9,
+      "observedCount": 10,
+      "retainedCount": 10,
       "items": [
         {
           "name": "add_new_business_user"
@@ -33790,6 +34333,9 @@
           "name": "get_new_business_dns_followup"
         },
         {
+          "name": "platform_email_api_guide"
+        },
+        {
           "name": "schedule_new_business_dns_followup"
         },
         {
@@ -33809,7 +34355,7 @@
     }
   },
   "viator": {
-    "observedAt": "2026-11-30T19:19:56.756Z",
+    "observedAt": "2026-12-07T19:42:30.686Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -33839,7 +34385,7 @@
     }
   },
   "viberaven": {
-    "observedAt": "2026-11-30T19:22:53.280Z",
+    "observedAt": "2026-12-07T19:45:42.271Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 11,
@@ -33896,7 +34442,7 @@
     }
   },
   "videomagic": {
-    "observedAt": "2026-11-30T19:21:08.981Z",
+    "observedAt": "2026-12-07T19:44:05.728Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -34235,7 +34781,7 @@
     }
   },
   "viewmax": {
-    "observedAt": "2026-11-30T19:22:53.296Z",
+    "observedAt": "2026-12-07T19:45:42.637Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 14,
@@ -34297,7 +34843,7 @@
     }
   },
   "vivideo-prompt-generator": {
-    "observedAt": "2026-12-03T00:21:19.630Z",
+    "observedAt": "2026-12-07T19:49:17.236Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -34323,7 +34869,7 @@
     }
   },
   "voiceover-script-writer": {
-    "observedAt": "2026-12-02T07:25:14.180Z",
+    "observedAt": "2026-12-07T19:49:00.160Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -34336,14 +34882,18 @@
           "name": "check_voiceover_timing"
         },
         {
-          "name": "get_voiceover_studio_link"
+          "name": "prepare_tts_handoff"
         }
       ]
     },
     "resources": {
-      "observedCount": 0,
-      "retainedCount": 0,
-      "items": []
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Text to speech voiceover card"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -34399,7 +34949,7 @@
     }
   },
   "vuetify": {
-    "observedAt": "2026-11-30T19:20:13.648Z",
+    "observedAt": "2026-12-07T19:42:53.251Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 28,
@@ -34492,7 +35042,7 @@
       ]
     },
     "resources": {
-      "observedCount": 161,
+      "observedCount": 168,
       "retainedCount": 100,
       "items": [
         {
@@ -34500,6 +35050,9 @@
         },
         {
           "name": "Vuetify API Types (1.5.18)"
+        },
+        {
+          "name": "Vuetify API Types (1.5.24)"
         },
         {
           "name": "Vuetify API Types (2.2.27)"
@@ -34673,6 +35226,9 @@
           "name": "Vuetify API Types (3.5.0)"
         },
         {
+          "name": "Vuetify API Types (3.5.11)"
+        },
+        {
           "name": "Vuetify API Types (3.5.13)"
         },
         {
@@ -34695,6 +35251,9 @@
         },
         {
           "name": "Vuetify API Types (3.6.6)"
+        },
+        {
+          "name": "Vuetify API Types (3.6.7)"
         },
         {
           "name": "Vuetify API Types (3.6.8)"
@@ -34785,15 +35344,6 @@
         },
         {
           "name": "Vuetify API Types (3.9.0)"
-        },
-        {
-          "name": "Vuetify API Types (3.9.2)"
-        },
-        {
-          "name": "Vuetify API Types (3.9.3)"
-        },
-        {
-          "name": "Vuetify API Types (3.9.4)"
         }
       ]
     },
@@ -34811,7 +35361,7 @@
     }
   },
   "warminboxes": {
-    "observedAt": "2026-11-30T19:23:11.417Z",
+    "observedAt": "2026-12-07T19:46:02.213Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 52,
@@ -34960,7 +35510,7 @@
     }
   },
   "weatherxm-fact": {
-    "observedAt": "2026-11-30T19:23:04.949Z",
+    "observedAt": "2026-12-07T19:45:55.542Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 5,
@@ -34995,7 +35545,7 @@
     }
   },
   "whatjobs": {
-    "observedAt": "2026-11-30T19:22:30.724Z",
+    "observedAt": "2026-12-07T19:45:17.703Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
@@ -35046,7 +35596,7 @@
     }
   },
   "wisemonk": {
-    "observedAt": "2026-11-30T19:23:05.381Z",
+    "observedAt": "2026-12-07T19:45:56.546Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 39,
@@ -35118,7 +35668,7 @@
     }
   },
   "wolfram": {
-    "observedAt": "2026-11-30T19:19:56.377Z",
+    "observedAt": "2026-12-07T19:42:32.260Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 3,
@@ -35147,11 +35697,11 @@
     }
   },
   "wren-notes": {
-    "observedAt": "2026-11-30T19:21:27.137Z",
+    "observedAt": "2026-12-07T19:44:21.843Z",
     "authentication": "unauthenticated",
     "tools": {
-      "observedCount": 8,
-      "retainedCount": 8,
+      "observedCount": 9,
+      "retainedCount": 9,
       "items": [
         {
           "name": "connect_account"
@@ -35163,6 +35713,9 @@
           "name": "get_note"
         },
         {
+          "name": "get_note_preview_pages"
+        },
+        {
           "name": "get_profile"
         },
         {
@@ -35172,7 +35725,7 @@
           "name": "list_recent_notebooks"
         },
         {
-          "name": "plan_notebook"
+          "name": "record_preview_event"
         },
         {
           "name": "write_notebook_page"
@@ -35180,8 +35733,8 @@
       ]
     },
     "resources": {
-      "observedCount": 3,
-      "retainedCount": 3,
+      "observedCount": 4,
+      "retainedCount": 4,
       "items": [
         {
           "name": "drawing-guide"
@@ -35191,6 +35744,9 @@
         },
         {
           "name": "note-preview-v2"
+        },
+        {
+          "name": "note-preview-v3"
         }
       ]
     },
@@ -35201,7 +35757,7 @@
     }
   },
   "xposedornot": {
-    "observedAt": "2026-11-30T19:19:24.101Z",
+    "observedAt": "2026-12-07T19:41:55.239Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 6,
@@ -35239,7 +35795,7 @@
     }
   },
   "yahoo-finance": {
-    "observedAt": "2026-11-30T19:18:30.504Z",
+    "observedAt": "2026-12-07T19:40:58.842Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 4,
@@ -35271,7 +35827,7 @@
     }
   },
   "zero-slop": {
-    "observedAt": "2026-11-30T19:22:17.452Z",
+    "observedAt": "2026-12-07T19:45:04.498Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 1,
@@ -35294,7 +35850,7 @@
     }
   },
   "zillow": {
-    "observedAt": "2026-11-30T19:24:23.879Z",
+    "observedAt": "2026-12-07T19:47:26.371Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 9,
@@ -35351,7 +35907,7 @@
     }
   },
   "zuplo-docs": {
-    "observedAt": "2026-11-30T19:18:55.579Z",
+    "observedAt": "2026-12-07T19:41:25.278Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 2,
@@ -35387,7 +35943,7 @@
     }
   },
   "zylalabs": {
-    "observedAt": "2026-11-30T19:19:25.406Z",
+    "observedAt": "2026-12-07T19:41:57.311Z",
     "authentication": "unauthenticated",
     "tools": {
       "observedCount": 8,
