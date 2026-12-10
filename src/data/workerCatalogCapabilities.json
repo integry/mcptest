@@ -25647,6 +25647,32 @@
       "items": []
     }
   },
+  "postcliq": {
+    "observedAt": "2026-12-09T07:01:43.540Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "check_website"
+        },
+        {
+          "name": "get_website_check"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "postlyra": {
     "observedAt": "2026-11-30T19:21:22.123Z",
     "authentication": "unauthenticated",
