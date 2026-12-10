@@ -12,6 +12,8 @@ import {
 } from '../../cors-proxy-worker/src/index';
 import {
   BrowserOAuthProvider,
+  OAUTH_CLIENT_LOGO_CDN_URL,
+  OAUTH_CLIENT_LOGO_URL,
   OAUTH_CLIENT_NAME,
   OAUTH_CLIENT_METADATA_URL,
   OAuthCimdInteroperabilityError,
@@ -491,6 +493,48 @@ describe('BrowserOAuthProvider', () => {
       response_types: ['code'],
       token_endpoint_auth_method: 'none',
     });
+  });
+
+  it('registers a CSP-allowed logo_uri for Polar consent screens', () => {
+    const polarServer = 'https://mcp.polar.sh/mcp/polar-mcp';
+    const polar = new BrowserOAuthProvider(polarServer, {
+      redirectUrl: 'https://mcptest.io/oauth/callback',
+      redirect: vi.fn(),
+    });
+    expect(polar.clientMetadata.logo_uri).toBe(OAUTH_CLIENT_LOGO_URL);
+
+    polar.saveDiscoveryState({
+      authorizationServerUrl: 'https://api.polar.sh',
+      authorizationServerMetadata: {
+        issuer: 'https://api.polar.sh',
+        authorization_endpoint: 'https://polar.sh/oauth2/authorize',
+        token_endpoint: 'https://api.polar.sh/v1/oauth2/token',
+        registration_endpoint: 'https://api.polar.sh/v1/oauth2/register',
+        response_types_supported: ['code'],
+      },
+    });
+
+    expect(OAUTH_CLIENT_LOGO_CDN_URL).toBe('https://i0.wp.com/mcptest.io/logo.png');
+    expect(polar.clientMetadata).toMatchObject({
+      client_name: OAUTH_CLIENT_NAME,
+      logo_uri: OAUTH_CLIENT_LOGO_CDN_URL,
+      redirect_uris: ['https://mcptest.io/oauth/callback'],
+    });
+
+    const other = new BrowserOAuthProvider(SERVER_URL, {
+      redirectUrl: 'https://mcptest.io/oauth/callback',
+      redirect: vi.fn(),
+    });
+    other.saveDiscoveryState({
+      authorizationServerUrl: ISSUER_A,
+      authorizationServerMetadata: {
+        issuer: ISSUER_A,
+        authorization_endpoint: `${ISSUER_A}authorize`,
+        token_endpoint: `${ISSUER_A}token`,
+        response_types_supported: ['code'],
+      },
+    });
+    expect(other.clientMetadata.logo_uri).toBe(OAUTH_CLIENT_LOGO_URL);
   });
 
   it('enables the hosted token proxy only on the production origin', () => {

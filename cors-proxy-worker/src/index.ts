@@ -354,6 +354,9 @@ type ProxyResponseSource = 'proxy' | 'target';
 const HOSTED_ORIGIN = 'https://mcptest.io';
 const HOSTED_OAUTH_CALLBACK = `${HOSTED_ORIGIN}/oauth/callback`;
 const HOSTED_OAUTH_CLIENT_METADATA_URL = `${HOSTED_ORIGIN}/oauth/client-metadata.json`;
+// mcptest.io's logo mirrored through a public image CDN; used for consent
+// screens whose CSP img-src blocks mcptest.io (for example Polar).
+const HOSTED_OAUTH_CLIENT_LOGO_CDN_URL = 'https://i0.wp.com/mcptest.io/logo.png';
 const OAUTH_TOKEN_PATH = '/oauth/token';
 const OAUTH_REGISTER_PATH = '/oauth/register';
 const OAUTH_OPERATOR_CLIENT_PATH = '/oauth/client';
@@ -1394,6 +1397,7 @@ const validateRegistrationRequest = (value: unknown): RegistrationRequestBody =>
     if (!isBoundedString(body[field], 2048)) {
       throw new Error(`OAuth registration ${field} is invalid`);
     }
+    if (field === 'logo_uri' && body[field] === HOSTED_OAUTH_CLIENT_LOGO_CDN_URL) continue;
     const url = parsePublicHttpsUrl(body[field], `OAuth registration ${field}`);
     if (url.origin !== HOSTED_ORIGIN) {
       throw new Error(`OAuth registration ${field} must be hosted by mcptest.io`);

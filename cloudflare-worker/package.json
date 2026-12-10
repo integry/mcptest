@@ -19,9 +19,9 @@
     "node": ">=22.12.0"
   },
   "devDependencies": {
-    "wrangler": "^4.169.0"
+    "wrangler": "^4.171.0"
   },
   "dependencies": {
-    "@cfworker/json-schema": "^4.1.6"
+    "@cfworker/json-schema": "^4.1.8"
   }
 }

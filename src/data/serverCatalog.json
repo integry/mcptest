@@ -67628,6 +67628,54 @@
     "homepageUrl": "https://overdrivelab.com/"
   },
   {
+    "id": "mimikflow",
+    "name": "MimikFlow",
+    "url": "https://mimikflow.com/api/mcp",
+    "description": "MimikFlow's MCP server exposes an AI SDR account: hot leads with dated buying signals, LinkedIn, email and WhatsApp follow-up, a call list, replies awaiting approval, campaigns and booked meetings. Needs a MimikFlow OAuth sign-in.",
+    "category": "CRM",
+    "tags": [
+      "official",
+      "mimikflow",
+      "sales",
+      "lead-generation",
+      "outreach",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://mimikflow.com/features/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false,
+        "redirectUrls": {}
+      },
+      "setupSteps": [],
+      "settings": [],
+      "reviewedAt": "2026-12-04",
+      "evidenceUrl": "https://mimikflow.com/.well-known/oauth-authorization-server"
+    },
+    "caveats": [
+      "Requires a paid MimikFlow account (14-day free trial). Some tools send real messages to prospects or spend account credits."
+    ],
+    "logoUrl": "/server-logos/mimikflow.svg",
+    "logoSourceUrl": "https://github.com/mohamedalani/mimikflow-mcp/blob/f660de6/logo.svg",
+    "logoSourceKind": "publisher-repository",
+    "logoRetrievedAt": "2026-12-04",
+    "logoLicenseNote": "MimikFlow mark from the publisher's official mimikflow-mcp repository; trademark rights remain with MimikFlow.",
+    "homepageUrl": "https://mimikflow.com"
+  },
+  {
     "id": "cloudbrowser",
     "name": "Cloudbrowser",
     "url": "https://cloudbrowser.tv/mcp",
@@ -67670,5 +67718,30 @@
       "Browser operations require browsers:operate and a selected running browser. Hosted Playwright navigation currently allows cloudbrowser.tv.",
       "For OAuth, use a registered client with an exact callback URI, PKCE and the Cloudbrowser MCP audience. Hosted mcptest OAuth has not been verified."
     ]
+  },
+  {
+    "id": "sololemonx",
+    "name": "Solo Lemon MCP for Ukrainian Founder News",
+    "url": "https://sololemonx.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Search Ukrainian founder news, micro-SaaS guides, and archived solo lemon. Telegram posts. Read published material and find source URLs with search_publications and get_publication. The public Streamable HTTP endpoint is read-only and requires no key or account.",
+    "category": "Reference",
+    "tags": [
+      "reference",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://sololemonx.com/en/mcp-guide"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/sololemonx.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-06",
+    "logoLicenseNote": "Locally generated SL monogram for a community submission; it is not an official Solo Lemon MCP for Ukrainian Founder News mark.",
+    "homepageUrl": "https://sololemonx.com/en/mcp-guide"
   }
 ]
