@@ -30185,6 +30185,32 @@
       "items": []
     }
   },
+  "sololemonx-wall": {
+    "observedAt": "2026-12-06T00:29:25.063Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "get_project"
+        },
+        {
+          "name": "search_projects"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "sommeliers-window": {
     "observedAt": "2026-12-07T19:44:35.284Z",
     "authentication": "unauthenticated",
@@ -36057,32 +36083,6 @@
         },
         {
           "name": "search_catalog"
-        }
-      ]
-    },
-    "resources": {
-      "observedCount": 0,
-      "retainedCount": 0,
-      "items": []
-    },
-    "prompts": {
-      "observedCount": 0,
-      "retainedCount": 0,
-      "items": []
-    }
-  },
-  "sololemonx-wall": {
-    "observedAt": "2026-12-06T00:29:25.063Z",
-    "authentication": "unauthenticated",
-    "tools": {
-      "observedCount": 2,
-      "retainedCount": 2,
-      "items": [
-        {
-          "name": "get_project"
-        },
-        {
-          "name": "search_projects"
         }
       ]
     },

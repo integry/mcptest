@@ -19119,5 +19119,20 @@
     "authorizationServers": [
       "https://getyoutubetranscript.com/api/auth"
     ]
+  },
+  {
+    "serverId": "logbrew",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-11T15:01:11.692Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://logbrew.co/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://logbrew.co/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://logbrew.co"
+    ]
   }
 ]

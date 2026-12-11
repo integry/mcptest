@@ -67874,5 +67874,30 @@
     "caveats": [
       "In the 2026-12-10 check, anonymous Streamable HTTP initialization (MCP 2025-11-25) and tools/list succeeded and listed 16 tools, but tools/call returned HTTP 401 with an OAuth Bearer challenge. The catalog validator records the OAuth challenge because the endpoint also returns HTTP 401 to the anonymous GET stream request."
     ]
+  },
+  {
+    "id": "logbrew",
+    "name": "LogBrew",
+    "url": "https://logbrew.co/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Investigates LogBrew errors, logs, traces, metrics, releases, and product analytics, and can resolve, assign, and prioritize issues. Uses OAuth sign-in, or a project read key as a bearer token. Every LogBrew plan includes it, with a generous free tier and no card needed.",
+    "category": "Observability",
+    "tags": [
+      "observability",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://docs.logbrew.co/guides/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/logbrew.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-11",
+    "logoLicenseNote": "Locally generated LO monogram for a community submission; it is not an official LogBrew mark.",
+    "homepageUrl": "https://docs.logbrew.co/guides/mcp"
   }
 ]
