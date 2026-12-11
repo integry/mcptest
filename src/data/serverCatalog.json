@@ -6303,9 +6303,10 @@
       "evidenceUrl": "https://docs.mercury.com/docs/connecting-mercury-mcp"
     },
     "logoUrl": "/server-logos/mercury.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-10-20",
-    "logoLicenseNote": "Locally generated ME monogram because no reusable publisher asset with clear third-party usage terms was identified; it is not an official Mercury mark.",
+    "logoSourceUrl": "https://mercury.com/icon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-11",
+    "logoLicenseNote": "Official Mercury site icon, the publisher’s own mark; trademark rights remain with Mercury.",
     "homepageUrl": "https://mercury.com"
   },
   {
@@ -8474,9 +8475,10 @@
       }
     ],
     "logoUrl": "/server-logos/valyu.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-10-20",
-    "logoLicenseNote": "Locally generated VA monogram because no reusable publisher asset with clear third-party usage terms was identified; it is not an official Valyu mark.",
+    "logoSourceUrl": "https://www.valyu.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-11",
+    "logoLicenseNote": "Official Valyu site icon, the publisher’s own mark; trademark rights remain with Valyu.",
     "homepageUrl": "https://www.valyu.ai",
     "sourceUrl": "https://github.com/valyu-network/valyu-mcp"
   },
@@ -10820,9 +10822,10 @@
       }
     ],
     "logoUrl": "/server-logos/logrocket.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-10-20",
-    "logoLicenseNote": "Locally generated LR monogram because no reusable publisher asset with clear third-party usage terms was identified; it is not an official LogRocket mark.",
+    "logoSourceUrl": "https://logrocket.com/favicon/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-11",
+    "logoLicenseNote": "Official LogRocket site icon, the publisher’s own mark; trademark rights remain with LogRocket.",
     "homepageUrl": "https://logrocket.com",
     "directoryListings": [
       {
@@ -13798,7 +13801,7 @@
     "id": "qrcodekit",
     "name": "QR Code KIT",
     "url": "https://mcp.v2.qrcodekit.com/mcp",
-    "description": "Create dynamic QR codes and short links and retrieve their analytics.",
+    "description": "Creates dynamic QR codes and short links and retrieves their analytics. Requires OAuth sign-in with a QR Code KIT account.",
     "category": "Developer Tools",
     "tags": [
       "qr-codes",
@@ -13814,9 +13817,10 @@
     "authType": "oauth",
     "exactEndpointOnly": true,
     "logoUrl": "/server-logos/qrcodekit.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-10-25",
-    "logoLicenseNote": "Locally generated monogram; not an official QR Code KIT mark.",
+    "logoSourceUrl": "https://qrcodekit.com/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-11",
+    "logoLicenseNote": "Official QR Code KIT site icon, the publisher’s own mark; trademark rights remain with QR Code KIT.",
     "homepageUrl": "https://qrcodekit.com/ai-qr-codes/mcp/",
     "registryName": "com.qrcodekit/qrcodekit",
     "registryVersion": "1.0.0",
@@ -14097,7 +14101,7 @@
     "id": "unlayer",
     "name": "Unlayer",
     "url": "https://api.unlayer.com/mcp",
-    "description": "Generate and edit email, page and document templates with Unlayer.",
+    "description": "Generates and edits email, page, and document templates in an Unlayer project. Requires OAuth sign-in, or an Unlayer API key or personal access token as a bearer token.",
     "category": "Design",
     "tags": [
       "templates",
