@@ -67917,7 +67917,7 @@
       "stocks",
       "stock-screener",
       "valuation",
-      "oauth"
+      "no-auth"
     ],
     "listingSource": {
       "kind": "publisher",
@@ -67961,7 +67961,7 @@
       "short-links",
       "click-analytics",
       "webhooks",
-      "oauth"
+      "no-auth"
     ],
     "listingSource": {
       "kind": "publisher",
@@ -68052,7 +68052,7 @@
       "portfolio",
       "watchlists",
       "backtesting",
-      "oauth"
+      "no-auth"
     ],
     "listingSource": {
       "kind": "publisher",
@@ -68096,7 +68096,7 @@
       "stocks",
       "technical-analysis",
       "indicators",
-      "oauth"
+      "no-auth"
     ],
     "listingSource": {
       "kind": "publisher",
@@ -68136,7 +68136,7 @@
       "market-data",
       "news",
       "quotes",
-      "oauth"
+      "no-auth"
     ],
     "listingSource": {
       "kind": "publisher",
@@ -68175,7 +68175,7 @@
       "brokerage",
       "portfolio",
       "investments",
-      "oauth"
+      "no-auth"
     ],
     "listingSource": {
       "kind": "publisher",
@@ -68219,7 +68219,7 @@
       "portfolio",
       "stocks",
       "etfs",
-      "oauth"
+      "no-auth"
     ],
     "listingSource": {
       "kind": "publisher",
@@ -68258,7 +68258,7 @@
       "watchlists",
       "stocks",
       "etfs",
-      "oauth"
+      "no-auth"
     ],
     "listingSource": {
       "kind": "publisher",
@@ -68303,7 +68303,7 @@
       "quant",
       "factor-scores",
       "stock-screener",
-      "oauth"
+      "no-auth"
     ],
     "listingSource": {
       "kind": "publisher",
@@ -68343,7 +68343,7 @@
       "insider-trading",
       "sec-form-4",
       "stocks",
-      "oauth"
+      "no-auth"
     ],
     "listingSource": {
       "kind": "publisher",
@@ -68383,7 +68383,7 @@
       "backtesting",
       "portfolio",
       "stocks",
-      "oauth"
+      "no-auth"
     ],
     "listingSource": {
       "kind": "publisher",

@@ -218,6 +218,34 @@ describe('catalog query params', () => {
     view.unmount();
   });
 
+  it('tags the batch 37 ValuEdge records and Linkly with no-auth, matching their stored auth type', () => {
+    const view = renderCatalogHook('/catalog?auth=no-auth');
+    const byId = new Map(view.catalog.filteredServers.map((server) => [server.id, server]));
+    const ids = [
+      'linkly',
+      'valuedge',
+      'valuedge-broker-sync',
+      'valuedge-congress-insider-stock-tracker',
+      'valuedge-portfolio-tracker',
+      'valuedge-quant-stock-research',
+      'valuedge-stock-market-news-data',
+      'valuedge-stock-research-portfolio',
+      'valuedge-stock-screener',
+      'valuedge-stock-watchlist',
+      'valuedge-technical-analysis',
+      'valuedge-trading-journal-backtesting',
+    ];
+
+    for (const id of ids) {
+      const server = byId.get(id);
+      expect(server, id).toBeDefined();
+      expect(server?.authType, id).toBe('none');
+      expect(server?.tags, id).toContain('no-auth');
+      expect(server?.tags, id).not.toContain('oauth');
+    }
+    view.unmount();
+  });
+
   it('redirects the legacy category parameter to the category page, keeping other filters', () => {
     const view = renderCatalogHook('/catalog?category=Finance&auth=no-auth&sort=name');
 
