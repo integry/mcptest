@@ -1458,3 +1458,27 @@ JS
 ```
 
 The 35 unconfirmed revisions and 27 unscored records in the issue are outside this update. Galaxus awaits its ChatGPT directory ID. Melio, Euromonitor Passport and IDC Quanta remain deferred.
+
+## Batch 37 import
+
+The catalog grew from 1,407 to 1,437 records against `13ca86ec`. All 30 candidates are internal additions with `publisher` sources. Matching each directory ID (with any `connector.` prefix stripped) and then each normalized primary, browser and alternative URL found no existing record. Tarotap, Termalin, draw.io, SonicJobs, Teamwork and Seats.aero were already listed and were not re-added. New Claude connector listings use the marketplace `_id` form `connector.<UUID>` with the `https://claude.ai/directory/<UUID>` page. [Tracking issue #831](https://github.com/integry/mcptest/issues/831)
+
+### Endpoint validation
+
+`npm run validate-catalog -- --only <id>` reported all 30 primaries online on December 10, 2026:
+
+| Records | Observation |
+| --- | --- |
+| `xlsx-formula-checker`, `blen-clinicaltrials-explorer` | Anonymous handshake and tool list; no authentication advertised. |
+| `linkly`, `speakcad-slicer` and the ten ValuEdge servers | Anonymous handshake and tool list, with OAuth authorization servers advertised. They are stored as `none` with `oauth` as an alternative; the caveats say which tools need a sign-in. Authenticated tool calls are unverified. |
+| The 16 servers in section B | HTTP 401 with OAuth protected-resource metadata. The signed-in handshakes and tool lists are unverified, as each record's caveat says. The Typeform EU alternative and the Higgsfield Claude route returned the same kind of challenge. |
+
+The eight extended records (`vapi`, `feedhive`, `valuedge`, `menloinsurance`, `adspirer-search-ads`, `adspirer-social-ads`, `citellm`, `higgsfield`) were revalidated and stayed online with their stored authentication types. MCPTop names the recorded primary for every new Claude listing; for `tableau-cloud` and `pappers-france` it shows the origin with a final slash. Expensify, Linkly and Zendesk listings also appear in the Claude marketplace with the same `serverUrl`. The marketplace plugin pages for Linkly, Tableau, GitBook, both Adspirer plugins and CiteLLM load, but they do not expose plugin IDs, so the `directoryPlugin.*` IDs are recorded as supplied. The ChatGPT plugin pages do not expose endpoints.
+
+### Relevance snapshot
+
+The MCPTop popularity snapshot is dated December 10, 2026 and has 17,021 unique rows on nine pages. Scores use `Math.round(100 * (17021 - rank) / 17021)`; servers listed only in ChatGPT get 50. Serialized as `<id>\t<rank>\n` lines sorted by rank and then id, the snapshot has SHA-256 `a04ff44e7be4a4607ed54cfaf2780b6630015c0e39c672167c6b09845e032c5a`. All 29 Claude-listed additions reproduce their supplied score.
+
+For each Claude-listed record, listing IDs were resolved to UUIDs (`connector.` stripped, `wf.*` mapped through the `directoryUrl` of the marketplace item, plugins skipped because the ranking lists connectors only). A score was changed only when the listing's marketplace `serverUrl`, or failing that its MCPTop Connector URL, exactly equals a primary, browser or alternative catalog URL. The one exception is `feedhive`, whose Connector URL differs from the catalog origin only by the final slash of an empty path. The best-ranked confirmed listing sets the score, and tied listings are recorded. Differences under 3 points were left alone.
+
+The [evidence table](catalog-batch-37-relevance-evidence.tsv) has one row per revision: 85 `applied`, 4 `applied-section-c` (`vapi`, `feedhive`, `valuedge`, `higgsfield`) and 23 `deferred` rows. A deferred row keeps the old score, and its note gives the listing URL that does not match the catalog (a client-specific path or query, a tenant placeholder, or no published URL). `lseg-ai` is held because its Claude listing has left the ranking. The 469 unmatched Claude connectors, the 127 URL-matched records without Claude listings and the 35 unlisted, unscored records are left for a later batch.

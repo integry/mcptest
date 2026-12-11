@@ -11495,7 +11495,7 @@
       "kind": "publisher",
       "url": "https://docs.vapi.ai/sdk/mcp-server"
     },
-    "relevance": 50,
+    "relevance": 91,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -11534,7 +11534,7 @@
       },
       {
         "directory": "claude",
-        "id": "a1299c65-07f5-4477-be51-a4331d073f95",
+        "id": "connector.a1299c65-07f5-4477-be51-a4331d073f95",
         "url": "https://claude.ai/directory/a1299c65-07f5-4477-be51-a4331d073f95"
       }
     ]
@@ -12975,7 +12975,7 @@
     "registryVersion": "1.0.1",
     "registryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.elfsight%2Fai-chatbot/versions/1.0.1",
     "sourceUrl": "https://github.com/elfsight/ai-chatbot-mcp",
-    "relevance": 69,
+    "relevance": 72,
     "directoryListings": [
       {
         "directory": "claude",
@@ -13449,7 +13449,7 @@
     "registryName": "com.maileroo/mcp",
     "registryVersion": "1.0.0",
     "registryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.maileroo%2Fmcp/versions/1.0.0",
-    "relevance": 66,
+    "relevance": 69,
     "directoryListings": [
       {
         "directory": "claude",
@@ -13513,7 +13513,7 @@
         "url": "https://claude.ai/directory/8725f0f7-dfa7-400d-9ccc-d3844b2d99b0"
       }
     ],
-    "relevance": 36
+    "relevance": 42
   },
   {
     "id": "mailtester",
@@ -14655,7 +14655,7 @@
     "registryName": "com.zabihah/halal-places",
     "registryVersion": "1.0.0",
     "registryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/com.zabihah%2Fhalal-places/versions/1.0.0",
-    "relevance": 48,
+    "relevance": 52,
     "directoryListings": [
       {
         "directory": "claude",
@@ -14779,7 +14779,7 @@
         "secret": true
       }
     ],
-    "relevance": 57,
+    "relevance": 61,
     "directoryListings": [
       {
         "directory": "claude",
@@ -14954,7 +14954,7 @@
         "url": "https://claude.ai/directory/d77477ea-44f0-4867-9cd8-6316d440a493"
       }
     ],
-    "relevance": 80
+    "relevance": 83
   },
   {
     "id": "geckoboard",
@@ -15455,7 +15455,7 @@
         "url": "https://claude.ai/directory/2a4b834e-5ee5-4e10-b6d1-0fe6c32c62f0"
       }
     ],
-    "relevance": 56
+    "relevance": 60
   },
   {
     "id": "neverapply",
@@ -15493,7 +15493,7 @@
         "url": "https://claude.ai/directory/7ebe6b9f-3beb-4423-b00a-29d300d27c91"
       }
     ],
-    "relevance": 68
+    "relevance": 71
   },
   {
     "id": "grigora",
@@ -15679,6 +15679,14 @@
       "kind": "publisher",
       "url": "https://www.menloinsurance.com/ai-assistants"
     },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6abc6c66dbac81919d568576169bfc1e",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6abc6c66dbac81919d568576169bfc1e"
+      }
+    ],
+    "relevance": 50,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -15842,7 +15850,7 @@
         "url": "https://claude.ai/directory/f9b3a3fc-4464-4b5c-abf1-f99a6c9d34a1"
       }
     ],
-    "relevance": 44
+    "relevance": 49
   },
   {
     "id": "lianxiaozhi",
@@ -16056,7 +16064,7 @@
       "kind": "publisher",
       "url": "https://excessionlabs.ai/cve-intelligence/"
     },
-    "relevance": 50,
+    "relevance": 59,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -20433,6 +20441,11 @@
         "directory": "chatgpt",
         "id": "plugin_asdk_app_6ac41dc3ab3c81918fd029677b417183",
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac41dc3ab3c81918fd029677b417183"
+      },
+      {
+        "directory": "claude",
+        "id": "directoryPlugin.52b1e4ce-b256-4d85-8db2-9d4c9c594fd0",
+        "url": "https://claude.com/marketplace/plugins/citellm"
       }
     ],
     "relevance": 86,
@@ -20520,7 +20533,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a97beba62e081919b408aea013b8f3d"
       }
     ],
-    "relevance": 83,
+    "relevance": 86,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -20569,7 +20582,7 @@
         "url": "https://claude.com/marketplace/connectors/nos"
       }
     ],
-    "relevance": 77,
+    "relevance": 81,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -20607,7 +20620,7 @@
         "url": "https://claude.com/marketplace/connectors/arag-spain-insurance"
       }
     ],
-    "relevance": 80,
+    "relevance": 83,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -23770,7 +23783,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac77804ed7481919a21591add1e5842"
       }
     ],
-    "relevance": 69,
+    "relevance": 73,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -29742,7 +29755,7 @@
         "url": "https://claude.ai/directory/a28cf2e8-faef-426f-9b98-4978ed1c0f1a"
       }
     ],
-    "relevance": 76,
+    "relevance": 79,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -30600,8 +30613,8 @@
       "social-media"
     ],
     "listingSource": {
-      "kind": "client-directory",
-      "url": "https://claude.com/marketplace/connectors/adspirer-social-ads"
+      "kind": "publisher",
+      "url": "https://github.com/adspirer/adspirer-social-ads-claude-plugin/blob/HEAD/.mcp.json"
     },
     "directoryListings": [
       {
@@ -30613,6 +30626,11 @@
         "directory": "chatgpt",
         "id": "plugin_asdk_app_6ad96207322c8191a0f4fb8ff388bf11",
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ad96207322c8191a0f4fb8ff388bf11"
+      },
+      {
+        "directory": "claude",
+        "id": "directoryPlugin.dc49df2b-63d6-464d-9355-b81f3c3680f9",
+        "url": "https://claude.com/marketplace/plugins/adspirer-social-ads"
       }
     ],
     "alternativeEndpoints": [
@@ -31134,7 +31152,7 @@
         "url": "https://claude.ai/directory/c4c90ea9-cbe5-444c-9ae8-58fc9ef8fd1b"
       }
     ],
-    "relevance": 67,
+    "relevance": 71,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -31540,7 +31558,7 @@
         "url": "https://claude.ai/directory/ee561f30-e54c-4df1-8cfd-c4e75ffb097a"
       }
     ],
-    "relevance": 28,
+    "relevance": 31,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -32249,7 +32267,7 @@
         "url": "https://claude.ai/directory/ceda4738-7f1a-4b7e-9087-9c1eae129216"
       }
     ],
-    "relevance": 57,
+    "relevance": 60,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -32517,7 +32535,7 @@
         "url": "https://claude.ai/directory/a93e0724-94e4-495d-923f-122db59a21d1"
       }
     ],
-    "relevance": 44,
+    "relevance": 49,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -32721,7 +32739,7 @@
         "url": "https://claude.ai/directory/94a037c3-26f6-4a04-be0c-ebb13fbfca0b"
       }
     ],
-    "relevance": 73,
+    "relevance": 76,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33003,7 +33021,7 @@
         "url": "https://claude.ai/directory/32e046e7-5368-4a88-b946-972242f0d610"
       }
     ],
-    "relevance": 61,
+    "relevance": 64,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33038,7 +33056,7 @@
         "url": "https://claude.ai/directory/63f95e84-512c-494e-a278-43b8080a1b9a"
       }
     ],
-    "relevance": 28,
+    "relevance": 31,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33237,7 +33255,7 @@
         "url": "https://claude.ai/directory/654962f3-cf21-4b92-b2f1-2a3834f8b5e0"
       }
     ],
-    "relevance": 28,
+    "relevance": 33,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33275,7 +33293,7 @@
         "url": "https://claude.ai/directory/a48e0dde-4f3e-4691-93ac-7907cb357caa"
       }
     ],
-    "relevance": 47,
+    "relevance": 53,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33357,7 +33375,7 @@
         "url": "https://claude.ai/directory/13e63ef9-5a38-497d-abb9-ceb32e4bc770"
       }
     ],
-    "relevance": 36,
+    "relevance": 42,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33458,7 +33476,7 @@
         "url": "https://claude.ai/directory/d7f6c06c-c030-4000-a9b5-2778444c9905"
       }
     ],
-    "relevance": 33,
+    "relevance": 36,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33503,7 +33521,7 @@
         "url": "https://claude.ai/directory/a6788005-5190-4546-af6e-58b1df882ec8"
       }
     ],
-    "relevance": 52,
+    "relevance": 55,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33601,7 +33619,7 @@
         "url": "https://claude.ai/directory/8a800520-c4cb-463d-88f2-73f8aba1f6d6"
       }
     ],
-    "relevance": 45,
+    "relevance": 52,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33739,7 +33757,7 @@
         "url": "https://claude.ai/directory/48610879-d67d-4c96-bdfb-1ddc9e104039"
       }
     ],
-    "relevance": 25,
+    "relevance": 31,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -33774,7 +33792,7 @@
         "url": "https://claude.ai/directory/e0eaed06-5f06-4eae-8b26-800bde07b220"
       }
     ],
-    "relevance": 15,
+    "relevance": 22,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -34381,7 +34399,7 @@
         "url": "https://claude.ai/directory/8a300003-54c3-4ec9-a414-e23ae6408031"
       }
     ],
-    "relevance": 73,
+    "relevance": 76,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -34787,7 +34805,7 @@
         "url": "https://claude.ai/directory/7258826c-2d09-4382-b391-5d143e7bc702"
       }
     ],
-    "relevance": 15,
+    "relevance": 27,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -35296,7 +35314,7 @@
         "url": "https://claude.ai/directory/dda54af1-eca3-4fb0-876f-7fb682ea10b9"
       }
     ],
-    "relevance": 69,
+    "relevance": 72,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -35444,7 +35462,7 @@
         "url": "https://claude.ai/directory/fe34a834-63c4-40a6-8a0f-ff787921dae5"
       }
     ],
-    "relevance": 58,
+    "relevance": 65,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -35790,7 +35808,7 @@
         "url": "https://claude.ai/directory/5df3c9dd-e158-46b5-a0f8-3a37930babef"
       }
     ],
-    "relevance": 73,
+    "relevance": 76,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -35878,7 +35896,7 @@
         "url": "https://claude.ai/directory/2582e503-25df-45f0-8247-cea01b2ff802"
       }
     ],
-    "relevance": 33,
+    "relevance": 40,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36066,7 +36084,7 @@
         "url": "https://claude.ai/directory/7e0189c8-8dcf-4aa7-b28a-2f8e1efb49f3"
       }
     ],
-    "relevance": 58,
+    "relevance": 62,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36149,7 +36167,7 @@
         "url": "https://claude.ai/directory/b68d6b86-9106-4d8d-bfc6-b6bc8daa5cd3"
       }
     ],
-    "relevance": 48,
+    "relevance": 52,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36581,7 +36599,7 @@
         "url": "https://claude.ai/directory/25ec1c43-6ffa-4aaa-b046-de68bcb30ac3"
       }
     ],
-    "relevance": 60,
+    "relevance": 65,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36655,7 +36673,7 @@
         "url": "https://claude.ai/directory/ad4bedc7-7751-4268-829c-7d71c9c6e33d"
       }
     ],
-    "relevance": 43,
+    "relevance": 47,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36730,7 +36748,7 @@
         "url": "https://claude.ai/directory/6068e868-76dd-489b-bf23-0460d166de5b"
       }
     ],
-    "relevance": 74,
+    "relevance": 77,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36800,7 +36818,7 @@
         "url": "https://claude.ai/directory/bbf164d0-6b23-4511-8661-045b6fe81ab8"
       }
     ],
-    "relevance": 33,
+    "relevance": 45,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -36935,7 +36953,7 @@
         "url": "https://claude.ai/directory/e2073215-f1f0-4713-806a-66d81789b02a"
       }
     ],
-    "relevance": 57,
+    "relevance": 61,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37006,7 +37024,7 @@
         "url": "https://claude.ai/directory/25139805-aab4-4d29-820d-3cfe8afd0cbc"
       }
     ],
-    "relevance": 57,
+    "relevance": 60,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37274,7 +37292,7 @@
         "url": "https://claude.ai/directory/d6fca93c-b70a-4738-99e5-639b4312f664"
       }
     ],
-    "relevance": 55,
+    "relevance": 62,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37411,7 +37429,7 @@
         "url": "https://claude.ai/directory/44075ae6-c283-40d5-bf9b-71ac9a627c00"
       }
     ],
-    "relevance": 70,
+    "relevance": 73,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37449,7 +37467,7 @@
         "url": "https://claude.ai/directory/3611a8dd-73f9-4adc-adc4-31a766c649f3"
       }
     ],
-    "relevance": 68,
+    "relevance": 71,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37525,7 +37543,7 @@
         "url": "https://claude.ai/directory/9a1760f2-b549-4b23-8244-74807c853385"
       }
     ],
-    "relevance": 73,
+    "relevance": 76,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37634,7 +37652,7 @@
         "url": "https://claude.ai/directory/009dee24-1272-4dce-a55a-0c3138ca6f65"
       }
     ],
-    "relevance": 72,
+    "relevance": 75,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37771,7 +37789,7 @@
         "url": "https://claude.ai/directory/c813d18b-a0e7-4cf3-ab8a-628fd0ca24a0"
       }
     ],
-    "relevance": 56,
+    "relevance": 59,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -37875,7 +37893,7 @@
         "url": "https://claude.ai/directory/f1006dca-b3d2-43b4-b880-5ac9430fb4e8"
       }
     ],
-    "relevance": 49,
+    "relevance": 52,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -38500,7 +38518,7 @@
         "url": "https://claude.ai/directory/2d22eb5e-41e7-494a-b43e-c5fb327b5563"
       }
     ],
-    "relevance": 68,
+    "relevance": 72,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -38895,7 +38913,7 @@
         "url": "https://claude.ai/directory/f26da437-545c-4882-942e-a5a9ee4c6f58"
       }
     ],
-    "relevance": 71,
+    "relevance": 74,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -39028,7 +39046,7 @@
         "url": "https://claude.ai/directory/7147a332-3f83-4481-8383-aa693ec4a288"
       }
     ],
-    "relevance": 58,
+    "relevance": 62,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -39905,7 +39923,7 @@
         "url": "https://claude.ai/directory/c1631a63-c4de-4953-92f9-8905043bd07e"
       }
     ],
-    "relevance": 55,
+    "relevance": 59,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -39942,7 +39960,7 @@
         "url": "https://claude.ai/directory/f6661e11-abf8-45db-bb61-fb93acf17114"
       }
     ],
-    "relevance": 78,
+    "relevance": 81,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -44207,7 +44225,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for Hoplix Print on Demand.",
-    "relevance": 49
+    "relevance": 55
   },
   {
     "id": "pyai",
@@ -44371,7 +44389,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for TenderLead.",
-    "relevance": 39
+    "relevance": 44
   },
   {
     "id": "vokolla",
@@ -44434,7 +44452,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for Vokolla Press Release Agent.",
-    "relevance": 45
+    "relevance": 49
   },
   {
     "id": "salesforce-headless-360",
@@ -44614,7 +44632,7 @@
       "marketing-automation",
       "oauth"
     ],
-    "relevance": 73,
+    "relevance": 98,
     "directoryListings": [
       {
         "directory": "claude",
@@ -45145,7 +45163,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for WeInc Instant Website.",
-    "relevance": 84
+    "relevance": 90
   },
   {
     "id": "weinc-domain-for-anything",
@@ -45192,7 +45210,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for WeInc Domain for Anything.",
-    "relevance": 82
+    "relevance": 89
   },
   {
     "id": "weinc-copy-any-design",
@@ -45239,7 +45257,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for WeInc Copy Any Design.",
-    "relevance": 89
+    "relevance": 94
   },
   {
     "id": "sonatype-guide",
@@ -57366,12 +57384,17 @@
       "generative-media",
       "oauth"
     ],
-    "relevance": 50,
+    "relevance": 100,
     "directoryListings": [
       {
         "directory": "chatgpt",
         "id": "plugin_asdk_app_6a3293e129088191abf0875820e839da",
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a3293e129088191abf0875820e839da"
+      },
+      {
+        "directory": "claude",
+        "id": "connector.fc71a293-6a0e-434e-b122-44e983bfbdaa",
+        "url": "https://claude.ai/directory/fc71a293-6a0e-434e-b122-44e983bfbdaa"
       }
     ],
     "homepageUrl": "https://higgsfield.ai/",
@@ -57380,10 +57403,15 @@
         "url": "https://openai-mcp.higgsfield.ai/mcp",
         "authType": "oauth",
         "description": "Route declared by the Higgsfield ChatGPT listing (plugin_asdk_app_6a3293e129088191abf0875820e839da). It returned HTTP 401 with its own OAuth protected-resource metadata, which requests different scopes from the primary."
+      },
+      {
+        "url": "https://claude-mcp.higgsfield.ai/mcp",
+        "authType": "oauth",
+        "description": "Client-specific route declared by the Higgsfield Claude listing (fc71a293-6a0e-434e-b122-44e983bfbdaa). It returned HTTP 401 with its own OAuth protected-resource metadata on December 10, 2026."
       }
     ],
     "caveats": [
-      "Only listed in ChatGPT. Higgsfield documents https://mcp.higgsfield.ai/mcp for Claude and other agents; the ChatGPT listing declares https://openai-mcp.higgsfield.ai/mcp, recorded as an alternative. Needs a Higgsfield subscription; generations use credits. The primary returned HTTP 401 with OAuth protected-resource metadata; the signed-in handshake and tool list are unverified."
+      "Higgsfield documents https://mcp.higgsfield.ai/mcp for Claude and other agents. The Claude listing declares the Claude-specific https://claude-mcp.higgsfield.ai/mcp and the ChatGPT listing declares https://openai-mcp.higgsfield.ai/mcp; both are client-specific and recorded as alternatives. Needs a Higgsfield subscription; generations use credits. The primary returned HTTP 401 with OAuth protected-resource metadata; the signed-in handshake and tool list are unverified."
     ],
     "listingSource": {
       "kind": "publisher",
@@ -60169,7 +60197,7 @@
       "growth-agent",
       "oauth"
     ],
-    "relevance": 84,
+    "relevance": 87,
     "directoryListings": [
       {
         "directory": "claude",
@@ -60369,6 +60397,11 @@
         "directory": "claude",
         "id": "connector.4538ebb9-328c-4b1e-b6b9-470086110e04",
         "url": "https://claude.com/marketplace/connectors/adspirer-search-ads"
+      },
+      {
+        "directory": "claude",
+        "id": "directoryPlugin.a551a8a6-7df1-42a8-aaa8-38aa25197efc",
+        "url": "https://claude.com/marketplace/plugins/adspirer-search-ads"
       }
     ],
     "homepageUrl": "https://www.adspirer.com/",
@@ -63280,7 +63313,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b0737f750b08191addc29cc4ee0bcd3"
       }
     ],
-    "relevance": 71,
+    "relevance": 74,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63324,7 +63357,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adca3ffba5c8191bcfcd8e7eda68dd8"
       }
     ],
-    "relevance": 71,
+    "relevance": 74,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63369,7 +63402,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae115c746488191a80f72f3067eebf3"
       }
     ],
-    "relevance": 70,
+    "relevance": 73,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63457,7 +63490,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b02fce337288191b3b40c8260ed7e04"
       }
     ],
-    "relevance": 66,
+    "relevance": 69,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63501,7 +63534,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aff4dee302c81918f96cd4304d97123"
       }
     ],
-    "relevance": 64,
+    "relevance": 67,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63545,7 +63578,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ad61362bd808191b63e7cad4bab48b3"
       }
     ],
-    "relevance": 62,
+    "relevance": 65,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63592,7 +63625,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b02ee470f288191b5376a86dfb00330"
       }
     ],
-    "relevance": 62,
+    "relevance": 65,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63636,7 +63669,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae1438b79f8819199c65e70d49f6479"
       }
     ],
-    "relevance": 62,
+    "relevance": 66,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63727,7 +63760,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae38f077be881919deeb5b8a99e4e79"
       }
     ],
-    "relevance": 57,
+    "relevance": 62,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63771,7 +63804,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae1d1696bd081918cb8e03725560889"
       }
     ],
-    "relevance": 57,
+    "relevance": 60,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63818,7 +63851,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae38fae555081919ed1144c87379648"
       }
     ],
-    "relevance": 56,
+    "relevance": 60,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63865,7 +63898,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6adde5d38ed08191bb518470c8065a86"
       }
     ],
-    "relevance": 56,
+    "relevance": 59,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -63909,7 +63942,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae3903a01488191bcf41f050b91c2c9"
       }
     ],
-    "relevance": 55,
+    "relevance": 59,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -64161,7 +64194,7 @@
         "url": "https://claude.ai/directory/ea14fe73-9f93-4eca-9191-0d95b6d60305"
       }
     ],
-    "relevance": 50,
+    "relevance": 54,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -64197,7 +64230,7 @@
         "url": "https://claude.ai/directory/3a5be05a-1833-4b38-97fa-bd9244c7c57b"
       }
     ],
-    "relevance": 50,
+    "relevance": 54,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -65144,7 +65177,7 @@
         "url": "https://claude.ai/directory/6eac20ef-fbd9-4fa7-a1fc-70a06f7c73a5"
       }
     ],
-    "relevance": 63,
+    "relevance": 67,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -65198,7 +65231,7 @@
         "url": "https://claude.ai/directory/53df231d-5b79-4ba1-a152-8e05ccd08cb7"
       }
     ],
-    "relevance": 61,
+    "relevance": 81,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -65287,7 +65320,7 @@
         "url": "https://claude.ai/directory/a862f543-3baf-42f2-b75b-db3deb05b1dd"
       }
     ],
-    "relevance": 47,
+    "relevance": 64,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -65358,7 +65391,7 @@
         "url": "https://claude.ai/directory/67aa4f36-9dd8-45fc-b86f-8400eccc40db"
       }
     ],
-    "relevance": 51,
+    "relevance": 70,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -65395,7 +65428,7 @@
         "url": "https://claude.ai/directory/2d05ef9a-29dd-41a9-a6a4-24d1a81edcf4"
       }
     ],
-    "relevance": 43,
+    "relevance": 69,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -65443,7 +65476,7 @@
         "url": "https://claude.ai/directory/1f32644c-42c3-484b-bf50-478f12d63acb"
       }
     ],
-    "relevance": 15,
+    "relevance": 42,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -65480,7 +65513,7 @@
         "url": "https://claude.ai/directory/2e955573-c0a8-4c82-b3ed-51217693ad6b"
       }
     ],
-    "relevance": 20,
+    "relevance": 31,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -67533,13 +67566,25 @@
     "category": "Finance",
     "tags": [
       "finance",
-      "community-submission",
       "no-auth"
     ],
     "listingSource": {
-      "kind": "community-submission",
+      "kind": "publisher",
       "url": "https://github.com/kkfir13/stock-analysis"
     },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.a36dc1c3-70c4-4cfb-94f8-befabdc66c0f",
+        "url": "https://claude.ai/directory/a36dc1c3-70c4-4cfb-94f8-befabdc66c0f"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af0ea64ca008191a5be665bc08e6287",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af0ea64ca008191a5be665bc08e6287"
+      }
+    ],
+    "relevance": 85,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -67849,6 +67894,1477 @@
     "logoRetrievedAt": "2026-12-09",
     "logoLicenseNote": "PostCliq mark from the publisher's brand asset page on postcliq.com, as stated by the submitter; trademark rights remain with the publisher.",
     "homepageUrl": "https://postcliq.com/"
+  },
+  {
+    "id": "xlsx-formula-checker",
+    "name": "XLSX Formula Checker",
+    "url": "https://workbook.tools/api/xlsx-mcp",
+    "description": "Inspects, reads, checks and recalculates supplied XLSX workbooks, runs what-if scenarios on literal inputs and explains Excel formulas. Calculations run on a disposable copy. No authentication is required.",
+    "category": "Productivity",
+    "tags": [
+      "spreadsheets",
+      "excel",
+      "formulas",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://workbook.tools/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.2aa4cc93-df00-49f1-9601-0ebd81402dfe",
+        "url": "https://claude.ai/directory/2aa4cc93-df00-49f1-9601-0ebd81402dfe"
+      }
+    ],
+    "relevance": 92,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://workbook.tools",
+    "logoUrl": "/server-logos/xlsx-formula-checker.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "blen-clinicaltrials-explorer",
+    "name": "ClinicalTrials.gov Explorer (by BLEN)",
+    "url": "https://clinicaltrials.mcp.blencorp.com/mcp",
+    "description": "Searches and analyzes ClinicalTrials.gov studies in code mode: tools search the API, describe its schema and run read-only JavaScript against the ClinicalTrials.gov SDK. No authentication is required.",
+    "category": "Reference",
+    "tags": [
+      "clinical-trials",
+      "healthcare",
+      "research",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://github.com/blencorp/clinicaltrials-mcp-server"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.2a0159bb-b7a0-4856-a515-f224c40f670d",
+        "url": "https://claude.ai/directory/2a0159bb-b7a0-4856-a515-f224c40f670d"
+      }
+    ],
+    "relevance": 92,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "homepageUrl": "https://www.blencorp.com",
+    "sourceUrl": "https://github.com/blencorp/clinicaltrials-mcp-server",
+    "logoUrl": "/server-logos/blen-clinicaltrials-explorer.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "valuedge-stock-screener",
+    "name": "Stock Screener by ValuEdge",
+    "url": "https://valuedge.app/mcp/screener",
+    "description": "Screens supported US and international stocks by valuation, growth, profitability, dividends, size and quality using ValuEdge presets and filters. Results and markets depend on the ValuEdge plan.",
+    "category": "Finance",
+    "tags": [
+      "stocks",
+      "stock-screener",
+      "valuation",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://valuedge.app/llms.txt"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.b793176e-e915-4fcc-b83d-044140eb1e7e",
+        "url": "https://claude.ai/directory/b793176e-e915-4fcc-b83d-044140eb1e7e"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae9f5f9b494819181ffe0627e515fe1",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae9f5f9b494819181ffe0627e515fe1"
+      }
+    ],
+    "relevance": 90,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 3 tools on December 10, 2026. Tools that read or change account data, and metered research, need a ValuEdge OAuth sign-in and count against the account's plan; authenticated tool calls are unverified."
+    ],
+    "homepageUrl": "https://valuedge.app",
+    "logoUrl": "/server-logos/valuedge-stock-screener.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "linkly",
+    "name": "Linkly",
+    "url": "https://mcp.linklyhq.com/",
+    "description": "Creates, updates, searches and deletes Linkly short links, manages custom domains and click webhooks, and reads click analytics and exports for the signed-in workspace. Account tools need a Linkly OAuth sign-in.",
+    "category": "Analytics",
+    "tags": [
+      "short-links",
+      "click-analytics",
+      "webhooks",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://linklyhq.com/release-notes"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.0212daee-67b7-4081-aa5a-dbd86d82933a",
+        "url": "https://claude.ai/directory/0212daee-67b7-4081-aa5a-dbd86d82933a"
+      },
+      {
+        "directory": "claude",
+        "id": "directoryPlugin.ace841f4-e9c9-4d1f-8c49-3099213c1d76",
+        "url": "https://claude.com/marketplace/plugins/linkly"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_69536057b5048191a73aa81ab1e35cdb",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_69536057b5048191a73aa81ab1e35cdb"
+      }
+    ],
+    "relevance": 87,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "exactEndpointOnly": true,
+    "caveats": [
+      "Anonymous initialization lists 25 tools on December 10, 2026, and the server publishes OAuth protected-resource metadata. Every tool acts on the OAuth-authenticated workspace; authenticated tool calls are unverified."
+    ],
+    "homepageUrl": "https://linklyhq.com",
+    "logoUrl": "/server-logos/linkly.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "speakcad-slicer",
+    "name": "SpeakCAD Slicer",
+    "url": "https://speakcad.com/api/mcp/slicer",
+    "description": "Finds 3D printer profiles (OrcaSlicer, 380+ printers), prepares slices of STL or 3MF files with print settings, and opens the SpeakCAD slicer to download G-code. Recording a slice uses a SpeakCAD account.",
+    "category": "Design",
+    "tags": [
+      "3d-printing",
+      "slicer",
+      "g-code",
+      "cad"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://speakcad.com/llms.txt"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.4a761bd2-268b-4457-bb25-7ad8c9a65c72",
+        "url": "https://claude.ai/directory/4a761bd2-268b-4457-bb25-7ad8c9a65c72"
+      }
+    ],
+    "relevance": 86,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 4 tools, 1 resource and 1 prompt on December 10, 2026, and the endpoint publishes OAuth protected-resource metadata. Slicing runs in the SpeakCAD web UI shown in the conversation; authorize_slice records the slice on the user's SpeakCAD account and was not called."
+    ],
+    "homepageUrl": "https://speakcad.com",
+    "logoUrl": "/server-logos/speakcad-slicer.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "valuedge-stock-research-portfolio",
+    "name": "ValuEdge Stock Research & Portfolio Analysis",
+    "url": "https://valuedge.app/mcp",
+    "description": "Combined ValuEdge server for stock valuation, fundamentals, technicals, comparisons and screens, plus the signed-in user's portfolios, watchlists, Smart Alerts, dividends and Research Lab backtests. Portfolio and watchlist writes need separate consent. No trade execution.",
+    "category": "Finance",
+    "tags": [
+      "stocks",
+      "valuation",
+      "portfolio",
+      "watchlists",
+      "backtesting",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://valuedge.app/connect"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.edd7bbbf-8a21-4f17-b650-627535ffc037",
+        "url": "https://claude.ai/directory/edd7bbbf-8a21-4f17-b650-627535ffc037"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6aa3d8f77b608191b760aa5119fb20d3",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aa3d8f77b608191b760aa5119fb20d3"
+      }
+    ],
+    "relevance": 68,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 33 tools on December 10, 2026. Tools that read or change account data, and metered research, need a ValuEdge OAuth sign-in and count against the account's plan; authenticated tool calls are unverified."
+    ],
+    "homepageUrl": "https://valuedge.app",
+    "logoUrl": "/server-logos/valuedge-stock-research-portfolio.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "valuedge-technical-analysis",
+    "name": "Technical Analysis by ValuEdge",
+    "url": "https://valuedge.app/mcp/technical-analysis",
+    "description": "Resolves stock tickers and returns source-dated daily technical analysis for one stock: moving averages, RSI, MACD, trend, momentum, support and resistance. Technicals need a ValuEdge sign-in and use the account's research allowance.",
+    "category": "Finance",
+    "tags": [
+      "stocks",
+      "technical-analysis",
+      "indicators",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://valuedge.app/connect/technical-analysis-mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.c853313a-164e-46e3-b04c-3f399aa899ec",
+        "url": "https://claude.ai/directory/c853313a-164e-46e3-b04c-3f399aa899ec"
+      }
+    ],
+    "relevance": 67,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 4 tools on December 10, 2026. Tools that read or change account data, and metered research, need a ValuEdge OAuth sign-in and count against the account's plan; authenticated tool calls are unverified."
+    ],
+    "homepageUrl": "https://valuedge.app",
+    "logoUrl": "/server-logos/valuedge-technical-analysis.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "valuedge-stock-market-news-data",
+    "name": "Stock Market News & Data by ValuEdge",
+    "url": "https://valuedge.app/mcp/market-data",
+    "description": "Reads dated stock market news, cached stock quotes, daily price history, US benchmarks and sector ETFs, market movers and briefings from ValuEdge. Portfolio and watchlist news needs a ValuEdge sign-in.",
+    "category": "Finance",
+    "tags": [
+      "stocks",
+      "market-data",
+      "news",
+      "quotes",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://valuedge.app/.well-known/oauth-protected-resource/mcp/market-data"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.3b4b65e5-9677-44de-8e39-0e4964df8071",
+        "url": "https://claude.ai/directory/3b4b65e5-9677-44de-8e39-0e4964df8071"
+      }
+    ],
+    "relevance": 67,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 12 tools on December 10, 2026. Tools that read or change account data, and metered research, need a ValuEdge OAuth sign-in and count against the account's plan; authenticated tool calls are unverified."
+    ],
+    "homepageUrl": "https://valuedge.app",
+    "logoUrl": "/server-logos/valuedge-stock-market-news-data.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "valuedge-broker-sync",
+    "name": "Broker Sync by ValuEdge",
+    "url": "https://valuedge.app/mcp/broker-sync",
+    "description": "Lists brokerages ValuEdge can sync and reads the signed-in user's synchronized brokerage connections, positions, balances and imported transactions. Read-only; account data needs ValuEdge OAuth and a Premium, Unlimited or Trial plan.",
+    "category": "Finance",
+    "tags": [
+      "brokerage",
+      "portfolio",
+      "investments",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://valuedge.app/connect/broker-sync-mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.9823acbb-1928-46bb-973d-1fd4804fa848",
+        "url": "https://claude.ai/directory/9823acbb-1928-46bb-973d-1fd4804fa848"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b05c3ec382081918eac7ca944d76569",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b05c3ec382081918eac7ca944d76569"
+      }
+    ],
+    "relevance": 64,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 7 tools on December 10, 2026. Tools that read or change account data, and metered research, need a ValuEdge OAuth sign-in and count against the account's plan; authenticated tool calls are unverified."
+    ],
+    "homepageUrl": "https://valuedge.app",
+    "logoUrl": "/server-logos/valuedge-broker-sync.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "valuedge-portfolio-tracker",
+    "name": "Portfolio Tracker by ValuEdge",
+    "url": "https://valuedge.app/mcp/portfolio",
+    "description": "Reviews and analyzes the signed-in user's ValuEdge stock and ETF portfolios and, after a separate per-client opt-in, records, edits or removes manual transactions. Never places trades or changes broker-synchronized positions.",
+    "category": "Finance",
+    "tags": [
+      "portfolio",
+      "stocks",
+      "etfs",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://valuedge.app/connect/portfolio-tracker-mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.b8de9204-402b-4d8a-9eae-05e0ecf4034d",
+        "url": "https://claude.ai/directory/b8de9204-402b-4d8a-9eae-05e0ecf4034d"
+      }
+    ],
+    "relevance": 63,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 9 tools on December 10, 2026. Tools that read or change account data, and metered research, need a ValuEdge OAuth sign-in and count against the account's plan; authenticated tool calls are unverified."
+    ],
+    "homepageUrl": "https://valuedge.app",
+    "logoUrl": "/server-logos/valuedge-portfolio-tracker.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "valuedge-stock-watchlist",
+    "name": "Stock Watchlist Tracker by ValuEdge",
+    "url": "https://valuedge.app/mcp/watchlist",
+    "description": "Reads the signed-in user's ValuEdge watchlists with price and fair-value context, and adds, removes, creates or renames watchlist items and folders after a separate per-client write opt-in.",
+    "category": "Finance",
+    "tags": [
+      "watchlists",
+      "stocks",
+      "etfs",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://valuedge.app/llms.txt"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.b1f84007-41e7-4043-85e2-0a7cac12bd19",
+        "url": "https://claude.ai/directory/b1f84007-41e7-4043-85e2-0a7cac12bd19"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6af0443c467c8191bb9ffa1f76fe188a",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6af0443c467c8191bb9ffa1f76fe188a"
+      }
+    ],
+    "relevance": 57,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 8 tools on December 10, 2026. Tools that read or change account data, and metered research, need a ValuEdge OAuth sign-in and count against the account's plan; authenticated tool calls are unverified."
+    ],
+    "homepageUrl": "https://valuedge.app",
+    "logoUrl": "/server-logos/valuedge-stock-watchlist.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "valuedge-quant-stock-research",
+    "name": "Quant Stock Research by ValuEdge",
+    "url": "https://valuedge.app/mcp/quant",
+    "description": "Returns ValuEdge Quant value, quality, growth, momentum and safety scores and the Opportunity Score for a stock, compares two to six stocks, and builds bounded screens. Coverage and quotas follow the ValuEdge plan.",
+    "category": "Finance",
+    "tags": [
+      "stocks",
+      "quant",
+      "factor-scores",
+      "stock-screener",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://valuedge.app/.well-known/oauth-protected-resource/mcp/quant"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.bb7fe7ac-ebe5-4082-8b2b-54236af3b5ac",
+        "url": "https://claude.ai/directory/bb7fe7ac-ebe5-4082-8b2b-54236af3b5ac"
+      }
+    ],
+    "relevance": 43,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 5 tools on December 10, 2026. Tools that read or change account data, and metered research, need a ValuEdge OAuth sign-in and count against the account's plan; authenticated tool calls are unverified."
+    ],
+    "homepageUrl": "https://valuedge.app",
+    "logoUrl": "/server-logos/valuedge-quant-stock-research.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "valuedge-congress-insider-stock-tracker",
+    "name": "Congress & Insider Stock Tracker by ValuEdge",
+    "url": "https://valuedge.app/mcp/ownership",
+    "description": "Reads published US House and Senate stock transaction disclosures and SEC Form 4 insider trades by ticker or date, with links to the original filings, and compares a stock's disclosures with its ValuEdge valuation.",
+    "category": "Finance",
+    "tags": [
+      "congress-trades",
+      "insider-trading",
+      "sec-form-4",
+      "stocks",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://valuedge.app/ownership-mcp-guide.html"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.5b9aa665-a62a-4e88-a881-e5be9346d621",
+        "url": "https://claude.ai/directory/5b9aa665-a62a-4e88-a881-e5be9346d621"
+      }
+    ],
+    "relevance": 38,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 8 tools on December 10, 2026. Tools that read or change account data, and metered research, need a ValuEdge OAuth sign-in and count against the account's plan; authenticated tool calls are unverified."
+    ],
+    "homepageUrl": "https://valuedge.app",
+    "logoUrl": "/server-logos/valuedge-congress-insider-stock-tracker.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "valuedge-trading-journal-backtesting",
+    "name": "Trading Journal & Backtesting by ValuEdge",
+    "url": "https://valuedge.app/mcp/trading",
+    "description": "Analyzes the signed-in user's recorded ValuEdge trades with FIFO matching, records or corrects manual transactions, and previews, runs and lists daily long-only Research Lab backtests for US stocks and ETFs. No orders are placed.",
+    "category": "Finance",
+    "tags": [
+      "trading-journal",
+      "backtesting",
+      "portfolio",
+      "stocks",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://valuedge.app/.well-known/oauth-protected-resource/mcp/trading"
+    },
+    "directoryListings": [
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6b07616a2b708191bafc2c58be6191ab",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6b07616a2b708191bafc2c58be6191ab"
+      }
+    ],
+    "relevance": 50,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 15 tools on December 10, 2026. Tools that read or change account data, and metered research, need a ValuEdge OAuth sign-in and count against the account's plan; authenticated tool calls are unverified.",
+      "Listed only in the ChatGPT directory; relevance is the ChatGPT-only default of 50."
+    ],
+    "homepageUrl": "https://valuedge.app",
+    "logoUrl": "/server-logos/valuedge-trading-journal-backtesting.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "tableau-cloud",
+    "name": "Tableau Cloud",
+    "url": "https://mcp.tableau.com",
+    "description": "Tableau's hosted MCP server for Tableau Cloud: queries published data sources and reads workbooks, views and Pulse metrics, with scopes for creating and editing workbooks. Sign in to a Tableau Cloud site with OAuth.",
+    "category": "Analytics",
+    "tags": [
+      "official",
+      "tableau",
+      "business-intelligence",
+      "dashboards",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://tableau.github.io/tableau-mcp/docs/hosted-tableau-mcp/client-integrations"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.d2facf64-8a93-4ef6-a97c-b4539cbf6b36",
+        "url": "https://claude.ai/directory/d2facf64-8a93-4ef6-a97c-b4539cbf6b36"
+      },
+      {
+        "directory": "claude",
+        "id": "directoryPlugin.e8f4aa62-cfc1-43fe-89ec-8be645923f6c",
+        "url": "https://claude.com/marketplace/plugins/tableau"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a5937013728819186b9de76e1f68de1",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a5937013728819186b9de76e1f68de1"
+      }
+    ],
+    "relevance": 99,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://tableau.github.io/tableau-mcp/docs/hosted-tableau-mcp/client-integrations"
+    },
+    "exactEndpointOnly": true,
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.tableau.com",
+    "logoUrl": "/server-logos/tableau-cloud.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "runway-export",
+    "name": "Runway Export",
+    "url": "https://mcp.runwayml.com/export/mcp",
+    "description": "Exports video and media assets into a Runway account. It is separate from Runway's generation server. Sign in to Runway with OAuth.",
+    "category": "Design",
+    "tags": [
+      "official",
+      "runway",
+      "video",
+      "assets",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://mcp.runwayml.com/.well-known/oauth-protected-resource/export/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.bbfeeaa4-97cb-4d4f-898a-cbdb08671e7b",
+        "url": "https://claude.ai/directory/bbfeeaa4-97cb-4d4f-898a-cbdb08671e7b"
+      }
+    ],
+    "relevance": 99,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://mcp.runwayml.com/.well-known/oauth-protected-resource/export/mcp"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://runwayml.com",
+    "logoUrl": "/server-logos/runway-export.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "tradingview-mcp",
+    "name": "TradingView MCP",
+    "url": "https://mcp.tradingview.com/mcp",
+    "description": "Works with the signed-in user's TradingView watchlists, alerts and screens, backed by TradingView market data. Sign in to TradingView with OAuth.",
+    "category": "Finance",
+    "tags": [
+      "official",
+      "tradingview",
+      "market-data",
+      "watchlists",
+      "alerts",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.tradingview.com/mcp/docs"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.114ff144-c015-4865-b55b-41425de8d02a",
+        "url": "https://claude.ai/directory/114ff144-c015-4865-b55b-41425de8d02a"
+      }
+    ],
+    "relevance": 99,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://www.tradingview.com/mcp/docs"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.tradingview.com",
+    "logoUrl": "/server-logos/tradingview-mcp.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "ticktick",
+    "name": "TickTick",
+    "url": "https://mcp.ticktick.com",
+    "description": "Searches, creates and manages TickTick tasks, lists and habits in the signed-in account. Sign in to TickTick with OAuth.",
+    "category": "Productivity",
+    "tags": [
+      "official",
+      "ticktick",
+      "tasks",
+      "habits",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://help.ticktick.com/articles/7438129581631995904"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.8998ee3e-3ade-49db-b4b1-bd888240c8d0",
+        "url": "https://claude.ai/directory/8998ee3e-3ade-49db-b4b1-bd888240c8d0"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_69ddbaba3fb48191a825f22c21b0599d",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_69ddbaba3fb48191a825f22c21b0599d"
+      }
+    ],
+    "relevance": 99,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://help.ticktick.com/articles/7438129581631995904"
+    },
+    "exactEndpointOnly": true,
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://ticktick.com",
+    "logoUrl": "/server-logos/ticktick.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "lemlist",
+    "name": "lemlist",
+    "url": "https://app.lemlist.com/mcp",
+    "description": "Finds and enriches leads and manages lemlist outreach campaigns from an AI client. Connect with OAuth or a lemlist API key.",
+    "category": "CRM",
+    "tags": [
+      "official",
+      "lemlist",
+      "sales-outreach",
+      "lead-enrichment",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://help.lemlist.com/en/articles/13728466-set-up-the-lemlist-mcp-server-in-your-llm-client-oauth-or-api-key"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.05526761-6c29-4d99-8eab-6b4fbd71a67b",
+        "url": "https://claude.ai/directory/05526761-6c29-4d99-8eab-6b4fbd71a67b"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a33955cc65c819187f06301e9ea1a3e",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a33955cc65c819187f06301e9ea1a3e"
+      }
+    ],
+    "relevance": 99,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "alternativeAuthTypes": [
+      "api-key"
+    ],
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://help.lemlist.com/en/articles/13728466-set-up-the-lemlist-mcp-server-in-your-llm-client-oauth-or-api-key"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified.",
+      "lemlist documents an API-key alternative to OAuth; the 401 body asks for an X-API-Key header or a bearer token."
+    ],
+    "homepageUrl": "https://www.lemlist.com",
+    "logoUrl": "/server-logos/lemlist.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "typeform",
+    "name": "Typeform",
+    "url": "https://api.typeform.com/mcp",
+    "description": "Creates and edits Typeform forms, reads and analyzes responses, and manages workspaces, contacts and webhooks. Sign in to Typeform with OAuth. EU-hosted accounts use a separate endpoint.",
+    "category": "Productivity",
+    "tags": [
+      "official",
+      "typeform",
+      "forms",
+      "surveys",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.typeform.com/developers/mcp/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.905f3354-e2b1-4fd1-a3ea-070fa81354a6",
+        "url": "https://claude.ai/directory/905f3354-e2b1-4fd1-a3ea-070fa81354a6"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a3e889766b481919d6b2861e94a8afa",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a3e889766b481919d6b2861e94a8afa"
+      }
+    ],
+    "relevance": 99,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://www.typeform.com/developers/mcp/"
+    },
+    "alternativeEndpoints": [
+      {
+        "url": "https://api.eu.typeform.com/mcp",
+        "authType": "oauth",
+        "description": "Endpoint for EU-hosted Typeform accounts. It returned HTTP 401 with its own OAuth protected-resource metadata on December 10, 2026."
+      }
+    ],
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.typeform.com",
+    "logoUrl": "/server-logos/typeform.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "monarch-money",
+    "name": "Monarch",
+    "url": "https://api.monarch.com/mcp",
+    "description": "Answers questions about the signed-in Monarch user's budget, spending, cash flow, net worth and investments, and helps organize transactions. Sign in to Monarch with OAuth.",
+    "category": "Finance",
+    "tags": [
+      "official",
+      "monarch",
+      "budgeting",
+      "personal-finance",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://help.monarch.com/hc/en-us/articles/50207234679956-Monarch-MCP-Connector"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.55b766f6-2f9d-4eaf-9f12-b153af51d97b",
+        "url": "https://claude.ai/directory/55b766f6-2f9d-4eaf-9f12-b153af51d97b"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://help.monarch.com/hc/en-us/articles/50207234679956-Monarch-MCP-Connector"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified.",
+      "Only the Claude listing is recorded; two ChatGPT apps named Monarch could not be confirmed as this server."
+    ],
+    "homepageUrl": "https://www.monarch.com",
+    "logoUrl": "/server-logos/monarch-money.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "expensify",
+    "name": "Expensify",
+    "url": "https://www.expensify.com/mcp",
+    "description": "Searches and analyzes the signed-in user's Expensify expenses and reports. Sign in to Expensify with OAuth.",
+    "category": "Finance",
+    "tags": [
+      "official",
+      "expensify",
+      "expenses",
+      "reports",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://help.expensify.com/articles/new-expensify/connections/connect-ai-assistants/Use-the-Expensify-MCP-Server-With-AI-Assistants"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.fa0c935a-b6b0-4d4d-ade0-17d227838c56",
+        "url": "https://claude.ai/directory/fa0c935a-b6b0-4d4d-ade0-17d227838c56"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a56a498be548191bdf3743878810456",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a56a498be548191bdf3743878810456"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://help.expensify.com/articles/new-expensify/connections/connect-ai-assistants/Use-the-Expensify-MCP-Server-With-AI-Assistants"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.expensify.com",
+    "logoUrl": "/server-logos/expensify.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "zendesk-mcp-bridge",
+    "name": "Zendesk MCP Bridge",
+    "url": "https://mcp.zendesk.com/integrations/mcp",
+    "description": "Triages, investigates, updates and reports on Zendesk Support tickets in the signed-in account. Sign in to Zendesk with OAuth.",
+    "category": "CRM",
+    "tags": [
+      "official",
+      "zendesk",
+      "customer-support",
+      "tickets",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.zendesk.com/marketplace/apps/support/1315730/zendesk-plugin-for-claude/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.3456cb86-bbfa-4bc7-9b42-f3dce70372c1",
+        "url": "https://claude.ai/directory/3456cb86-bbfa-4bc7-9b42-f3dce70372c1"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ad95dc6df608191ac5740aeb23b3d68",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ad95dc6df608191ac5740aeb23b3d68"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://www.zendesk.com/marketplace/apps/support/1315730/zendesk-plugin-for-claude/"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.zendesk.com",
+    "logoUrl": "/server-logos/zendesk-mcp-bridge.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "boltz-api",
+    "name": "Boltz API",
+    "url": "https://mcp.boltz.bio/mcp",
+    "description": "Runs Boltz API jobs to predict molecular structures and binding interactions, screen compound libraries and design binders. Sign in to Boltz with OAuth; usage may be billed to the Boltz account.",
+    "category": "Reference",
+    "tags": [
+      "official",
+      "boltz",
+      "protein-structure",
+      "drug-discovery",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://mcp.boltz.bio/.well-known/oauth-protected-resource/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.8c1da671-b40e-465b-9bc4-bff40398221f",
+        "url": "https://claude.ai/directory/8c1da671-b40e-465b-9bc4-bff40398221f"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://mcp.boltz.bio/.well-known/oauth-protected-resource/mcp"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://boltz.bio",
+    "logoUrl": "/server-logos/boltz-api.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "whisperai",
+    "name": "WhisperAI",
+    "url": "https://whisperai.com/mcp",
+    "description": "Searches, transcribes and summarizes recordings in the signed-in WhisperAI account. Sign in to WhisperAI with OAuth.",
+    "category": "Productivity",
+    "tags": [
+      "official",
+      "whisperai",
+      "transcription",
+      "meeting-notes",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://whisperai.com/whisper-mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.4e2ad7b6-6584-45d7-8f93-629121e201cd",
+        "url": "https://claude.ai/directory/4e2ad7b6-6584-45d7-8f93-629121e201cd"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6acd48ca0c708191a28a184394d343c3",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6acd48ca0c708191a28a184394d343c3"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://whisperai.com/whisper-mcp"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://whisperai.com",
+    "logoUrl": "/server-logos/whisperai.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "appsflyer",
+    "name": "AppsFlyer",
+    "url": "https://mcp.appsflyer.com/auth/mcp",
+    "description": "Queries and analyzes AppsFlyer attribution and marketing performance data for the signed-in account. AppsFlyer labels the server beta. Sign in to AppsFlyer with OAuth.",
+    "category": "Analytics",
+    "tags": [
+      "official",
+      "appsflyer",
+      "mobile-attribution",
+      "marketing-analytics",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://support.appsflyer.com/hc/en-us/articles/36349070304785--Beta-AppsFlyer-MCP"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.97f6621e-a2c5-4dec-94cd-6d72defd461f",
+        "url": "https://claude.ai/directory/97f6621e-a2c5-4dec-94cd-6d72defd461f"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://support.appsflyer.com/hc/en-us/articles/36349070304785--Beta-AppsFlyer-MCP"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.appsflyer.com",
+    "logoUrl": "/server-logos/appsflyer.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "gitbook-mcp",
+    "name": "GitBook MCP",
+    "url": "https://mcp.gitbook.com/mcp",
+    "description": "Creates, edits and manages documentation in the signed-in user's GitBook organizations. It is distinct from the read-only /~gitbook/mcp server on published GitBook sites. Sign in to GitBook with OAuth.",
+    "category": "Documentation",
+    "tags": [
+      "official",
+      "gitbook",
+      "docs",
+      "authoring",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.gitbook.com/blog/create-documentation-with-ai-and-mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.34583a0a-767a-440b-bb82-7f067afe058f",
+        "url": "https://claude.ai/directory/34583a0a-767a-440b-bb82-7f067afe058f"
+      },
+      {
+        "directory": "claude",
+        "id": "directoryPlugin.5a178149-86bb-471e-b087-b9292fa3c553",
+        "url": "https://claude.com/marketplace/plugins/gitbook"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a576f075ec4819196c203b7049542be",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a576f075ec4819196c203b7049542be"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://www.gitbook.com/blog/create-documentation-with-ai-and-mcp"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.gitbook.com",
+    "logoUrl": "/server-logos/gitbook-mcp.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "6sense",
+    "name": "6sense",
+    "url": "https://api.6sense.com/mcp",
+    "description": "Returns 6sense account and buyer-intent insights for the signed-in 6sense user. Sign in to 6sense with OAuth.",
+    "category": "CRM",
+    "tags": [
+      "official",
+      "6sense",
+      "account-intelligence",
+      "intent-data",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://support.6sense.com/docs/set-up-the-6sense-mcp-in-ms-copilot"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.7b6f8f3a-c561-4743-888e-55c35c01546b",
+        "url": "https://claude.ai/directory/7b6f8f3a-c561-4743-888e-55c35c01546b"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a359a5795888191bde97b25438f9f67",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a359a5795888191bde97b25438f9f67"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://support.6sense.com/docs/set-up-the-6sense-mcp-in-ms-copilot"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://6sense.com",
+    "logoUrl": "/server-logos/6sense.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "pappers-france",
+    "name": "Pappers France",
+    "url": "https://mcp.pappers.fr",
+    "description": "Searches French company data from Pappers, including registrations, officers, financial statements, court decisions, real estate and political data. Sign in to Pappers with OAuth; usage draws on the account's API credits.",
+    "category": "Reference",
+    "tags": [
+      "official",
+      "pappers",
+      "company-data",
+      "france",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.pappers.fr/mcp-documentation"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.34311f73-4895-487e-bf62-b1bef9b1f9b8",
+        "url": "https://claude.ai/directory/34311f73-4895-487e-bf62-b1bef9b1f9b8"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ac37ee090088191ad96ab87a830f446",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac37ee090088191ad96ab87a830f446"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://www.pappers.fr/mcp-documentation"
+    },
+    "exactEndpointOnly": true,
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.pappers.fr",
+    "logoUrl": "/server-logos/pappers-france.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "tracxn",
+    "name": "Tracxn",
+    "url": "https://platform.tracxn.com/mcp",
+    "description": "Researches startups, private companies, investors, funding deals and market trends from Tracxn's private-market data. Sign in to Tracxn with OAuth.",
+    "category": "Finance",
+    "tags": [
+      "official",
+      "tracxn",
+      "startups",
+      "private-markets",
+      "investors",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://help.tracxn.com/en/articles/14686877-what-is-tracxn-mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.a3e3c098-81b9-4031-82db-c5871ca5972d",
+        "url": "https://claude.ai/directory/a3e3c098-81b9-4031-82db-c5871ca5972d"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a32406652f081919b860d8b9a545727",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a32406652f081919b860d8b9a545727"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-10",
+      "evidenceUrl": "https://help.tracxn.com/en/articles/14686877-what-is-tracxn-mcp"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 10, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://tracxn.com",
+    "logoUrl": "/server-logos/tracxn.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
   },
   {
     "id": "getyoutubetranscript",

@@ -180,9 +180,11 @@ describe('catalog query params', () => {
       'Aiwyn Tax',
       'ARAG Spain Insurance Products',
       'Blockscout',
+      'Broker Sync by ValuEdge',
       'Clarity AI SFDR 2.0',
       'CoinGecko',
       'CoinGecko (MCP app)',
+      'Congress & Insider Stock Tracker by ValuEdge',
       'Crypto.com Market Data',
       'DoubleTaxation',
       'EOR Scope',
@@ -190,21 +192,57 @@ describe('catalog query params', () => {
       'Gemini',
       'Hookr',
       'Kuotia',
+      'Portfolio Tracker by ValuEdge',
+      'Quant Stock Research by ValuEdge',
       'QuarterWise 1099 Tax Planner',
       'Quote.Trade MCP Adapter',
       'Ramp Data',
       'Ratehub Mortgage',
       'Réassurez-Moi',
       'Stock Analysis by ValuEdge',
+      'Stock Market News & Data by ValuEdge',
+      'Stock Screener by ValuEdge',
+      'Stock Watchlist Tracker by ValuEdge',
       'Stocklake',
       'TaxAct',
+      'Technical Analysis by ValuEdge',
       'TipRanks Financial Data',
+      'Trading Journal & Backtesting by ValuEdge',
+      'ValuEdge Stock Research & Portfolio Analysis',
       'Yahoo Finance',
     ]);
     expect(view.location.pathname).toBe('/catalog/finance');
     expect(view.location.search).toBe('?auth=no-auth&sort=name');
     expect(view.catalog.filterSearch).toBe('?auth=no-auth&sort=name');
     expect(mockedTrackEvent).not.toHaveBeenCalled();
+    view.unmount();
+  });
+
+  it('tags the batch 37 ValuEdge records and Linkly with no-auth, matching their stored auth type', () => {
+    const view = renderCatalogHook('/catalog?auth=no-auth');
+    const byId = new Map(view.catalog.filteredServers.map((server) => [server.id, server]));
+    const ids = [
+      'linkly',
+      'valuedge',
+      'valuedge-broker-sync',
+      'valuedge-congress-insider-stock-tracker',
+      'valuedge-portfolio-tracker',
+      'valuedge-quant-stock-research',
+      'valuedge-stock-market-news-data',
+      'valuedge-stock-research-portfolio',
+      'valuedge-stock-screener',
+      'valuedge-stock-watchlist',
+      'valuedge-technical-analysis',
+      'valuedge-trading-journal-backtesting',
+    ];
+
+    for (const id of ids) {
+      const server = byId.get(id);
+      expect(server, id).toBeDefined();
+      expect(server?.authType, id).toBe('none');
+      expect(server?.tags, id).toContain('no-auth');
+      expect(server?.tags, id).not.toContain('oauth');
+    }
     view.unmount();
   });
 
