@@ -69394,5 +69394,30 @@
     "caveats": [
       "In the 2026-12-10 check, anonymous Streamable HTTP initialization (MCP 2025-11-25) and tools/list succeeded and listed 16 tools, but tools/call returned HTTP 401 with an OAuth Bearer challenge. The catalog validator records the OAuth challenge because the endpoint also returns HTTP 401 to the anonymous GET stream request."
     ]
+  },
+  {
+    "id": "lead-scorer",
+    "name": "Lead Scorer MCP",
+    "url": "https://mcp.lead-scorer.com/mcp",
+    "browserAccess": "direct",
+    "description": "Looks up leads and companies in a Lead Scorer workspace, reviews qualification scores and prepares outreach drafts. Users sign in to their own workspace with OAuth.",
+    "category": "CRM",
+    "tags": [
+      "crm",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://lead-scorer.com/docs/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/lead-scorer.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-11",
+    "logoLicenseNote": "Locally generated LS monogram for a community submission; it is not an official Lead Scorer MCP mark.",
+    "homepageUrl": "https://lead-scorer.com/docs/mcp"
   }
 ]
