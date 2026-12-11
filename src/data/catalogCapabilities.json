@@ -171692,6 +171692,558 @@
       ]
     }
   },
+  "staarreleasedtests": {
+    "version": 1,
+    "observedAt": "2026-12-08T20:47:43.896Z",
+    "provenance": {
+      "testedEndpoint": "https://staarreleasedtests.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 16,
+      "retainedCount": 16,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "find_district_or_school",
+          "description": "Looks up Texas school districts and public schools by name, city or ZIP code and returns their ids with the overall pass rate. Use it before get_district_results or get_school_results, or to list the schools in a city or ZIP code.",
+          "input": [
+            {
+              "name": "city",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Part of the district or school name, e.g. \"Katy\" or \"Lamar High\".",
+              "required": false
+            },
+            {
+              "name": "zip",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "find_tests",
+          "description": "List released STAAR tests. Filter by grade (3-8), subject or year. Returns test ids and whether each test can be taken in the chat.",
+          "input": [
+            {
+              "name": "grade",
+              "type": "integer",
+              "description": "Grade 3-8. Omit for high school end-of-course tests.",
+              "required": false
+            },
+            {
+              "name": "subject",
+              "type": "string",
+              "description": "Subject or course.",
+              "required": false
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "description": "Year of the spring administration, e.g. 2025.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "finish_practice",
+          "description": "Summarises a finished practice session=[REDACTED], results by standard and category, what to review and what to do next. For a full-length session it also gives the level the same raw score would have earned on the real test, as an estimate.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "The test id returned by start_practice.",
+              "required": true
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "results",
+              "type": "array",
+              "description": "One entry per question asked.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_district_results",
+          "description": "Results of one Texas school district for the latest spring: every grade and subject with the share passed, Meets and Masters, the state figure, the change from earlier years and the rank among districts, plus its schools.",
+          "input": [
+            {
+              "name": "district",
+              "type": "string",
+              "description": "District id from find_district_or_school (e.g. \"houston-isd\") or the district name.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_question_stats",
+          "description": "For one released test: the questions Texas students missed most and the ones they got right most, with the standard each one tests and the share who earned full credit. No question text. Use find_tests for the id.",
+          "input": [
+            {
+              "name": "count",
+              "type": "integer",
+              "description": "How many questions at each end. Default 5.",
+              "required": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Test id, e.g. \"2025-grade-5-math\".",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_school_results",
+          "description": "Results of one Texas public school for the latest spring: every grade and subject with the share passed, Meets and Masters, compared with its district and the state, and the rank among Texas schools.",
+          "input": [
+            {
+              "name": "school",
+              "type": "string",
+              "description": "School id from find_district_or_school, e.g. \"houston-isd/lamar-high-school\".",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_standards",
+          "description": "The standards (TEKS) a test covers: code, topic, a plain description, reporting category, and how often each was tested on released tests. Use it to explain a standard, to choose what to drill, or to answer \"what is on the test\".",
+          "input": [
+            {
+              "name": "category",
+              "type": "integer",
+              "description": "Only one reporting category.",
+              "required": false
+            },
+            {
+              "name": "grade",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "subject",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_state_results",
+          "description": "How Texas students did on one test, statewide, for every year on record: number tested, share at Approaches or above (passed), Meets, Masters, and the average scale score. Use it for questions like \"what is the pass rate for grade 5 math\" or \"did Algebra I scores go up\".",
+          "input": [
+            {
+              "name": "grade",
+              "type": "integer",
+              "description": "Grade 3-8. Omit for end-of-course tests.",
+              "required": false
+            },
+            {
+              "name": "subject",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "year",
+              "type": "integer",
+              "description": "Only this year.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_test",
+          "description": "One released test: every question with its item type, standard, points and reporting category; links to the official form, answer key and rationales on TEA websites; the raw scores needed for each level. No question text and no answers.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Test id from find_tests, e.g. \"2022-grade-5-math\".",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_practice_modes",
+          "description": "The practice modes with a one-line description of each. Show them to the user as a menu before starting.",
+          "outputSchema": false
+        },
+        {
+          "name": "rank_districts",
+          "description": "Texas districts ranked by the share of students at Meets Grade Level or above on one test (districts with at least 20 tests taken). Returns the top of the list, or the bottom, optionally within one education service center region (1-20).",
+          "input": [
+            {
+              "name": "grade",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "order",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "region",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "subject",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "score_answers",
+          "description": "Scores answers to an official released test. Give letters (A-D or F-J) or numbers for automatically scored questions; for other item types give the points earned after comparing with the official answer key. Returns raw score, scale score, level, score by category and the standards to review.",
+          "input": [
+            {
+              "name": "answers",
+              "type": "object",
+              "description": "Question number -> answer, e.g. {\"1\":\"B\",\"2\":\"H\",\"6\":\"0.6\"}.",
+              "required": true
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Test id from find_tests.",
+              "required": true
+            },
+            {
+              "name": "points",
+              "type": "object",
+              "description": "Question number -> points earned, for questions not scored automatically (\"auto\": false in get_test).",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "show_question",
+          "description": "Shows one practice question you wrote as an interactive card with answer buttons. Use it for every practice question. Solve the question yourself first: the card checks the answer against \"correct\" and shows \"explanation\". Item types map to parts like this: multiple choice = one part, kind single; multiselect = one part, kind multi; multipart, match table, drag and drop, inline choice with several blanks = one part per row or blank, each with its own label and options; text entry, equation editor, griddable = kind number (or text). For a 2-point question the card gives partial credit when part",
+          "input": [
+            {
+              "name": "explanation",
+              "type": "string",
+              "description": "Shown after the answer: why the correct answer is right, for the student's grade, in the user's language.",
+              "required": false
+            },
+            {
+              "name": "feedback",
+              "type": "string",
+              "description": "now (default): the card shows right or wrong at once. end: exam-day mode, nothing is revealed.",
+              "required": false
+            },
+            {
+              "name": "lang",
+              "type": "string",
+              "description": "Language of the buttons and labels on the card.",
+              "required": false
+            },
+            {
+              "name": "number",
+              "type": "integer",
+              "required": true
+            },
+            {
+              "name": "parts",
+              "type": "array",
+              "required": true
+            },
+            {
+              "name": "points",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "prompt",
+              "type": "string",
+              "description": "The question, including any short passage, table or data it needs. Plain text; line breaks are kept. Math in plain characters, no LaTeX.",
+              "required": true
+            },
+            {
+              "name": "teks",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "topic",
+              "type": "string",
+              "description": "Short name of the standard, in the user's language.",
+              "required": false
+            },
+            {
+              "name": "total",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "show_result",
+          "description": "Shows a result as a card: score, level, how Texas students did on the same test, and what to review. Call finish_practice or score_answers first and pass the numbers they returned. For an official test put each missed question's \"explanation\" link into review[].link.",
+          "input": [
+            {
+              "name": "earned",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "estimate",
+              "type": "boolean",
+              "description": "true for a practice session, false for an official released test.",
+              "required": false
+            },
+            {
+              "name": "lang",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "level",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "passed",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "points",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "review",
+              "type": "array",
+              "required": false
+            },
+            {
+              "name": "scaleScore",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "solid",
+              "type": "array",
+              "required": false
+            },
+            {
+              "name": "statewide",
+              "type": "object",
+              "required": false
+            },
+            {
+              "name": "title",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "start_practice",
+          "description": "Builds the plan for a practice session=[REDACTED] list of slots (standard, item type, points) taken from the structure of the real test, and the rules for the chosen mode. You then write one original question per slot. Give either a test id or a grade and subject.",
+          "input": [
+            {
+              "name": "count",
+              "type": "integer",
+              "description": "Number of questions for quick_check, one_standard or weak_spots.",
+              "required": false
+            },
+            {
+              "name": "grade",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Test id to model the session on. Optional if grade/subject are given: the newest test is used.",
+              "required": false
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "description": "See list_practice_modes.",
+              "required": true
+            },
+            {
+              "name": "standards",
+              "type": "array",
+              "description": "Standard codes for one_standard (one code) or weak_spots (several).",
+              "required": false
+            },
+            {
+              "name": "subject",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "study_plan",
+          "description": "A week-by-week plan from today to the test window: which mode to use each week and which standards to focus on.",
+          "input": [
+            {
+              "name": "grade",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "sessions_per_week",
+              "type": "integer",
+              "description": "How many practice sessions a week are realistic. Default 3.",
+              "required": false
+            },
+            {
+              "name": "standards",
+              "type": "array",
+              "description": "Standards to focus on, if known.",
+              "required": false
+            },
+            {
+              "name": "subject",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "test_date",
+              "type": "string",
+              "description": "Test date as YYYY-MM-DD if the school has given one. Otherwise the start of the state testing window is used.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "practice-card",
+          "title": "Practice question and result card"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "complete",
+      "observedCount": 4,
+      "retainedCount": 4,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "full_practice_test",
+          "description": "A practice test in the shape of the real one.",
+          "arguments": [
+            {
+              "name": "grade_and_subject",
+              "description": "For example: Algebra I",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "official_test",
+          "description": "Go through a released test and get the real score and level.",
+          "arguments": [
+            {
+              "name": "grade_and_subject",
+              "description": "For example: grade 4 reading",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "quick_check",
+          "description": "A short practice session for one grade and subject.",
+          "arguments": [
+            {
+              "name": "grade_and_subject",
+              "description": "For example: grade 5 math",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "study_plan",
+          "description": "A week-by-week plan up to the test.",
+          "arguments": [
+            {
+              "name": "grade_and_subject",
+              "description": "For example: grade 8 science",
+              "required": true
+            }
+          ]
+        }
+      ]
+    }
+  },
   "stashiro": {
     "version": 1,
     "observedAt": "2026-12-07T19:45:05.205Z",

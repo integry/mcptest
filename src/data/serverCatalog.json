@@ -67745,6 +67745,32 @@
     "homepageUrl": "https://sololemonx.com/en/mcp-guide"
   },
   {
+    "id": "staarreleasedtests",
+    "name": "Texas Test Archive",
+    "url": "https://staarreleasedtests.com/mcp",
+    "browserAccess": "direct",
+    "description": "Texas STAAR released tests and results: practice sessions with answer cards, scoring against released tests, and statewide, district and school results and rankings. No authentication.",
+    "category": "Productivity",
+    "tags": [
+      "productivity",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://staarreleasedtests.com/chatgpt"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/staarreleasedtests.svg",
+    "logoSourceUrl": "https://staarreleasedtests.com/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-10",
+    "logoLicenseNote": "Official Texas Test Archive \"TX\" icon from the staarreleasedtests.com favicon; trademark rights remain with the publisher.",
+    "homepageUrl": "https://staarreleasedtests.com/chatgpt"
+  },
+  {
     "id": "distilla",
     "name": "Distilla",
     "url": "https://api.distilla.ai/mcp",
