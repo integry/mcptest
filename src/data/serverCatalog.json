@@ -67745,6 +67745,31 @@
     "homepageUrl": "https://sololemonx.com/en/mcp-guide"
   },
   {
+    "id": "distilla",
+    "name": "Distilla",
+    "url": "https://api.distilla.ai/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Equity research data for AI agents: company financials, estimates, valuations, earnings calls, filings and price-move explanations. Authenticates with OAuth 2.0.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://agents.distilla.ai/docs/overview"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/distilla.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-09",
+    "logoLicenseNote": "Locally generated DI monogram for a community submission; it is not an official Distilla mark.",
+    "homepageUrl": "https://agents.distilla.ai/docs/overview"
+  },
+  {
     "id": "sololemonx-wall",
     "name": "Wall MCP for Independent Products",
     "url": "https://wall.sololemonx.com/mcp",

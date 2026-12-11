@@ -19057,6 +19057,20 @@
     ]
   },
   {
+    "serverId": "distilla",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-09T19:18:36.607Z",
+    "message": "Authentication challenge at https://api.distilla.ai/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.distilla.ai/mcp",
+    "authorizationServers": [
+      "https://clerk.distilla.ai"
+    ]
+  },
+  {
     "serverId": "sololemonx-wall",
     "status": "online",
     "transport": "streamable-http",
