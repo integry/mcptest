@@ -69394,5 +69394,30 @@
     "caveats": [
       "In the 2026-12-10 check, anonymous Streamable HTTP initialization (MCP 2025-11-25) and tools/list succeeded and listed 16 tools, but tools/call returned HTTP 401 with an OAuth Bearer challenge. The catalog validator records the OAuth challenge because the endpoint also returns HTTP 401 to the anonymous GET stream request."
     ]
+  },
+  {
+    "id": "kite",
+    "name": "Kite",
+    "url": "https://kite.new/api/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Kite (kite.new) is a collaborative UI design tool. Its hosted MCP server lets Claude, ChatGPT, Cursor or Codex draw and edit real layers with your design system and import Figma files. Signs in with OAuth 2.1.",
+    "category": "Design",
+    "tags": [
+      "design",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://kite.new/docs/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/kite.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-11",
+    "logoLicenseNote": "Locally generated KI monogram for a community submission; it is not an official Kite mark.",
+    "homepageUrl": "https://kite.new/docs/mcp"
   }
 ]

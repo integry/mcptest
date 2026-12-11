@@ -19547,5 +19547,19 @@
     "authorizationServers": [
       "https://getyoutubetranscript.com/api/auth"
     ]
+  },
+  {
+    "serverId": "kite",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-11T20:53:38.995Z",
+    "message": "Authentication challenge at https://kite.new/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://kite.new/api/mcp",
+    "authorizationServers": [
+      "https://kite.new"
+    ]
   }
 ]
