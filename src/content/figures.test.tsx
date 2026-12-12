@@ -69,6 +69,7 @@ describe('figure SVG contract', () => {
     [SVG.replace('<rect class="fig-box"', '<rect'), 'every shape needs a fig-* class'],
     [SVG.replace('<text class="fig-label"', '<text'), 'every <text> needs a fig-* class'],
     [SVG.replace('<rect ', '<rect data-extra="unexpected" '), 'unexpected SVG attribute'],
+    [SVG.replace('</svg>', '<!-- A diagram comment --></svg>'), 'SVG comments are not allowed'],
     [SVG.replace('</svg>', '<unknown/></svg>'), 'only static shapes and text are allowed'],
     [SVG.replace('0 0 320 80', '0 0 0 80'), 'positive viewBox'],
     [SVG.replace('class="fig-box"', "class='fig-box'"), 'only static shapes and text are allowed'],

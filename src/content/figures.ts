@@ -168,11 +168,8 @@ const checkStaticSvg = (attributes: string, inner: string): string[] => {
     errors.push('the root takes only xmlns and a positive viewBox');
   }
   const parents: string[] = [];
-  for (const [part] of inner.matchAll(/<!--[\s\S]*?-->|<[^<>]+>|[^<]+|</g)) {
-    if (part.startsWith('<!--')) {
-      if (part.slice(4, -3).includes('--')) errors.push('invalid SVG comment');
-      continue;
-    }
+  if (inner.includes('<!--')) return [...errors, 'SVG comments are not allowed'];
+  for (const [part] of inner.matchAll(/<[^<>]+>|[^<]+|</g)) {
     const closes = /^<\/([a-z]+)>$/.exec(part);
     if (closes) {
       if (parents.pop() !== closes[1]) errors.push('unmatched SVG element');
