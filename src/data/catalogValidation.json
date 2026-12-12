@@ -19555,7 +19555,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-12-11T18:50:09.250Z",
+    "checkedAt": "2026-12-12T00:06:32.805Z",
     "message": "Authentication challenge at https://mcp.lead-scorer.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://mcp.lead-scorer.com/mcp",
     "authorizationServers": [
