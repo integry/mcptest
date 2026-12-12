@@ -19549,6 +19549,20 @@
     ]
   },
   {
+    "serverId": "lead-scorer",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:06:32.805Z",
+    "message": "Authentication challenge at https://mcp.lead-scorer.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.lead-scorer.com/mcp",
+    "authorizationServers": [
+      "https://lead-scorer.com/api/auth"
+    ]
+  },
+  {
     "serverId": "logbrew",
     "status": "online",
     "transport": "streamable-http",
