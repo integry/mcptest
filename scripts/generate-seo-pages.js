@@ -1258,12 +1258,13 @@ function renderReturningWorkspace() {
   return [
     '<div class="seo-returning-workspace">',
     '<div class="card connection-console">',
-    '<div class="card-header d-flex justify-content-between align-items-center"><div class="connection-heading"><div class="connection-title-row"><h5 class="mb-0 returning-heading-skeleton" aria-hidden="true">Connect a remote endpoint</h5><span class="badge bg-secondary returning-status-skeleton" aria-hidden="true">Disconnected</span></div></div></div>',
-    '<div class="card-body"><div class="mb-3"><label class="form-label">MCP endpoint URL</label><div class="input-group"><input id="returning-server-url" aria-label="Saved endpoint URL" class="form-control" placeholder="mcp.context7.com" readonly><button class="btn btn-primary" disabled>Connect</button></div><details class="connection-advanced mt-3"><summary><i class="bi bi-gear me-2" aria-hidden="true"></i>Advanced options</summary></details></div></div>',
+    '<div class="card-header d-flex justify-content-between align-items-center"><div class="connection-heading"><div class="connection-title-row"><h2 class="mb-0 returning-heading-skeleton" aria-hidden="true">Connect a remote endpoint</h2><span class="badge bg-secondary returning-status-skeleton" aria-hidden="true">Disconnected</span></div></div></div>',
+    '<div class="card-body"><div class="mb-3"><label class="form-label">MCP endpoint URL</label><div class="input-group"><input id="returning-server-url" aria-label="Saved endpoint URL" class="form-control" placeholder="https://mcp.context7.com/mcp" readonly><button class="btn btn-primary" disabled>Connect</button></div><details class="connection-advanced"><summary><i class="bi bi-gear me-2" aria-hidden="true"></i>Advanced options<span class="connection-route-hint">Checking connection preferences…</span></summary></details></div></div>',
     '</div>',
     '<div class="playground-layout flex-grow-1 playground-idle"><div class="w-100 idle-onboarding-layout">',
     '<div class="row g-3"><div class="col-12" data-workspace-recent><div class="card mb-3 recent-servers-panel"><div class="card-header"><h6 class="mb-0">Recent Connections</h6></div><ul class="list-group list-group-flush"></ul></div></div><div class="col-12" data-workspace-suggested>',
-    '<div class="card mb-3 suggested-servers-panel"><div class="card-header"><div><h6 class="mb-0">Suggested servers</h6></div></div><div class="card-body p-3"><small class="text-muted d-block mb-3">Connect to a curated public endpoint and inspect the negotiated protocol.</small><ul class="suggested-server-grid">',
+    '<div class="card mb-3 suggested-servers-panel"><div class="card-header"><div><h2 class="mb-0">Suggested servers</h2></div></div><div class="card-body p-3"><small class="text-muted d-block mb-3">Choose a public server to connect without signing in.</small><ul class="suggested-server-grid">',
+    `<li class="suggested-server-row" data-server-id="${escapeHtml(LANDING_FIXTURE.id)}"><button type="button" class="suggested-server-action" disabled><span class="catalog-server-logo suggested-server-logo"><img src="${escapeHtml(LANDING_FIXTURE.logoUrl)}" alt="" width="40" height="40"></span><div class="suggested-server-copy"><div class="suggested-server-title-row"><strong>${escapeHtml(LANDING_FIXTURE.name)}</strong><span class="suggested-example-label">Try first</span><span aria-hidden="true">→</span></div><p>${escapeHtml(LANDING_FIXTURE.description)}</p><small>${escapeHtml(LANDING_FIXTURE.url)}</small></div></button></li>`,
     ...mergeCatalogServers(
       JSON.parse(fs.readFileSync(catalogPath, 'utf8')),
       JSON.parse(fs.readFileSync(validationPath, 'utf8'))
@@ -1276,7 +1277,7 @@ function renderReturningWorkspace() {
     }),
     '</ul></div><div class="card-footer text-center p-2"><a href="/catalog" class="btn btn-sm btn-link p-0" style="text-decoration:none">Browse the full server catalog &rarr;</a></div></div>',
     '</div></div>',
-    '<section class="awaiting-connection-panel"><div class="awaiting-connection-tabs" aria-hidden="true"><span>Server capabilities</span><span>Inspector</span><span>Connection logs</span></div><div class="awaiting-connection-empty"><span class="awaiting-connection-icon" aria-hidden="true"><i class="bi bi-terminal"></i></span><div><h2>Awaiting connection</h2><p>Connect a server and its capabilities, requests, and output will appear here.</p></div></div></section>',
+    '<section class="awaiting-connection-panel"><div class="awaiting-connection-empty"><span class="awaiting-connection-icon" aria-hidden="true"><i class="bi bi-terminal"></i></span><div><h2>Awaiting connection</h2><p>Connect a server and its capabilities, requests, and output will appear here.</p><ul class="workspace-areas" aria-label="Workspace sections"><li>Server capabilities</li><li>Inspector</li><li>Connection logs</li></ul></div></div></section>',
     '</div></div></div>',
   ].join('\n');
 }
