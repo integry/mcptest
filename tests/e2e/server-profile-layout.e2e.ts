@@ -41,6 +41,9 @@ test.describe('catalog server profile', () => {
     const profile = page.locator('.server-profile');
     const authorization = profile.locator('.authorization-setup');
     await expect(authorization.getByText('Hosted mcptest operator setup required')).toBeVisible();
+    await expect(authorization.getByText('Client secret', { exact: true })).toBeHidden();
+    await authorization.locator('summary').click();
+    await expect(authorization.getByText('Client secret', { exact: true })).toBeVisible();
     expect(await authorization.evaluate(node => Boolean(
       node.compareDocumentPosition(document.querySelector('.server-connect')!) & Node.DOCUMENT_POSITION_FOLLOWING,
     ))).toBe(true);

@@ -167,7 +167,7 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
         <div dangerouslySetInnerHTML={{ __html: renderServerActions(server) }} />
       </header>
 
-      {server.authType !== 'none' && <AuthorizationSetup guidance={authorizationGuidance} />}
+      {server.authType !== 'none' && <AuthorizationSetup guidance={authorizationGuidance} compact collapseDetails />}
 
       <Suspense fallback={<ViewFallback label="Loading client setup" />}>
         <ServerConnect server={server} />

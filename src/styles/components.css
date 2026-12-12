@@ -209,6 +209,14 @@
   font-weight: var(--weight-medium);
 }
 
+.authorization-setup-detail > summary {
+  padding: 0.6rem 0 0;
+}
+
+.authorization-setup-detail[open] > summary {
+  padding-block-end: 0.75rem;
+}
+
 .server-profile-disclosure-body {
   padding: 0 0 var(--space-4);
   overflow-wrap: anywhere;

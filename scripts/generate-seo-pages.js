@@ -387,12 +387,16 @@ function renderServerLogo(server) {
 
 function renderAuthorizationSetup(server) {
   const guidance = createAuthorizationGuidance(server);
+  const hasDetails = Boolean(guidance.clientIdRequired || guidance.clientSecretRequired
+    || guidance.settings.length || guidance.callbacks.length || guidance.steps.length
+    || guidance.alternativeHeaderTemplate || guidance.registrationUrl || guidance.documentationUrl);
   return [
-    `  <section class="authorization-setup authorization-setup--${escapeHtml(guidance.status)}" aria-labelledby="authorization-setup-${escapeHtml(server.id)}-title">`,
+    `  <section class="authorization-setup authorization-setup--${escapeHtml(guidance.status)} authorization-setup--compact" aria-labelledby="authorization-setup-${escapeHtml(server.id)}-title">`,
     '    <p class="authorization-setup-kicker">Authorization setup</p>',
     `    <h2 id="authorization-setup-${escapeHtml(server.id)}-title">${escapeHtml(guidance.statusLabel)}</h2>`,
     `    <p>${escapeHtml(guidance.summary)}</p>`,
     ...(guidance.reviewedAt ? [`    <p>Publisher evidence reviewed <time datetime="${escapeHtml(guidance.reviewedAt)}">${escapeHtml(guidance.reviewedAt)}</time>.</p>`] : []),
+    ...(hasDetails ? ['    <details class="server-connect-detail authorization-setup-detail"><summary>Provider setup requirements</summary>'] : []),
     ...(guidance.clientIdRequired || guidance.clientSecretRequired ? [
       '    <dl class="authorization-setup-requirements">',
       `      <div><dt>Client ID</dt><dd>${guidance.clientIdRequired ? 'Required' : 'Not required'}</dd></div>`,
@@ -417,6 +421,7 @@ function renderAuthorizationSetup(server) {
     ] : []),
     ...(guidance.registrationUrl ? [`    <p><a href="${escapeHtml(guidance.registrationUrl)}">Open provider setup or application page</a></p>`] : []),
     ...(guidance.documentationUrl ? [`    <p><a href="${escapeHtml(guidance.documentationUrl)}">Publisher documentation</a></p>`] : []),
+    ...(hasDetails ? ['    </details>'] : []),
     '  </section>',
   ].join('\n');
 }
