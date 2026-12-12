@@ -49,7 +49,7 @@ const CopyButton: React.FC<CopyButtonProps> = ({ sourceId, label, ariaLabel, cla
     className={`btn btn-sm ${className}`}
     data-copy-from={sourceId}
     data-copy-label={label}
-    aria-label={copied ? 'Copied' : ariaLabel}
+    aria-label={copied ? ariaLabel.replace(/^Copy\b/, 'Copied') : ariaLabel}
     onClick={onCopy}
   >
     <i className={`bi ${copied ? 'bi-check-lg' : 'bi-copy'}`} aria-hidden="true"></i>

@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.describe('catalog server profile', () => {
@@ -35,6 +36,30 @@ test.describe('catalog server profile', () => {
   }
 
   for (const staticOnly of [true, false]) {
+    test(`preserves the target and visible copy verb on the ${staticOnly ? 'static' : 'mounted'} page`, async ({ page, context }) => {
+      await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+      if (staticOnly) await page.route('**/assets/bootstrapApp-*.js', route => route.abort());
+      await page.goto('/servers/context7/');
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#root > [data-deferred-mount]')).toHaveCount(staticOnly ? 1 : 0);
+
+      for (const [selector, name] of [
+        ['.server-profile-hero .server-endpoint-copy', 'Copy Context7 MCP endpoint'],
+        ['[data-client="claude-code"] .client-setup-copy', 'Copy Claude Code setup'],
+        ['.server-connect-agent-copy', 'Copy as agent prompt'],
+        ['#server-share .badge-embed-copy', 'Copy Markdown badge snippet'],
+      ]) {
+        const button = page.locator(selector).first();
+        await expect(button).toHaveAccessibleName(name);
+        await button.press('Enter');
+        await expect(button).toHaveText('Copied');
+        await expect(button).toHaveAccessibleName(name.replace(/^Copy/, 'Copied'));
+        const scan = await new AxeBuilder({ page }).include(selector).withRules(['label-content-name-mismatch']).analyze();
+        expect(scan.violations).toEqual([]);
+        await expect(button).toHaveAccessibleName(name);
+      }
+    });
+
     test(`keeps visible access notes and copy feedback on the ${staticOnly ? 'static' : 'mounted'} page`, async ({ page, context }) => {
       await context.grantPermissions(['clipboard-read', 'clipboard-write']);
       if (staticOnly) await page.route('**/assets/bootstrapApp-*.js', route => route.abort());
