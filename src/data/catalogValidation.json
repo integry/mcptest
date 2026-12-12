@@ -19561,5 +19561,20 @@
     "authorizationServers": [
       "https://lead-scorer.com/api/auth"
     ]
+  },
+  {
+    "serverId": "logbrew",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-12T00:05:29.821Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://logbrew.co/mcp; detected transport streamable-http; authentication oauth",
+    "validatedUrl": "https://logbrew.co/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://logbrew.co"
+    ]
   }
 ]
