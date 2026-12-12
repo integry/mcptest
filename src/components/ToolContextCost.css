@@ -19,7 +19,8 @@
 .tool-context-cost-incomplete {
   margin: 0 0 var(--space-2);
   padding: var(--space-2);
-  border-left: 3px solid var(--warning-color);
+  border-radius: var(--border-radius-sm);
+  background: color-mix(in srgb, var(--warning-color) 8%, var(--card-bg));
   font-size: 0.875rem;
 }
 
@@ -112,12 +113,10 @@
 
 .tool-context-cost-delta {
   margin-top: 0.75rem;
-  padding-left: var(--space-3);
-  border-left: 2px solid var(--secondary-color);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border-color);
 }
 
-.tool-context-cost-delta.is-up { border-left-color: var(--warning-color); }
-.tool-context-cost-delta.is-down { border-left-color: var(--success-color); }
 .tool-context-cost-delta-total { margin: 0 0 0.25rem; }
 
 .tool-context-cost-delta-list {

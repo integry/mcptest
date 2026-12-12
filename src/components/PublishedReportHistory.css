@@ -22,7 +22,6 @@
   margin-top: 0.75rem;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border-color);
-  border-left: 3px solid var(--success-color);
   border-radius: var(--border-radius);
   background: var(--card-bg);
 }
@@ -64,18 +63,9 @@
   margin-top: 0.75rem;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border-color);
-  border-left-width: 3px;
   border-radius: var(--border-radius);
   background: var(--card-bg);
 }
-
-.published-latest-ready { border-left-color: var(--success-color); }
-.published-latest-blocked,
-.published-latest-failed { border-left-color: var(--danger-color); }
-.published-latest-review,
-.published-latest-authorization-required,
-.published-latest-partial { border-left-color: var(--warning-color); }
-.published-latest-unknown { border-left-color: var(--secondary-color); }
 
 .published-latest-label {
   color: var(--text-muted);

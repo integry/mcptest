@@ -294,7 +294,7 @@
 }
 
 /* Audience paths: one surface split into numbered rows by hairlines. Each
-   row carries a mono index, and the signal rail marks the row in hand. */
+   row carries a mono index. */
 .landing-paths ul,
 .landing-coverage ul {
   margin: 0;
@@ -328,7 +328,7 @@
   padding: 1rem 1rem 1rem 3.25rem;
   color: var(--text-color);
   text-decoration: none;
-  transition: background-color var(--motion-fast) ease, box-shadow var(--motion-fast) ease;
+  transition: background-color var(--motion-fast) ease;
 }
 
 .landing-path::before {
@@ -346,7 +346,6 @@
 .landing-path:hover,
 .landing-path:focus-visible {
   background-color: var(--hover-wash);
-  box-shadow: inset var(--rail-width) 0 0 var(--primary-color);
 }
 
 .landing-path:hover::before,

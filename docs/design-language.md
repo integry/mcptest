@@ -96,7 +96,7 @@ restyles it. Components consume tokens; they never hard-code a hex value.
 | `--accent-text` | `#155440` | `#6fd9b0` | Accent-coloured text on washes |
 | `--accent-wash` | `#e4f1ec` | `#13291f` | Selected list item, selected chip |
 | `--ink-button-bg` / `-hover` / `-text` | `#141824` / `#2a3040` / `#ffffff` | `#e8ebf2` / `#ffffff` / `#0c0f16` | Account actions (Login with Google) beside the accent, never competing with it |
-| `--success-color` / `--warning-color` / `--danger-color` / `--info-color` | `#167a2c` / `#975300` / `#c42b2b` / `#0b6f8a` | `#46d38a` / `#f2b33d` / `#ff7a80` / `#5ccfe8` | Status only: chips, rails, verdict icons, session dots. The light values are shared with the published SVG badges |
+| `--success-color` / `--warning-color` / `--danger-color` / `--info-color` | `#167a2c` / `#975300` / `#c42b2b` / `#0b6f8a` | `#46d38a` / `#f2b33d` / `#ff7a80` / `#5ccfe8` | Status only: chips, verdict icons, session dots. The light values are shared with the published SVG badges |
 | `--border-color` | `#e2e4eb` | `#272c39` | Hairlines between and around surfaces |
 | `--border-strong` | `#cdd1db` | `#383e4d` | Dividers that must be seen: table head rule, dashed empty states |
 | `--input-border` | `#858b9b` | `#6a7184` | Field and command bar borders. Holds 3:1 against the surface (WCAG 1.4.11) |
@@ -107,7 +107,7 @@ restyles it. Components consume tokens; they never hard-code a hex value.
 | `--chrome-border` / `--chrome-control-border` | `#e2e4eb` / `#858b9b` | `#222734` / `#6a7184` | Chrome hairlines; field borders inside the chrome (3:1) |
 | `--chrome-accent` / `-hover` / `-ink`, `--chrome-accent-soft*` | the theme accent | the theme accent | The accent inside the chrome |
 | `--hero-bg` / `--hero-border` | `#ffffff` / `#e2e4eb` | `#121620` / `#272c39` | Page heads of the server profile, tool pages and articles |
-| `--wire-request` / `--wire-response` | `#475569` / `#0d6e5b` | `#9aa1b2` / `#3fc794` | Rails on outbound and inbound JSON-RPC messages |
+| `--wire-request` / `--wire-response` | `#475569` / `#0d6e5b` | `#9aa1b2` / `#3fc794` | Direction arrows on outbound and inbound JSON-RPC messages |
 | `--link-color` / `--link-hover` | `#155440` / `#0b3326` | `#6fd9b0` / `#ffffff` | Inline links |
 | `--focus-ring` | 3px accent at 26% | 3px accent at 35% | Focus on buttons, inputs and nav items |
 | `--hover-wash` / `--active-wash` | 4.5% / 8% ink | 6% / 10% white | Hover and pressed backgrounds of ghost controls and nav items |
@@ -132,20 +132,16 @@ restyles it. Components consume tokens; they never hard-code a hex value.
 4. **Surfaces.** Cards and panels: `--card-bg`, one `1px solid
    var(--border-color)` hairline, `--border-radius`, no shadow, no hover lift.
    Only floating surfaces use `--shadow-float`.
-5. **The signal rail.** A `--rail-width` left edge marks state, and only
-   state: the active sidebar item and selected category (accent), the list
-   row under the pointer (accent), the connected console (pass), verdicts,
-   discovery results and callouts (status colour), alerts (status colour),
-   endpoints, the result payload and every JSON-RPC log entry (wire
-   colours). If something has a rail, its colour means something.
+5. **Selection, not decoration.** Reserve a leading indicator for active
+   navigation and selected items. Keep content borders neutral and even.
+   Use text, icons or a subtle tint for status, not a coloured left border.
 6. **Status chips.** `.badge` is a small mono chip with tight corners, a
    soft tint and a same-hue hairline. Pass, warn and fail chips
    (`bg-success`, `bg-warning`, `bg-danger`) lead with a status dot; neutral
    tags (`bg-secondary`, `bg-light`) do not. Chips are read-only.
-7. **The wire.** JSON-RPC traffic reads the same everywhere: requests carry
-   the `--wire-request` rail and a `→` marker, responses the
-   `--wire-response` rail and a `←` marker, errors the danger rail. Payloads
-   are mono in a `--card-bg-secondary` well.
+7. **The wire.** The log shows a `→` marker on request badges and a
+   `←` on response badges. Errors and warnings keep their status badges.
+   Payloads are mono in a `--card-bg-secondary` well.
 8. **Section headers.** Page titles are `h1` at `--text-2xl`, tight tracking.
    Sections inside a page are a heading over a hairline. Structural labels
    (sidebar groups, the Learn toggle, catalog "Categories", table heads, the
@@ -188,8 +184,8 @@ restyles it. Components consume tokens; they never hard-code a hex value.
     landing headline ends in an accent block caret.
 17. **Numbered rows.** Lists of next steps (the landing "where to start"
     rows) are one surface with hairline rows, a mono `01`, `02` index, and
-    the accent rail plus a wash on the row under the pointer. The catalog
-    list uses the same rail and wash, and the selected category reads like
+    a wash on the row under the pointer. The catalog list uses the same
+    wash, and the selected category reads like
     the active sidebar item.
 18. **Tables and inline code.** Table heads are a `--card-bg-secondary` band
     with mono, muted column labels over a `--border-strong` rule. Bare inline

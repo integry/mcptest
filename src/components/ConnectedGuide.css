@@ -168,8 +168,6 @@
   margin: var(--space-2) var(--space-3);
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--primary-soft-border);
-  border-left-width: var(--rail-width);
-  border-left-color: var(--primary-color);
   border-radius: var(--border-radius);
   background: var(--accent-wash);
   color: var(--text-color);

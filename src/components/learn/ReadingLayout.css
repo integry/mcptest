@@ -8,8 +8,6 @@
   --reading-code-literal: #b45309;
   --reading-code-comment: #5f6862;
   --reading-code-attr: #0f766e;
-  --reading-note-bg: #eef6f0;
-  --reading-note-border: #167a2c;
   --reading-rule: var(--border-color);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -31,8 +29,6 @@
   --reading-code-literal: #fcd34d;
   --reading-code-comment: #9aa49e;
   --reading-code-attr: #5eead4;
-  --reading-note-bg: #15291a;
-  --reading-note-border: #46d35a;
 }
 
 .reading-article {
@@ -199,9 +195,8 @@
 .reading-prose blockquote {
   margin: 1.5rem 0;
   padding: 0.9rem 1.1rem;
-  border-left: var(--rail-width) solid var(--reading-note-border);
-  border-radius: 0 var(--border-radius-sm) var(--border-radius-sm) 0;
-  background: var(--reading-note-bg);
+  border-radius: var(--border-radius-sm);
+  background: var(--card-bg-secondary);
 }
 
 .reading-prose blockquote > :last-child {

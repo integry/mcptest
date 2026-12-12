@@ -5,17 +5,10 @@
   margin: 1rem 0;
   padding: 1.25rem;
   border: 1px solid var(--border-color);
-  border-left: var(--rail-width) solid var(--secondary-color);
   border-radius: var(--border-radius);
   background: var(--card-bg);
   overflow-wrap: anywhere;
 }
-
-.authorization-setup--no-registration-needed { border-left-color: var(--success-color); }
-.authorization-setup--register-app-first,
-.authorization-setup--alternative-credential { border-left-color: var(--warning-color); }
-.authorization-setup--operator-setup-required,
-.authorization-setup--provider-approval-required { border-left-color: var(--danger-color); }
 
 .authorization-setup-heading,
 .authorization-callback,
@@ -313,7 +306,6 @@
   overflow-wrap: anywhere;
 }
 
-/* The endpoint is where requests go: it hangs from the wire's request rail. */
 .server-endpoint-box {
   display: flex;
   align-items: center;
@@ -321,7 +313,6 @@
   gap: var(--space-4);
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--border-color);
-  border-left: var(--rail-width) solid var(--wire-request);
   border-radius: var(--border-radius);
   background: var(--card-bg-secondary);
 }
@@ -475,13 +466,9 @@
 }
 
 .server-connect-compat [data-level] {
-  border-left: 3px solid var(--danger-color);
   white-space: nowrap;
   font-weight: 600;
 }
-
-.server-connect-compat [data-level="supported"] { border-left-color: var(--success-color); }
-.server-connect-compat [data-level="partial"] { border-left-color: var(--warning-color); }
 
 .server-connect-location,
 .server-connect-lede,
@@ -831,7 +818,6 @@
 }
 /* --- Tool Result Enhancements --- */
 .details-section {
-  border-left: 2px solid var(--primary-color) !important;
   border-radius: var(--border-radius-sm) !important;
 }
 
@@ -1918,7 +1904,7 @@ span.health-indicator.health-indicator-gray {
 
 /* Catalog rows: one dense, scannable line per server, divided by hairlines.
    Columns: logo | name, source, host and description | badges | actions. */
-/* The list is one surface; the row in hand washes and takes the accent rail. */
+/* Give the hovered row a quiet background without shifting its content. */
 .catalog-server-list {
   overflow: hidden;
   margin: 0;
@@ -1958,7 +1944,6 @@ span.health-indicator.health-indicator-gray {
 .catalog-server-row:hover,
 .catalog-server-row:focus-within {
   background: var(--hover-wash);
-  box-shadow: inset var(--rail-width) 0 0 var(--primary-color);
 }
 
 .catalog-server-description {
@@ -2547,8 +2532,6 @@ pre.bg-light code {
   min-height: 3rem;
   gap: var(--space-4);
   padding: var(--space-2) var(--space-3);
-  /* Connected is state, so it earns the signal rail in the pass hue. */
-  box-shadow: inset var(--rail-width) 0 0 var(--success-color);
 }
 
 .connection-console--connected .connection-heading {
@@ -2804,33 +2787,7 @@ pre.bg-light code {
   border-bottom: 1px solid var(--border-color);
 }
 
-/* The wire: every JSON-RPC message hangs from a rail on its leading edge.
-   Outbound requests carry the neutral request rail and a → marker, inbound
-   responses the accent rail and a ← marker, errors the danger rail. The
-   same rail marks the result payload, so traffic reads the same everywhere.
-   ResponsePanel wraps each entry in its own spacing div, hence the hop. */
-.response-area > div > .response-entry {
-  padding-left: var(--space-3) !important;
-  border-left: var(--rail-width) solid var(--border-strong);
-}
-
-.response-area > div > .response-entry:has(.badge.bg-light) {
-  border-left-color: var(--wire-request);
-}
-
-.response-area > div > .response-entry:has(.badge.bg-success) {
-  border-left-color: var(--wire-response);
-}
-
-.response-area > div > .response-entry:has(.badge.bg-danger),
-.response-area > div > .response-entry.error-message {
-  border-left-color: var(--danger-color);
-}
-
-.response-area > div > .response-entry:has(.badge.bg-warning) {
-  border-left-color: var(--warning-color);
-}
-
+/* Direction and severity belong on the badges, not on the message edges. */
 .response-entry .badge {
   font-family: var(--font-family-mono);
   font-weight: var(--weight-medium);
@@ -2846,15 +2803,13 @@ pre.bg-light code {
 }
 
 .response-entry .badge.bg-light::before {
+  color: var(--wire-request);
   content: '\2192' / '';
 }
 
 .response-entry .badge.bg-success::before {
+  color: var(--wire-response);
   content: '\2190' / '';
-}
-
-.tool-result-view-panel .event-data pre {
-  border-left: var(--rail-width) solid var(--wire-response);
 }
 
 .output-panel-body .response-area > div:last-child {
@@ -3314,8 +3269,7 @@ pre.bg-light code {
 
 .report-state-empty > i { color: var(--primary-color); font-size: 1.4rem; }
 .report-state h3 { margin: 0 0 0.3rem; font-size: 1rem; }
-.report-state-loading { border-left: var(--rail-width) solid var(--info-color); }
-.report-state-failure { border-left: var(--rail-width) solid var(--danger-color); background: color-mix(in srgb, var(--danger-color) 6%, var(--card-bg)); }
+.report-state-failure { background: color-mix(in srgb, var(--danger-color) 6%, var(--card-bg)); }
 
 .release-report {
   display: grid;
@@ -3342,18 +3296,14 @@ pre.bg-light code {
   justify-content: space-between;
   gap: var(--space-5);
   padding: var(--space-4) var(--space-5);
-  border-left-width: var(--rail-width);
 }
 
-/* The verdict surface takes a soft wash of its status hue as well as the
-   rail, so the answer is legible from across the room. */
-.release-decision-ready { border-left-color: var(--success-color); background: color-mix(in srgb, var(--success-color) 6%, var(--card-bg)); }
-.release-decision-blocked { border-left-color: var(--danger-color); background: color-mix(in srgb, var(--danger-color) 6%, var(--card-bg)); }
+/* Keep the status visible in the icon and a subtle surface tint. */
+.release-decision-ready { background: color-mix(in srgb, var(--success-color) 6%, var(--card-bg)); }
+.release-decision-blocked { background: color-mix(in srgb, var(--danger-color) 6%, var(--card-bg)); }
 .release-decision-review,
-.release-decision-authorization-required { border-left-color: var(--warning-color); background: color-mix(in srgb, var(--warning-color) 7%, var(--card-bg)); }
-.release-decision-unknown { border-left-color: var(--secondary-color); }
+.release-decision-authorization-required { background: color-mix(in srgb, var(--warning-color) 7%, var(--card-bg)); }
 
-/* The verdict icon wears the same status hue as its rail. */
 .release-decision-ready .release-decision-main > i { color: var(--success-color); }
 .release-decision-blocked .release-decision-main > i { color: var(--danger-color); }
 .release-decision-review .release-decision-main > i,
@@ -3662,18 +3612,9 @@ pre.bg-light code {
 
 .report-diff-change {
   min-width: 0;
-  padding: var(--space-2) 0 var(--space-2) var(--space-3);
+  padding: var(--space-2) 0;
   border-top: 1px solid var(--border-color);
-  border-left: 2px solid var(--secondary-color);
 }
-
-.report-diff-change-breaking,
-.report-diff-change-breaking.report-diff-change-removal {
-  border-left-color: var(--danger-color);
-}
-
-.report-diff-change-risk { border-left-color: var(--warning-color); }
-.report-diff-change-addition { border-left-color: var(--success-color); }
 
 .report-diff-change span {
   color: var(--text-muted);
@@ -4098,7 +4039,6 @@ pre.bg-light code {
 
 .report-auth-note {
   padding: 0.8rem 0.9rem;
-  border-left: 3px solid var(--warning-color);
   background: color-mix(in srgb, var(--warning-color) 8%, var(--card-bg-secondary));
   color: var(--text-color);
   font-weight: 600;
@@ -4824,10 +4764,6 @@ pre.bg-light code {
 /* --- Connected header --- */
 .connection-console--connected {
   border-color: var(--glass-border);
-}
-
-.connection-console--connected > .card-header {
-  box-shadow: inset 3px 0 0 var(--rail-color);
 }
 
 .connection-console .connection-failure.alert,

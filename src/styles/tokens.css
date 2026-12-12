@@ -71,8 +71,7 @@
   --terminal-text: #e2e8f0;
   --terminal-accent: #79e1c4;
 
-  /* The signal rail: the 3px left edge that marks the active nav item, a
-     verdict, a JSON-RPC message on the wire and a callout. */
+  /* Active navigation and selection indicators only, never content panels. */
   --rail-width: 3px;
 
   /* Motion. Short and functional; zeroed under prefers-reduced-motion. */

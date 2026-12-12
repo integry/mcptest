@@ -11,10 +11,6 @@
   padding: 1rem;
 }
 
-.directory-preflight__advisory {
-  border-left: 4px solid var(--secondary-color);
-}
-
 .directory-preflight__heading {
   display: flex;
   flex-wrap: wrap;
@@ -48,16 +44,9 @@
   grid-template-columns: 8.5rem 1fr;
   gap: 0.75rem;
   padding: 0.5rem 0.75rem;
-  border-left: 3px solid var(--secondary-color);
   background-color: var(--card-bg-secondary);
   border-radius: var(--border-radius-sm);
 }
-
-.directory-preflight__item--pass { border-left-color: var(--success-color); }
-.directory-preflight__item--fail { border-left-color: var(--danger-color); }
-.directory-preflight__item--unknown { border-left-color: var(--warning-color); }
-.directory-preflight__item--not-applicable,
-.directory-preflight__item--manual { border-left-style: dashed; }
 
 .directory-preflight__status {
   font-size: 0.85rem;
