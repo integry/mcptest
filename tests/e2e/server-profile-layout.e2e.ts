@@ -14,6 +14,7 @@ test.describe('catalog server profile', () => {
 
       // The client switch works on the prerendered page and survives the app mount.
       await profile.locator('label[for="connect-codex-cli"]').click();
+      await expect(page.locator("#root > [data-deferred-mount]")).toHaveCount(0);
       await expect(profile.locator('.server-connect-panel[data-client="codex-cli"]')).toBeVisible();
       await expect(profile.locator('.server-connect-panel[data-client="claude-code"]')).toBeHidden();
 
