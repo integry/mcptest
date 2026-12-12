@@ -808,6 +808,7 @@
 .reading-outline-inline a[aria-current='location'] { color: var(--accent-text); font-weight: 600; }
 .reading-shell-index .reading-article { padding: 0; border: 0; background: transparent; }
 .main-content:has(.reading-shell) { background: var(--body-bg); }
+.main-content:has(.reading-shell-index) { background: var(--card-bg); }
 
 .reading-header .guide-search--page { margin: 1.5rem 0 0; }
 
@@ -859,7 +860,11 @@
 }
 
 .learn-library-label {
+  display: inline-block;
   margin-bottom: .75rem;
+  padding: .25rem .625rem;
+  border-radius: var(--border-radius-sm);
+  background: var(--accent-wash);
   color: var(--accent-text);
   font-weight: 600;
 }
@@ -942,7 +947,9 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-block: 1px solid var(--reading-rule);
+  background: var(--card-bg);
+  border: 1px solid var(--reading-rule);
+  border-radius: var(--border-radius);
 }
 
 .learn-track-item + .learn-track-item {
@@ -950,7 +957,7 @@
 }
 
 .learn-track-item-link {
-  padding: 1.25rem .75rem;
+  padding: 1.25rem 1.125rem;
   line-height: 1.5;
 }
 
@@ -1018,7 +1025,7 @@
   }
 
   .learn-track-item-link {
-    padding-inline: 0;
+    padding-inline: .875rem;
   }
 
   .reading-meta > :nth-last-child(2) {
