@@ -229,6 +229,13 @@ describe('content registry', () => {
 });
 
 describe('Learn index', () => {
+  it('links common tasks directly to registered guides, including docs paths', () => {
+    const index = render(<LearnIndex />);
+    expect(Array.from(index.querySelectorAll('.learn-start a'), a => a.getAttribute('href'))).toEqual([
+      '/learn/connect-remote-mcp-server', '/docs/testing-guide', '/docs/troubleshooting',
+    ]);
+  });
+
   it('renders a track-grouped list with title, summary, reading time, and level', () => {
     const container = render(<LearnIndex />);
 
@@ -255,6 +262,25 @@ describe('Learn index', () => {
 });
 
 describe('Learn article page', () => {
+  it('groups subsections under their section without losing mobile or desktop anchors', () => {
+    const article = getLearnArticle('best-remote-mcp-testing-tools')!;
+    const container = render(<LearnArticlePage article={article} />);
+    expect(container.querySelector('.reading-outline-inline')?.hasAttribute('open')).toBe(false);
+    capturePrerenderedArticle(container);
+    try {
+      expect(getPrerenderedArticle(article.slug)?.outline).toEqual(article.outline);
+    } finally {
+      resetPrerenderedArticleForTests();
+    }
+    for (const selector of ['.reading-outline-inline nav', '.reading-outline nav']) {
+      const nav = container.querySelector(selector)!;
+      expect(nav.querySelectorAll(':scope > ol > li')).toHaveLength(article.outline.filter(h => h.level === 2).length);
+      expect(Array.from(nav.querySelectorAll('a'), a => a.hash)).toEqual(article.outline.map(h => `#${h.id}`));
+      const child = nav.querySelector('a[href="#mcp-inspector"]')!;
+      expect(child.closest('details')?.parentElement?.querySelector('a')?.hash).toBe('#local-inspectors-and-api-clients');
+    }
+  });
+
   it('renders the reading shell with Markdown, heading ids, outline, sources, related guides, and dates', () => {
     const article = getLearnArticle('oauth-for-mcp-explained')!;
     const container = render(<LearnArticlePage article={article} />);
@@ -467,6 +493,7 @@ describe('Learn article page', () => {
     expect(code?.parentElement?.getAttribute('tabindex')).toBe('0');
     expect(code?.querySelector('.hljs-keyword')).not.toBeNull();
     expect(container.querySelector('.reading-code-copy')?.textContent).toContain('Copy');
+    expect(container.querySelector('.reading-code-language')?.textContent).toBe('javascript');
     expect(container.querySelector('.reading-prose a[href="/docs/testing-guide"]')?.getAttribute('target')).toBeNull();
 
     const guide = render(<LearnArticlePage article={getLearnArticle('testing-guide')!} />);
