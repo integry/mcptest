@@ -711,6 +711,13 @@
 }
 .reading-shell:not(.reading-shell-index) .reading-prose { margin-inline: 0; }
 
+@media (max-width: 1023.98px) {
+  .reading-shell .reading-header:has(+ .reading-outline-inline) {
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
 /* Guide library */
 .reading-shell-index {
   display: block;
@@ -822,7 +829,6 @@
 
 .learn-track-item-link {
   padding: 1.25rem .75rem;
-  margin-inline: -.75rem;
   line-height: 1.5;
 }
 
@@ -890,8 +896,15 @@
   }
 
   .learn-track-item-link {
-    margin-inline: 0;
     padding-inline: 0;
+  }
+
+  .reading-meta > :nth-last-child(2) {
+    display: none;
+  }
+
+  .reading-meta > :last-child {
+    flex-basis: 100%;
   }
 
   .reading-meta {
