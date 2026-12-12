@@ -69443,5 +69443,30 @@
     "logoRetrievedAt": "2026-12-12",
     "logoLicenseNote": "Lead Scorer icon served from the publisher's official site at lead-scorer.com; trademark rights remain with Lead Scorer.",
     "homepageUrl": "https://lead-scorer.com/docs/mcp"
+  },
+  {
+    "id": "polradar",
+    "name": "Polradar US",
+    "url": "https://polradar.com/fr/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Polradar US 1.1.0 provides 17 read-only tools for U.S. polls, congressional votes, economic indicators and campaign promises, with sources and dates in French. It uses Streamable HTTP and requires no authentication.",
+    "category": "Reference",
+    "tags": [
+      "reference",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://polradar.com/fr/api/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/polradar.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-12",
+    "logoLicenseNote": "Locally generated PU monogram for a community submission; it is not an official Polradar US mark.",
+    "homepageUrl": "https://polradar.com/fr/api/"
   }
 ]

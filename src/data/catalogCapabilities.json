@@ -146261,6 +146261,724 @@
       "items": []
     }
   },
+  "polradar": {
+    "version": 1,
+    "observedAt": "2026-12-12T20:40:51.451Z",
+    "provenance": {
+      "testedEndpoint": "https://polradar.com/fr/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 17,
+      "retainedCount": 17,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "chercher_votes",
+          "description": "Trouver les votes nominatifs par délégation et par scrutin suivi dans l’atlas SNAP. Chercher un élu, un texte ou un objet avec query. Couverture limitée à cet atlas.",
+          "input": [
+            {
+              "name": "au",
+              "type": "string",
+              "description": "Fin de période incluse, date AAAA-MM-JJ.",
+              "required": false
+            },
+            {
+              "name": "chambre",
+              "type": "string",
+              "description": "Chambre du Congrès.",
+              "required": false
+            },
+            {
+              "name": "debut",
+              "type": "integer",
+              "description": "Décalage dans la liste, à partir de zéro.",
+              "required": false
+            },
+            {
+              "name": "du",
+              "type": "string",
+              "description": "Début de période inclus, date AAAA-MM-JJ.",
+              "required": false
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "etat",
+              "type": "string",
+              "description": "Abréviation de l’État ou de DC en deux lettres majuscules, par exemple MI.",
+              "required": false
+            },
+            {
+              "name": "limite",
+              "type": "integer",
+              "description": "Nombre maximal de résultats.",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Mots-clés français ou anglais, code d’État, référence législative ou mois. Huit termes au maximum.",
+              "required": false
+            },
+            {
+              "name": "scrutin",
+              "type": "string",
+              "description": "Identifiant exact du scrutin.",
+              "required": false
+            },
+            {
+              "name": "vue",
+              "type": "string",
+              "description": "Vue complète par défaut. La vue compacte regroupe les champs identiques des fiches de la page. La recherche est déjà courte.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "comparer_indicateurs",
+          "description": "Comparer salaires, prix, pouvoir d’achat et ressenti national. Distinguer la variation sur la période de celle sur douze mois.",
+          "input": [
+            {
+              "name": "a",
+              "type": "string",
+              "description": "Dernier mois inclus, AAAA-MM.",
+              "required": true
+            },
+            {
+              "name": "de",
+              "type": "string",
+              "description": "Premier mois inclus, AAAA-MM.",
+              "required": true
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "croiser_donnees",
+          "description": "Rapprocher votes nominatifs, SNAP, Medicaid et présidentielle par État. Le rapprochement ne révèle pas comment les bénéficiaires ont voté.",
+          "input": [
+            {
+              "name": "debut",
+              "type": "integer",
+              "description": "Décalage dans la liste, à partir de zéro.",
+              "required": false
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "etat",
+              "type": "string",
+              "description": "Abréviation de l’État ou de DC en deux lettres majuscules, par exemple MI.",
+              "required": false
+            },
+            {
+              "name": "limite",
+              "type": "integer",
+              "description": "Nombre maximal de résultats.",
+              "required": false
+            },
+            {
+              "name": "parti",
+              "type": "string",
+              "description": "Parti au moment du scrutin. D démocrate, R républicain, I indépendant.",
+              "required": false
+            },
+            {
+              "name": "scrutin",
+              "type": "string",
+              "description": "Identifiant exact du scrutin.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "etat_des_connaissances",
+          "description": "Retenir les sondages dont la publication originale est attestée à la date choisie. Les dates inconnues restent à part.",
+          "input": [
+            {
+              "name": "au",
+              "type": "string",
+              "description": "Fin de période incluse, date AAAA-MM-JJ.",
+              "required": true
+            },
+            {
+              "name": "debut",
+              "type": "integer",
+              "description": "Décalage dans la liste, à partir de zéro.",
+              "required": false
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "limite",
+              "type": "integer",
+              "description": "Nombre maximal de résultats.",
+              "required": false
+            },
+            {
+              "name": "serie",
+              "type": "string",
+              "description": "Identifiant de série à reprendre dans les résultats. Évite de mélanger les questions.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "fetch",
+          "description": "Obtenir une fiche par son id exact, avec URL française, résumé, données structurées et sources. Les liens ne sont jamais ouverts par le serveur.",
+          "input": [
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Identifiant exact renvoyé par search ou par une liste.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "historique_decision",
+          "description": "Reconstituer les étapes datées d’un dossier ou retrouver le résultat national à partir d’une fiche de vote.",
+          "input": [
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Identifiant exact renvoyé par search ou par une liste.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "lire_economie",
+          "description": "Consulter les observations mensuelles BLS et Fed de New York, les variations annuelles et les données manquantes. Les mois de référence sont inclusifs.",
+          "input": [
+            {
+              "name": "a",
+              "type": "string",
+              "description": "Dernier mois inclus, AAAA-MM.",
+              "required": false
+            },
+            {
+              "name": "de",
+              "type": "string",
+              "description": "Premier mois inclus, AAAA-MM.",
+              "required": false
+            },
+            {
+              "name": "debut",
+              "type": "integer",
+              "description": "Décalage dans la liste, à partir de zéro.",
+              "required": false
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "limite",
+              "type": "integer",
+              "description": "Nombre maximal de résultats.",
+              "required": false
+            },
+            {
+              "name": "vue",
+              "type": "string",
+              "description": "Vue complète par défaut. La vue compacte regroupe les champs identiques des fiches de la page. La recherche est déjà courte.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "lire_sondages",
+          "description": "Lire les résultats en pourcentage, la question, le terrain, la population et les marges disponibles. Filtrage par fin du terrain. Comparer les vagues d’une même série.",
+          "input": [
+            {
+              "name": "au",
+              "type": "string",
+              "description": "Fin de période incluse, date AAAA-MM-JJ.",
+              "required": false
+            },
+            {
+              "name": "connuAu",
+              "type": "string",
+              "description": "Date limite de publication originale incluse. Les vagues sans cette date sont exclues.",
+              "required": false
+            },
+            {
+              "name": "debut",
+              "type": "integer",
+              "description": "Décalage dans la liste, à partir de zéro.",
+              "required": false
+            },
+            {
+              "name": "du",
+              "type": "string",
+              "description": "Début de période inclus, date AAAA-MM-JJ.",
+              "required": false
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "limite",
+              "type": "integer",
+              "description": "Nombre maximal de résultats.",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Mots-clés français ou anglais, code d’État, référence législative ou mois. Huit termes au maximum.",
+              "required": false
+            },
+            {
+              "name": "serie",
+              "type": "string",
+              "description": "Identifiant de série à reprendre dans les résultats. Évite de mélanger les questions.",
+              "required": false
+            },
+            {
+              "name": "vue",
+              "type": "string",
+              "description": "Vue complète par défaut. La vue compacte regroupe les champs identiques des fiches de la page. La recherche est déjà courte.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "lister_articles",
+          "description": "Retrouver les titres, résumés et sources de la rédaction. Filtrage par date de publication.",
+          "input": [
+            {
+              "name": "au",
+              "type": "string",
+              "description": "Fin de période incluse, date AAAA-MM-JJ.",
+              "required": false
+            },
+            {
+              "name": "debut",
+              "type": "integer",
+              "description": "Décalage dans la liste, à partir de zéro.",
+              "required": false
+            },
+            {
+              "name": "du",
+              "type": "string",
+              "description": "Début de période inclus, date AAAA-MM-JJ.",
+              "required": false
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "description": "Genre éditorial.",
+              "required": false
+            },
+            {
+              "name": "limite",
+              "type": "integer",
+              "description": "Nombre maximal de résultats.",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Mots-clés français ou anglais, code d’État, référence législative ou mois. Huit termes au maximum.",
+              "required": false
+            },
+            {
+              "name": "vue",
+              "type": "string",
+              "description": "Vue complète par défaut. La vue compacte regroupe les champs identiques des fiches de la page. La recherche est déjà courte.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "loyers_hud",
+          "description": "Lister les barèmes mensuels HUD en dollars, du studio au quatre chambres, avec les exceptions locales. Ce sont des repères administratifs.",
+          "input": [
+            {
+              "name": "codePostal",
+              "type": "string",
+              "description": "Code à cinq chiffres. Seules les exceptions HUD documentées sont localisables par code.",
+              "required": false
+            },
+            {
+              "name": "debut",
+              "type": "integer",
+              "description": "Décalage dans la liste, à partir de zéro.",
+              "required": false
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "etat",
+              "type": "string",
+              "description": "Abréviation de l’État ou de DC en deux lettres majuscules, par exemple MI.",
+              "required": false
+            },
+            {
+              "name": "limite",
+              "type": "integer",
+              "description": "Nombre maximal de résultats.",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Mots-clés français ou anglais, code d’État, référence législative ou mois. Huit termes au maximum.",
+              "required": false
+            },
+            {
+              "name": "vue",
+              "type": "string",
+              "description": "Vue complète par défaut. La vue compacte regroupe les champs identiques des fiches de la page. La recherche est déjà courte.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "nouveautes",
+          "description": "Retrouver les publications et événements datés sur une période. Les révisions silencieuses ne sont pas datables.",
+          "input": [
+            {
+              "name": "au",
+              "type": "string",
+              "description": "Fin de période incluse, date AAAA-MM-JJ.",
+              "required": false
+            },
+            {
+              "name": "debut",
+              "type": "integer",
+              "description": "Décalage dans la liste, à partir de zéro.",
+              "required": false
+            },
+            {
+              "name": "du",
+              "type": "string",
+              "description": "Début de période inclus, date AAAA-MM-JJ.",
+              "required": true
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "limite",
+              "type": "integer",
+              "description": "Nombre maximal de résultats.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "profil_elu",
+          "description": "Retrouver dans les scrutins suivis les votes d’un élu par nom et code d’État. Préciser la chambre en cas de doute.",
+          "input": [
+            {
+              "name": "chambre",
+              "type": "string",
+              "description": "Chambre du Congrès.",
+              "required": false
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "etat",
+              "type": "string",
+              "description": "Abréviation de l’État ou de DC en deux lettres majuscules, par exemple MI.",
+              "required": true
+            },
+            {
+              "name": "nom",
+              "type": "string",
+              "description": "Nom de famille ou nom complet si la source le précise.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "profil_etat",
+          "description": "Rapprocher le vote présidentiel et les statistiques SNAP et Medicaid par État ou DC. Les périodes diffèrent. Aucune déduction sur le vote individuel.",
+          "input": [
+            {
+              "name": "debut",
+              "type": "integer",
+              "description": "Décalage dans la liste, à partir de zéro.",
+              "required": false
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "etat",
+              "type": "string",
+              "description": "Abréviation de l’État ou de DC en deux lettres majuscules, par exemple MI.",
+              "required": false
+            },
+            {
+              "name": "limite",
+              "type": "integer",
+              "description": "Nombre maximal de résultats.",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Mots-clés français ou anglais, code d’État, référence législative ou mois. Huit termes au maximum.",
+              "required": false
+            },
+            {
+              "name": "vue",
+              "type": "string",
+              "description": "Vue complète par défaut. La vue compacte regroupe les champs identiques des fiches de la page. La recherche est déjà courte.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search",
+          "description": "Retrouver des fiches par sujet, nom ou référence en français et en anglais. La réponse courte renvoie vers fetch pour les chiffres et les sources.",
+          "input": [
+            {
+              "name": "collection",
+              "type": "string",
+              "description": "Limiter la recherche à une collection.",
+              "required": false
+            },
+            {
+              "name": "debut",
+              "type": "integer",
+              "description": "Décalage dans la liste, à partir de zéro.",
+              "required": false
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "limite",
+              "type": "integer",
+              "description": "Nombre maximal de résultats.",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Mots-clés français ou anglais, code d’État, référence législative ou mois. Huit termes au maximum.",
+              "required": true
+            },
+            {
+              "name": "vue",
+              "type": "string",
+              "description": "Vue complète par défaut. La vue compacte regroupe les champs identiques des fiches de la page. La recherche est déjà courte.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "suivre_dossiers",
+          "description": "Lire le statut, la prochaine étape et la chronologie sourcée des dossiers suivis. Filtrage par date de l’événement ou de l’engagement.",
+          "input": [
+            {
+              "name": "au",
+              "type": "string",
+              "description": "Fin de période incluse, date AAAA-MM-JJ.",
+              "required": false
+            },
+            {
+              "name": "debut",
+              "type": "integer",
+              "description": "Décalage dans la liste, à partir de zéro.",
+              "required": false
+            },
+            {
+              "name": "du",
+              "type": "string",
+              "description": "Début de période inclus, date AAAA-MM-JJ.",
+              "required": false
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "limite",
+              "type": "integer",
+              "description": "Nombre maximal de résultats.",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Mots-clés français ou anglais, code d’État, référence législative ou mois. Huit termes au maximum.",
+              "required": false
+            },
+            {
+              "name": "vue",
+              "type": "string",
+              "description": "Vue complète par défaut. La vue compacte regroupe les champs identiques des fiches de la page. La recherche est déjà courte.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "suivre_promesse",
+          "description": "Vérifier un engagement daté et ses suites. Pour Donald Trump, utiliser dossiers:trump-electricity, dossiers:trump-tips ou dossiers:trump-housing. En l’absence de preuve, le résultat reste indéterminé.",
+          "input": [
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Identifiant exact renvoyé par search ou par une liste.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "verifier_affirmation",
+          "description": "Comparer une valeur exacte avec un champ documenté. Le verdict porte sur cette fiche et cette édition uniquement.",
+          "input": [
+            {
+              "name": "champ",
+              "type": "string",
+              "description": "Mesure de la fiche à contrôler. Les pourcentages utilisent une échelle de 0 à 100.",
+              "required": true
+            },
+            {
+              "name": "edition",
+              "type": "string",
+              "description": "Empreinte SHA-256 du corpus. La reprendre entre deux pages pour détecter un changement.",
+              "required": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Identifiant exact renvoyé par search ou par une liste.",
+              "required": true
+            },
+            {
+              "name": "valeur",
+              "type": "string",
+              "description": "Valeur à tester sous forme de texte, sans unité. Utiliser la précision de la source.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "complete",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "Catalogue des collections",
+          "mimeType": "application/json"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "pophive": {
     "version": 1,
     "observedAt": "2026-12-07T19:42:41.024Z",
@@ -170122,6 +170840,97 @@
             },
             {
               "name": "source",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "sololemonx-wall": {
+    "version": 1,
+    "observedAt": "2026-12-06T00:29:25.063Z",
+    "provenance": {
+      "testedEndpoint": "https://wall.sololemonx.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "get_project",
+          "description": "Read one live project by the slug from search_projects or its Wall page URL path.",
+          "input": [
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "slug",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search_projects",
+          "description": "Find live Wall projects by name, description, or website. Set category to the category key from a result. Omit query to browse newest projects.",
+          "input": [
+            {
+              "name": "category",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "query",
               "type": "string",
               "required": false
             }
@@ -204595,97 +205404,6 @@
             }
           ],
           "outputSchema": false
-        }
-      ]
-    },
-    "resources": {
-      "status": "unsupported",
-      "observedCount": 0,
-      "retainedCount": 0,
-      "omittedCount": 0,
-      "paginationComplete": true,
-      "items": []
-    },
-    "resourceTemplates": {
-      "status": "unsupported",
-      "observedCount": 0,
-      "retainedCount": 0,
-      "omittedCount": 0,
-      "paginationComplete": true,
-      "items": []
-    },
-    "prompts": {
-      "status": "unsupported",
-      "observedCount": 0,
-      "retainedCount": 0,
-      "omittedCount": 0,
-      "paginationComplete": true,
-      "items": []
-    }
-  },
-  "sololemonx-wall": {
-    "version": 1,
-    "observedAt": "2026-12-06T00:29:25.063Z",
-    "provenance": {
-      "testedEndpoint": "https://wall.sololemonx.com/mcp",
-      "route": "direct"
-    },
-    "authentication": "unauthenticated",
-    "tools": {
-      "status": "complete",
-      "observedCount": 2,
-      "retainedCount": 2,
-      "omittedCount": 0,
-      "paginationComplete": true,
-      "items": [
-        {
-          "name": "get_project",
-          "description": "Read one live project by the slug from search_projects or its Wall page URL path.",
-          "input": [
-            {
-              "name": "locale",
-              "type": "string",
-              "required": false
-            },
-            {
-              "name": "slug",
-              "type": "string",
-              "required": true
-            }
-          ],
-          "outputSchema": true
-        },
-        {
-          "name": "search_projects",
-          "description": "Find live Wall projects by name, description, or website. Set category to the category key from a result. Omit query to browse newest projects.",
-          "input": [
-            {
-              "name": "category",
-              "type": "string",
-              "required": false
-            },
-            {
-              "name": "limit",
-              "type": "integer",
-              "required": false
-            },
-            {
-              "name": "locale",
-              "type": "string",
-              "required": false
-            },
-            {
-              "name": "offset",
-              "type": "integer",
-              "required": false
-            },
-            {
-              "name": "query",
-              "type": "string",
-              "required": false
-            }
-          ],
-          "outputSchema": true
         }
       ]
     },

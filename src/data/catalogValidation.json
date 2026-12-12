@@ -19561,5 +19561,17 @@
     "authorizationServers": [
       "https://lead-scorer.com/api/auth"
     ]
+  },
+  {
+    "serverId": "polradar",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-12T20:40:51.852Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://polradar.com/fr/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://polradar.com/fr/mcp",
+    "protocolVersion": "2026-07-28"
   }
 ]
