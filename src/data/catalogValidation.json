@@ -19547,5 +19547,428 @@
     "authorizationServers": [
       "https://getyoutubetranscript.com/api/auth"
     ]
+  },
+  {
+    "serverId": "jobdatalake",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-12T00:26:26.424Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.jobdatalake.com/; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.jobdatalake.com/",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://api.jobdatalake.com"
+    ]
+  },
+  {
+    "serverId": "galaxus",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-12T00:28:24.548Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.galaxus.ch/; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.galaxus.ch/",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "animatedwebs",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-12T00:26:31.953Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.animatedwebs.com/; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.animatedwebs.com/",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://animatedwebs.com"
+    ]
+  },
+  {
+    "serverId": "supraise-shopping",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-12T00:26:35.103Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://supraise.com/api/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://supraise.com/api/mcp",
+    "protocolVersion": "2025-06-18",
+    "authorizationServers": [
+      "https://supraise.com"
+    ]
+  },
+  {
+    "serverId": "context-dev",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-12T00:26:38.589Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.context.dev/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.context.dev/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://mcp.context.dev"
+    ]
+  },
+  {
+    "serverId": "telnyx-ai-connector",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-12T00:26:42.075Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://api.telnyx.com/v2/ai/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://api.telnyx.com/v2/ai/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://api.telnyx.com"
+    ]
+  },
+  {
+    "serverId": "tradingcalc",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-12T00:26:44.648Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://tradingcalc.io/api/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://tradingcalc.io/api/mcp",
+    "protocolVersion": "2025-06-18"
+  },
+  {
+    "serverId": "taxdoctor-korea-tax-law",
+    "status": "online",
+    "transport": "both",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-12T00:26:52.095Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://mcp.taxdoctorai.com/mcp; detected transport both; authentication none",
+    "validatedUrl": "https://mcp.taxdoctorai.com/mcp",
+    "protocolVersion": "2025-06-18"
+  },
+  {
+    "serverId": "agensi",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-12T00:26:54.248Z",
+    "message": "Negotiated stateful MCP 2025-03-26 at https://mcp.agensi.io/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.agensi.io/mcp",
+    "protocolVersion": "2025-03-26",
+    "authorizationServers": [
+      "https://mcp.agensi.io"
+    ]
+  },
+  {
+    "serverId": "designmd",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-12T00:26:57.310Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.designmd.me/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.designmd.me/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://mcp.designmd.me"
+    ]
+  },
+  {
+    "serverId": "liftosaur",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-12T00:27:01.229Z",
+    "message": "Negotiated stateful MCP 2025-03-26 at https://www.liftosaur.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://www.liftosaur.com/mcp",
+    "protocolVersion": "2025-03-26",
+    "authorizationServers": [
+      "https://www.liftosaur.com"
+    ]
+  },
+  {
+    "serverId": "equibles",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-12T00:27:04.168Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.equibles.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.equibles.com/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://equibles.com/"
+    ]
+  },
+  {
+    "serverId": "adobe-for-creativity",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:07.548Z",
+    "message": "Authentication challenge at https://adobe-creativity.adobe.io/mcp returned HTTP 403; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://adobe-creativity.adobe.io/mcp",
+    "authorizationServers": [
+      "https://ims-na1.adobelogin.com"
+    ]
+  },
+  {
+    "serverId": "expedia",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:10.216Z",
+    "message": "Authentication challenge at https://www.expedia.com/mcp returned HTTP 403; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://www.expedia.com/mcp",
+    "authorizationServers": [
+      "https://accounts.expediagroup.com"
+    ]
+  },
+  {
+    "serverId": "videodb",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:13.211Z",
+    "message": "Authentication challenge at https://mcp.videodb.io/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.videodb.io/mcp",
+    "authorizationServers": [
+      "https://mcp.videodb.io"
+    ]
+  },
+  {
+    "serverId": "se-ranking",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:14.901Z",
+    "message": "Authentication challenge at https://api.seranking.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.seranking.com/mcp",
+    "authorizationServers": [
+      "https://api.seranking.com/mcp"
+    ]
+  },
+  {
+    "serverId": "hostinger-mail",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:16.583Z",
+    "message": "Authentication challenge at https://mcp.mail.hostinger.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.mail.hostinger.com/mcp",
+    "authorizationServers": [
+      "https://auth.mail.hostinger.com"
+    ]
+  },
+  {
+    "serverId": "trendtrack",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:18.290Z",
+    "message": "Authentication challenge at https://api.trendtrack.io/v1/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.trendtrack.io/v1/mcp",
+    "authorizationServers": [
+      "https://app.trendtrack.io"
+    ]
+  },
+  {
+    "serverId": "zernio",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:20.031Z",
+    "message": "Authentication challenge at https://mcp.zernio.com/v2/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.zernio.com/v2/mcp",
+    "authorizationServers": [
+      "https://zernio.com"
+    ]
+  },
+  {
+    "serverId": "sensor-tower",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:22.466Z",
+    "message": "Authentication challenge at https://mcp.sensortower.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.sensortower.com/mcp",
+    "authorizationServers": [
+      "https://mcp.sensortower.com"
+    ]
+  },
+  {
+    "serverId": "swoogo",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:24.731Z",
+    "message": "Authentication challenge at https://mcp.swoogo.com/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.swoogo.com/",
+    "authorizationServers": [
+      "https://mcp.swoogo.com"
+    ]
+  },
+  {
+    "serverId": "pleo",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:26.551Z",
+    "message": "Authentication challenge at https://mcp.pleo.io/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.pleo.io/mcp",
+    "authorizationServers": [
+      "https://mcp.pleo.io"
+    ]
+  },
+  {
+    "serverId": "assembled",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:29.096Z",
+    "message": "Authentication challenge at https://data.mcp.assembledhq.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://data.mcp.assembledhq.com/mcp",
+    "authorizationServers": [
+      "https://data.mcp.assembledhq.com/"
+    ]
+  },
+  {
+    "serverId": "clozd",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:31.887Z",
+    "message": "Authentication challenge at https://mcp.clozd.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.clozd.com/mcp",
+    "authorizationServers": [
+      "https://oauth.clozd.com"
+    ]
+  },
+  {
+    "serverId": "fred-stlouisfed",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:34.084Z",
+    "message": "Authentication challenge at https://mcp.stlouisfed.org/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.stlouisfed.org/",
+    "authorizationServers": [
+      "https://mcp.stlouisfed.org/"
+    ]
+  },
+  {
+    "serverId": "slite",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:36.105Z",
+    "message": "Authentication challenge at https://api.slite.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.slite.com/mcp",
+    "authorizationServers": [
+      "https://slite.com/api/mcp/oauth"
+    ]
+  },
+  {
+    "serverId": "modjo",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:37.888Z",
+    "message": "Authentication challenge at https://api.mcp.modjo.ai/v1/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.mcp.modjo.ai/v1/mcp",
+    "authorizationServers": [
+      "https://api.webapp.modjo.ai"
+    ]
+  },
+  {
+    "serverId": "canny",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:40.376Z",
+    "message": "Authentication challenge at https://api.canny.io/api/mcp/v1 returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.canny.io/api/mcp/v1",
+    "authorizationServers": [
+      "https://api.canny.io"
+    ]
+  },
+  {
+    "serverId": "maze",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:43.060Z",
+    "message": "Authentication challenge at https://connect.maze.co/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://connect.maze.co/mcp",
+    "authorizationServers": [
+      "https://identity.maze.co"
+    ]
+  },
+  {
+    "serverId": "dreamdata",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T00:27:44.959Z",
+    "message": "Authentication challenge at https://mcp.dreamdata.io/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.dreamdata.io/mcp",
+    "authorizationServers": [
+      "https://authenticate.dreamdata.io/oauth/2.1"
+    ]
   }
 ]
