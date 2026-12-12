@@ -20,8 +20,18 @@ test.describe('catalog server profile', () => {
 
       const validation = profile.locator('#server-validation');
       await expect(validation.locator('.server-spec-list')).toBeHidden();
-      await validation.locator('summary').click();
-      await expect(validation.getByText('Live-validated MCP transport')).toBeVisible();
+      await validation.locator(':scope > summary').click();
+      await expect(validation.getByText('Transport', { exact: true })).toBeVisible();
+      await expect(validation.getByText('Streamable HTTP', { exact: false })).toBeVisible();
+      await expect(validation.getByText('Access note:', { exact: true })).toBeVisible();
+      const probe = validation.locator('details').filter({ hasText: 'Full validation message' });
+      await expect(probe.locator('p')).toBeHidden();
+      await probe.locator('summary').press('Enter');
+      await expect(probe.locator('p')).toBeVisible();
+      await profile.locator('#server-sources > summary').click();
+      await expect(profile.getByRole('heading', { name: 'Provider guidance' })).toBeVisible();
+      await expect(profile.locator('.server-related-title a')).toHaveCount(6);
+      await expect(profile.locator('.server-related-title span')).toHaveCount(6);
       await expect(validation.getByText('https://mcp.context7.com/mcp/oauth', { exact: true })).toBeVisible();
 
       const compatibility = profile.getByRole('region', { name: 'Client compatibility table' });
@@ -37,6 +47,10 @@ test.describe('catalog server profile', () => {
     await page.goto('/servers/context7/');
     await page.getByRole('button', { name: 'Copy Context7 MCP endpoint' }).click();
     await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('https://mcp.context7.com/mcp');
+
+    await page.locator('#server-validation > summary').click();
+    await page.getByRole('button', { name: /^Copy endpoint: OAuth/ }).click();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('https://mcp.context7.com/mcp/oauth');
 
     await page.goto('/servers/asana/');
     const profile = page.locator('.server-profile');

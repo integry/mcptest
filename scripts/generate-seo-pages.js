@@ -96,7 +96,7 @@ const { inlineCriticalCss, restoreStylesheetLinks } = require('./critical-css.js
 const { SITE_ASSISTANT_META_NAME } = require('../src/siteAssistant/config.mts');
 const { downscalePng, readPngSize } = require('./raster-images.js');
 const { orderByRelevance, renderCatalogFallback, renderCategoryFallback, renderServerConnect, renderToolInventory } = require('./content/catalogPages.js');
-const { getServerUrl } = require('../src/utils/urlUtils.ts');
+const { renderServerValidation, renderServerSources, validationStatusLabel, validationDetail } = require('../src/utils/serverProfileDetails.ts');
 const { getServerPageMetaDescription, getServerSetupStructuredData } = require('../src/utils/serverConnect.ts');
 const {
   getCatalogCategoryNames,
@@ -117,10 +117,6 @@ const { SERVICE_PAGE_COPY } = require('../src/content/servicePageCopy.ts');
 const { resolveServicePageConfig } = require('../src/servicePage/config.mts');
 
 const SITE_URL = 'https://mcptest.io';
-const CLIENT_DIRECTORY_LABELS = {
-  claude: 'Claude connector directory',
-  chatgpt: 'ChatGPT app directory',
-};
 const projectRoot = path.join(__dirname, '..');
 const distRoot = path.join(projectRoot, 'dist');
 const indexPath = path.join(distRoot, 'index.html');
@@ -236,20 +232,6 @@ function mergeCatalogServers(seeds, validationResults, capabilitySnapshots = {})
   });
 }
 
-function formatDisplayTimestamp(value) {
-  if (!value) return value;
-  const timestamp = new Date(value);
-  if (Number.isNaN(timestamp.getTime())) return value;
-
-  const date = new Intl.DateTimeFormat('en-US', {
-    month: 'short', day: 'numeric', year: 'numeric',
-  }).format(timestamp);
-  const time = new Intl.DateTimeFormat('en-US', {
-    hour: 'numeric', minute: '2-digit',
-  }).format(timestamp);
-  return `${date} at ${time}`;
-}
-
 let mergedCatalogCache = null;
 
 /**
@@ -273,33 +255,9 @@ function loadMergedCatalogFromDisk() {
   return mergedCatalogCache.servers;
 }
 
-function validationStatusLabel(server) {
-  if (server.status === 'online') return 'Online when last tested';
-  if (server.status === 'offline') return 'Offline when last tested';
-  if (server.checkedAt) return 'Latest validation was inconclusive';
-  return 'Validation pending — live status not yet verified';
-}
-
-function validationTransportNote(server) {
-  if (!server.checkedAt) return 'Validation pending — no validation result has been recorded';
-  if (server.transport === 'unknown') return 'Latest validation did not verify a transport';
-  return 'Observed by the latest catalog validation';
-}
-
-function validationDetail(server) {
-  if (server.validationMessage) return server.validationMessage;
-  if (server.checkedAt) return 'The latest automated probe completed without additional validation detail.';
-  return 'Validation pending — no automated probe result is stored yet.';
-}
-
 function detectedAuthenticationLabel(server) {
   if (!server.checkedAt) return 'Validation pending — not yet checked';
   return `${authenticationLabel(server.authType)} detected or retained from publisher evidence`;
-}
-
-function playgroundPath(server) {
-  const endpoint = getPreferredCatalogEndpoint(server);
-  return getServerUrl(endpoint.url, endpoint.transport);
 }
 
 function replaceOrInsertHead(html, pattern, replacement) {
@@ -441,43 +399,10 @@ function renderServerFallback(server) {
     ['html', 'HTML'],
     ['restructuredText', 'reStructuredText'],
   ];
-  const homepageLink = server.homepageUrl
-    ? `<a href="${escapeHtml(server.homepageUrl)}">Product documentation</a>`
-    : '';
-  const sourceLink = server.sourceUrl
-    ? `<a href="${escapeHtml(server.sourceUrl)}">Source repository</a>`
-    : '';
-  const registryLink = server.registryUrl
-    ? `<a href="${escapeHtml(server.registryUrl)}">Official MCP Registry record</a>`
-    : '';
-  const listingLink = server.listingSource?.url && server.listingSource.url !== server.homepageUrl
-    && server.listingSource.kind !== 'client-directory'
-    ? `<a href="${escapeHtml(server.listingSource.url)}">Official listing documentation</a>`
-    : '';
-  const directoryLinks = (server.directoryListings || []).map((listing) => (
-    `<a href="${escapeHtml(listing.url)}">${escapeHtml(CLIENT_DIRECTORY_LABELS[listing.directory] || 'Client directory')} listing</a>`
-  ));
-  const references = [homepageLink, sourceLink, listingLink, ...directoryLinks, registryLink].filter(Boolean).join(' · ');
-  const requiredHeaders = (server.requiredHeaders || []).map((header) => (
-    `      <div><dt>Required header</dt><dd><code class="technical-string technical-string-inline">${escapeHtml(header.name)}</code>${header.description ? ` — ${escapeHtml(header.description)}` : ''}</dd></div>`
-  ));
-  const alternativeAuthTypes = (server.alternativeAuthTypes || []).map((authType) => (
-    `      <div><dt>Alternative authentication</dt><dd>${escapeHtml(authenticationLabel(authType))}</dd></div>`
-  ));
-  const alternativeEndpoints = (server.alternativeEndpoints || []).map((endpoint) => (
-    `      <div><dt>Alternative endpoint</dt><dd><code class="technical-string technical-string-url">${escapeHtml(endpoint.url)}</code> — ${escapeHtml(endpoint.description)}${endpoint.authType ? ` (${escapeHtml(authenticationLabel(endpoint.authType))})` : ''}</dd></div>`
-  ));
-  const authorizationServers = (server.authorizationServers || []).map((issuer) => (
-    `      <div><dt>Authorization server</dt><dd><code class="technical-string technical-string-url">${escapeHtml(issuer)}</code></dd></div>`
-  ));
-
   const endpoint = getPreferredCatalogEndpoint(server);
   const auth = getCatalogAuthAnswer(server);
   const browserAccess = server.browserAccess === 'direct' ? 'Direct connection verified'
     : server.browserAccess === 'proxy-required' ? 'CORS proxy required' : 'Not yet measured';
-  const statusClass = server.status === 'online' ? 'server-status-online'
-    : server.status === 'offline' ? 'server-status-offline' : 'server-status-unknown';
-
   return [
     `<article class="server-profile seo-server-fallback" data-server-id="${escapeHtml(server.id)}">`,
     `  <nav class="server-profile-breadcrumb" aria-label="Breadcrumb"><ol class="breadcrumb mb-0"><li class="breadcrumb-item server-profile-breadcrumb-parent"><a href="/catalog">Server catalog</a></li><li class="breadcrumb-item server-profile-breadcrumb-parent"><a href="${escapeHtml(getCatalogCategoryPath(server.category))}">${escapeHtml(server.category)}</a></li><li class="breadcrumb-item active server-profile-breadcrumb-current" aria-current="page">${escapeHtml(server.name)}</li></ol></nav>`,
@@ -493,40 +418,8 @@ function renderServerFallback(server) {
     ...(server.authType === 'none' ? [] : [renderAuthorizationSetup(server)]),
     renderServerConnect(server),
     renderToolInventory(server),
-    `  <details class="server-profile-disclosure" id="server-validation"><summary><span>Connection &amp; validation details</span><span class="${statusClass}"><span class="server-status-dot" aria-hidden="true"></span>${escapeHtml(validationStatusLabel(server))}</span></summary><div class="server-profile-disclosure-body">`,
-    `    <p>Last checked: ${escapeHtml(server.checkedAt ? formatDisplayTimestamp(server.checkedAt) : 'Awaiting a recorded validation run')}</p>`,
-    `    <p class="text-break">${escapeHtml(validationDetail(server))}</p>`,
-    `    <p><a class="btn btn-outline-primary btn-sm" href="${escapeHtml(playgroundPath(server))}">Run a compatibility test</a></p>`,
-    `    <div aria-labelledby="server-auth-title"><h2 id="server-auth-title" class="h6">How do I authenticate?</h2><p>${escapeHtml(auth.detail)} <a href="${escapeHtml(auth.guide)}">Authentication and connection guide</a></p></div>`,
-    '    <dl class="server-spec-list server-connection-specs">',
-    `      <div><dt>Remote endpoint</dt><dd><code class="technical-string technical-string-url">${escapeHtml(server.url)}</code></dd></div>`,
-    ...(server.validatedUrl && server.validatedUrl !== server.url
-      ? [`      <div><dt>Live-validated endpoint</dt><dd><code class="technical-string technical-string-url">${escapeHtml(server.validatedUrl)}</code></dd></div>`]
-      : []),
-    ...(server.browserUrl && server.browserUrl !== server.validatedUrl
-      ? [`      <div><dt>Browser-verified endpoint</dt><dd><code class="technical-string technical-string-url">${escapeHtml(server.browserUrl)}</code></dd></div>`]
-      : []),
-    `      <div><dt><a href="/learn/mcp-cors-headers-for-browser-clients">Browser access</a></dt><dd>${escapeHtml(server.browserAccess === 'direct' ? 'Direct browser connection verified' : server.browserAccess === 'proxy-required' ? 'Authenticated proxy required' : 'Not yet measured')}</dd></div>`,
-    `      <div><dt>Declared MCP transport</dt><dd>${escapeHtml(transportLabel(server.declaredTransport))}</dd></div>`,
-    `      <div><dt>Live-validated MCP transport</dt><dd>${escapeHtml(transportLabel(server.transport))} — ${escapeHtml(validationTransportNote(server))}</dd></div>`,
-    `      <div><dt>Declared authentication</dt><dd>${escapeHtml(authenticationLabel(server.declaredAuthType))}</dd></div>`,
-    `      <div><dt>Detected authentication</dt><dd>${server.authType === 'oauth' ? `<a href="/learn/oauth-for-mcp-explained">${escapeHtml(detectedAuthenticationLabel(server))}</a>` : escapeHtml(detectedAuthenticationLabel(server))}</dd></div>`,
-    ...alternativeAuthTypes,
-    ...alternativeEndpoints,
-    `      <div><dt>Protocol lifecycle</dt><dd><a href="/docs/remote-vs-local">${escapeHtml(protocolLabel(server.protocolEra, server.protocolVersion))}</a></dd></div>`,
-    '    </dl>',
-    '  </div></details>',
-    '  <details class="server-profile-disclosure"><summary>Sources and provider notes</summary><div class="server-profile-disclosure-body">',
-    ...(references ? [`    <p>${references}</p>`] : []),
-    ...(requiredHeaders.length || authorizationServers.length ? [
-      '    <dl class="server-spec-list mb-3">', ...requiredHeaders, ...authorizationServers, '    </dl>',
-    ] : []),
-    ...(server.caveats?.length ? [
-      '    <h3 class="h6">Provider guidance</h3>',
-      `    <ul>${server.caveats.map(caveat => `<li>${escapeHtml(caveat)}</li>`).join('')}</ul>`,
-    ] : []),
-    `    <p><a href="${escapeHtml(getCatalogCategoryPath(server.category))}">More ${escapeHtml(server.category)} MCP servers</a> · <a href="/catalog">Browse all MCP servers</a> · <a href="/docs/testing-guide">MCP testing guide</a></p>`,
-    '  </div></details>',
+    `  <details class="server-profile-disclosure" id="server-validation">${renderServerValidation(server)}</details>`,
+    `  <details class="server-profile-disclosure" id="server-sources">${renderServerSources(server)}</details>`,
     '  <details class="server-profile-disclosure"><summary>Share and embed</summary><div class="server-profile-disclosure-body">',
     '    <section class="badge-embed" aria-labelledby="server-badge-embed-title">',
     '      <div class="badge-embed-heading">',

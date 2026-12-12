@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import ServerProfileView from './ServerProfileView';
 import generator from '../../scripts/generate-seo-pages.js';
+import { renderServerValidation, renderServerSources } from '../utils/serverProfileDetails';
 import { getCatalogAuthAnswer } from '../utils/catalogSeo';
 import { getServerPageSeo } from '../utils/serverConnect';
 import { getPreferredCatalogEndpoint } from '../utils/clientSetup';
@@ -12,6 +13,25 @@ import type { CatalogServer } from '../types/catalog';
 import { getCatalogServerById } from '../utils/catalogUtils';
 
 describe('ServerProfileView capability inventory', () => {
+  it('keeps endpoint provenance and separates changed results from untested declarations', () => {
+    const server = getCatalogServerById('context7')!;
+    const container = document.createElement('div');
+    container.innerHTML = renderServerValidation({
+      ...server, declaredTransport: 'legacy-sse', declaredAuthType: 'oauth',
+      validationMessage: 'probe; WARNING: <test> & verify',
+    });
+    expect(container.querySelector('.server-summary-grid')?.textContent).toContain('Listed: Legacy HTTP+SSE');
+    expect(container.querySelector('.server-summary-grid')?.textContent).toContain('Listed: OAuth');
+    expect(container.querySelector('.server-check-warning')?.textContent).toContain('<test> & verify');
+    expect(container.querySelector('test')).toBeNull();
+    expect(container.querySelectorAll('.server-address code')).toHaveLength(3);
+    expect(container.querySelector('.server-connection-specs')?.textContent).toContain('Validated · Browser verified');
+    container.innerHTML = renderServerValidation({ ...server, checkedAt: undefined, transport: 'unknown', status: 'unknown' });
+    expect(container.querySelector('.server-summary-grid')?.textContent).toContain('Listed · not yet checked');
+    container.innerHTML = renderServerSources({ ...server, homepageUrl: 'javascript:unsafe', caveats: ['<test>'] });
+    expect(container.querySelector('a[href^="javascript:"], test')).toBeNull();
+  });
+
   it('distinguishes Asana desktop app setup from hosted mcptest operator setup', () => {
     const asana = getCatalogServerById('asana');
     expect(asana).toBeDefined();

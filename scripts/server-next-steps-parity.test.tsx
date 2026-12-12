@@ -13,7 +13,7 @@ it('keeps the server landing actions and recommendations identical before and af
     const react = renderToStaticMarkup(<MemoryRouter><ServerProfileView server={server} onTestServer={() => {}} /></MemoryRouter>);
     const sections = (html: string) => {
       const doc = new DOMParser().parseFromString(html, 'text/html');
-      return ['.server-profile-actions', '.server-next-steps'].map(selector => doc.querySelector(selector)?.outerHTML);
+      return ['.server-profile-actions', '#server-validation', '#server-sources', '.server-next-steps'].map(selector => doc.querySelector(selector)?.outerHTML);
     };
     expect(sections(staticHtml)).toEqual(sections(react));
   }
