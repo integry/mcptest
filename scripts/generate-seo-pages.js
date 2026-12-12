@@ -420,7 +420,7 @@ function renderServerFallback(server) {
     renderToolInventory(server),
     `  <details class="server-profile-disclosure" id="server-validation">${renderServerValidation(server)}</details>`,
     `  <details class="server-profile-disclosure" id="server-sources">${renderServerSources(server)}</details>`,
-    '  <details class="server-profile-disclosure"><summary>Share and embed</summary><div class="server-profile-disclosure-body">',
+    '  <details class="server-profile-disclosure" id="server-share"><summary>Share and embed</summary><div class="server-profile-disclosure-body">',
     '    <section class="badge-embed" aria-labelledby="server-badge-embed-title">',
     '      <div class="badge-embed-heading">',
     '        <h2 id="server-badge-embed-title">Share and embed</h2>',

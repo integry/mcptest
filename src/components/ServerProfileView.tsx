@@ -70,7 +70,7 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
   const catalogBadgeVariant = getCatalogBadgeVariant(server.checkedAt ? server : undefined);
 
   return (
-    <article className="server-profile" ref={pageRef}>
+    <article className="server-profile" data-server-id={server.id} ref={pageRef}>
       <nav aria-label="Breadcrumb" className="server-profile-breadcrumb">
         <ol className="breadcrumb mb-0">
           <li className="breadcrumb-item server-profile-breadcrumb-parent">
@@ -142,7 +142,7 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
         dangerouslySetInnerHTML={{ __html: renderServerSources(server) }}
       />
 
-      <details className="server-profile-disclosure">
+      <details className="server-profile-disclosure" id="server-share">
         <summary>Share and embed</summary>
         <div className="server-profile-disclosure-body">
           <BadgeEmbed

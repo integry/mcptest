@@ -1,6 +1,27 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('catalog server profile', () => {
+  for (const staticOnly of [true, false]) {
+    test(`keeps keyboard disclosures and copy feedback on the ${staticOnly ? 'static' : 'mounted'} page`, async ({ page, context }) => {
+      await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+      if (staticOnly) await page.route('**/assets/bootstrapApp-*.js', route => route.abort());
+      await page.goto('/servers/context7/');
+      const fallback = page.locator('#root > [data-deferred-mount]');
+      await expect(fallback).toHaveCount(1);
+      const facts = page.locator('.server-profile-facts');
+      await expect(facts).toContainText('Tools may require OAuth');
+      await page.locator('#server-validation > summary').press('Enter');
+      await expect(fallback).toHaveCount(staticOnly ? 1 : 0);
+      await expect(facts).toContainText('Tools may require OAuth');
+      await expect(page.locator('#server-validation[open] .server-check-warning')).toBeVisible();
+      const copy = page.locator('[data-copy-from="server-address-0"]');
+      await copy.press('Enter');
+      await expect(copy).toHaveAccessibleName(/^Copied endpoint: Listed/);
+      await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('https://mcp.context7.com/');
+      await expect(copy).toHaveAccessibleName(/^Copy endpoint: Listed/);
+    });
+  }
+
   for (const width of [1440, 390, 320]) {
     test(`prioritizes the endpoint and client setup at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });

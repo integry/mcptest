@@ -86,6 +86,10 @@ const snapshotRadioChoices = (root: HTMLElement): (() => void) => {
  */
 export const snapshotStaticPageState = (root: HTMLElement): (() => void) => {
   const restoreChoices = snapshotRadioChoices(root);
+  // Read the native state at handoff, including toggles while React prepared
+  // its first commit. A navigation to a different server must start fresh.
+  const profile = root.querySelector<HTMLElement>('.server-profile[data-server-id]');
+  const disclosures = Array.from(profile?.querySelectorAll<HTMLDetailsElement>('details[id]') ?? []);
   const endpoint = root.querySelector<HTMLInputElement>('.seo-landing-fallback #serverUrl');
   // The editable static input buffers typing while React downloads. Keep the
   // node until the first commit so even edits after this snapshot survive,
@@ -95,6 +99,13 @@ export const snapshotStaticPageState = (root: HTMLElement): (() => void) => {
   const searchFocused = search !== null && document.activeElement === search;
   const restoreInputs = () => {
     restoreChoices();
+    const mounted = root.querySelector<HTMLElement>('.server-profile[data-server-id]');
+    if (mounted && mounted.dataset.serverId === profile?.dataset.serverId) {
+      for (const original of disclosures) {
+        const replacement = document.getElementById(original.id);
+        if (replacement instanceof HTMLDetailsElement && mounted.contains(replacement)) replacement.open = original.open;
+      }
+    }
     const appEndpoint = root.querySelector<HTMLInputElement>('#serverUrl');
     if (endpoint && appEndpoint && endpoint.value !== appEndpoint.value) {
       setFieldValue(appEndpoint, endpoint.value);

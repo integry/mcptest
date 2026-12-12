@@ -36,7 +36,7 @@ const endpointRows = (server: CatalogServer) => {
     const label = escape(entry.labels.join(' · '));
     return `<div><dt>${label}</dt><dd>
       <div class="server-address"><code class="technical-string technical-string-url" id="${id}">${escape(url)}</code>
-      <button type="button" class="btn btn-sm btn-ghost server-endpoint-copy" aria-label="Copy endpoint: ${label}, ${escape(url)}" data-copy-from="${id}" data-copy-label="Copy"><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span></button></div>
+      <button type="button" class="btn btn-sm btn-ghost server-endpoint-copy" data-copy-from="${id}" data-copy-label="Copy"><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span><span class="visually-hidden"> endpoint: ${label}, ${escape(url)}</span></button></div>
       ${entry.descriptions.map(text => `<small>${escape(text)}</small>`).join('')}
     </dd></div>`;
   }).join('');
@@ -80,10 +80,10 @@ export function renderServerValidation(server: CatalogServer) {
         </section>
       </div>
       <div class="server-detail-extras">
-        <details aria-labelledby="server-auth-title"><summary id="server-auth-title">How do I authenticate?</summary>
+        <details id="server-auth-help" aria-labelledby="server-auth-title"><summary id="server-auth-title">How do I authenticate?</summary>
           <p>${escape(auth.detail)} <a href="${escape(auth.guide)}">Authentication and connection guide</a></p>
         </details>
-        <details><summary>Full validation message</summary><p>${escape(validationDetail(server))}</p></details>
+        <details id="server-validation-message"><summary>Full validation message</summary><p>${escape(validationDetail(server))}</p></details>
       </div>
     </div>`;
 }
