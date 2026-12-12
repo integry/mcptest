@@ -2727,7 +2727,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-12-07T19:41:37.152Z",
+    "checkedAt": "2026-12-10T12:24:29.146Z",
     "message": "Authentication challenge at https://mcp.vapi.ai/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://mcp.vapi.ai/mcp",
     "authorizationServers": [
@@ -3809,7 +3809,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-12-07T19:41:58.725Z",
+    "checkedAt": "2026-12-10T12:24:30.921Z",
     "message": "Authentication challenge at https://mcp.feedhive.com/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://mcp.feedhive.com/",
     "authorizationServers": [
@@ -4092,7 +4092,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "stateless",
-    "checkedAt": "2026-12-07T19:42:06.344Z",
+    "checkedAt": "2026-12-10T12:24:34.461Z",
     "message": "Negotiated stateless MCP 2026-07-28 at https://www.menloinsurance.com/mcp; detected transport streamable-http; authentication oauth",
     "validatedUrl": "https://www.menloinsurance.com/mcp",
     "protocolVersion": "2026-07-28",
@@ -5605,7 +5605,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateful",
-    "checkedAt": "2026-12-07T19:43:13.172Z",
+    "checkedAt": "2026-12-10T12:24:42.254Z",
     "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.citellm.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
     "validatedUrl": "https://mcp.citellm.com/mcp",
     "protocolVersion": "2025-11-25",
@@ -7987,7 +7987,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-12-07T19:44:06.170Z",
+    "checkedAt": "2026-12-10T12:24:38.839Z",
     "message": "Authentication challenge at https://mcp.adspirer.com/social-ads returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://mcp.adspirer.com/social-ads",
     "authorizationServers": [
@@ -15876,7 +15876,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-12-07T19:47:21.668Z",
+    "checkedAt": "2026-12-10T12:23:59.464Z",
     "message": "Authentication challenge at https://mcp.higgsfield.ai/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://mcp.higgsfield.ai/mcp",
     "authorizationServers": [
@@ -16643,7 +16643,7 @@
     "authType": "oauth",
     "requiresOAuth": true,
     "protocolEra": "unknown",
-    "checkedAt": "2026-12-07T19:47:35.307Z",
+    "checkedAt": "2026-12-10T12:24:36.859Z",
     "message": "Authentication challenge at https://mcp.adspirer.com/search-ads returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
     "validatedUrl": "https://mcp.adspirer.com/search-ads",
     "authorizationServers": [
@@ -18966,7 +18966,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateless",
-    "checkedAt": "2026-12-07T19:49:54.896Z",
+    "checkedAt": "2026-12-10T12:24:26.819Z",
     "message": "Negotiated stateless MCP 2026-07-28 at https://valuedge.app/mcp/stock-analysis; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
     "validatedUrl": "https://valuedge.app/mcp/stock-analysis",
     "protocolVersion": "2026-07-28",
@@ -19107,6 +19107,434 @@
     "protocolVersion": "2025-11-25"
   },
   {
+    "serverId": "xlsx-formula-checker",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-10T12:20:03.226Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://workbook.tools/api/xlsx-mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://workbook.tools/api/xlsx-mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "blen-clinicaltrials-explorer",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-10T12:20:07.170Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://clinicaltrials.mcp.blencorp.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://clinicaltrials.mcp.blencorp.com/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "valuedge-stock-screener",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-10T12:20:34.545Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://valuedge.app/mcp/screener; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://valuedge.app/mcp/screener",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://axmttnzfvzsfhcruhmce.supabase.co/auth/v1"
+    ]
+  },
+  {
+    "serverId": "linkly",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-10T12:20:38.337Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://mcp.linklyhq.com/; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.linklyhq.com/",
+    "protocolVersion": "2025-06-18",
+    "authorizationServers": [
+      "https://mcp.linklyhq.com"
+    ]
+  },
+  {
+    "serverId": "speakcad-slicer",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-10T12:20:42.687Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://speakcad.com/api/mcp/slicer; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://speakcad.com/api/mcp/slicer",
+    "protocolVersion": "2025-06-18",
+    "authorizationServers": [
+      "https://speakcad.com"
+    ]
+  },
+  {
+    "serverId": "valuedge-stock-research-portfolio",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-10T12:20:45.809Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://valuedge.app/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://valuedge.app/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://axmttnzfvzsfhcruhmce.supabase.co/auth/v1"
+    ]
+  },
+  {
+    "serverId": "valuedge-technical-analysis",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-10T12:21:12.670Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://valuedge.app/mcp/technical-analysis; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://valuedge.app/mcp/technical-analysis",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://axmttnzfvzsfhcruhmce.supabase.co/auth/v1"
+    ]
+  },
+  {
+    "serverId": "valuedge-stock-market-news-data",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-10T12:21:16.151Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://valuedge.app/mcp/market-data; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://valuedge.app/mcp/market-data",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://axmttnzfvzsfhcruhmce.supabase.co/auth/v1"
+    ]
+  },
+  {
+    "serverId": "valuedge-broker-sync",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-10T12:21:31.058Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://valuedge.app/mcp/broker-sync; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://valuedge.app/mcp/broker-sync",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://axmttnzfvzsfhcruhmce.supabase.co/auth/v1"
+    ]
+  },
+  {
+    "serverId": "valuedge-portfolio-tracker",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-10T12:21:33.545Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://valuedge.app/mcp/portfolio; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://valuedge.app/mcp/portfolio",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://axmttnzfvzsfhcruhmce.supabase.co/auth/v1"
+    ]
+  },
+  {
+    "serverId": "valuedge-stock-watchlist",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-10T12:21:59.671Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://valuedge.app/mcp/watchlist; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://valuedge.app/mcp/watchlist",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://axmttnzfvzsfhcruhmce.supabase.co/auth/v1"
+    ]
+  },
+  {
+    "serverId": "valuedge-quant-stock-research",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-10T12:22:27.215Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://valuedge.app/mcp/quant; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://valuedge.app/mcp/quant",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://axmttnzfvzsfhcruhmce.supabase.co/auth/v1"
+    ]
+  },
+  {
+    "serverId": "valuedge-congress-insider-stock-tracker",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-10T12:22:47.927Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://valuedge.app/mcp/ownership; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://valuedge.app/mcp/ownership",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://axmttnzfvzsfhcruhmce.supabase.co/auth/v1"
+    ]
+  },
+  {
+    "serverId": "valuedge-trading-journal-backtesting",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-10T12:23:14.758Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://valuedge.app/mcp/trading; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://valuedge.app/mcp/trading",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://axmttnzfvzsfhcruhmce.supabase.co/auth/v1"
+    ]
+  },
+  {
+    "serverId": "tableau-cloud",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:16.422Z",
+    "message": "Authentication challenge at https://mcp.tableau.com/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.tableau.com/",
+    "authorizationServers": [
+      "https://sso.online.tableau.com"
+    ]
+  },
+  {
+    "serverId": "runway-export",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:19.757Z",
+    "message": "Authentication challenge at https://mcp.runwayml.com/export/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.runwayml.com/export/mcp",
+    "authorizationServers": [
+      "https://mcp.runwayml.com"
+    ]
+  },
+  {
+    "serverId": "tradingview-mcp",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:23.382Z",
+    "message": "Authentication challenge at https://mcp.tradingview.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.tradingview.com/mcp",
+    "authorizationServers": [
+      "https://www.tradingview.com"
+    ]
+  },
+  {
+    "serverId": "ticktick",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:25.988Z",
+    "message": "Authentication challenge at https://mcp.ticktick.com/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.ticktick.com/",
+    "authorizationServers": [
+      "https://ticktick.com/"
+    ]
+  },
+  {
+    "serverId": "lemlist",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:28.116Z",
+    "message": "Authentication challenge at https://app.lemlist.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://app.lemlist.com/mcp",
+    "authorizationServers": [
+      "https://app.lemlist.com"
+    ]
+  },
+  {
+    "serverId": "typeform",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:31.104Z",
+    "message": "Authentication challenge at https://api.typeform.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.typeform.com/mcp",
+    "authorizationServers": [
+      "https://api.typeform.com"
+    ]
+  },
+  {
+    "serverId": "monarch-money",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:33.811Z",
+    "message": "Authentication challenge at https://api.monarch.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.monarch.com/mcp",
+    "authorizationServers": [
+      "https://api.monarch.com"
+    ]
+  },
+  {
+    "serverId": "expensify",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:36.232Z",
+    "message": "Authentication challenge at https://www.expensify.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://www.expensify.com/mcp",
+    "authorizationServers": [
+      "https://www.expensify.com"
+    ]
+  },
+  {
+    "serverId": "zendesk-mcp-bridge",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:39.258Z",
+    "message": "Authentication challenge at https://mcp.zendesk.com/integrations/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.zendesk.com/integrations/mcp",
+    "authorizationServers": [
+      "https://mcp.zendesk.com/integrations/mcp/oauth"
+    ]
+  },
+  {
+    "serverId": "boltz-api",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:41.998Z",
+    "message": "Authentication challenge at https://mcp.boltz.bio/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.boltz.bio/mcp",
+    "authorizationServers": [
+      "https://lab.boltz.bio"
+    ]
+  },
+  {
+    "serverId": "whisperai",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:45.747Z",
+    "message": "Authentication challenge at https://whisperai.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://whisperai.com/mcp",
+    "authorizationServers": [
+      "https://whisperai.com"
+    ]
+  },
+  {
+    "serverId": "appsflyer",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:48.212Z",
+    "message": "Authentication challenge at https://mcp.appsflyer.com/auth/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.appsflyer.com/auth/mcp",
+    "authorizationServers": [
+      "https://mcp.appsflyer.com/"
+    ]
+  },
+  {
+    "serverId": "gitbook-mcp",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:49.980Z",
+    "message": "Authentication challenge at https://mcp.gitbook.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.gitbook.com/mcp",
+    "authorizationServers": [
+      "https://oauth.gitbook.com"
+    ]
+  },
+  {
+    "serverId": "6sense",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:52.544Z",
+    "message": "Authentication challenge at https://api.6sense.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.6sense.com/mcp",
+    "authorizationServers": [
+      "https://auth.6sense.com/v1/apps/agentic/P32lusHUPY06hG8MJtqJnKEmq7hJ/MS3CTIZ4l7VZ4pFeraAIy18Y6wIVN"
+    ]
+  },
+  {
+    "serverId": "pappers-france",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:54.543Z",
+    "message": "Authentication challenge at https://mcp.pappers.fr/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.pappers.fr/",
+    "authorizationServers": [
+      "https://auth.pappers.fr"
+    ]
+  },
+  {
+    "serverId": "tracxn",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-10T12:23:57.315Z",
+    "message": "Authentication challenge at https://platform.tracxn.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://platform.tracxn.com/mcp",
+    "authorizationServers": [
+      "https://platform.tracxn.com/mcp"
+    ]
+  },
+  {
     "serverId": "getyoutubetranscript",
     "status": "online",
     "transport": "unknown",
@@ -19124,11 +19552,11 @@
     "serverId": "logbrew",
     "status": "online",
     "transport": "streamable-http",
-    "authType": "none",
-    "requiresOAuth": false,
+    "authType": "oauth",
+    "requiresOAuth": true,
     "protocolEra": "stateless",
-    "checkedAt": "2026-12-11T15:01:11.692Z",
-    "message": "Negotiated stateless MCP 2026-07-28 at https://logbrew.co/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "checkedAt": "2026-12-12T00:05:29.821Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://logbrew.co/mcp; detected transport streamable-http; authentication oauth",
     "validatedUrl": "https://logbrew.co/mcp",
     "protocolVersion": "2026-07-28",
     "authorizationServers": [
