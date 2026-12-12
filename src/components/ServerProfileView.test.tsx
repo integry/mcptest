@@ -92,7 +92,7 @@ describe('ServerProfileView capability inventory', () => {
         href: '/server/example.com/mcp?transport=http',
       },
       {
-        text: 'Run the release-readiness report',
+        text: 'Run readiness report',
         action: 'report',
         href: '/report/https%3A%2F%2Fexample.com%2Fmcp',
       },

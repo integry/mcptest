@@ -305,8 +305,7 @@ function renderServerConnect(server) {
   const model = createServerConnectModel(server);
   return [
     `  <section class="card server-profile-section server-connect" aria-labelledby="${SERVER_CONNECT_TITLE_ID}"><div class="card-body">`,
-    `    <div class="server-section-heading"><span class="server-section-icon"><i class="bi bi-plug" aria-hidden="true"></i></span><div><h2 id="${SERVER_CONNECT_TITLE_ID}">Connect it</h2></div></div>`,
-    '    <p class="server-connect-lede">Choose a client to see its configuration.</p>',
+    `    <div class="server-section-heading"><span class="server-section-icon"><i class="bi bi-plug" aria-hidden="true"></i></span><div><h2 id="${SERVER_CONNECT_TITLE_ID}">Client setup</h2></div></div>`,
     '    <fieldset class="server-connect-switch" data-carry-choice><legend class="visually-hidden">MCP client</legend>',
     ...model.clients.map((client, index) => (
       `      <input type="radio" name="server-connect-client" id="connect-${escapeHtml(client.id)}"${index === 0 ? ' checked' : ''}><label for="connect-${escapeHtml(client.id)}">${escapeHtml(client.label)}</label>`

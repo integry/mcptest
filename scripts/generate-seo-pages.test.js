@@ -1126,7 +1126,7 @@ describe('server page "Connect it" section', () => {
     const server = context7();
     const document = parse(renderServerHtml(indexHtml, server));
     const section = document.querySelector('section.server-connect');
-    expect(section?.querySelector('h2#server-connect-title')?.textContent).toBe('Connect it');
+    expect(section?.querySelector('h2#server-connect-title')?.textContent).toBe('Client setup');
 
     const radios = Array.from(section.querySelectorAll('.server-connect-switch input[type="radio"]'));
     const clientIds = radios.map(({ id }) => id.replace(/^connect-/, ''));

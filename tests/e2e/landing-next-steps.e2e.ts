@@ -5,7 +5,7 @@ test('static server actions use canonical links and remain compact at mobile wid
   await page.goto('/servers/context7/');
   const actions = page.locator('.server-profile-actions');
   await expect(actions.getByRole('link', { name: 'Test it live' })).toHaveAttribute('href', /\/server\/mcp\.context7\.com\/mcp/);
-  await expect(actions.getByRole('link', { name: 'Run the release-readiness report' })).toHaveAttribute('href', /^\/report\//);
+  await expect(actions.getByRole('link', { name: 'Run readiness report' })).toHaveAttribute('href', /^\/report\//);
   await expect(page.getByRole('heading', { name: 'Similar servers' })).toBeVisible();
   await expect(page.locator('.server-next-steps [data-server-action="similar_server"]')).toHaveCount(6);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

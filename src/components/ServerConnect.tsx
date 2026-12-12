@@ -134,9 +134,8 @@ const ServerConnect: React.FC<ServerConnectProps> = ({ server }) => {
       <div className="card-body">
         <div className="server-section-heading">
           <span className="server-section-icon"><i className="bi bi-plug" aria-hidden="true"></i></span>
-          <div><h2 id={SERVER_CONNECT_TITLE_ID}>Connect it</h2></div>
+          <div><h2 id={SERVER_CONNECT_TITLE_ID}>Client setup</h2></div>
         </div>
-        <p className="server-connect-lede">Choose a client to see its configuration.</p>
         <fieldset className="server-connect-switch" data-carry-choice="">
           <legend className="visually-hidden">MCP client</legend>
           {model.clients.map((client) => (
