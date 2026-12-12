@@ -124,3 +124,41 @@ test.describe('mobile viewport sanity', () => {
     });
   }
 });
+
+test('guide library uses a white reading surface in light mode', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('theme', 'light'));
+  await page.goto('/guides');
+  const list = page.locator('.learn-track-list').first();
+  await expect(list).toBeVisible();
+  await expect(page.locator('.main-content')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await expect(list).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+});
+
+test('article figures have captions and stay within the phone viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
+  await page.goto('/learn/what-is-mcp');
+  const figure = page.locator('figure.reading-figure');
+  const svg = figure.getByRole('img');
+  await expect(svg).toHaveAccessibleName(/MCP|client/i);
+  await expect(figure.locator('figcaption')).not.toBeEmpty();
+  await expect(figure).toHaveCount(1);
+  const canvas = figure.locator('.reading-figure-canvas');
+  expect(await canvas.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
+  expect(await hasHorizontalScroll(page)).toBe(false);
+  await page.keyboard.press('Shift');
+  await expect(page.locator('#root > [data-deferred-mount]')).toHaveCount(0);
+  await expect(svg).toBeVisible();
+  await expect(figure.locator('figcaption')).not.toBeEmpty();
+});
+
+test('a wide article figure scrolls locally by keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/learn/oauth-for-mcp-explained');
+  const canvas = page.getByRole('group', { name: 'Diagram canvas' });
+  await expect(canvas).toBeVisible();
+  expect(await hasHorizontalScroll(page)).toBe(false);
+  await canvas.focus();
+  await canvas.press('ArrowRight');
+  await expect.poll(() => canvas.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
+});
