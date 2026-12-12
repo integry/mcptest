@@ -6,6 +6,7 @@ import ServerProfileView from './ServerProfileView';
 import generator from '../../scripts/generate-seo-pages.js';
 import { getCatalogAuthAnswer } from '../utils/catalogSeo';
 import { getServerPageSeo } from '../utils/serverConnect';
+import { getPreferredCatalogEndpoint } from '../utils/clientSetup';
 import { createCapabilityInventory } from '../utils/capabilityInventory';
 import type { CatalogServer } from '../types/catalog';
 import { getCatalogServerById } from '../utils/catalogUtils';
@@ -70,7 +71,7 @@ describe('ServerProfileView capability inventory', () => {
     expect(markup).not.toContain('12:32:48');
     expect(markup).toContain('server-spec-list server-connection-specs');
     expect(markup).toContain('technical-string technical-string-url');
-    expect(markup).toContain('technical-string technical-string-url technical-string-inline');
+    expect(markup).toContain('data-copy-from="server-profile-endpoint"');
     expect(markup).toContain('<code>libraryId: string</code>');
     expect(markup).toContain('Also supports Bearer token');
     expect(markup).toContain('Alternative credential');
@@ -167,16 +168,23 @@ describe('server page SEO prerender parity', () => {
       const react = parse(renderToStaticMarkup(
         <MemoryRouter><ServerProfileView server={server} onTestServer={vi.fn()} /></MemoryRouter>
       ));
-      for (const selector of ['h1', '.server-profile-hero p', '[aria-labelledby="server-auth-title"]']) {
+      for (const selector of ['h1', '.server-profile-hero p', '.server-profile-facts', '[aria-labelledby="server-auth-title"]']) {
         const normalize = (doc: Document) => doc.querySelector(selector)?.textContent?.replace(/\s+/g, ' ').trim();
         expect(normalize(prerendered)).toBe(normalize(react));
       }
       expect(react.querySelector('h1')?.textContent).toBe(`${server.name} MCP server`);
-      expect(react.querySelector('h1')?.nextElementSibling?.textContent).toBe(
-        `Endpoint: ${server.url} · Authentication: ${getCatalogAuthAnswer(server).label}`
-      );
-      expect(prerendered.querySelector('h1')?.nextElementSibling?.textContent)
-        .toBe(react.querySelector('h1')?.nextElementSibling?.textContent);
+      for (const doc of [prerendered, react]) {
+        const profile = doc.querySelector('.server-profile')!;
+        const hero = profile.querySelector('.server-profile-hero')!;
+        const endpoint = getPreferredCatalogEndpoint(server);
+        expect(hero.querySelector('#server-profile-endpoint')?.textContent).toBe(endpoint.url);
+        expect(hero.querySelector('.server-endpoint-box span')?.textContent).toBe(endpoint.provenanceLabel);
+        expect(hero.querySelector('.server-endpoint-copy')?.getAttribute('data-copy-from')).toBe('server-profile-endpoint');
+        expect(hero.querySelector('.server-profile-facts')?.textContent).toContain(getCatalogAuthAnswer(server).label);
+        const validation = profile.querySelector('details#server-validation')!;
+        expect(validation.hasAttribute('open')).toBe(false);
+        if (server.authType === 'none') expect(profile.querySelector('.authorization-setup')).toBeNull();
+      }
       expect(prerendered.querySelector('[aria-labelledby="server-auth-title"] a')?.getAttribute('href'))
         .toBe(react.querySelector('[aria-labelledby="server-auth-title"] a')?.getAttribute('href'));
       const seo = getServerPageSeo(server);

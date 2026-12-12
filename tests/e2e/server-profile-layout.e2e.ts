@@ -1,0 +1,48 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('catalog server profile', () => {
+  for (const width of [1440, 390, 320]) {
+    test(`prioritizes the endpoint and client setup at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/servers/context7/');
+      const profile = page.locator('.server-profile');
+      const endpoint = profile.locator('#server-profile-endpoint');
+      await expect(endpoint).toHaveText('https://mcp.context7.com/mcp');
+      await expect(profile.getByRole('link', { name: 'Test it live' })).toHaveAttribute('href', /\/server\/mcp\.context7\.com\/mcp/);
+      await expect(profile.locator('.authorization-setup')).toHaveCount(0);
+      await expect(profile.locator('.server-connect-panel[data-client="claude-code"]')).toBeVisible();
+
+      // The client switch works on the prerendered page and survives the app mount.
+      await profile.locator('label[for="connect-codex-cli"]').click();
+      await expect(profile.locator('.server-connect-panel[data-client="codex-cli"]')).toBeVisible();
+      await expect(profile.locator('.server-connect-panel[data-client="claude-code"]')).toBeHidden();
+
+      const validation = profile.locator('#server-validation');
+      await expect(validation.locator('.server-spec-list')).toBeHidden();
+      await validation.locator('summary').click();
+      await expect(validation.getByText('Live-validated MCP transport')).toBeVisible();
+      await expect(validation.getByText('https://mcp.context7.com/mcp/oauth', { exact: true })).toBeVisible();
+
+      const compatibility = profile.getByRole('region', { name: 'Client compatibility table' });
+      await expect(compatibility).toBeHidden();
+      await profile.locator('summary').filter({ hasText: /^Client compatibility$/ }).click();
+      await expect(compatibility.getByRole('row')).toHaveCount(11);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+  }
+
+  test('copies the exact preferred endpoint and keeps OAuth prerequisites before setup', async ({ context, page }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('/servers/context7/');
+    await page.getByRole('button', { name: 'Copy Context7 MCP endpoint' }).click();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('https://mcp.context7.com/mcp');
+
+    await page.goto('/servers/asana/');
+    const profile = page.locator('.server-profile');
+    const authorization = profile.locator('.authorization-setup');
+    await expect(authorization.getByText('Hosted mcptest operator setup required')).toBeVisible();
+    expect(await authorization.evaluate(node => Boolean(
+      node.compareDocumentPosition(document.querySelector('.server-connect')!) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ))).toBe(true);
+  });
+});

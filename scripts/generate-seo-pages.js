@@ -105,7 +105,7 @@ const {
   getCatalogCategorySlug,
   summarizeCatalogCategories,
 } = require('../src/utils/catalogCategories.ts');
-const { getToolInventoryProperties, getCatalogServerTitle, getCatalogServerHeading, getCatalogServerIntro, getCatalogAuthAnswer } = require('../src/utils/catalogSeo.ts');
+const { getToolInventoryProperties, getCatalogServerTitle, getCatalogServerHeading, getCatalogAuthAnswer } = require('../src/utils/catalogSeo.ts');
 const { getToolInventoryFeatureList } = require('../src/utils/toolInventory.ts');
 
 const { CI_PATH, CI_TITLE, CI_DESCRIPTION, CI_WORKFLOW, CI_EXAMPLE_COMMENT } = require('../src/content/ciCopy.ts');
@@ -466,20 +466,33 @@ function renderServerFallback(server) {
     `      <div><dt>Authorization server</dt><dd><code class="technical-string technical-string-url">${escapeHtml(issuer)}</code></dd></div>`
   ));
 
+  const endpoint = getPreferredCatalogEndpoint(server);
+  const auth = getCatalogAuthAnswer(server);
+  const browserAccess = server.browserAccess === 'direct' ? 'Direct connection verified'
+    : server.browserAccess === 'proxy-required' ? 'CORS proxy required' : 'Not yet measured';
+  const statusClass = server.status === 'online' ? 'server-status-online'
+    : server.status === 'offline' ? 'server-status-offline' : 'server-status-unknown';
+
   return [
     `<article class="server-profile seo-server-fallback" data-server-id="${escapeHtml(server.id)}">`,
     `  <nav class="server-profile-breadcrumb" aria-label="Breadcrumb"><ol class="breadcrumb mb-0"><li class="breadcrumb-item server-profile-breadcrumb-parent"><a href="/catalog">Server catalog</a></li><li class="breadcrumb-item server-profile-breadcrumb-parent"><a href="${escapeHtml(getCatalogCategoryPath(server.category))}">${escapeHtml(server.category)}</a></li><li class="breadcrumb-item active server-profile-breadcrumb-current" aria-current="page">${escapeHtml(server.name)}</li></ol></nav>`,
     '  <header class="server-profile-hero">',
     `    <div class="server-profile-identity">${renderServerLogo(server)}<div>`,
     `      <h1 class="text-break">${escapeHtml(getCatalogServerHeading(server))}</h1>`,
-    `      <p class="text-break">${escapeHtml(getCatalogServerIntro(server))}</p>`,
     `      <p>${escapeHtml(server.description)}</p>`,
     '    </div></div>',
+    `    <div class="server-endpoint-box"><div><span>${escapeHtml(endpoint.provenanceLabel)}</span><code id="server-profile-endpoint" class="technical-string technical-string-url">${escapeHtml(endpoint.url)}</code></div><button type="button" class="btn btn-sm btn-ghost server-endpoint-copy" aria-label="Copy ${escapeHtml(server.name)} MCP endpoint" data-copy-from="server-profile-endpoint" data-copy-label="Copy"><i class="bi bi-copy" aria-hidden="true"></i><span>Copy</span></button></div>`,
+    `    <dl class="server-profile-facts" aria-label="Connection summary"><div><dt>Transport</dt><dd>${escapeHtml(transportLabel(endpoint.transport || 'unknown'))}</dd></div><div><dt>Authentication</dt><dd>${escapeHtml(auth.label)}</dd></div><div><dt>Browser access</dt><dd>${escapeHtml(browserAccess)}</dd></div></dl>`,
     renderServerActions(server),
     '  </header>',
-    `  <section class="card server-profile-section" aria-labelledby="server-auth-title"><div class="card-body"><h2 id="server-auth-title">How do I authenticate?</h2><p>${escapeHtml(getCatalogAuthAnswer(server).detail)}</p><a href="${escapeHtml(getCatalogAuthAnswer(server).guide)}">Authentication and connection guide</a></div></section>`,
-    '  <section class="card server-profile-section"><div class="card-body">',
-    '    <h2>Connection specification</h2>',
+    ...(server.authType === 'none' ? [] : [renderAuthorizationSetup(server)]),
+    renderServerConnect(server),
+    renderToolInventory(server),
+    `  <details class="server-profile-disclosure" id="server-validation"><summary><span>Connection &amp; validation details</span><span class="${statusClass}"><span class="server-status-dot" aria-hidden="true"></span>${escapeHtml(validationStatusLabel(server))}</span></summary><div class="server-profile-disclosure-body">`,
+    `    <p>Last checked: ${escapeHtml(server.checkedAt ? formatDisplayTimestamp(server.checkedAt) : 'Awaiting a recorded validation run')}</p>`,
+    `    <p class="text-break">${escapeHtml(validationDetail(server))}</p>`,
+    `    <p><a class="btn btn-outline-primary btn-sm" href="${escapeHtml(playgroundPath(server))}">Run a compatibility test</a></p>`,
+    `    <div aria-labelledby="server-auth-title"><h2 id="server-auth-title" class="h6">How do I authenticate?</h2><p>${escapeHtml(auth.detail)} <a href="${escapeHtml(auth.guide)}">Authentication and connection guide</a></p></div>`,
     '    <dl class="server-spec-list server-connection-specs">',
     `      <div><dt>Remote endpoint</dt><dd><code class="technical-string technical-string-url">${escapeHtml(server.url)}</code></dd></div>`,
     ...(server.validatedUrl && server.validatedUrl !== server.url
@@ -496,21 +509,20 @@ function renderServerFallback(server) {
     ...alternativeAuthTypes,
     ...alternativeEndpoints,
     `      <div><dt>Protocol lifecycle</dt><dd><a href="/docs/remote-vs-local">${escapeHtml(protocolLabel(server.protocolEra, server.protocolVersion))}</a></dd></div>`,
-    ...requiredHeaders,
-    ...authorizationServers,
-    `      <div><dt>Category</dt><dd><a href="${escapeHtml(getCatalogCategoryPath(server.category))}">${escapeHtml(server.category)}</a></dd></div>`,
     '    </dl>',
-    `    <p>${references}</p>`,
+    '  </div></details>',
+    '  <details class="server-profile-disclosure"><summary>Sources and provider notes</summary><div class="server-profile-disclosure-body">',
+    ...(references ? [`    <p>${references}</p>`] : []),
+    ...(requiredHeaders.length || authorizationServers.length ? [
+      '    <dl class="server-spec-list mb-3">', ...requiredHeaders, ...authorizationServers, '    </dl>',
+    ] : []),
     ...(server.caveats?.length ? [
-      '    <h3>Provider guidance</h3>',
+      '    <h3 class="h6">Provider guidance</h3>',
       `    <ul>${server.caveats.map(caveat => `<li>${escapeHtml(caveat)}</li>`).join('')}</ul>`,
     ] : []),
-    `    <p><a href="${escapeHtml(getCatalogCategoryPath(server.category))}">More ${escapeHtml(server.category)} MCP servers</a> · <a href="/catalog">Browse all MCP servers</a> · <a href="${escapeHtml(playgroundPath(server))}">Test this endpoint in the MCP Playground</a></p>`,
-    '  </div></section>',
-    renderAuthorizationSetup(server),
-    renderServerConnect(server),
-    renderServerNextSteps(server, loadMergedCatalogFromDisk()),
-    '  <section class="card server-profile-section"><div class="card-body">',
+    `    <p><a href="${escapeHtml(getCatalogCategoryPath(server.category))}">More ${escapeHtml(server.category)} MCP servers</a> · <a href="/catalog">Browse all MCP servers</a> · <a href="/docs/testing-guide">MCP testing guide</a></p>`,
+    '  </div></details>',
+    '  <details class="server-profile-disclosure"><summary>Share and embed</summary><div class="server-profile-disclosure-body">',
     '    <section class="badge-embed" aria-labelledby="server-badge-embed-title">',
     '      <div class="badge-embed-heading">',
     '        <h2 id="server-badge-embed-title">Share and embed</h2>',
@@ -523,16 +535,8 @@ function renderServerFallback(server) {
     )),
     '      </div>',
     '    </section>',
-    '  </div></section>',
-    '  <section class="card server-profile-section"><div class="card-body">',
-    '    <h2>Latest validation evidence</h2>',
-    '    <dl class="server-spec-list">',
-    `      <div><dt>Validation status</dt><dd>${escapeHtml(validationStatusLabel(server))}</dd></div>`,
-    `      <div><dt>Validation checked at</dt><dd>${escapeHtml(server.checkedAt ? formatDisplayTimestamp(server.checkedAt) : 'Not yet validated')}</dd></div>`,
-    `      <div><dt>Validation detail</dt><dd>${escapeHtml(validationDetail(server))}</dd></div>`,
-    '    </dl>',
-    '  </div></section>',
-    renderToolInventory(server),
+    '  </div></details>',
+    renderServerNextSteps(server, loadMergedCatalogFromDisk()),
     '</article>',
   ].join('\n');
 }

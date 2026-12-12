@@ -1,6 +1,7 @@
 import { renderServerActions, renderServerNextSteps } from '../utils/serverNextSteps';
 import { getCatalogServers } from '../utils/catalogUtils';
 import { enhanceEngagement } from '../utils/pageEngagement';
+import { handleCopyFromClick } from '../utils/codeCopy';
 import React, { Suspense, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import type { CatalogClientDirectory, CatalogServer } from '../types/catalog';
@@ -8,7 +9,6 @@ import { trackEvent } from '../utils/analytics';
 import {
   getCatalogAuthAnswer,
   getCatalogServerHeading,
-  getCatalogServerIntro,
   formatCatalogAuth,
   formatCatalogTimestamp,
   formatCatalogTransport,
@@ -56,12 +56,6 @@ const statusLabel = (server: CatalogServer) => {
   return 'Validation pending — live status not yet verified';
 };
 
-const validationTransportNote = (server: CatalogServer) => {
-  if (!server.checkedAt) return 'No validation result has been recorded';
-  if (server.transport === 'unknown') return 'Latest validation did not verify a transport';
-  return 'Observed by the latest catalog validation';
-};
-
 const validationDetail = (server: CatalogServer) => {
   if (server.validationMessage) return server.validationMessage;
   if (server.checkedAt) return 'The latest automated probe completed without additional validation detail.';
@@ -77,9 +71,9 @@ const authEvidenceNote = (server: CatalogServer) => {
 };
 
 const browserAccessLabel = (server: CatalogServer) => {
-  if (server.browserAccess === 'direct') return 'Direct browser connection verified';
+  if (server.browserAccess === 'direct') return 'Direct connection verified';
   if (server.browserAccess === 'proxy-required') return 'CORS proxy required';
-  return 'Browser access not yet measured';
+  return 'Not yet measured';
 };
 
 const alternativeAuthLabel = (server: CatalogServer) => {
@@ -118,6 +112,7 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
       : 'server-status-unknown';
   const preferredEndpoint = getPreferredCatalogEndpoint(server);
   const authorizationGuidance = createAuthorizationGuidance(server);
+  const auth = getCatalogAuthAnswer(server);
   // Servers without a recorded validation run get the neutral badge, as the worker serves.
   const catalogBadgeVariant = getCatalogBadgeVariant(server.checkedAt ? server : undefined);
 
@@ -146,202 +141,114 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
           />
           <div>
             <h1 className="text-break">{getCatalogServerHeading(server)}</h1>
-            <p className="text-break">{getCatalogServerIntro(server)}</p>
             <p>{server.description}</p>
           </div>
         </div>
 
+        <div className="server-endpoint-box">
+          <div>
+            <span>{preferredEndpoint.provenanceLabel}</span>
+            <code id="server-profile-endpoint" className="technical-string technical-string-url">{preferredEndpoint.url}</code>
+          </div>
+          <button type="button" className="btn btn-sm btn-ghost server-endpoint-copy"
+            aria-label={`Copy ${server.name} MCP endpoint`}
+            data-copy-from="server-profile-endpoint" data-copy-label="Copy"
+            onClick={handleCopyFromClick}>
+            <i className="bi bi-copy" aria-hidden="true"></i><span>Copy</span>
+          </button>
+        </div>
+
+        <dl className="server-profile-facts" aria-label="Connection summary">
+          <div><dt>Transport</dt><dd>{formatCatalogTransport(preferredEndpoint.transport ?? 'unknown')}</dd></div>
+          <div><dt>Authentication</dt><dd>{auth.label}</dd></div>
+          <div><dt>Browser access</dt><dd>{browserAccessLabel(server)}</dd></div>
+        </dl>
+
         <div dangerouslySetInnerHTML={{ __html: renderServerActions(server) }} />
       </header>
 
-      <section className="card server-profile-section" aria-labelledby="server-auth-title">
-        <div className="card-body">
-          <h2 id="server-auth-title">How do I authenticate?</h2>
-          <p>{getCatalogAuthAnswer(server).detail}</p>
-          <Link to={getCatalogAuthAnswer(server).guide}>Authentication and connection guide</Link>
-        </div>
-      </section>
-
-      <section className="server-profile-signal-grid" aria-label="Connection summary">
-        <div className="server-signal-card">
-          <span className="server-signal-label">Live status</span>
-          <strong className={statusClass}><span className="server-status-dot"></span>{statusLabel(server)}</strong>
-          <small>{formatCheckedAt(server.checkedAt)}</small>
-        </div>
-        <div className="server-signal-card">
-          <span className="server-signal-label">Declared transport</span>
-          <strong>{formatCatalogTransport(server.declaredTransport)}</strong>
-          <small>Declared by the catalog source</small>
-        </div>
-        <div className="server-signal-card">
-          <span className="server-signal-label">Live-validated transport</span>
-          <strong>{formatCatalogTransport(server.transport)}</strong>
-          <small>{validationTransportNote(server)}</small>
-        </div>
-        <div className="server-signal-card">
-          <span className="server-signal-label">Authentication</span>
-          <strong>{server.authType === 'oauth' ? <Link to="/learn/oauth-for-mcp-explained">{formatCatalogAuth(server.authType)}</Link> : formatCatalogAuth(server.authType)}</strong>
-          <small>{alternativeAuthLabel(server)}</small>
-        </div>
-        <div className="server-signal-card">
-          <span className="server-signal-label">Protocol lifecycle</span>
-          <strong><Link to="/docs/remote-vs-local">{formatProtocolEra(server.protocolEra, server.protocolVersion)}</Link></strong>
-          <small>{server.protocolEra === 'unknown' ? 'No lifecycle negotiation recorded' : 'Negotiated by the catalog validator'}</small>
-        </div>
-        <div className="server-signal-card">
-          <Link className="server-signal-label" to="/learn/mcp-cors-headers-for-browser-clients">Browser access</Link>
-          <strong>{browserAccessLabel(server)}</strong>
-          <small>{server.browserUrl || 'Server-side validation is reported separately'}</small>
-        </div>
-        <div className="server-signal-card">
-          <span className="server-signal-label">Category</span>
-          <strong><Link to={getCatalogCategoryPath(server.category)}>{server.category}</Link></strong>
-          <small>{server.tags.filter((tag) => tag !== 'suggested').slice(0, 3).join(' · ')}</small>
-        </div>
-      </section>
-
-      <div className="server-profile-content-grid">
-        <section className="card server-profile-section">
-          <div className="card-body">
-            <div className="server-section-heading">
-              <span className="server-section-icon"><i className="bi bi-diagram-3" aria-hidden="true"></i></span>
-              <div>
-                <h2>How to connect</h2>
-              </div>
-            </div>
-
-            <dl className="server-spec-list server-connection-specs">
-              <div>
-                <dt>Remote endpoint</dt>
-                <dd><code className="technical-string technical-string-url">{server.url}</code></dd>
-              </div>
-              {server.validatedUrl && server.validatedUrl !== server.url && (
-                <div>
-                  <dt>Live-validated endpoint</dt>
-                  <dd><code className="technical-string technical-string-url">{server.validatedUrl}</code></dd>
-                </div>
-              )}
-              {server.browserUrl && server.browserUrl !== server.validatedUrl && (
-                <div>
-                  <dt>Browser-verified endpoint</dt>
-                  <dd><code className="technical-string technical-string-url">{server.browserUrl}</code></dd>
-                </div>
-              )}
-              <div>
-                <dt>Declared MCP transport</dt>
-                <dd>{formatCatalogTransport(server.declaredTransport)}</dd>
-              </div>
-              <div>
-                <dt>Live-validated MCP transport</dt>
-                <dd>{formatCatalogTransport(server.transport)}</dd>
-              </div>
-              <div>
-                <dt>Credential flow</dt>
-                <dd>{formatCatalogAuth(server.authType)}</dd>
-              </div>
-              {server.alternativeAuthTypes?.map((authType) => (
-                <div key={authType}>
-                  <dt>Alternative credential</dt>
-                  <dd>{formatCatalogAuth(authType)}</dd>
-                </div>
-              ))}
-              {server.alternativeEndpoints?.map((endpoint) => (
-                <div key={endpoint.url}>
-                  <dt>Alternative endpoint</dt>
-                  <dd>
-                    <code className="technical-string technical-string-url">{endpoint.url}</code>
-                    {' — '}{endpoint.description}
-                    {endpoint.authType ? ` (${formatCatalogAuth(endpoint.authType)})` : ''}
-                  </dd>
-                </div>
-              ))}
-              <div>
-                <dt>Protocol lifecycle</dt>
-                <dd>{formatProtocolEra(server.protocolEra, server.protocolVersion)}</dd>
-              </div>
-              <div>
-                <dt>Client environment</dt>
-                <dd>{browserAccessLabel(server)}</dd>
-              </div>
-            </dl>
-
-            <div className="server-endpoint-box">
-              <div>
-                <span>Endpoint</span>
-                <code className="technical-string technical-string-url">
-                  {preferredEndpoint.url}
-                </code>
-              </div>
-              <button
-                type="button"
-                className="btn btn-sm btn-ghost server-endpoint-copy"
-                onClick={() => navigator.clipboard?.writeText(preferredEndpoint.url)}
-                aria-label={`Copy ${server.name} MCP endpoint`}
-              >
-                <i className="bi bi-copy" aria-hidden="true"></i>
-              </button>
-            </div>
-          </div>
-        </section>
-
-        <aside className="card server-profile-section server-validation-panel">
-          <div className="card-body">
-            <div className="server-section-heading">
-              <span className="server-section-icon"><i className="bi bi-activity" aria-hidden="true"></i></span>
-              <div>
-                <h2>Latest evidence</h2>
-              </div>
-            </div>
-            <div className={`server-validation-state ${statusClass}`}>
-              <span className="server-status-dot"></span>
-              <div>
-                <strong>{statusLabel(server)}</strong>
-                <span>{formatCheckedAt(server.checkedAt)}</span>
-              </div>
-            </div>
-            <p className="text-muted small mb-3">
-              {validationDetail(server)}
-            </p>
-            <button className="btn btn-outline-primary w-100" type="button" onClick={() => onTestServer(server)}>
-              Run a compatibility test
-            </button>
-          </div>
-        </aside>
-      </div>
-
-      <AuthorizationSetup guidance={authorizationGuidance} />
+      {server.authType !== 'none' && <AuthorizationSetup guidance={authorizationGuidance} />}
 
       <Suspense fallback={<ViewFallback label="Loading client setup" />}>
         <ServerConnect server={server} />
       </Suspense>
 
-      <div dangerouslySetInnerHTML={{ __html: renderServerNextSteps(server, getCatalogServers()) }} />
-
-      <section className="card server-profile-section">
-        <div className="card-body">
-          <BadgeEmbed
-            titleId="server-badge-embed-title"
-            titleLevel={2}
-            description={<>Maintain {server.name}? Embed this badge in your README. It follows the latest catalog validation result and links to this server profile.</>}
-            previewSrc={getStaticBadgeUrl(catalogBadgeVariant, '')}
-            previewAlt={getBadgeTitle(catalogBadgeVariant)}
-            linkUrl={getServerProfileUrl(server.id)}
-            snippets={createCatalogBadgeSnippets(server.id)}
-            analyticsSurface="server_profile"
-          />
-        </div>
-      </section>
-
       <ServerToolInventory server={server} />
 
-      <section className="card server-profile-section">
-        <div className="card-body">
-          <div className="server-section-heading">
-            <span className="server-section-icon"><i className="bi bi-braces-asterisk" aria-hidden="true"></i></span>
-            <div>
-              <h2>Server context</h2>
-            </div>
+      <details className="server-profile-disclosure" id="server-validation">
+        <summary><span>Connection &amp; validation details</span><span className={statusClass}><span className="server-status-dot" aria-hidden="true"></span>{statusLabel(server)}</span></summary>
+        <div className="server-profile-disclosure-body">
+          <p>Last checked: {formatCheckedAt(server.checkedAt)}</p>
+          <p className="text-break">{validationDetail(server)}</p>
+          <p><button className="btn btn-outline-primary btn-sm" type="button" onClick={() => onTestServer(server)}>Run a compatibility test</button></p>
+          <div aria-labelledby="server-auth-title">
+            <h2 id="server-auth-title" className="h6">How do I authenticate?</h2>
+            <p>{auth.detail} <Link to={auth.guide}>Authentication and connection guide</Link></p>
           </div>
+          <dl className="server-spec-list server-connection-specs">
+            <div>
+              <dt>Remote endpoint</dt>
+              <dd><code className="technical-string technical-string-url">{server.url}</code></dd>
+            </div>
+            {server.validatedUrl && server.validatedUrl !== server.url && (
+              <div>
+                <dt>Live-validated endpoint</dt>
+                <dd><code className="technical-string technical-string-url">{server.validatedUrl}</code></dd>
+              </div>
+            )}
+            {server.browserUrl && server.browserUrl !== server.validatedUrl && (
+              <div>
+                <dt>Browser-verified endpoint</dt>
+                <dd><code className="technical-string technical-string-url">{server.browserUrl}</code></dd>
+              </div>
+            )}
+            <div>
+              <dt>Declared MCP transport</dt>
+              <dd>{formatCatalogTransport(server.declaredTransport)}</dd>
+            </div>
+            <div>
+              <dt>Live-validated MCP transport</dt>
+              <dd>{formatCatalogTransport(server.transport)}</dd>
+            </div>
+            <div>
+              <dt>Declared authentication</dt>
+              <dd>{formatCatalogAuth(server.declaredAuthType)}</dd>
+            </div>
+            <div>
+              <dt>Detected authentication</dt>
+              <dd>{formatCatalogAuth(server.authType)} · {alternativeAuthLabel(server)}</dd>
+            </div>
+            {server.alternativeAuthTypes?.map((authType) => (
+              <div key={authType}>
+                <dt>Alternative credential</dt>
+                <dd>{formatCatalogAuth(authType)}</dd>
+              </div>
+            ))}
+            {server.alternativeEndpoints?.map((endpoint) => (
+              <div key={endpoint.url}>
+                <dt>Alternative endpoint</dt>
+                <dd>
+                  <code className="technical-string technical-string-url">{endpoint.url}</code>
+                  {' — '}{endpoint.description}
+                  {endpoint.authType ? ` (${formatCatalogAuth(endpoint.authType)})` : ''}
+                </dd>
+              </div>
+            ))}
+            <div>
+              <dt>Protocol lifecycle</dt>
+              <dd><Link to="/docs/remote-vs-local">{formatProtocolEra(server.protocolEra, server.protocolVersion)}</Link></dd>
+            </div>
+            <div>
+              <dt><Link to="/learn/mcp-cors-headers-for-browser-clients">Browser access</Link></dt>
+              <dd>{browserAccessLabel(server)}</dd>
+            </div>
+          </dl>
+        </div>
+      </details>
+
+      <details className="server-profile-disclosure">
+        <summary>Sources and provider notes</summary>
+        <div className="server-profile-disclosure-body">
           <div className="d-flex flex-wrap gap-2 mb-4">
             {server.tags.map((tag) => <span className="server-tag" key={tag}>{tag}</span>)}
           </div>
@@ -384,7 +291,25 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
             </div>
           ) : null}
         </div>
-      </section>
+      </details>
+
+      <details className="server-profile-disclosure">
+        <summary>Share and embed</summary>
+        <div className="server-profile-disclosure-body">
+          <BadgeEmbed
+            titleId="server-badge-embed-title"
+            titleLevel={2}
+            description={<>Maintain {server.name}? Embed this badge in your README. It follows the latest catalog validation result and links to this server profile.</>}
+            previewSrc={getStaticBadgeUrl(catalogBadgeVariant, '')}
+            previewAlt={getBadgeTitle(catalogBadgeVariant)}
+            linkUrl={getServerProfileUrl(server.id)}
+            snippets={createCatalogBadgeSnippets(server.id)}
+            analyticsSurface="server_profile"
+          />
+        </div>
+      </details>
+
+      <div dangerouslySetInnerHTML={{ __html: renderServerNextSteps(server, getCatalogServers()) }} />
     </article>
   );
 };

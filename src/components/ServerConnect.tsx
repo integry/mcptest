@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { CatalogServer } from '../types/catalog';
 import { trackEvent } from '../utils/analytics';
-import { formatCatalogTransport } from '../utils/catalogSeo';
 import {
   SERVER_CONNECT_TITLE_ID,
   createServerConnectModel,
@@ -69,7 +68,6 @@ const ServerConnect: React.FC<ServerConnectProps> = ({ server }) => {
   const [selectedId, setSelectedId] = useState(model.clients[0]?.id);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copyStatus, setCopyStatus] = useState('');
-  const { endpoint } = model;
 
   const copy = async (sourceId: string, text: string, label: string, target: string) => {
     if (!navigator.clipboard?.writeText) {
@@ -138,26 +136,7 @@ const ServerConnect: React.FC<ServerConnectProps> = ({ server }) => {
           <span className="server-section-icon"><i className="bi bi-plug" aria-hidden="true"></i></span>
           <div><h2 id={SERVER_CONNECT_TITLE_ID}>Connect it</h2></div>
         </div>
-        <p className="server-connect-lede">
-          {endpoint.provenanceLabel}: <code className="technical-string technical-string-url technical-string-inline">{endpoint.url}</code>
-          {' · '}{formatCatalogTransport(endpoint.transport)}. {model.authSummary}
-        </p>
-
-        <div className="server-connect-agent">
-          <CopyButton
-            sourceId={AGENT_PROMPT_ID}
-            label="Copy as agent prompt"
-            ariaLabel="Copy as agent prompt"
-            className="btn-ghost server-connect-agent-copy"
-            copied={copiedId === AGENT_PROMPT_ID}
-            onCopy={() => copy(AGENT_PROMPT_ID, model.agentPrompt, 'agent prompt', 'agent_prompt')}
-          />
-          <details className="server-connect-agent-details">
-            <summary>Agent prompt for Claude Code or Codex</summary>
-            <pre id={AGENT_PROMPT_ID} tabIndex={0}>{model.agentPrompt}</pre>
-          </details>
-        </div>
-
+        <p className="server-connect-lede">Choose a client to see its configuration.</p>
         <fieldset className="server-connect-switch" data-carry-choice="">
           <legend className="visually-hidden">MCP client</legend>
           {model.clients.map((client) => (
@@ -187,23 +166,40 @@ const ServerConnect: React.FC<ServerConnectProps> = ({ server }) => {
           </>
         )}
 
-        <h3 className="server-connect-subheading">Client compatibility</h3>
-        <table className="server-connect-compat">
-          <thead><tr><th scope="col">Client</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead>
-          <tbody>
-            {model.clients.map((client) => (
-              <tr key={client.id}>
-                <th scope="row"><ClientLink href={client.href}>{client.label}</ClientLink></th>
-                <td data-level={client.compatibility.level}>{client.compatibility.label}</td>
-                <td>{client.compatibility.reason}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="server-connect-footnote">
-          Computed from this server&apos;s validated transport, protocol and authentication against{' '}
-          <a href={CLIENT_COMPATIBILITY_DATA_URL}>documented client support</a>. Checks the catalog has not observed are not counted.
-        </p>
+        <details className="server-connect-agent-details server-connect-detail">
+          <summary>Agent prompt for Claude Code or Codex</summary>
+          <CopyButton
+            sourceId={AGENT_PROMPT_ID}
+            label="Copy as agent prompt"
+            ariaLabel="Copy as agent prompt"
+            className="btn-ghost server-connect-agent-copy"
+            copied={copiedId === AGENT_PROMPT_ID}
+            onCopy={() => copy(AGENT_PROMPT_ID, model.agentPrompt, 'agent prompt', 'agent_prompt')}
+          />
+          <pre id={AGENT_PROMPT_ID} tabIndex={0}>{model.agentPrompt}</pre>
+        </details>
+
+        <details className="server-connect-detail">
+          <summary>Client compatibility</summary>
+          <div className="server-connect-table-scroll" tabIndex={0} role="region" aria-label="Client compatibility table">
+            <table className="server-connect-compat">
+              <thead><tr><th scope="col">Client</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                {model.clients.map((client) => (
+                  <tr key={client.id}>
+                    <th scope="row"><ClientLink href={client.href}>{client.label}</ClientLink></th>
+                    <td data-level={client.compatibility.level}>{client.compatibility.label}</td>
+                    <td>{client.compatibility.reason}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="server-connect-footnote">
+            Computed from this server&apos;s validated transport, protocol and authentication against{' '}
+            <a href={CLIENT_COMPATIBILITY_DATA_URL}>documented client support</a>. Checks the catalog has not observed are not counted.
+          </p>
+        </details>
 
         <div className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
           {copyStatus}

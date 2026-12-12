@@ -31,7 +31,6 @@ const {
 const { CLIENT_COMPATIBILITY_DATA_URL } = require('../../src/content/compatMatrix.ts');
 const {
   formatCatalogAuth,
-  formatCatalogTransport,
   formatProtocolEra,
   getCatalogServerPath,
   getEffectiveCatalogTransport,
@@ -304,15 +303,10 @@ function renderConnectSetup(client) {
  */
 function renderServerConnect(server) {
   const model = createServerConnectModel(server);
-  const { endpoint } = model;
   return [
     `  <section class="card server-profile-section server-connect" aria-labelledby="${SERVER_CONNECT_TITLE_ID}"><div class="card-body">`,
     `    <div class="server-section-heading"><span class="server-section-icon"><i class="bi bi-plug" aria-hidden="true"></i></span><div><h2 id="${SERVER_CONNECT_TITLE_ID}">Connect it</h2></div></div>`,
-    `    <p class="server-connect-lede">${escapeHtml(endpoint.provenanceLabel)}: <code class="technical-string technical-string-url technical-string-inline">${escapeHtml(endpoint.url)}</code> · ${escapeHtml(formatCatalogTransport(endpoint.transport))}. ${escapeHtml(model.authSummary)}</p>`,
-    '    <div class="server-connect-agent">',
-    `      ${renderCopyButton('server-connect-agent-prompt', 'Copy as agent prompt', 'Copy as agent prompt', 'btn-ghost server-connect-agent-copy')}`,
-    `      <details class="server-connect-agent-details"><summary>Agent prompt for Claude Code or Codex</summary><pre id="server-connect-agent-prompt" tabindex="0">${escapeHtml(model.agentPrompt)}</pre></details>`,
-    '    </div>',
+    '    <p class="server-connect-lede">Choose a client to see its configuration.</p>',
     '    <fieldset class="server-connect-switch" data-carry-choice><legend class="visually-hidden">MCP client</legend>',
     ...model.clients.map((client, index) => (
       `      <input type="radio" name="server-connect-client" id="connect-${escapeHtml(client.id)}"${index === 0 ? ' checked' : ''}><label for="connect-${escapeHtml(client.id)}">${escapeHtml(client.label)}</label>`
@@ -322,13 +316,17 @@ function renderServerConnect(server) {
       `    <section class="server-connect-panel" data-client="${escapeHtml(client.id)}"><h3>${escapeHtml(client.heading)}</h3>${renderConnectSetup(client)}</section>`
     )),
     ...(model.sharedNotes.length ? [`    <h3 class="server-connect-subheading">Notes for every client</h3>${renderNotes(model.sharedNotes)}`] : []),
-    '    <h3 class="server-connect-subheading">Client compatibility</h3>',
+    '    <details class="server-connect-agent-details server-connect-detail"><summary>Agent prompt for Claude Code or Codex</summary>',
+    `      ${renderCopyButton('server-connect-agent-prompt', 'Copy as agent prompt', 'Copy as agent prompt', 'btn-ghost server-connect-agent-copy')}`,
+    `      <pre id="server-connect-agent-prompt" tabindex="0">${escapeHtml(model.agentPrompt)}</pre></details>`,
+    '    <details class="server-connect-detail"><summary>Client compatibility</summary><div class="server-connect-table-scroll" tabindex="0" role="region" aria-label="Client compatibility table">',
     '    <table class="server-connect-compat"><thead><tr><th scope="col">Client</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody>',
     ...model.clients.map(client => (
       `      <tr><th scope="row"><a href="${escapeHtml(client.href)}">${escapeHtml(client.label)}</a></th><td data-level="${client.compatibility.level}">${escapeHtml(client.compatibility.label)}</td><td>${escapeHtml(client.compatibility.reason)}</td></tr>`
     )),
-    '    </tbody></table>',
+    '    </tbody></table></div>',
     `    <p class="server-connect-footnote">Computed from this server's validated transport, protocol and authentication against <a href="${CLIENT_COMPATIBILITY_DATA_URL}">documented client support</a>. Checks the catalog has not observed are not counted.</p>`,
+    '    </details>',
     '  </div></section>',
   ].join('\n');
 }

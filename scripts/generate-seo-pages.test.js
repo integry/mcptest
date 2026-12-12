@@ -140,7 +140,7 @@ describe('generated page metadata', () => {
     expect(html).toContain('codex mcp add');
     expect(html).toContain('&lt;unsafe&gt;');
     expect(html).not.toContain('<unsafe>');
-    expect(html).toContain('Canonical catalog endpoint: <code');
+    expect(html).toContain('Canonical catalog endpoint</span><code id="server-profile-endpoint"');
     expect(html).toContain('client will request authorization');
     expect(html).toContain('After adding the server, open Claude Code, run /mcp, select the server, and follow the browser flow to authenticate.');
     expect(html).not.toContain('claude mcp login');
