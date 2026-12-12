@@ -89,28 +89,28 @@ Figures follow [the design language](design-language.md).
   label column, not across lines. In a sequence diagram, label each step in
   the left column and keep the lifeline area for arrows, as in
   `oauth-for-mcp-explained/authorization-sequence.svg`.
-- **Readable on a phone.** Figures are never scaled below two thirds of their
-  drawn size; the canvas scrolls sideways instead. Keep to about 8 boxes or
+- **Readable on a phone.** Prefer compact SVGs up to 400px wide. Wider
+  diagrams scroll inside a keyboard-focusable canvas on narrow screens. Keep to about 8 boxes or
   10 messages. A larger figure is two figures, or too detailed.
 - **Only what the article says.** Labels use the article's terms. Do not add
   steps, names or values the article and its `sourceLinks` do not have.
 
-## Backlog
+## Editorial coverage
 
-In priority order. Mark an article done when its figure is merged, or
-"no figure needed" with a one-line reason.
+This collection illustrates setup, testing, release decisions and failure modes.
+The table tracks the original editorial backlog; mark new figures as they land.
 
 | Article | Figure | Status |
 |---|---|---|
 | `oauth-for-mcp-explained` | Sequence: the seven authorization steps | Done |
-| `mcp-explained-for-everyone` | Structure: app, client and server | |
-| `what-is-mcp` | Structure: host, client, server and what they exchange | |
-| `remote-vs-local` | Structure: stdio next to Streamable HTTP | |
-| `mcp-vs-api-vs-function-calling` | Structure: where each one sits between model and service | |
-| `troubleshooting` | Decision tree: from symptom to the guide that fixes it | |
+| `mcp-explained-for-everyone` | Structure: app, client and server |  Illustrated |
+| `what-is-mcp` | Structure: host, client, server and what they exchange |  Illustrated |
+| `remote-vs-local` | Structure: stdio next to Streamable HTTP |  Illustrated |
+| `mcp-vs-api-vs-function-calling` | Structure: where each one sits between model and service |  Illustrated |
+| `troubleshooting` | Decision tree: from symptom to the guide that fixes it |  Illustrated |
 | `remote-mcp-server-401-unauthorized` | Sequence: challenge, discovery and retry, with the failure points | |
-| `mcp-cors-headers-for-browser-clients` | Sequence: preflight and the actual request | |
-| `mcp-session-not-found-after-deploy` | Sequence: a session id reaching an instance that does not have it | |
+| `mcp-cors-headers-for-browser-clients` | Sequence: preflight and the actual request |  Illustrated |
+| `mcp-session-not-found-after-deploy` | Sequence: a session id reaching an instance that does not have it |  Illustrated |
 | `mcp-long-running-tools` | Sequence: progress and completion of a long call | |
 | `mcp-406-not-acceptable-415-and-405` | Decision tree: which header or method produces each status | |
 | `should-you-build-mcp-server` | Decision tree: build, wrap an API, or neither | |
@@ -120,7 +120,7 @@ In priority order. Mark an article done when its figure is merged, or
 | `mcp-bot-protection-blocking-clients` | Sequence: a client request stopped at the bot-protection layer | |
 | `mcp-oauth-2-1-reference` | Structure: the metadata documents and what points to what | |
 | `mcp-protocol-timeline` | Timeline: protocol revisions | |
-| `mcp-protocol-versions-explained` | Sequence: version negotiation | |
+| `mcp-protocol-versions-explained` | Sequence: version negotiation |  Illustrated |
 
 Not planned: the client connection guides (`connect-mcp-server-to-*`,
 `add-remote-mcp-server-to-claude`), which need screenshots of signed-in

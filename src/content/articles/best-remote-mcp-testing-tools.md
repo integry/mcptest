@@ -106,6 +106,8 @@ mcptest.io is our product; it is listed with the others, limits included. Every 
 
 ## Quick pick
 
+![Five testing jobs lead to different tools: inspectors for exploration, protocol and contract tests for regressions, tool-use evals for model choice, load tests for throughput, and mock servers for testing clients.](../figures/best-remote-mcp-testing-tools/job-to-tool.svg "Pick the job first. The table below names specific tools for each case.")
+
 | If you need to… | Use |
 | --- | --- |
 | Debug a local stdio server | [MCP Inspector](#mcp-inspector) (web UI, CLI or terminal UI) |
