@@ -3,25 +3,26 @@ import { expect, test } from '@playwright/test';
 
 test.describe('catalog server profile', () => {
   for (const slug of ['context7', 'asana', 'signal8']) {
-    test(`shows all ${slug} information before and after the first keyboard interaction`, async ({ page }) => {
+    test(`keeps only client setup collapsed on ${slug} before and after the first keyboard interaction`, async ({ page }) => {
       await page.goto(`/servers/${slug}/`);
       const fallback = page.locator('#root > [data-deferred-mount]');
       const profile = page.locator('.server-profile');
       await expect(fallback).toHaveCount(1);
       const inspect = () => profile.evaluate(node => {
         const ids = [...node.querySelectorAll('[id]')].map(element => element.id);
-        const targets = [...node.querySelectorAll<HTMLAnchorElement>('.server-outline a, .server-client-index a')];
+        const targets = [...node.querySelectorAll<HTMLAnchorElement>('.server-outline a')];
         return {
           duplicates: ids.filter((id, index) => ids.indexOf(id) !== index),
           missing: targets.filter(a => !node.querySelector(a.hash)?.getClientRects().length).map(a => a.hash),
-          concealed: [...node.querySelectorAll('details, summary, [hidden], input[type=radio]')].map(el => el.tagName),
-          clients: [...node.querySelectorAll('.server-connect-panel')].filter(el => el.getClientRects().length).length,
+          concealed: [...node.querySelectorAll('details:not(#server-client-setup), [hidden], input[type=radio]')].map(el => el.tagName),
+          clients: node.querySelectorAll('#server-client-setup .server-connect-panel').length,
+          open: node.querySelector<HTMLDetailsElement>('#server-client-setup')?.open,
           schemas: [...node.querySelectorAll('.server-tool-parameters')].filter(el => el.getClientRects().length).length,
           headings: [...node.querySelectorAll('h2, h3')].map(el => el.textContent?.trim()),
         };
       });
       const initial = await inspect();
-      expect(initial).toMatchObject({ duplicates: [], missing: [], concealed: [], clients: 10 });
+      expect(initial).toMatchObject({ duplicates: [], missing: [], concealed: [], clients: 10, open: false });
       if (slug !== 'asana') expect(initial.schemas).toBeGreaterThan(0);
       if (slug === 'asana') await expect(profile.locator('#server-provider-requirements')).toBeVisible();
       await profile.locator('.server-outline a[href="#server-client-compatibility"]').press('Enter');
@@ -35,6 +36,34 @@ test.describe('catalog server profile', () => {
     });
   }
 
+  for (const fragment of ['server-connect-title', 'connect-codex-cli', 'client-claude-code']) {
+    test(`opens setup directly at #${fragment}, then preserves a manual close`, async ({ page }) => {
+      await page.goto(`/servers/context7/#${fragment}`);
+      const setup = page.locator('#server-client-setup');
+      await expect(setup).toHaveJSProperty('open', true);
+      await expect(page.locator(`#${fragment}`)).toBeInViewport();
+      await setup.locator('summary').press('Enter');
+      await expect(page.locator('#root > [data-deferred-mount]')).toHaveCount(0);
+      await expect(setup).toHaveJSProperty('open', false);
+      await expect(page.locator('#server-agent-instructions')).toBeVisible();
+      await expect(page.locator('.server-connect-compat')).toBeVisible();
+    });
+  }
+
+  test('retains the linked product name and initials if a local image fails', async ({ page }) => {
+    await page.route('**/server-logos/**', route => route.abort());
+    await page.goto('/servers/context7/');
+    const list = page.locator('.server-related-list');
+    await list.scrollIntoViewIfNeeded();
+    await expect(list.locator('.server-related-mark img')).toHaveCount(0);
+    await expect(list.locator('.server-related-mark')).toHaveCount(6);
+    await expect(list.locator('a')).toHaveCount(6);
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#root > [data-deferred-mount]')).toHaveCount(0);
+    await list.scrollIntoViewIfNeeded();
+    await expect(list.locator('.server-related-mark img')).toHaveCount(0);
+  });
+
   for (const staticOnly of [true, false]) {
     test(`preserves the target and visible copy verb on the ${staticOnly ? 'static' : 'mounted'} page`, async ({ page, context }) => {
       await context.grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -43,6 +72,7 @@ test.describe('catalog server profile', () => {
       await page.keyboard.press('Tab');
       await expect(page.locator('#root > [data-deferred-mount]')).toHaveCount(staticOnly ? 1 : 0);
 
+      await page.locator('#server-client-setup > summary').press('Enter');
       for (const [selector, name] of [
         ['.server-profile-hero .server-endpoint-copy', 'Copy Context7 MCP endpoint'],
         ['[data-client="claude-code"] .client-setup-copy', 'Copy Claude Code setup'],
@@ -89,6 +119,9 @@ test.describe('catalog server profile', () => {
       await expect(endpoint).toHaveText('https://mcp.context7.com/mcp');
       await expect(profile.getByRole('link', { name: 'Test it live' })).toHaveAttribute('href', /\/server\/mcp\.context7\.com\/mcp/);
       await expect(profile.locator('.authorization-setup')).toHaveCount(0);
+      await profile.locator('#server-client-setup > summary').press('Enter');
+      await expect(page.locator('#root > [data-deferred-mount]')).toHaveCount(0);
+      await expect(profile.locator('#server-client-setup')).toHaveJSProperty('open', true);
       await expect(profile.locator('.server-connect-panel[data-client="claude-code"]')).toBeVisible();
 
       await profile.locator('.server-client-index a[href="#connect-codex-cli"]').click();

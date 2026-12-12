@@ -80,20 +80,20 @@ export function renderServerValidation(server: CatalogServer) {
     : server.browserAccess === 'proxy-required' ? 'CORS proxy required' : 'Not yet measured';
   const alternatives = server.alternativeAuthTypes?.map(formatCatalogAuth) ?? [];
   const checked = server.checkedAt ? 'Last checked: ' + formatCatalogTimestamp(server.checkedAt) : 'Awaiting the first check';
-  return `<div class="server-fact-heading"><h2>Connection &amp; validation details</h2><span class="server-status-${status}"><span class="server-status-dot" aria-hidden="true"></span>${validationStatusLabel(server)}</span></div>
+  return `<div class="server-fact-heading"><h2><i class="bi bi-activity" aria-hidden="true"></i>Connection &amp; validation details</h2><span class="server-status-${status}"><span class="server-status-dot" aria-hidden="true"></span>${validationStatusLabel(server)}</span></div>
     <div class="server-fact-body">
       <div class="server-check-line"><span>${escape(checked)}</span>
         <a data-compatibility-test href="${escape(serverActionPaths(server).test)}">Run a compatibility test</a>
       </div>
       ${warning ? `<p class="server-check-warning"><strong>Access note:</strong> ${escape(warning)}</p>` : ''}
       <div class="server-detail-columns">
-        <section><h3>Endpoints</h3>
+        <section><h3><i class="bi bi-link-45deg" aria-hidden="true"></i>Endpoints</h3>
           <dl class="server-spec-list server-connection-specs">${endpointRows(server)}</dl>
         </section>
-        <section><h3>Connection profile</h3>
+        <section><h3><i class="bi bi-sliders" aria-hidden="true"></i>Connection profile</h3>
           <dl class="server-summary-grid">
-            <div><dt>Transport</dt><dd>${evidence(server, formatCatalogTransport(server.declaredTransport), formatCatalogTransport(server.transport), 'Latest check')}</dd></div>
-            <div><dt>Authentication</dt><dd>${evidence(server, authEvidence(server.declaredAuthType), authEvidence(server.authType), 'Catalog and probe data')}
+            <div><dt><i class="bi bi-arrow-left-right" aria-hidden="true"></i>Transport</dt><dd>${evidence(server, formatCatalogTransport(server.declaredTransport), formatCatalogTransport(server.transport), 'Latest check')}</dd></div>
+            <div><dt><i class="bi bi-key" aria-hidden="true"></i>Authentication</dt><dd>${evidence(server, authEvidence(server.declaredAuthType), authEvidence(server.authType), 'Catalog and probe data')}
               ${alternatives.length ? `<small><span class="visually-hidden">Alternative credential: </span>Also supports ${escape(alternatives.join(' and '))}</small>` : ''}</dd></div>
             <div><dt>Protocol</dt><dd><a href="/docs/remote-vs-local">${escape(formatProtocolEra(server.protocolEra, server.protocolVersion))}</a></dd></div>
             <div><dt><a href="/learn/mcp-cors-headers-for-browser-clients">Browser access</a></dt><dd>${browser}</dd></div>
@@ -132,7 +132,7 @@ export function renderServerSources(server: CatalogServer) {
   const notes = server.caveats ?? [];
   const headers = server.requiredHeaders ?? [];
   const issuers = server.authorizationServers ?? [];
-  return `<h2>Sources and provider notes</h2>
+  return `<h2><i class="bi bi-journal-text" aria-hidden="true"></i>Sources and provider notes</h2>
     <div class="server-fact-body server-detail-columns">
       <section><h3>Sources</h3>
         ${links ? `<ul class="server-reference-list">${links}</ul>` : '<p>No source links recorded.</p>'}

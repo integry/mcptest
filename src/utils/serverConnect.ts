@@ -571,3 +571,11 @@ export const getServerPageSeo = (server: CatalogServer) => {
     },
   };
 };
+
+const clientIcons: Record<string, string> = {
+  'claude-code': 'bi-claude', claude: 'bi-claude',
+  'codex-cli': 'bi-openai', chatgpt: 'bi-openai',
+  'vscode-copilot': 'bi-microsoft', cursor: 'bi-cursor',
+  'gemini-cli': 'bi-google', windsurf: 'bi-wind',
+};
+export const clientIcon = (id: string) => clientIcons[id] ?? 'bi-code-slash';

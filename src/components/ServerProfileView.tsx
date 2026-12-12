@@ -1,3 +1,4 @@
+import { enableRelatedLogos } from '../utils/serverProfileBehavior';
 import { renderServerOutline, renderServerValidation, renderServerSources } from '../utils/serverProfileDetails';
 import { renderServerActions, renderServerNextSteps } from '../utils/serverNextSteps';
 import { getCatalogServers } from '../utils/catalogUtils';
@@ -42,6 +43,7 @@ const browserAccessLabel = (server: CatalogServer) => {
 const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestServer: openInPlayground }) => {
   const pageRef = useRef<HTMLElement>(null);
   useEffect(() => pageRef.current ? enhanceEngagement(pageRef.current) : undefined, [server?.id]);
+  useEffect(() => pageRef.current ? enableRelatedLogos(pageRef.current) : undefined, [server?.id]);
   const onTestServer = (selected: CatalogServer) => {
     trackEvent('catalog_open_server', { server_id: selected.id, surface: 'profile' });
     openInPlayground(selected);
@@ -112,12 +114,12 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
         </div>
 
         <dl className="server-profile-facts" aria-label="Connection summary">
-          <div><dt>Transport</dt><dd>{formatCatalogTransport(preferredEndpoint.transport ?? 'unknown')}</dd></div>
-          <div><dt>Authentication</dt><dd>{auth.label}</dd></div>
-          <div><dt>Browser access</dt><dd>{browserAccessLabel(server)}</dd></div>
+          <div><dt><i className="bi bi-arrow-left-right" aria-hidden="true"></i>Transport</dt><dd>{formatCatalogTransport(preferredEndpoint.transport ?? 'unknown')}</dd></div>
+          <div><dt><i className="bi bi-key" aria-hidden="true"></i>Authentication</dt><dd>{auth.label}</dd></div>
+          <div><dt><i className="bi bi-window" aria-hidden="true"></i>Browser access</dt><dd>{browserAccessLabel(server)}</dd></div>
         </dl>
 
-        <div dangerouslySetInnerHTML={{ __html: renderServerActions(server) }} />
+        <div className="server-hero-actions" dangerouslySetInnerHTML={{ __html: renderServerActions(server) }} />
       </header>
 
       <div dangerouslySetInnerHTML={{ __html: renderServerOutline(server) }} />

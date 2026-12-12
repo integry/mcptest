@@ -134,7 +134,7 @@ describe('generated page metadata', () => {
     const html = renderServerHtml(indexHtml, server);
 
     for (const [client, heading] of [['claude-code', 'Claude Code setup'], ['codex-cli', 'Codex CLI setup'], ['cursor', 'Cursor setup'], ['vscode-copilot', 'VS Code setup']]) {
-      expect(html).toContain(`<section class="server-connect-panel" data-client="${client}" id="connect-${client}"><h3>${heading}</h3>`);
+      expect(html).toContain(`<section class="server-connect-panel" data-client="${client}" id="connect-${client}"><h3 id="client-${client}">${heading}</h3>`);
     }
     expect(html).toContain('claude mcp add');
     expect(html).toContain('codex mcp add');
@@ -1131,7 +1131,7 @@ describe('server page "Connect it" section', () => {
     const clientIds = Array.from(section.querySelectorAll('.server-client-index a')).map(link => link.hash.slice('#connect-'.length));
     expect(clientIds).toHaveLength(10);
     expect(clientIds.slice(0, 4)).toEqual(['claude-code', 'codex-cli', 'cursor', 'vscode-copilot']);
-    expect(document.querySelector('.server-profile details, .server-profile [hidden], .server-profile input[type="radio"]')).toBeNull();
+    expect(document.querySelector('.server-profile details:not(#server-client-setup), .server-profile [hidden], .server-profile input[type="radio"]')).toBeNull();
     expect(Array.from(section.querySelectorAll('.server-connect-panel')).map(panel => panel.dataset.client)).toEqual(clientIds);
 
     // Every copy button names an element that holds its text.

@@ -40,12 +40,29 @@ export const renderServerActions = (server: CatalogServer) => {
 // A server name and one complete sentence are enough for comparison. Keep
 // credential requirements separate from descriptive copy.
 const descriptionSentences = new Intl.Segmenter('en', { granularity: 'sentence' });
-const serverSummary = (server: CatalogServer) =>
-  descriptionSentences.segment(server.description.trim())[Symbol.iterator]().next().value?.segment.trim() ?? '';
+function serverSummary({ description }: CatalogServer) {
+  const text = description.trim();
+  for (const { index, segment } of descriptionSentences.segment(text)) {
+    const end = index + segment.length;
+    // Some ICU versions split just before NET in “Azure, .NET, Microsoft 365”.
+    if (segment.endsWith(' .') && /[A-Za-z0-9]/.test(text.charAt(end))) continue;
+    return text.slice(0, end).trim();
+  }
+  return text;
+}
+
+// Only use assets shipped with this catalog. Keep a legible fallback if an
+// image is missing; the adjacent link already carries the accessible name.
+function relatedMark({ name, logoUrl }: CatalogServer) {
+  const initials = name.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase();
+  const logo = /^\/server-logos\/[a-zA-Z0-9_-]+\.(svg|png|webp|jpe?g)$/.test(logoUrl)
+    ? `<img loading="lazy" src="${escape(logoUrl)}" alt="" width="32" height="32">` : '';
+  return `<span aria-hidden="true" class="server-related-mark">${escape(initials)}${logo}</span>`;
+}
 
 export function renderServerNextSteps(server: CatalogServer, catalog: readonly CatalogServer[]) {
   const similar = selectSimilarServers(server, catalog).map(item =>
-    `<li><div class="server-related-title">
+    `<li>${relatedMark(item)}<div class="server-related-title">
       <a data-server-action="similar_server" href="/servers/${escape(item.id)}/">${escape(item.name)}</a>
       <span>${escape(formatCatalogAuth(item.authType))}</span>
     </div><p>${escape(serverSummary(item))}</p></li>`
@@ -54,8 +71,8 @@ export function renderServerNextSteps(server: CatalogServer, catalog: readonly C
     `<li><a data-server-action="guide" href="${escape(guide.path)}">${escape(guide.title)}</a></li>`
   ).join('');
   return `<div class="server-next-steps">
-    <section><h2 id="server-related">Similar servers</h2><ul class="server-related-list">${similar}</ul></section>
-    <section><h2>Guides for this server</h2>
+    <section><h2 id="server-related"><i class="bi bi-collection" aria-hidden="true"></i>Similar servers</h2><ul class="server-related-list">${similar}</ul></section>
+    <section><h2><i class="bi bi-book" aria-hidden="true"></i>Guides for this server</h2>
       <ul class="server-reference-list">${guides}<li><a href="/docs/testing-guide">MCP testing guide</a></li></ul>
       <a class="server-watch-link" data-server-action="watch" href="${escape(serverActionPaths(server).watch)}">Watch this server for breaking changes</a>
     </section>

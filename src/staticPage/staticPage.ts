@@ -1,3 +1,4 @@
+import { enableProfileSetup, enableRelatedLogos } from '../utils/serverProfileBehavior';
 import { enhanceEngagement } from '../utils/pageEngagement';
 /**
  * Prerendered content pages (guides, docs articles, the Learn index, server
@@ -86,6 +87,9 @@ const snapshotRadioChoices = (root: HTMLElement): (() => void) => {
  */
 export const snapshotStaticPageState = (root: HTMLElement): (() => void) => {
   const restoreChoices = snapshotRadioChoices(root);
+  const setup = root.querySelector<HTMLDetailsElement>('#server-client-setup');
+  const summaryFocused = setup?.querySelector('summary') === document.activeElement;
+  const server = setup?.closest<HTMLElement>('[data-server-id]')?.dataset.serverId;
   const endpoint = root.querySelector<HTMLInputElement>('.seo-landing-fallback #serverUrl');
   // The editable static input buffers typing while React downloads. Keep the
   // node until the first commit so even edits after this snapshot survive,
@@ -95,6 +99,13 @@ export const snapshotStaticPageState = (root: HTMLElement): (() => void) => {
   const searchFocused = search !== null && document.activeElement === search;
   const restoreInputs = () => {
     restoreChoices();
+    const mounted = root.querySelector<HTMLDetailsElement>('#server-client-setup');
+    if (setup && mounted && server && mounted.closest<HTMLElement>('[data-server-id]')?.dataset.serverId === server) {
+      mounted.open = setup.open;
+      if (summaryFocused) mounted.querySelector('summary')?.focus({ preventScroll: true });
+    }
+    stopStaticSetup?.();
+    stopStaticSetup = undefined;
     const appEndpoint = root.querySelector<HTMLInputElement>('#serverUrl');
     if (endpoint && appEndpoint && endpoint.value !== appEndpoint.value) {
       setFieldValue(appEndpoint, endpoint.value);
@@ -163,8 +174,16 @@ const reportPageView = (shell: HTMLElement): void => {
   }
 };
 
+let stopStaticSetup: (() => void) | undefined;
+
 /** Wires the static page's controls. */
 export const enhanceStaticPage = (shell: HTMLElement): void => {
+  const setup = shell.querySelector<HTMLDetailsElement>('#server-client-setup');
+  if (setup) {
+    stopStaticSetup?.();
+    stopStaticSetup = enableProfileSetup(setup);
+    enableRelatedLogos(shell);
+  }
 
   const endpoint = shell.querySelector<HTMLInputElement>('.seo-landing-fallback #serverUrl');
   const connect = shell.querySelector<HTMLButtonElement>('#connectBtn');

@@ -41,13 +41,13 @@ const renderConnect = (connectServer: CatalogServer = server) => {
 const panel = (view: HTMLElement, clientId: string) => view.querySelector<HTMLElement>(`.server-connect-panel[data-client="${clientId}"]`);
 
 describe('ServerConnect client index and copying', () => {
-  it('links to every visible setup, Claude Code first, without a switcher', () => {
+  it('links to every client setup, Claude Code first, without a switcher', () => {
     const view = renderConnect();
     const links = Array.from(view.querySelectorAll<HTMLAnchorElement>('.server-client-index a'));
     expect(links.map(link => link.hash.slice('#connect-'.length)).sort()).toEqual(CLIENT_COMPATIBILITY.clients.map(({ id }) => id).sort());
     expect(links[0].hash).toBe('#connect-claude-code');
     for (const link of links) expect(view.querySelector(link.hash)?.matches('.server-connect-panel:not([hidden])')).toBe(true);
-    expect(view.querySelector('input[type="radio"], details, summary')).toBeNull();
+    expect(view.querySelector('input[type="radio"], details:not(#server-client-setup)')).toBeNull();
   });
 
   it('copies a setup snippet and announces success', async () => {

@@ -25,6 +25,7 @@ const {
 const { getCategoryGuideSlugs } = require('../../src/content/categoryGuides.ts');
 const {
   SERVER_CONNECT_TITLE_ID,
+  clientIcon,
   createServerConnectModel,
   splitInlineCode,
 } = require('../../src/utils/serverConnect.ts');
@@ -187,8 +188,8 @@ function renderCounts(items) {
 function renderCategorySummaryList(summary) {
   return [
     `<dl class="catalog-category-summary" aria-label="${escapeHtml(summary.category)} server summary">`,
-    `<div><dt>Authentication</dt><dd>${renderCounts(summary.auth)}</dd></div>`,
-    `<div><dt>Transport</dt><dd>${renderCounts(summary.transport)}</dd></div>`,
+    `<div><dt><i class="bi bi-key" aria-hidden="true"></i>Authentication</dt><dd>${renderCounts(summary.auth)}</dd></div>`,
+    `<div><dt><i class="bi bi-arrow-left-right" aria-hidden="true"></i>Transport</dt><dd>${renderCounts(summary.transport)}</dd></div>`,
     `<div><dt>Browser ready</dt><dd><strong>${summary.browserReady}</strong> of ${summary.count}</dd></div>`,
     `<div><dt>Tool inventories</dt><dd><strong>${summary.inventories}</strong> of ${summary.count}${summary.inventories > 0 ? ` · ${summary.toolCount} tools observed` : ''}</dd></div>`,
     '</dl>',
@@ -305,29 +306,34 @@ function renderServerConnect(server) {
   const model = createServerConnectModel(server);
   return [
     `  <section class="card server-profile-section server-connect" aria-labelledby="${SERVER_CONNECT_TITLE_ID}"><div class="card-body">`,
-    `    <div class="server-section-heading"><span class="server-section-icon"><i class="bi bi-plug" aria-hidden="true"></i></span><div><h2 id="${SERVER_CONNECT_TITLE_ID}">Client setup</h2></div></div>`,
+    '<details id="server-client-setup"><summary>',
+    `<h2 id="${SERVER_CONNECT_TITLE_ID}"><i class="bi bi-plug" aria-hidden="true"></i>Client setup</h2>`,
+    '<span class="server-client-preview">',
+    ...model.clients.slice(0, 3).map(client => `<span><i class="bi ${clientIcon(client.id)}" aria-hidden="true"></i>${escapeHtml(client.label)}</span>`),
+    `</span><span class="server-client-count">${model.clients.length} clients</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>`,
     '    <nav class="server-client-index" aria-label="Jump to client setup">',
-    ...model.clients.map(client => `      <a href="#connect-${escapeHtml(client.id)}">${escapeHtml(client.label)}</a>`),
+    ...model.clients.map(client => `      <a href="#connect-${escapeHtml(client.id)}"><i class="bi ${clientIcon(client.id)}" aria-hidden="true"></i>${escapeHtml(client.label)}</a>`),
     '    </nav>',
     '    <div class="server-client-grid">',
     ...model.clients.map(client => (
-      `    <section class="server-connect-panel" data-client="${escapeHtml(client.id)}" id="connect-${escapeHtml(client.id)}"><h3>${escapeHtml(client.heading)}</h3>${renderConnectSetup(client)}</section>`
+      `    <section class="server-connect-panel" data-client="${escapeHtml(client.id)}" id="connect-${escapeHtml(client.id)}"><h3 id="client-${escapeHtml(client.id)}">${escapeHtml(client.heading)}</h3>${renderConnectSetup(client)}</section>`
     )),
     '    </div>',
     ...(model.sharedNotes.length ? [`    <h3 class="server-connect-subheading">Notes for every client</h3>${renderNotes(model.sharedNotes)}`] : []),
-    '    <section id="server-agent-instructions" class="server-connect-agent-details server-connect-detail"><h3>Agent prompt for Claude Code or Codex</h3>',
+    '</details>',
+    '    <section id="server-agent-instructions" class="server-connect-agent-details server-connect-detail"><h3><i class="bi bi-terminal" aria-hidden="true"></i>Agent prompt for Claude Code or Codex</h3>',
     `      ${renderCopyButton('server-connect-agent-prompt', 'Copy as agent prompt', 'Copy as agent prompt', 'btn-ghost server-connect-agent-copy')}`,
     `      <pre id="server-connect-agent-prompt" tabindex="0">${escapeHtml(model.agentPrompt)}</pre></section>`,
-    '    <section id="server-client-compatibility" class="server-connect-detail"><h3>Client compatibility</h3><div class="server-connect-table-scroll" tabindex="0" role="region" aria-label="Client compatibility table">',
+    '    <section id="server-client-compatibility" class="server-connect-detail"><h3><i class="bi bi-grid" aria-hidden="true"></i>Client compatibility</h3><div class="server-connect-table-scroll" tabindex="0" role="region" aria-label="Client compatibility table">',
     '    <table class="server-connect-compat"><thead><tr><th scope="col">Client</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody>',
     ...model.clients.map(client => (
-      `      <tr><th scope="row"><a href="${escapeHtml(client.href)}">${escapeHtml(client.label)}</a></th><td data-level="${client.compatibility.level}">${escapeHtml(client.compatibility.label)}</td><td>${escapeHtml(client.compatibility.reason)}</td></tr>`
+      `      <tr><th scope="row"><i class="bi ${clientIcon(client.id)}" aria-hidden="true"></i><a href="${escapeHtml(client.href)}">${escapeHtml(client.label)}</a></th><td data-level="${client.compatibility.level}">${escapeHtml(client.compatibility.label)}</td><td>${escapeHtml(client.compatibility.reason)}</td></tr>`
     )),
     '    </tbody></table></div>',
     `    <p class="server-connect-footnote">Computed from this server's validated transport, protocol and authentication against <a href="${CLIENT_COMPATIBILITY_DATA_URL}">documented client support</a>. Checks the catalog has not observed are not counted.</p>`,
     '    </section>',
     '  </div></section>',
-  ].join('\n');
+  ].map(line => line.trimStart()).join('');
 }
 
 function renderParameters(parameters, label, id) {

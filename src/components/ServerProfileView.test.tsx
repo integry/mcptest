@@ -202,7 +202,10 @@ describe('server page SEO prerender parity', () => {
         expect(hero.querySelector('.server-endpoint-copy')?.getAttribute('data-copy-from')).toBe('server-profile-endpoint');
         expect(hero.querySelector('.server-profile-facts')?.textContent).toContain(getCatalogAuthAnswer(server).label);
         expect(profile.querySelector('section#server-validation')).not.toBeNull();
-        expect(profile.querySelector('details, summary')).toBeNull();
+        expect(profile.querySelector('details:not(#server-client-setup)')).toBeNull();
+        // renderToStaticMarkup renders the lazy client panel fallback. The
+        // browser test verifies the mounted disclosure against the prerender.
+        if (doc === prerendered) expect(profile.querySelector('details#server-client-setup:not([open]) > summary')).not.toBeNull();
         if (server.authType === 'none') expect(profile.querySelector('.authorization-setup')).toBeNull();
       }
       expect(prerendered.querySelector('[aria-labelledby="server-auth-title"] a')?.getAttribute('href'))
