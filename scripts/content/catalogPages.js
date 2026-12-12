@@ -315,10 +315,10 @@ function renderServerConnect(server) {
       `    <section class="server-connect-panel" data-client="${escapeHtml(client.id)}"><h3>${escapeHtml(client.heading)}</h3>${renderConnectSetup(client)}</section>`
     )),
     ...(model.sharedNotes.length ? [`    <h3 class="server-connect-subheading">Notes for every client</h3>${renderNotes(model.sharedNotes)}`] : []),
-    '    <details class="server-connect-agent-details server-connect-detail"><summary>Agent prompt for Claude Code or Codex</summary>',
+    '    <details id="server-agent-instructions" class="server-connect-agent-details server-connect-detail"><summary>Agent prompt for Claude Code or Codex</summary>',
     `      ${renderCopyButton('server-connect-agent-prompt', 'Copy as agent prompt', 'Copy as agent prompt', 'btn-ghost server-connect-agent-copy')}`,
     `      <pre id="server-connect-agent-prompt" tabindex="0">${escapeHtml(model.agentPrompt)}</pre></details>`,
-    '    <details class="server-connect-detail"><summary>Client compatibility</summary><div class="server-connect-table-scroll" tabindex="0" role="region" aria-label="Client compatibility table">',
+    '    <details id="server-client-compatibility" class="server-connect-detail"><summary>Client compatibility</summary><div class="server-connect-table-scroll" tabindex="0" role="region" aria-label="Client compatibility table">',
     '    <table class="server-connect-compat"><thead><tr><th scope="col">Client</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody>',
     ...model.clients.map(client => (
       `      <tr><th scope="row"><a href="${escapeHtml(client.href)}">${escapeHtml(client.label)}</a></th><td data-level="${client.compatibility.level}">${escapeHtml(client.compatibility.label)}</td><td>${escapeHtml(client.compatibility.reason)}</td></tr>`
@@ -330,12 +330,12 @@ function renderServerConnect(server) {
   ].join('\n');
 }
 
-function renderParameters(parameters, label) {
+function renderParameters(parameters, label, id) {
   if (!parameters?.length) {
     return `<p class="server-tool-schema server-tool-schema--empty"><span class="server-tool-schema-label">${label}</span> No parameters</p>`;
   }
   return [
-    `<details class="server-tool-schema"><summary><span class="server-tool-schema-label">${label}</span> <code>${escapeHtml(formatInputSummary(parameters))}</code></summary>`,
+    `<details id="${id}" class="server-tool-schema"><summary><span class="server-tool-schema-label">${label}</span> <code>${escapeHtml(formatInputSummary(parameters))}</code></summary>`,
     `<ul class="server-tool-parameters">${parameters.map(parameter => [
       `<li><code>${escapeHtml(formatArgumentSignature(parameter))}</code>`,
       `<span>${parameter.required ? 'required' : 'optional'}</span>`,
@@ -404,11 +404,11 @@ function renderToolInventory(server) {
     ].join('\n');
   }
   const tools = inventory.tools.items.length
-    ? `<ul class="server-tool-list">${inventory.tools.items.map(tool => renderRow(
+    ? `<ul class="server-tool-list">${inventory.tools.items.map((tool, index) => renderRow(
       tool.name,
       `<span class="server-tool-output${tool.outputSchema ? ' server-tool-output--declared' : ''}">${escapeHtml(formatOutputSchemaPresence(tool))}</span>`,
       tool.description,
-      renderParameters(tool.input, 'Input')
+      renderParameters(tool.input, 'Input', `server-tool-schema-${index}`)
     )).join('')}</ul>`
     : `<p class="server-tool-inventory-empty">${inventory.tools.status === 'unsupported' ? 'This server does not offer tools.' : 'No tools were listed.'}</p>`;
   return [
@@ -418,11 +418,11 @@ function renderToolInventory(server) {
     ...renderResourceSection('server-tool-inventory-resources', 'Resources', inventory.resources),
     ...renderResourceSection('server-tool-inventory-resource-templates', 'Resource templates', inventory.resourceTemplates),
     ...(inventory.prompts.items.length ? [
-      `    <section aria-labelledby="server-tool-inventory-prompts">${renderSectionHeading('server-tool-inventory-prompts', 'Prompts', inventory.prompts)}<ul class="server-tool-list">${inventory.prompts.items.map(prompt => renderRow(
+      `    <section aria-labelledby="server-tool-inventory-prompts">${renderSectionHeading('server-tool-inventory-prompts', 'Prompts', inventory.prompts)}<ul class="server-tool-list">${inventory.prompts.items.map((prompt, index) => renderRow(
         prompt.name,
         '',
         prompt.description,
-        renderParameters(prompt.arguments, 'Arguments')
+        renderParameters(prompt.arguments, 'Arguments', `server-prompt-schema-${index}`)
       )).join('')}</ul></section>`,
     ] : []),
     '  </div></section>',

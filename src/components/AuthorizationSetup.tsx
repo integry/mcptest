@@ -139,7 +139,7 @@ const AuthorizationSetup: React.FC<AuthorizationSetupProps> = ({
       )}
 
       {collapseDetails ? (hasDetails && (
-        <details className="server-connect-detail authorization-setup-detail">
+        <details id="server-provider-requirements" className="server-connect-detail authorization-setup-detail">
           <summary>Provider setup requirements</summary>
           {requirements}
         </details>

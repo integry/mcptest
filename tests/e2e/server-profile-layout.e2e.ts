@@ -1,6 +1,37 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('catalog server profile', () => {
+  for (const [slug, id, label] of [
+    ['context7', 'server-tool-schema-0', 'Input'],
+    ['context7', 'server-agent-instructions', 'Agent prompt for Claude Code or Codex'],
+    ['context7', 'server-client-compatibility', 'Client compatibility'],
+    ['asana', 'server-provider-requirements', 'Provider setup requirements'],
+  ]) {
+    test(`keeps ${label} open from the first Enter and lets the user close it`, async ({ page }) => {
+      await page.goto(`/servers/${slug}/`);
+      const fallback = page.locator('#root > [data-deferred-mount]');
+      const details = page.locator(`#${id}`);
+      const summary = details.locator(':scope > summary');
+      const duplicateIds = () => page.locator('.server-profile [id]').evaluateAll(nodes => {
+        const ids = nodes.map(node => node.id);
+        return ids.filter((id, index) => ids.indexOf(id) !== index);
+      });
+      await expect(fallback).toHaveCount(1);
+      expect(await duplicateIds()).toEqual([]);
+      await expect(summary).toContainText(label);
+      const disclosureIds = () => page.locator('.server-profile details[id]').evaluateAll(nodes => nodes.map(node => node.id));
+      const initialIds = await disclosureIds();
+      await summary.press('Enter');
+      await expect(fallback).toHaveCount(0);
+      await expect(details).toHaveJSProperty('open', true);
+      expect(await disclosureIds()).toEqual(initialIds);
+      expect(await duplicateIds()).toEqual([]);
+      await expect(summary).toBeFocused();
+      await page.keyboard.press('Enter');
+      await expect(details).toHaveJSProperty('open', false);
+    });
+  }
+
   for (const staticOnly of [true, false]) {
     test(`keeps keyboard disclosures and copy feedback on the ${staticOnly ? 'static' : 'mounted'} page`, async ({ page, context }) => {
       await context.grantPermissions(['clipboard-read', 'clipboard-write']);

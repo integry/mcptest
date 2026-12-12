@@ -42,11 +42,12 @@ const ParameterList: React.FC<{ parameters: CapabilityInventoryArgumentV1[] }> =
   </ul>
 );
 
-const InputSchema: React.FC<{ parameters?: CapabilityInventoryArgumentV1[]; label: string }> = ({
+const InputSchema: React.FC<{ id: string; parameters?: CapabilityInventoryArgumentV1[]; label: string }> = ({
+  id,
   parameters,
   label,
 }) => (parameters?.length ? (
-  <details className="server-tool-schema">
+  <details id={id} className="server-tool-schema">
     <summary>
       <span className="server-tool-schema-label">{label}</span>{' '}
       <code>{formatInputSummary(parameters)}</code>
@@ -119,8 +120,8 @@ const InventoryBody: React.FC<{ inventory: CapabilityInventoryV1; serverName: st
         <SectionHeading id="server-tool-inventory-tools" label={`Tools provided by ${serverName}`} section={inventory.tools} />
         {inventory.tools.items.length > 0 ? (
           <ul className="server-tool-list">
-            {inventory.tools.items.map((tool) => (
-              <li key={tool.name} className="server-tool-row">
+            {inventory.tools.items.map((tool, index) => (
+              <li key={`${tool.name}-${index}`} className="server-tool-row">
                 <div className="server-tool-title">
                   <code className="server-tool-name">{tool.name}</code>
                   <span className={`server-tool-output${tool.outputSchema ? ' server-tool-output--declared' : ''}`}>
@@ -128,7 +129,7 @@ const InventoryBody: React.FC<{ inventory: CapabilityInventoryV1; serverName: st
                   </span>
                 </div>
                 {tool.description && <p className="server-tool-description">{tool.description}</p>}
-                <InputSchema parameters={tool.input} label="Input" />
+                <InputSchema id={`server-tool-schema-${index}`} parameters={tool.input} label="Input" />
               </li>
             ))}
           </ul>
@@ -150,13 +151,13 @@ const InventoryBody: React.FC<{ inventory: CapabilityInventoryV1; serverName: st
         <section aria-labelledby="server-tool-inventory-prompts">
           <SectionHeading id="server-tool-inventory-prompts" label="Prompts" section={inventory.prompts} />
           <ul className="server-tool-list">
-            {inventory.prompts.items.map((prompt) => (
-              <li key={prompt.name} className="server-tool-row">
+            {inventory.prompts.items.map((prompt, index) => (
+              <li key={`${prompt.name}-${index}`} className="server-tool-row">
                 <div className="server-tool-title">
                   <code className="server-tool-name">{prompt.name}</code>
                 </div>
                 {prompt.description && <p className="server-tool-description">{prompt.description}</p>}
-                <InputSchema parameters={prompt.arguments} label="Arguments" />
+                <InputSchema id={`server-prompt-schema-${index}`} parameters={prompt.arguments} label="Arguments" />
               </li>
             ))}
           </ul>

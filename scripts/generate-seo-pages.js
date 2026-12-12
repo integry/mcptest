@@ -354,7 +354,7 @@ function renderAuthorizationSetup(server) {
     `    <h2 id="authorization-setup-${escapeHtml(server.id)}-title">${escapeHtml(guidance.statusLabel)}</h2>`,
     `    <p>${escapeHtml(guidance.summary)}</p>`,
     ...(guidance.reviewedAt ? [`    <p>Publisher evidence reviewed <time datetime="${escapeHtml(guidance.reviewedAt)}">${escapeHtml(guidance.reviewedAt)}</time>.</p>`] : []),
-    ...(hasDetails ? ['    <details class="server-connect-detail authorization-setup-detail"><summary>Provider setup requirements</summary>'] : []),
+    ...(hasDetails ? ['    <details id="server-provider-requirements" class="server-connect-detail authorization-setup-detail"><summary>Provider setup requirements</summary>'] : []),
     ...(guidance.clientIdRequired || guidance.clientSecretRequired ? [
       '    <dl class="authorization-setup-requirements">',
       `      <div><dt>Client ID</dt><dd>${guidance.clientIdRequired ? 'Required' : 'Not required'}</dd></div>`,

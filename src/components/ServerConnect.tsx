@@ -165,7 +165,7 @@ const ServerConnect: React.FC<ServerConnectProps> = ({ server }) => {
           </>
         )}
 
-        <details className="server-connect-agent-details server-connect-detail">
+        <details id="server-agent-instructions" className="server-connect-agent-details server-connect-detail">
           <summary>Agent prompt for Claude Code or Codex</summary>
           <CopyButton
             sourceId={AGENT_PROMPT_ID}
@@ -178,7 +178,7 @@ const ServerConnect: React.FC<ServerConnectProps> = ({ server }) => {
           <pre id={AGENT_PROMPT_ID} tabIndex={0}>{model.agentPrompt}</pre>
         </details>
 
-        <details className="server-connect-detail">
+        <details id="server-client-compatibility" className="server-connect-detail">
           <summary>Client compatibility</summary>
           <div className="server-connect-table-scroll" tabIndex={0} role="region" aria-label="Client compatibility table">
             <table className="server-connect-compat">
