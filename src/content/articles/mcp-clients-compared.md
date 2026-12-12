@@ -98,6 +98,8 @@ Large tool catalogs also have a context cost. A client may load names and schema
 
 ## A practical selection rule
 
+![Check the client’s transport, support for the required capabilities, sign-in for the intended account and per-call approval for writes.](../figures/mcp-clients-compared/compatibility-checks.svg "A working connection alone does not tell you whether the client can ask before each write.")
+
 1. Pick the surfaces your users already work in. A technically complete integration that requires switching clients rarely wins.
 2. Eliminate clients that cannot reach your deployment model: local stdio versus public or privately tunneled HTTP.
 3. Verify the required primitive (tools, resources, prompts or interactive UI) against current client documentation.

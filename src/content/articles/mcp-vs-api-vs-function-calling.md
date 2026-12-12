@@ -48,6 +48,8 @@ Take a request to an assistant: "Which of my open invoices are overdue?"
 2. The **host application** receives that request. If the tool came from an MCP server, the host's MCP client sends a `tools/call` request to that server.
 3. The **MCP server** translates the call into a request to the billing system's **API**, for example `GET /v1/invoices?status=open`, and returns the result in MCP's format.
 
+![The model proposes list_invoices, the host sends tools/call to the MCP server, and the server queries the billing API for open invoices.](../figures/mcp-vs-api-vs-function-calling/invoice-request.svg "One invoice lookup crosses three interfaces, each with a different job.")
+
 Without MCP, step 2 is your own code calling the API directly. With MCP, step 2 is a standard protocol, so any MCP host can make the same call to any MCP server.
 
 ## Comparison table

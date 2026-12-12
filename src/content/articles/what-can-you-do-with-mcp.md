@@ -80,6 +80,8 @@ MCP is not limited to chat apps. Both the Claude API and the OpenAI API can atta
 
 **Limits.** No one is watching to approve each call. Give the automation its own credentials with the narrowest permissions the server offers, prefer read-only tools, and log every call. If the same steps run every time, ordinary code that calls the product's API directly is cheaper and more predictable than a model choosing tools; [MCP vs API vs function calling](/learn/mcp-vs-api-vs-function-calling) compares the options.
 
+![For a fixed scheduled task, call the product API directly. If a model chooses tools, restrict its permissions and log every call.](../figures/what-can-you-do-with-mcp/scheduled-work.svg "Use a model for the parts of an automation that require a choice.")
+
 ## What MCP will not do for you
 
 Connecting a server does not make an assistant better at judgment. It still misunderstands requests, and a server can only do what its tools were built to do. A product with a narrow MCP server (search only, say) stays narrow until its publisher adds more tools. Before relying on any server, read its tool list and try a few calls yourself.

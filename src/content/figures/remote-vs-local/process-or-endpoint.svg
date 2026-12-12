@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 381 267">
+  <text class="fig-title" x="8" y="21" text-anchor="start">Local</text>
+  <text class="fig-label fig-muted" x="373" y="21" text-anchor="end">One process per client</text>
+  <rect class="fig-box" x="8" y="36" width="95" height="34" rx="2"/>
+  <text class="fig-title" x="55.5" y="57.5" text-anchor="middle">Client A</text>
+  <rect class="fig-box" x="8" y="83" width="95" height="34" rx="2"/>
+  <text class="fig-title" x="55.5" y="104.5" text-anchor="middle">Client B</text>
+  <rect class="fig-box" x="237" y="36" width="136" height="34" rx="2"/>
+  <text class="fig-title" x="305" y="57.5" text-anchor="middle">Subprocess A</text>
+  <rect class="fig-box" x="237" y="83" width="136" height="34" rx="2"/>
+  <text class="fig-title" x="305" y="104.5" text-anchor="middle">Subprocess B</text>
+  <text class="fig-mono" x="170" y="50" text-anchor="middle">stdio</text>
+  <path class="fig-line" d="M103 59H230"/>
+  <path class="fig-head" d="M237 59l-8 -4v8z"/>
+  <text class="fig-mono" x="170" y="97" text-anchor="middle">stdio</text>
+  <path class="fig-line" d="M103 106H230"/>
+  <path class="fig-head" d="M237 106l-8 -4v8z"/>
+  <path class="fig-rule" d="M8 135H373"/>
+  <text class="fig-title" x="8" y="163" text-anchor="start">Remote</text>
+  <text class="fig-label fig-muted" x="373" y="163" text-anchor="end">One shared endpoint</text>
+  <rect class="fig-box" x="8" y="178" width="95" height="34" rx="2"/>
+  <text class="fig-title" x="55.5" y="199.5" text-anchor="middle">Client A</text>
+  <rect class="fig-box" x="8" y="225" width="95" height="34" rx="2"/>
+  <text class="fig-title" x="55.5" y="246.5" text-anchor="middle">Client B</text>
+  <rect class="fig-box-accent" x="237" y="178" width="136" height="81" rx="2"/>
+  <text class="fig-title fig-accent-text" x="305" y="213.5" text-anchor="middle">Web service</text>
+  <text class="fig-mono" x="305" y="231.5" text-anchor="middle">/mcp</text>
+  <text class="fig-mono" x="170" y="192" text-anchor="middle">HTTP POST</text>
+  <path class="fig-line-accent" d="M103 201H230"/>
+  <path class="fig-head-accent" d="M237 201l-8 -4v8z"/>
+  <text class="fig-mono" x="170" y="239" text-anchor="middle">HTTP POST</text>
+  <path class="fig-line-accent" d="M103 248H230"/>
+  <path class="fig-head-accent" d="M237 248l-8 -4v8z"/>
+</svg>
