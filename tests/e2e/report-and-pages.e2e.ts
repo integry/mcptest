@@ -137,7 +137,7 @@ test('guide library uses a white reading surface in light mode', async ({ page }
 test('article figures have captions and stay within the phone viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
-  await page.goto('/learn/what-is-mcp');
+  await page.goto('/docs/what-is-mcp');
   const figure = page.locator('figure.reading-figure');
   const svg = figure.getByRole('img');
   await expect(svg).toHaveAccessibleName(/MCP|client/i);
