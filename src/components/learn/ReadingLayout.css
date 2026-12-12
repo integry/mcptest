@@ -283,13 +283,25 @@
   -webkit-overflow-scrolling: touch;
 }
 
-/* Never scaled up, and not below two thirds of its drawn size: on a phone the canvas scrolls instead. */
+/* Keep compact figures fully visible where they fit; wide diagrams can scroll locally. */
 .reading-figure-canvas svg {
   display: block;
-  max-width: 100%;
-  min-width: 30rem;
+  max-width: max(100%, 30rem);
   height: auto;
   margin: 0 auto;
+}
+
+.reading-figure-canvas--compact svg {
+  max-width: max(100%, 16rem);
+}
+
+.reading-figure-canvas:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+  .reading-figure-canvas { padding: .5rem; }
 }
 
 .reading-figure figcaption,

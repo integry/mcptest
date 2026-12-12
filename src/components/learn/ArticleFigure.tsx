@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { getFigureCanvasClass } from '../../content/figures';
 import { getLoadedFigure, loadFigure } from '../../content/figureRegistry';
 
 export interface ArticleFigureProps {
@@ -30,7 +31,7 @@ const ArticleFigure: React.FC<ArticleFigureProps> = ({ slug, name, alt, caption 
   return (
     <figure className="reading-figure">
       {figure ? (
-        <div className="reading-figure-canvas">
+        <div className={getFigureCanvasClass(figure.width)} tabIndex={0} role="group" aria-label="Diagram canvas">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox={figure.viewBox}

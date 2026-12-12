@@ -143,6 +143,74 @@ const FORBIDDEN_MARKUP: ReadonlyArray<[RegExp, string]> = [
   [/#[0-9a-f]{3,8}\b|\b(?:rgb|rgba|hsl|hsla|url)\(/i, 'no colour values or url() references; colours come from the fig-* classes'],
 ];
 
+// Both renderers inline this SVG, so accept only the static subset the
+// diagrams actually draw. In particular, unknown tags and attributes must
+// not slip through a blocklist or change meaning in the HTML SVG parser.
+const ELEMENTS = new Map<string, string[]>([
+  ['g', []],
+  ['rect', ['x', 'y', 'width', 'height', 'rx', 'ry']],
+  ['circle', ['cx', 'cy', 'r']],
+  ['ellipse', ['cx', 'cy', 'rx', 'ry']],
+  ['line', ['x1', 'y1', 'x2', 'y2']],
+  ['polygon', ['points']],
+  ['polyline', ['points']],
+  ['path', ['d']],
+  ['text', ['x', 'y', 'dx', 'dy', 'text-anchor']],
+  ['tspan', ['x', 'y', 'dx', 'dy', 'text-anchor']],
+]);
+const NUMBER = /^-?(?:\d+(?:\.\d+)?|\.\d+)$/;
+const SAFE_TEXT = /^(?:[^&<>]|&(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)*$/u;
+
+const checkStaticSvg = (attributes: string, inner: string): string[] => {
+  const errors: string[] = [];
+  const rootAttrs = attributes.trim();
+  if (!/^(?:xmlns="http:\/\/www\.w3\.org\/2000\/svg"\s+viewBox="0 0 [1-9]\d* [1-9]\d*"|viewBox="0 0 [1-9]\d* [1-9]\d*"\s+xmlns="http:\/\/www\.w3\.org\/2000\/svg")$/.test(rootAttrs)) {
+    errors.push('the root takes only xmlns and a positive viewBox');
+  }
+  const parents: string[] = [];
+  for (const [part] of inner.matchAll(/<!--[\s\S]*?-->|<[^<>]+>|[^<]+|</g)) {
+    if (part.startsWith('<!--')) {
+      if (part.slice(4, -3).includes('--')) errors.push('invalid SVG comment');
+      continue;
+    }
+    const closes = /^<\/([a-z]+)>$/.exec(part);
+    if (closes) {
+      if (parents.pop() !== closes[1]) errors.push('unmatched SVG element');
+      continue;
+    }
+    const opens = /^<([a-z]+)((?:\s+[a-z0-9-]+="[^"<>&]*")*)\s*(\/?)>$/.exec(part);
+    if (opens) {
+      const [, tag, extras, selfClosed] = opens;
+      const geometry = ELEMENTS.get(tag);
+      const parent = parents[parents.length - 1];
+      if (!geometry || (parent === 'text' || parent === 'tspan' ? tag !== 'tspan' : tag === 'tspan')
+        || (parent && !['g', 'text', 'tspan'].includes(parent))) {
+        errors.push('only static shapes and text are allowed');
+      }
+      const seen = new Set<string>();
+      for (const [, name, value] of extras.matchAll(/\s+([a-z0-9-]+)="([^"]*)"/g)) {
+        const valid = name === 'class'
+          || ((name === 'fill' || name === 'stroke') && value === 'none')
+          || (geometry?.includes(name) && (
+            name === 'text-anchor' ? ['start', 'middle', 'end'].includes(value)
+              : name === 'd' ? /^[MmZzLlHhVvCcSsQqTtAa0-9+.,\s-]+$/.test(value)
+                : name === 'points' ? /^[0-9+.,\s-]+$/.test(value)
+                  : NUMBER.test(value)
+          ));
+        if (!valid || seen.has(name)) errors.push('unexpected SVG attribute or value');
+        seen.add(name);
+      }
+      if (!selfClosed) parents.push(tag);
+      continue;
+    }
+    if (!SAFE_TEXT.test(part) || (part.trim() && !['text', 'tspan'].includes(parents[parents.length - 1] ?? ''))) {
+      errors.push('only static shapes and text are allowed');
+    }
+  }
+  if (parents.length) errors.push('unmatched SVG element');
+  return errors;
+};
+
 /** Problems with a figure's SVG source; empty when it follows the contract. */
 export const validateFigureSvg = (source: string): string[] => {
   const svg = source.trim();
@@ -150,6 +218,7 @@ export const validateFigureSvg = (source: string): string[] => {
   if (!root) return ['the file must be a single <svg> element'];
   const errors: string[] = [];
   const [, attributes, inner] = root;
+  errors.push(...checkStaticSvg(attributes, inner));
   if (!/\sxmlns="http:\/\/www\.w3\.org\/2000\/svg"/.test(attributes)) errors.push('the root needs xmlns="http://www.w3.org/2000/svg"');
   const viewBox = /\sviewBox="0 0 (\d+) (\d+)"/.exec(attributes);
   if (!viewBox) {
@@ -195,6 +264,10 @@ const escapeAttribute = (value: string) => value
   .replace(/"/g, '&quot;')
   .replace(/</g, '&lt;')
   .replace(/>/g, '&gt;');
+
+export const getFigureCanvasClass = (width: number) => (
+  width <= 400 ? 'reading-figure-canvas reading-figure-canvas--compact' : 'reading-figure-canvas'
+);
 
 /** The `<svg>` element ArticleFigure renders, for the static renderer in the build script. */
 export const renderFigureSvgHtml = (svg: FigureSvg, alt: string): string => (
