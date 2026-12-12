@@ -1039,7 +1039,7 @@ function renderLandingPreview(sample = LANDING_PREVIEW_SAMPLE) {
     ...sample.tools.map(tool => `        <li><span class="landing-preview-tool">${escapeHtml(tool.name)}</span><span class="landing-preview-tool-description">${escapeHtml(tool.description)}</span></li>`),
     '      </ul>',
     '    </div>',
-    ...sample.exchange.map(message => `<div class="landing-preview-section"><p class="landing-preview-heading">${message.direction === 'request' ? 'Request' : 'Result'}</p><p class="landing-preview-direction">${escapeHtml(message.label)}</p><code class="landing-preview-json">${escapeHtml(JSON.stringify(JSON.parse(message.body), null, 2))}</code></div>`),
+    ...sample.exchange.map(message => `<div class="landing-preview-section landing-preview-message"><p class="landing-preview-heading">${message.direction === 'request' ? 'Request' : 'Response'}</p><p class="landing-preview-direction">${escapeHtml(message.label)}</p><code class="landing-preview-json">${escapeHtml(message.body)}</code></div>`),
     '  </figure>',
   ].join('\n');
 }
@@ -1086,6 +1086,10 @@ function renderLandingFallback(catalogCount, quickPicks = [], { advancedToggle =
     `    <ul class="landing-trust" aria-label="${escapeHtml(LANDING_TRUST_LABEL)}">`,
     ...LANDING_TRUST_POINTS.map(point => `      <li>${escapeHtml(point)}</li>`),
     '    </ul>',
+    '    <div class="landing-shortcuts">',
+    `      <a href="/catalog"><i class="bi bi-grid" aria-hidden="true"></i> Browse catalog (${catalogCount})</a>`,
+    '      <a href="/guides"><i class="bi bi-book" aria-hidden="true"></i> Read guides</a>',
+    '    </div>',
     '  </div>',
     renderLandingPreview(),
     '  </div>',

@@ -1741,7 +1741,7 @@ span.health-indicator.health-indicator-gray {
 /* Catalog header: title, count and filters on one calm band above a hairline. */
 .catalog-command-bar {
   display: grid;
-  grid-template-columns: minmax(260px, 0.8fr) minmax(560px, 1.2fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   align-items: end;
   margin-bottom: var(--space-4);
@@ -1749,7 +1749,33 @@ span.health-indicator.health-indicator-gray {
   border-bottom: 1px solid var(--border-color);
 }
 
-.catalog-command-copy h2 {
+.catalog-view {
+  container: catalog / inline-size;
+}
+
+.catalog-command-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-4);
+}
+
+.catalog-command-copy > :not(.btn) {
+  grid-column: 1;
+}
+
+.catalog-command-copy > .btn {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  justify-self: start;
+  margin-top: 0 !important;
+}
+
+.catalog-command-copy:has(.catalog-category-breadcrumb) {
+  display: block;
+}
+
+.catalog-command-copy :is(h1, h2) {
   font-size: var(--text-2xl);
   letter-spacing: -0.03em;
 }
@@ -1760,7 +1786,7 @@ span.health-indicator.health-indicator-gray {
 
 .catalog-filters {
   display: grid;
-  grid-template-columns: minmax(240px, 1.5fr) minmax(150px, 0.75fr) minmax(150px, 0.75fr);
+  grid-template-columns: minmax(0, 1fr) 15rem 14rem;
   gap: var(--space-2);
   align-items: end;
 }
@@ -1850,6 +1876,9 @@ span.health-indicator.health-indicator-gray {
 .catalog-category-rail {
   position: sticky;
   top: 0;
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
@@ -1875,7 +1904,7 @@ span.health-indicator.health-indicator-gray {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: 0.3125rem var(--space-2);
+  padding: 0.4375rem var(--space-2);
   color: var(--text-accent);
   border: 0;
   border-radius: var(--border-radius-sm);
@@ -1896,14 +1925,14 @@ span.health-indicator.health-indicator-gray {
 }
 
 /* The selected category reads like the active sidebar item. */
-.catalog-category-option[aria-pressed='true'] {
+.catalog-category-option[aria-current='page'] {
   color: var(--accent-text);
   background: var(--accent-wash);
   box-shadow: inset var(--rail-width) 0 0 var(--primary-color);
   font-weight: var(--weight-semibold);
 }
 
-.catalog-category-option[aria-pressed='true'] > span:last-child {
+.catalog-category-option[aria-current='page'] > span:last-child {
   color: var(--accent-text);
 }
 
@@ -1912,7 +1941,7 @@ span.health-indicator.health-indicator-gray {
   box-shadow: var(--focus-ring);
 }
 
-.catalog-category-option:disabled {
+.catalog-category-option[aria-disabled='true'] {
   cursor: not-allowed;
   color: var(--disabled-text);
 }
@@ -1956,7 +1985,7 @@ span.health-indicator.health-indicator-gray {
   grid-template-columns: 2.5rem minmax(0, 1.5fr) minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-4);
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-4);
   transition: background-color var(--motion-fast) ease;
 }
 
@@ -1975,7 +2004,7 @@ span.health-indicator.health-indicator-gray {
   line-height: 1.45;
   text-overflow: ellipsis;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
+  -webkit-line-clamp: 2;
 }
 
 .catalog-server-heading {
@@ -1992,8 +2021,9 @@ span.health-indicator.health-indicator-gray {
 
 .catalog-server-title-row h3 {
   margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  overflow-wrap: anywhere;
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
   line-height: 1.3;
 }
 
@@ -2013,7 +2043,7 @@ span.health-indicator.health-indicator-gray {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-1) var(--space-2);
+  gap: var(--space-2);
   min-width: 0;
 }
 
@@ -2106,8 +2136,8 @@ a.catalog-listing-source:hover {
   gap: var(--space-1);
 }
 
-/* Metadata tags are neutral pills from the palette in both themes; only the
-   architecture and auth tags carry a hue, as soft tints of their tokens. */
+/* Keep the protocol labels quiet. Only the observed browser verdict
+   uses status colour; authentication is a requirement, not a warning. */
 .badge.catalog-metadata-badge {
   border-color: var(--border-strong);
   background: var(--card-bg-secondary);
@@ -2120,15 +2150,15 @@ a.catalog-listing-source:hover {
 }
 
 .badge.catalog-metadata-badge--architecture {
-  border-color: color-mix(in srgb, var(--accent-violet) 32%, var(--card-bg));
-  background: color-mix(in srgb, var(--accent-violet) 10%, var(--card-bg));
-  color: var(--accent-violet);
+  font-family: var(--font-family-mono);
+  font-weight: var(--weight-medium);
 }
 
 .badge.catalog-metadata-badge--auth {
-  border-color: color-mix(in srgb, var(--warning-color) 32%, var(--card-bg));
-  background: color-mix(in srgb, var(--warning-color) 10%, var(--card-bg));
-  color: var(--warning-color);
+  order: -1;
+  background: var(--card-bg);
+  color: var(--text-color);
+  font-weight: var(--weight-semibold);
 }
 
 button.badge.catalog-metadata-badge--category {
@@ -2148,6 +2178,7 @@ button.badge.catalog-metadata-badge--category:focus-visible {
 }
 
 .catalog-browser-evidence {
+  order: -1;
   display: inline-flex;
 }
 
@@ -2165,10 +2196,9 @@ button.badge.catalog-metadata-badge--category:focus-visible {
 
 .catalog-card-actions {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
 }
 
 .catalog-report-link {
@@ -2295,18 +2325,7 @@ pre.bg-light code {
   background: color-mix(in srgb, var(--primary-color) 18%, var(--card-bg));
 }
 
-@media (max-width: 1499.98px) {
-  .catalog-command-bar {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
-  }
-
-  .catalog-filters {
-    grid-template-columns: minmax(220px, 1fr) repeat(2, minmax(160px, 0.65fr));
-  }
-}
-
-@media (max-width: 1199.98px) {
+@container catalog (width < 67rem) {
   .catalog-server-list-item {
     contain-intrinsic-block-size: auto 7rem;
   }
@@ -2318,19 +2337,14 @@ pre.bg-light code {
   .catalog-server-meta {
     grid-column: 2;
   }
-}
 
-@media (max-width: 1099.98px) {
-  .catalog-filters {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .catalog-search-field {
-    grid-column: 1 / -1;
+  .catalog-card-actions {
+    grid-column: 3;
+    grid-row: 1 / 3;
   }
 }
 
-@media (max-width: 991.98px) {
+@container catalog (width < 54rem) {
   .catalog-content-layout {
     display: block;
   }
@@ -2350,7 +2364,9 @@ pre.bg-light code {
   .catalog-search-field {
     grid-column: 1 / -1;
   }
+}
 
+@media (max-width: 991.98px) {
   .suggested-server-grid {
     grid-template-columns: 1fr;
   }
@@ -2408,8 +2424,29 @@ pre.bg-light code {
     margin-left: 0;
   }
 
+  .view-panel .container-fluid.py-4 > .row > .col {
+    padding: 1.15rem;
+  }
+}
+
+@container catalog (width < 44rem) {
+  .catalog-command-bar {
+    gap: var(--space-3);
+  }
+
+  .catalog-command-copy {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .catalog-command-copy :is(h1, h2) {
+    font-size: var(--text-xl);
+  }
+
   .catalog-filters {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
   }
 
@@ -2494,24 +2531,37 @@ pre.bg-light code {
   .catalog-server-row {
     grid-template-columns: 2.5rem minmax(0, 1fr);
     gap: var(--space-2) var(--space-3);
-    padding: var(--space-3) 0;
+    padding: var(--space-4) var(--space-3);
+    align-items: start;
   }
 
   .catalog-server-meta,
   .catalog-card-actions {
-    grid-column: 2;
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .catalog-card-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--space-1);
+  }
+
+  .catalog-card-actions > :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .catalog-server-badges .badge {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .catalog-server-title-row {
     flex-wrap: wrap;
-  }
-
-  .catalog-server-description {
-    -webkit-line-clamp: 2;
-  }
-
-  .view-panel .container-fluid.py-4 > .row > .col {
-    padding: 1.15rem;
   }
 }
 
@@ -4180,8 +4230,8 @@ pre.bg-light code {
    phones), so it is high-opacity frosted rather than see-through glass, and
    it lifts off the page only once the page has scrolled. */
 .app-header {
-  min-height: 4rem;
-  padding: 0 clamp(1rem, 2.2vw, 2rem);
+  min-height: 3.75rem;
+  padding: 0 clamp(0.75rem, 1.5vw, 1.5rem);
   background-color: var(--header-bg);
   -webkit-backdrop-filter: var(--header-filter);
   backdrop-filter: var(--header-filter);
@@ -4204,9 +4254,9 @@ pre.bg-light code {
 }
 
 .app-header .app-brand-title {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.04em;
 }
 
 .app-header .app-brand-subtitle {
@@ -4234,10 +4284,7 @@ pre.bg-light code {
 .desktop-sidebar {
   padding: var(--space-5) 0 0 !important;
   background: var(--sidebar-bg);
-  -webkit-backdrop-filter: var(--glass-filter);
-  backdrop-filter: var(--glass-filter);
-  border-right: 1px solid var(--glass-border);
-  box-shadow: inset -1px 0 0 var(--hairline);
+  border-right: 1px solid var(--border-color);
 }
 
 .app-sidenav .sidenav-section-label {
@@ -4246,10 +4293,10 @@ pre.bg-light code {
 }
 
 .app-sidenav .nav-link {
-  min-height: 2.25rem;
+  min-height: 2.5rem;
   padding: 0.5rem var(--space-5);
-  color: var(--text-muted);
-  font-size: var(--text-sm);
+  color: var(--text-accent);
+  font-size: var(--text-base);
   font-weight: var(--weight-medium);
 }
 
@@ -4265,9 +4312,9 @@ pre.bg-light code {
 }
 
 .app-sidenav .nav-link.active {
-  color: var(--text-color);
-  background-color: var(--active-wash);
-  box-shadow: inset 3px 0 0 var(--rail-color), var(--glass-highlight);
+  color: var(--accent-text);
+  background-color: var(--accent-wash);
+  box-shadow: inset var(--rail-width) 0 0 var(--rail-color);
   font-weight: var(--weight-semibold);
 }
 
@@ -4281,7 +4328,20 @@ pre.bg-light code {
 }
 
 .app-sidenav .sidenav-link--primary.active {
-  color: var(--text-color);
+  color: var(--accent-text);
+}
+
+@container app-shell (width < 1180px) {
+  .app-sidenav .nav-link {
+    min-height: 2.75rem;
+  }
+}
+
+@container app-shell (width < 48rem) {
+  .app-header .app-brand-subtitle,
+  .app-header .app-header-actions {
+    display: none !important;
+  }
 }
 
 .app-sidenav .sidenav-section-toggle.nav-link {

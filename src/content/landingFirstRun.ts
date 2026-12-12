@@ -18,7 +18,7 @@ export const LANDING_FIELD_HELP =
 export const LANDING_CONNECT_LABEL = 'Connect';
 
 /** Labels the presets as the alternative to pasting a URL. */
-export const LANDING_ALTERNATIVES_LABEL = 'No server yet? Try one of these';
+export const LANDING_ALTERNATIVES_LABEL = 'Try a public server without signing in';
 export const LANDING_SAMPLE_LABEL = 'Run a sample test';
 /** Followed by the sample server's name, e.g. `Connects to Context7, a public server with no sign-in`. */
 export const LANDING_SAMPLE_NOTE_PREFIX = 'Connects to';

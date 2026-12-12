@@ -8,9 +8,8 @@
 export const LANDING_HEADLINE = 'Test remote MCP servers online';
 
 export const LANDING_LEDE =
-  'Inspect, debug and evaluate a remote MCP server in your browser. Paste its endpoint URL: '
-  + 'mcptest.io negotiates the protocol, handles authorization, and lists its tools, resources '
-  + 'and prompts next to the raw JSON-RPC traffic.';
+  'Inspect, debug and evaluate a server in your browser. Paste a URL to explore tools, resources and prompts, '
+  + 'then follow each JSON-RPC request and response.';
 
 /**
  * Shown under the connect form. Signing in only syncs saved workspaces and

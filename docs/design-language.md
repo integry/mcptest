@@ -51,8 +51,9 @@ restyles it. Components consume tokens; they never hard-code a hex value.
   URLs, method and tool names, protocol versions, status chips, counts, the
   session tabs, table headings and the small capital section labels. Body
   copy, headings and buttons stay in Inter.
-- **Square corners, soft lift.** Panels, bars and buttons use a 2px radius;
-  header controls soften to `--button-radius-lg`; status chips are pills.
+- **Consistent corners, soft lift.** Panels, bars and buttons use an 8px radius;
+  compact controls and inline code use 5px. The example exchange uses
+  `--terminal-bg`, `--terminal-text` and `--terminal-accent` in both themes.
   Bars that float on the wash (the endpoint bar, diagnostics, the attempts
   table) use `--shadow-glass`; menus and dialogs use `--shadow-float`.
 
@@ -66,9 +67,9 @@ restyles it. Components consume tokens; they never hard-code a hex value.
 | `--font-family-mono` | JetBrains Mono Variable | URLs, methods, tool names, versions, counts, status chips, session tabs, section labels |
 | `--text-2xs` … `--text-2xl` | 11, 12, 13, 14, 16, 18, 22, 28px | Type scale. Body is `--text-base` (14px); nothing is smaller than `--text-2xs` |
 | `--weight-regular/medium/semibold/bold` | 400 / 500 / 600 / 650 | Headings 650, labels and buttons 600, body 400 |
-| `--border-radius`, `--button-radius` | 0.125rem | Cards, panels, inputs, menus, buttons, status chips' containers |
+| `--border-radius`, `--button-radius` | 0.5rem | Cards, panels, inputs, menus, buttons, status chips' containers |
 | `--button-radius-lg` | 0.5rem | Header controls (theme toggle, sign in, logo tile) |
-| `--border-radius-sm`, `--button-radius-sm` | 0.125rem | Small controls, status chips, inline code |
+| `--border-radius-sm`, `--button-radius-sm` | 0.3125rem | Small controls, status chips, inline code |
 | `--radius-pill` | 999px | Status dots and progress tracks only |
 | `--space-1` … `--space-8` | 4px steps | All padding, margins and gaps |
 | `--main-pad` | clamp(1rem, 2vw, 1.5rem) | Workspace padding; the session strip bleeds back across it |
