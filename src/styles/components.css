@@ -183,43 +183,73 @@
   overflow-wrap: anywhere;
 }
 
-.server-profile-disclosure,
+.server-profile [id] {
+  scroll-margin-block-start: 1.5rem;
+}
+
+.server-outline,
+.server-client-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.9;
+  font-weight: var(--weight-medium);
+}
+
+.server-outline {
+  border-block: 1px solid var(--border-color);
+  margin-bottom: var(--space-5);
+}
+
+.server-fact-section,
 .server-connect-detail {
   min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.server-fact-section {
+  margin-bottom: var(--space-6);
+}
+
+.server-connect-detail {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--border-color);
 }
 
-.server-profile-disclosure:last-of-type {
-  border-bottom: 1px solid var(--border-color);
-}
-
-.server-profile-disclosure > summary,
-.server-connect-detail > summary {
-  padding: 0.85rem 0;
-  cursor: pointer;
+.server-connect-detail > h3,
+.server-detail-extras h3,
+.server-profile .authorization-setup h2 {
+  font-size: 1rem;
   font-weight: var(--weight-semibold);
 }
 
-.server-profile-disclosure > summary span + span {
+.server-fact-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+.server-fact-section > h2,
+.server-fact-heading h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.server-fact-heading > span {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-inline-start: var(--space-3);
   font-size: 0.8125rem;
   font-weight: var(--weight-medium);
 }
 
-.authorization-setup-detail > summary {
-  padding: 0.6rem 0 0;
-}
-
-.authorization-setup-detail[open] > summary {
-  padding-block-end: 0.75rem;
-}
-
-.server-profile-disclosure-body {
-  padding: 0 0 var(--space-4);
-  overflow-wrap: anywhere;
+.server-profile .server-connect-table-scroll {
+  max-width: 100%;
 }
 
 .server-connect-table-scroll {
@@ -229,10 +259,6 @@
 
 .server-connect-table-scroll table {
   min-width: 36rem;
-}
-
-.server-connect-agent-details > pre {
-  margin-top: var(--space-2);
 }
 
 .server-status-dot {
@@ -347,7 +373,7 @@
   overflow-wrap: anywhere;
 }
 
-.server-profile-disclosure-body.server-detail-columns {
+.server-fact-body.server-detail-columns {
   padding-top: var(--space-3);
 }
 
@@ -366,14 +392,14 @@
   min-width: 0;
 }
 
-.server-detail-columns h2,
+.server-detail-columns h3,
 .server-next-steps h2 {
   margin: 0 0 var(--space-3);
   font-size: var(--text-md);
   font-weight: var(--weight-semibold);
 }
 
-.server-detail-columns h3,
+.server-detail-columns h4,
 .server-summary-grid dt,
 .server-connection-specs dt {
   color: var(--text-muted);
@@ -382,7 +408,7 @@
   font-size: var(--text-sm);
 }
 
-.server-detail-columns h3 {
+.server-detail-columns h4 {
   margin: var(--space-4) 0 var(--space-1);
 }
 
@@ -431,18 +457,32 @@
 }
 
 .server-detail-extras {
-  margin-top: var(--space-4);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+  gap: var(--space-4) var(--space-8);
+  margin-top: var(--space-5);
 }
 
-.server-detail-extras summary {
-  padding: var(--space-2) 0;
-  color: var(--accent-text);
-  font-weight: var(--weight-medium);
+.server-detail-extras > section {
+  min-width: 0;
 }
 
 .server-detail-extras p {
+  margin: 0;
   max-width: 72ch;
-  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+#server-validation-message p {
+  color: var(--text-muted);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+}
+
+.server-profile #server-share .badge-embed-code {
+  min-height: 9rem;
+  field-sizing: content;
 }
 
 .server-provider-notes {
@@ -575,12 +615,6 @@
   border: 0;
 }
 
-/*
- * Server page "Connect it" (ServerConnect.tsx, catalogPages.js): radios pick
- * the client panel with CSS alone, so the prerendered page switches clients
- * before the app mounts. The nth radio shows the nth panel (the panels are
- * the section's only sections); a rule per position covers up to 12 clients.
- */
 .server-connect-agent-copy,
 .client-setup-copy {
   display: inline-flex;
@@ -589,76 +623,31 @@
   border: 1px solid var(--border-color);
 }
 
-.server-connect-switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 1rem;
-  padding: 0;
-  border: 0;
-}
-
-.server-connect-switch input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.server-connect-switch label {
-  padding: 0.35rem 0.6rem;
-  border: 1px solid transparent;
-  border-radius: var(--button-radius);
-  color: var(--text-muted);
-  font-size: 0.875rem;
-  font-weight: var(--weight-medium);
-  cursor: pointer;
-}
-
-.server-connect-switch label:hover,
-.server-connect-switch :checked + label {
-  border-color: var(--border-color);
-  color: var(--text-color);
-  background: var(--card-bg-secondary);
-}
-
-.server-connect-switch :checked + label {
-  font-weight: var(--weight-semibold);
-}
-
-.server-connect-switch :focus-visible + label {
-  outline: 3px solid color-mix(in srgb, var(--primary-color) 35%, transparent);
-  outline-offset: 2px;
+.server-client-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr));
+  column-gap: var(--space-6);
 }
 
 .server-connect-panel {
-  display: none;
   min-width: 0;
-  padding: clamp(1rem, 3vw, 1.4rem);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius);
-  background: var(--card-bg-secondary);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--border-color);
+  overflow-wrap: anywhere;
 }
 
-.server-connect:has(:nth-of-type(1):checked) section:nth-of-type(1),
-.server-connect:has(:nth-of-type(2):checked) section:nth-of-type(2),
-.server-connect:has(:nth-of-type(3):checked) section:nth-of-type(3),
-.server-connect:has(:nth-of-type(4):checked) section:nth-of-type(4),
-.server-connect:has(:nth-of-type(5):checked) section:nth-of-type(5),
-.server-connect:has(:nth-of-type(6):checked) section:nth-of-type(6),
-.server-connect:has(:nth-of-type(7):checked) section:nth-of-type(7),
-.server-connect:has(:nth-of-type(8):checked) section:nth-of-type(8),
-.server-connect:has(:nth-of-type(9):checked) section:nth-of-type(9),
-.server-connect:has(:nth-of-type(10):checked) section:nth-of-type(10),
-.server-connect:has(:nth-of-type(11):checked) section:nth-of-type(11),
-.server-connect:has(:nth-of-type(12):checked) section:nth-of-type(12) {
-  display: block;
+.server-client-index {
+  padding-top: 0;
 }
 
-/* Without :has() the static page shows every panel; the app hides unselected ones with [hidden]. */
-@supports not selector(:has(*)) {
-  .server-connect-panel:not([hidden]) {
-    display: block;
-  }
+.server-connect .server-section-heading {
+  margin-bottom: var(--space-2);
+  padding-bottom: 0;
+  border: none;
+}
+
+.server-connect :is(.card-body, .server-connect-detail, .server-client-grid) {
+  min-width: 0;
 }
 
 .server-connect-panel h3,
@@ -704,16 +693,16 @@
 }
 
 .client-setup-code-wrap {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
   min-width: 0;
 }
 
 .client-setup-code-wrap pre,
-.server-connect-agent pre {
-  min-height: 5.5rem;
-  max-height: 22rem;
+.server-connect-agent-details pre {
   margin: 0;
-  padding: var(--space-3) 5rem var(--space-3) var(--space-3);
+  padding: var(--space-3);
   overflow: auto;
   border: 1px solid var(--border-color);
   border-radius: var(--code-radius);
@@ -727,7 +716,7 @@
   -webkit-user-select: text;
 }
 
-.server-connect-agent pre {
+.server-connect-agent-details pre {
   margin-top: 0.5rem;
   padding-right: var(--space-3);
   white-space: pre-wrap;
@@ -735,9 +724,7 @@
 }
 
 .client-setup-copy {
-  position: absolute;
-  top: 0.65rem;
-  right: 0.65rem;
+  align-self: flex-start;
   background: var(--card-bg-secondary);
 }
 
@@ -831,29 +818,8 @@
     gap: var(--space-2);
   }
 
-  .server-connect-switch {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.25rem;
-  }
-
-  .server-connect-switch label {
-    display: grid;
-    place-items: center;
-    min-height: 2.75rem;
-    padding: 0.25rem 0.2rem;
-    text-align: center;
-    line-height: 1.15;
-  }
-
   .server-endpoint-copy {
     min-height: 2.75rem;
-  }
-
-  .server-profile-disclosure > summary span + span {
-    display: flex;
-    margin-inline-start: 1rem;
-    margin-top: 0.2rem;
   }
 
   .server-spec-list > div {
@@ -862,8 +828,6 @@
   }
 
   .client-setup-code-wrap pre {
-    padding-top: 3.5rem;
-    padding-right: 1rem;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
@@ -5559,3 +5523,15 @@ pre.bg-light code {
   background-color: transparent !important;
 }
 
+
+@media (max-width: 380px) {
+  .server-profile-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .server-profile-facts > div {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+}

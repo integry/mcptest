@@ -120,7 +120,7 @@ describe('prerendered server tool inventory', () => {
     expect(html).toContain('<h2 id="server-tool-inventory-title">Tool inventory</h2>');
     expect(html).toContain('What the catalog validator observed on <time datetime="');
     expect(html).toContain(`<code class="server-tool-name">${tool.name}</code>`);
-    expect(html).toContain('<details id="server-tool-schema-0" class="server-tool-schema"><summary><span class="server-tool-schema-label">Input</span> <code>query: string</code></summary>');
+    expect(html).toContain('<div id="server-tool-schema-0" class="server-tool-schema"><p><span class="server-tool-schema-label">Input</span> <code>query: string</code></p>');
     expect(html).toMatch(/class="server-tool-output[^"]*">(outputSchema declared|No outputSchema|outputSchema not recorded)</);
     expect(html).toContain('<a href="/catalog/documentation">Documentation</a>');
     expect(data['@type']).toEqual(['WebAPI', 'SoftwareApplication']);

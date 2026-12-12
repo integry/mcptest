@@ -7,14 +7,14 @@ interface AuthorizationSetupProps {
   /** Reports use current catalog guidance, not evidence observed by the run. */
   currentCatalogContext?: boolean;
   compact?: boolean;
-  collapseDetails?: boolean;
+  profile?: boolean;
 }
 
 const AuthorizationSetup: React.FC<AuthorizationSetupProps> = ({
   guidance,
   currentCatalogContext = false,
   compact = false,
-  collapseDetails = false,
+  profile = false,
 }) => {
   const [copyStatus, setCopyStatus] = useState('');
   const copyCallback = async (callback: string) => {
@@ -30,6 +30,7 @@ const AuthorizationSetup: React.FC<AuthorizationSetupProps> = ({
     }
   };
 
+  const Heading = profile ? 'h2' : 'h3';
   const hasDetails = Boolean(guidance.clientIdRequired || guidance.clientSecretRequired
     || guidance.settings.length || guidance.callbacks.length || guidance.steps.length
     || guidance.alternativeHeaderTemplate || guidance.registrationUrl || guidance.documentationUrl);
@@ -118,9 +119,9 @@ const AuthorizationSetup: React.FC<AuthorizationSetupProps> = ({
       <div className="authorization-setup-heading">
         <div>
           <p className="authorization-setup-kicker">Authorization setup</p>
-          <h3 id={`authorization-setup-${guidance.catalogId || 'target'}-title`}>
+          <Heading id={`authorization-setup-${guidance.catalogId || 'target'}-title`}>
             {guidance.statusLabel}
-          </h3>
+          </Heading>
         </div>
         {guidance.reviewedAt && (
           <span className="authorization-setup-reviewed">
@@ -138,11 +139,11 @@ const AuthorizationSetup: React.FC<AuthorizationSetupProps> = ({
         </p>
       )}
 
-      {collapseDetails ? (hasDetails && (
-        <details id="server-provider-requirements" className="server-connect-detail authorization-setup-detail">
-          <summary>Provider setup requirements</summary>
+      {profile ? (hasDetails && (
+        <section id="server-provider-requirements" className="server-connect-detail">
+          <h3>Provider setup requirements</h3>
           {requirements}
-        </details>
+        </section>
       )) : requirements}
       <span className="visually-hidden" role="status" aria-live="polite">{copyStatus}</span>
     </section>

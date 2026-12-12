@@ -1,39 +1,41 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('catalog server profile', () => {
-  for (const [slug, id, label] of [
-    ['context7', 'server-tool-schema-0', 'Input'],
-    ['context7', 'server-agent-instructions', 'Agent prompt for Claude Code or Codex'],
-    ['context7', 'server-client-compatibility', 'Client compatibility'],
-    ['asana', 'server-provider-requirements', 'Provider setup requirements'],
-  ]) {
-    test(`keeps ${label} open from the first Enter and lets the user close it`, async ({ page }) => {
+  for (const slug of ['context7', 'asana', 'signal8']) {
+    test(`shows all ${slug} information before and after the first keyboard interaction`, async ({ page }) => {
       await page.goto(`/servers/${slug}/`);
       const fallback = page.locator('#root > [data-deferred-mount]');
-      const details = page.locator(`#${id}`);
-      const summary = details.locator(':scope > summary');
-      const duplicateIds = () => page.locator('.server-profile [id]').evaluateAll(nodes => {
-        const ids = nodes.map(node => node.id);
-        return ids.filter((id, index) => ids.indexOf(id) !== index);
-      });
+      const profile = page.locator('.server-profile');
       await expect(fallback).toHaveCount(1);
-      expect(await duplicateIds()).toEqual([]);
-      await expect(summary).toContainText(label);
-      const disclosureIds = () => page.locator('.server-profile details[id]').evaluateAll(nodes => nodes.map(node => node.id));
-      const initialIds = await disclosureIds();
-      await summary.press('Enter');
+      const inspect = () => profile.evaluate(node => {
+        const ids = [...node.querySelectorAll('[id]')].map(element => element.id);
+        const targets = [...node.querySelectorAll<HTMLAnchorElement>('.server-outline a, .server-client-index a')];
+        return {
+          duplicates: ids.filter((id, index) => ids.indexOf(id) !== index),
+          missing: targets.filter(a => !node.querySelector(a.hash)?.getClientRects().length).map(a => a.hash),
+          concealed: [...node.querySelectorAll('details, summary, [hidden], input[type=radio]')].map(el => el.tagName),
+          clients: [...node.querySelectorAll('.server-connect-panel')].filter(el => el.getClientRects().length).length,
+          schemas: [...node.querySelectorAll('.server-tool-parameters')].filter(el => el.getClientRects().length).length,
+          headings: [...node.querySelectorAll('h2, h3')].map(el => el.textContent?.trim()),
+        };
+      });
+      const initial = await inspect();
+      expect(initial).toMatchObject({ duplicates: [], missing: [], concealed: [], clients: 10 });
+      if (slug !== 'asana') expect(initial.schemas).toBeGreaterThan(0);
+      if (slug === 'asana') await expect(profile.locator('#server-provider-requirements')).toBeVisible();
+      await profile.locator('.server-outline a[href="#server-client-compatibility"]').press('Enter');
       await expect(fallback).toHaveCount(0);
-      await expect(details).toHaveJSProperty('open', true);
-      expect(await disclosureIds()).toEqual(initialIds);
-      expect(await duplicateIds()).toEqual([]);
-      await expect(summary).toBeFocused();
-      await page.keyboard.press('Enter');
-      await expect(details).toHaveJSProperty('open', false);
+      await expect(page).toHaveURL(/#server-client-compatibility$/);
+      await expect(profile.locator('#server-client-compatibility')).toBeInViewport();
+      expect(await inspect()).toEqual(initial);
+      for (const target of ['#server-agent-instructions pre', '#server-validation-message p', '#server-auth-help p', '#server-sources', '#server-share textarea', '.server-related-list']) {
+        await expect(profile.locator(target).first()).toBeVisible();
+      }
     });
   }
 
   for (const staticOnly of [true, false]) {
-    test(`keeps keyboard disclosures and copy feedback on the ${staticOnly ? 'static' : 'mounted'} page`, async ({ page, context }) => {
+    test(`keeps visible access notes and copy feedback on the ${staticOnly ? 'static' : 'mounted'} page`, async ({ page, context }) => {
       await context.grantPermissions(['clipboard-read', 'clipboard-write']);
       if (staticOnly) await page.route('**/assets/bootstrapApp-*.js', route => route.abort());
       await page.goto('/servers/context7/');
@@ -41,10 +43,10 @@ test.describe('catalog server profile', () => {
       await expect(fallback).toHaveCount(1);
       const facts = page.locator('.server-profile-facts');
       await expect(facts).toContainText('Tools may require OAuth');
-      await page.locator('#server-validation > summary').press('Enter');
+      await page.keyboard.press('Tab');
       await expect(fallback).toHaveCount(staticOnly ? 1 : 0);
       await expect(facts).toContainText('Tools may require OAuth');
-      await expect(page.locator('#server-validation[open] .server-check-warning')).toBeVisible();
+      await expect(page.locator('#server-validation .server-check-warning')).toBeVisible();
       const copy = page.locator('[data-copy-from="server-address-0"]');
       await copy.press('Enter');
       await expect(copy).toHaveAccessibleName(/^Copied endpoint: Listed/);
@@ -64,31 +66,24 @@ test.describe('catalog server profile', () => {
       await expect(profile.locator('.authorization-setup')).toHaveCount(0);
       await expect(profile.locator('.server-connect-panel[data-client="claude-code"]')).toBeVisible();
 
-      // The client switch works on the prerendered page and survives the app mount.
-      await profile.locator('label[for="connect-codex-cli"]').click();
+      await profile.locator('.server-client-index a[href="#connect-codex-cli"]').click();
       await expect(page.locator("#root > [data-deferred-mount]")).toHaveCount(0);
-      await expect(profile.locator('.server-connect-panel[data-client="codex-cli"]')).toBeVisible();
-      await expect(profile.locator('.server-connect-panel[data-client="claude-code"]')).toBeHidden();
+      await expect(profile.locator('.server-connect-panel[data-client="codex-cli"]')).toBeInViewport();
+      await expect(profile.locator('.server-connect-panel[data-client="claude-code"]')).toBeVisible();
 
       const validation = profile.locator('#server-validation');
-      await expect(validation.locator('.server-spec-list')).toBeHidden();
-      await validation.locator(':scope > summary').click();
+      await expect(validation.locator('.server-spec-list')).toBeVisible();
       await expect(validation.getByText('Transport', { exact: true })).toBeVisible();
       await expect(validation.getByText('Streamable HTTP', { exact: false })).toBeVisible();
       await expect(validation.getByText('Access note:', { exact: true })).toBeVisible();
-      const probe = validation.locator('details').filter({ hasText: 'Full validation message' });
-      await expect(probe.locator('p')).toBeHidden();
-      await probe.locator('summary').press('Enter');
-      await expect(probe.locator('p')).toBeVisible();
-      await profile.locator('#server-sources > summary').click();
+      await expect(validation.locator('#server-validation-message p')).toBeVisible();
       await expect(profile.getByRole('heading', { name: 'Provider guidance' })).toBeVisible();
       await expect(profile.locator('.server-related-title a')).toHaveCount(6);
       await expect(profile.locator('.server-related-title span')).toHaveCount(6);
       await expect(validation.getByText('https://mcp.context7.com/mcp/oauth', { exact: true })).toBeVisible();
 
       const compatibility = profile.getByRole('region', { name: 'Client compatibility table' });
-      await expect(compatibility).toBeHidden();
-      await profile.locator('summary').filter({ hasText: /^Client compatibility$/ }).click();
+      await expect(compatibility).toBeVisible();
       await expect(compatibility.getByRole('row')).toHaveCount(11);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     });
@@ -100,7 +95,6 @@ test.describe('catalog server profile', () => {
     await page.getByRole('button', { name: 'Copy Context7 MCP endpoint' }).click();
     await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('https://mcp.context7.com/mcp');
 
-    await page.locator('#server-validation > summary').click();
     await page.getByRole('button', { name: /^Copy endpoint: OAuth/ }).click();
     await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('https://mcp.context7.com/mcp/oauth');
 
@@ -108,8 +102,6 @@ test.describe('catalog server profile', () => {
     const profile = page.locator('.server-profile');
     const authorization = profile.locator('.authorization-setup');
     await expect(authorization.getByText('Hosted mcptest operator setup required')).toBeVisible();
-    await expect(authorization.getByText('Client secret', { exact: true })).toBeHidden();
-    await authorization.locator('summary').click();
     await expect(authorization.getByText('Client secret', { exact: true })).toBeVisible();
     expect(await authorization.evaluate(node => Boolean(
       node.compareDocumentPosition(document.querySelector('.server-connect')!) & Node.DOCUMENT_POSITION_FOLLOWING,

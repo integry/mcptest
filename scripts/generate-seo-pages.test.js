@@ -134,7 +134,7 @@ describe('generated page metadata', () => {
     const html = renderServerHtml(indexHtml, server);
 
     for (const [client, heading] of [['claude-code', 'Claude Code setup'], ['codex-cli', 'Codex CLI setup'], ['cursor', 'Cursor setup'], ['vscode-copilot', 'VS Code setup']]) {
-      expect(html).toContain(`<section class="server-connect-panel" data-client="${client}"><h3>${heading}</h3>`);
+      expect(html).toContain(`<section class="server-connect-panel" data-client="${client}" id="connect-${client}"><h3>${heading}</h3>`);
     }
     expect(html).toContain('claude mcp add');
     expect(html).toContain('codex mcp add');
@@ -356,7 +356,7 @@ describe('generated page metadata', () => {
     expect(html).not.toContain('<dd>2026-08-18T00:32:48</dd>');
     expect(html).toContain('server-spec-list server-connection-specs');
     expect(html).toContain('<code class="technical-string technical-string-url technical-string-inline">https://example.com/mcp</code>');
-    expect(html).toContain('<summary><span class="server-tool-schema-label">Input</span> <code>libraryId: string</code></summary>');
+    expect(html).toContain('<p><span class="server-tool-schema-label">Input</span> <code>libraryId: string</code></p>');
     expect(html).toContain('server-profile-breadcrumb-parent');
     expect(html).toContain('server-profile-breadcrumb-current');
     expect(html).toContain('"name":"Tools observed","value":1');
@@ -1128,12 +1128,10 @@ describe('server page "Connect it" section', () => {
     const section = document.querySelector('section.server-connect');
     expect(section?.querySelector('h2#server-connect-title')?.textContent).toBe('Client setup');
 
-    const radios = Array.from(section.querySelectorAll('.server-connect-switch input[type="radio"]'));
-    const clientIds = radios.map(({ id }) => id.replace(/^connect-/, ''));
+    const clientIds = Array.from(section.querySelectorAll('.server-client-index a')).map(link => link.hash.slice('#connect-'.length));
     expect(clientIds).toHaveLength(10);
     expect(clientIds.slice(0, 4)).toEqual(['claude-code', 'codex-cli', 'cursor', 'vscode-copilot']);
-    expect(radios.filter(({ checked }) => checked).map(({ id }) => id)).toEqual(['connect-claude-code']);
-    expect(section.querySelector('fieldset.server-connect-switch')?.hasAttribute('data-carry-choice')).toBe(true);
+    expect(document.querySelector('.server-profile details, .server-profile [hidden], .server-profile input[type="radio"]')).toBeNull();
     expect(Array.from(section.querySelectorAll('.server-connect-panel')).map(panel => panel.dataset.client)).toEqual(clientIds);
 
     // Every copy button names an element that holds its text.
@@ -1141,7 +1139,7 @@ describe('server page "Connect it" section', () => {
     expect(buttons.length).toBeGreaterThanOrEqual(5);
     for (const button of buttons) expect(document.getElementById(button.dataset.copyFrom), button.dataset.copyFrom).not.toBeNull();
 
-    const prompt = section.querySelector('details.server-connect-agent-details pre#server-connect-agent-prompt')?.textContent || '';
+    const prompt = section.querySelector('section.server-connect-agent-details pre#server-connect-agent-prompt')?.textContent || '';
     expect(section.querySelector('.server-connect-agent-copy')?.textContent).toBe('Copy as agent prompt');
     expect(prompt).toContain('Add the Context7 MCP server');
     expect(prompt).toContain('Server URL: https://mcp.context7.com/mcp');
@@ -1153,7 +1151,7 @@ describe('server page "Connect it" section', () => {
     expect(claude.textContent).toContain('Add custom connector');
 
     const rows = Array.from(section.querySelectorAll('table.server-connect-compat tbody tr'));
-    expect(rows.map(row => row.querySelector('th').textContent)).toEqual(radios.map(radio => section.querySelector(`label[for="${radio.id}"]`).textContent));
+    expect(rows.map(row => row.querySelector('th').textContent)).toEqual(Array.from(section.querySelectorAll('.server-client-index a'), link => link.textContent));
     for (const row of rows) {
       expect(row.querySelector('th a').getAttribute('href')).toMatch(/^(\/learn\/|https:\/\/)/);
       expect(row.querySelector('td[data-level]').textContent).toMatch(/^(Supported|Partial|Not supported)$/);

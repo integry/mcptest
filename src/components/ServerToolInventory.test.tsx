@@ -78,7 +78,7 @@ describe('capability inventory outputSchema presence', () => {
 });
 
 describe('ServerToolInventory', () => {
-  it('lists tools with a collapsed input summary, outputSchema presence and the snapshot date', () => {
+  it('lists tools with visible input parameters, outputSchema presence and the snapshot date', () => {
     const container = render(<ServerToolInventory server={server({ capabilityInventory: inventory })} />);
     const rows = [...container.querySelectorAll('.server-tool-row')];
 
@@ -92,9 +92,9 @@ describe('ServerToolInventory', () => {
     const search = rows.find((row) => row.querySelector('.server-tool-name')?.textContent === 'search_docs')!;
     expect(search.querySelector('.server-tool-output')?.textContent).toBe('outputSchema declared');
     expect(search.querySelector('.server-tool-description')?.textContent).toBe('Search the documentation. Returns ranked passages.');
-    const details = search.querySelector('details.server-tool-schema')!;
-    expect(details.hasAttribute('open')).toBe(false);
-    expect(details.querySelector('summary')?.textContent).toBe('Input limit?: integer, query: string');
+    const details = search.querySelector('div.server-tool-schema')!;
+    expect(search.querySelector('details')).toBeNull();
+    expect(details.querySelector('p')?.textContent).toBe('Input limit?: integer, query: string');
     expect(details.querySelector('.server-tool-parameters')?.textContent).toContain('What to look for');
 
     const ping = rows.find((row) => row.querySelector('.server-tool-name')?.textContent === 'ping')!;

@@ -133,23 +133,6 @@ describe('static page handlers', () => {
     vi.useRealTimers();
   });
 
-  it('carries keyed disclosures through a late toggle, only on the same server', () => {
-    const profile = (id: string) => `<article class="server-profile" data-server-id="${id}">
-      <details id="server-validation"><summary>Check</summary>
-        <details id="server-validation-message"><summary>Probe</summary></details>
-      </details></article>`;
-    mountShell().insertAdjacentHTML('beforeend', profile('one'));
-    const root = document.getElementById('root')!;
-    const restore = snapshotStaticPageState(root);
-    root.querySelectorAll('details').forEach(item => { item.open = true; });
-    root.innerHTML = profile('one');
-    restore();
-    expect(root.querySelectorAll('details[open]')).toHaveLength(2);
-    root.innerHTML = profile('two');
-    restore();
-    expect(root.querySelectorAll('details[open]')).toHaveLength(0);
-  });
-
   it('carries a client the visitor picked on the static page over to the app', () => {
     const shell = mountShell();
     const switcher = (checked: string) => [

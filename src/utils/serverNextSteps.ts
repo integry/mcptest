@@ -54,7 +54,7 @@ export function renderServerNextSteps(server: CatalogServer, catalog: readonly C
     `<li><a data-server-action="guide" href="${escape(guide.path)}">${escape(guide.title)}</a></li>`
   ).join('');
   return `<div class="server-next-steps">
-    <section><h2>Similar servers</h2><ul class="server-related-list">${similar}</ul></section>
+    <section><h2 id="server-related">Similar servers</h2><ul class="server-related-list">${similar}</ul></section>
     <section><h2>Guides for this server</h2>
       <ul class="server-reference-list">${guides}<li><a href="/docs/testing-guide">MCP testing guide</a></li></ul>
       <a class="server-watch-link" data-server-action="watch" href="${escape(serverActionPaths(server).watch)}">Watch this server for breaking changes</a>

@@ -96,7 +96,7 @@ const { inlineCriticalCss, restoreStylesheetLinks } = require('./critical-css.js
 const { SITE_ASSISTANT_META_NAME } = require('../src/siteAssistant/config.mts');
 const { downscalePng, readPngSize } = require('./raster-images.js');
 const { orderByRelevance, renderCatalogFallback, renderCategoryFallback, renderServerConnect, renderToolInventory } = require('./content/catalogPages.js');
-const { renderServerValidation, renderServerSources, validationStatusLabel, validationDetail } = require('../src/utils/serverProfileDetails.ts');
+const { renderServerOutline, renderServerValidation, renderServerSources, validationStatusLabel, validationDetail } = require('../src/utils/serverProfileDetails.ts');
 const { getServerPageMetaDescription, getServerSetupStructuredData } = require('../src/utils/serverConnect.ts');
 const {
   getCatalogCategoryNames,
@@ -354,24 +354,24 @@ function renderAuthorizationSetup(server) {
     `    <h2 id="authorization-setup-${escapeHtml(server.id)}-title">${escapeHtml(guidance.statusLabel)}</h2>`,
     `    <p>${escapeHtml(guidance.summary)}</p>`,
     ...(guidance.reviewedAt ? [`    <p>Publisher evidence reviewed <time datetime="${escapeHtml(guidance.reviewedAt)}">${escapeHtml(guidance.reviewedAt)}</time>.</p>`] : []),
-    ...(hasDetails ? ['    <details id="server-provider-requirements" class="server-connect-detail authorization-setup-detail"><summary>Provider setup requirements</summary>'] : []),
+    ...(hasDetails ? ['    <section id="server-provider-requirements" class="server-connect-detail"><h3>Provider setup requirements</h3>'] : []),
     ...(guidance.clientIdRequired || guidance.clientSecretRequired ? [
       '    <dl class="authorization-setup-requirements">',
       `      <div><dt>Client ID</dt><dd>${guidance.clientIdRequired ? 'Required' : 'Not required'}</dd></div>`,
-      `      <div><dt>Client secret</dt><dd>${guidance.clientSecretRequired ? 'Required — never enter it in a browser' : 'Not required'}</dd></div>`,
+      `      <div><dt>Client secret</dt><dd>${guidance.clientSecretRequired ? 'Required — keep server-side or in the client secret store' : 'Not required'}</dd></div>`,
       `      <div><dt>Browser/public client</dt><dd>${guidance.browserPublicClientSupported === true ? 'Supported' : guidance.browserPublicClientSupported === false ? 'Not supported' : 'Not verified'}</dd></div>`,
       '    </dl>',
     ] : []),
     ...(guidance.settings.length ? [
-      '    <h3>Required non-secret settings</h3>',
+      '    <h4>Required non-secret settings</h4>',
       `    <dl>${guidance.settings.map(({ label, value, required }) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}${required ? ' (required)' : ' (optional)'}</dd></div>`).join('')}</dl>`,
     ] : []),
     ...(guidance.callbacks.length ? [
-      '    <h3>Callback URIs</h3>',
+      '    <h4>Callback URIs</h4>',
       `    <ul>${guidance.callbacks.map(callback => `<li><code>${escapeHtml(callback)}</code></li>`).join('')}</ul>`,
     ] : []),
     ...(guidance.steps.length ? [
-      '    <h3>Provider setup steps</h3>',
+      '    <h4>Provider setup steps</h4>',
       `    <ol>${guidance.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>`,
     ] : []),
     ...(guidance.alternativeHeaderTemplate ? [
@@ -379,7 +379,7 @@ function renderAuthorizationSetup(server) {
     ] : []),
     ...(guidance.registrationUrl ? [`    <p><a href="${escapeHtml(guidance.registrationUrl)}">Open provider setup or application page</a></p>`] : []),
     ...(guidance.documentationUrl ? [`    <p><a href="${escapeHtml(guidance.documentationUrl)}">Publisher documentation</a></p>`] : []),
-    ...(hasDetails ? ['    </details>'] : []),
+    ...(hasDetails ? ['    </section>'] : []),
     '  </section>',
   ].join('\n');
 }
@@ -415,12 +415,13 @@ function renderServerFallback(server) {
     `    <dl class="server-profile-facts" aria-label="Connection summary"><div><dt>Transport</dt><dd>${escapeHtml(transportLabel(endpoint.transport || 'unknown'))}</dd></div><div><dt>Authentication</dt><dd>${escapeHtml(auth.label)}</dd></div><div><dt>Browser access</dt><dd>${escapeHtml(browserAccess)}</dd></div></dl>`,
     renderServerActions(server),
     '  </header>',
+    renderServerOutline(server),
+    `  <section class="server-fact-section" id="server-validation">${renderServerValidation(server)}</section>`,
     ...(server.authType === 'none' ? [] : [renderAuthorizationSetup(server)]),
     renderServerConnect(server),
     renderToolInventory(server),
-    `  <details class="server-profile-disclosure" id="server-validation">${renderServerValidation(server)}</details>`,
-    `  <details class="server-profile-disclosure" id="server-sources">${renderServerSources(server)}</details>`,
-    '  <details class="server-profile-disclosure" id="server-share"><summary>Share and embed</summary><div class="server-profile-disclosure-body">',
+    `  <section class="server-fact-section" id="server-sources">${renderServerSources(server)}</section>`,
+    '  <section class="server-fact-section" id="server-share">',
     '    <section class="badge-embed" aria-labelledby="server-badge-embed-title">',
     '      <div class="badge-embed-heading">',
     '        <h2 id="server-badge-embed-title">Share and embed</h2>',
@@ -429,11 +430,11 @@ function renderServerFallback(server) {
     `      <a class="badge-embed-preview" href="${escapeHtml(serverPath(server.id))}"><img src="${escapeHtml(getStaticBadgeUrl(badgeVariant, ''))}" alt="${escapeHtml(getBadgeTitle(badgeVariant))}" width="${getBadgeWidth(badgeVariant)}" height="20"></a>`,
     '      <div class="badge-embed-snippets">',
     ...badgeFormats.map(([key, label]) => (
-      `        <div class="badge-embed-snippet"><div class="badge-embed-snippet-header"><label for="server-badge-embed-title-${key}">${label}</label></div><textarea id="server-badge-embed-title-${key}" class="form-control badge-embed-code" readonly spellcheck="false" rows="${key === 'restructuredText' ? 3 : 2}">${escapeHtml(badgeSnippets[key])}</textarea></div>`
+      `        <div class="badge-embed-snippet"><div class="badge-embed-snippet-header"><label for="server-badge-embed-title-${key}">${label}</label><button type="button" class="btn btn-sm btn-ghost badge-embed-copy" data-copy-from="server-badge-embed-title-${key}" aria-label="Copy ${label} badge snippet"><span>Copy</span></button></div><textarea id="server-badge-embed-title-${key}" class="form-control badge-embed-code" readonly spellcheck="false" rows="${key === 'restructuredText' ? 3 : 2}">${escapeHtml(badgeSnippets[key])}</textarea></div>`
     )),
     '      </div>',
     '    </section>',
-    '  </div></details>',
+    '  </section>',
     renderServerNextSteps(server, loadMergedCatalogFromDisk()),
     '</article>',
   ].join('\n');

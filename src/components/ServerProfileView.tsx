@@ -1,4 +1,4 @@
-import { renderServerValidation, renderServerSources } from '../utils/serverProfileDetails';
+import { renderServerOutline, renderServerValidation, renderServerSources } from '../utils/serverProfileDetails';
 import { renderServerActions, renderServerNextSteps } from '../utils/serverNextSteps';
 import { getCatalogServers } from '../utils/catalogUtils';
 import { enhanceEngagement } from '../utils/pageEngagement';
@@ -120,15 +120,8 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
         <div dangerouslySetInnerHTML={{ __html: renderServerActions(server) }} />
       </header>
 
-      {server.authType !== 'none' && <AuthorizationSetup guidance={authorizationGuidance} compact collapseDetails />}
-
-      <Suspense fallback={<ViewFallback label="Loading client setup" />}>
-        <ServerConnect server={server} />
-      </Suspense>
-
-      <ServerToolInventory server={server} />
-
-      <details className="server-profile-disclosure" id="server-validation"
+      <div dangerouslySetInnerHTML={{ __html: renderServerOutline(server) }} />
+      <section className="server-fact-section" id="server-validation"
         onClick={event => {
           if (handleCopyFromClick(event)) return;
           if ((event.target as Element).closest('[data-compatibility-test]') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
@@ -138,25 +131,31 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
         }}
         dangerouslySetInnerHTML={{ __html: renderServerValidation(server) }}
       />
-      <details className="server-profile-disclosure" id="server-sources"
+
+      {server.authType !== 'none' && <AuthorizationSetup guidance={authorizationGuidance} compact profile />}
+
+      <Suspense fallback={<ViewFallback label="Loading client setup" />}>
+        <ServerConnect server={server} />
+      </Suspense>
+
+      <ServerToolInventory server={server} />
+
+      <section className="server-fact-section" id="server-sources"
         dangerouslySetInnerHTML={{ __html: renderServerSources(server) }}
       />
 
-      <details className="server-profile-disclosure" id="server-share">
-        <summary>Share and embed</summary>
-        <div className="server-profile-disclosure-body">
-          <BadgeEmbed
-            titleId="server-badge-embed-title"
-            titleLevel={2}
-            description={<>Maintain {server.name}? Embed this badge in your README. It follows the latest catalog validation result and links to this server profile.</>}
-            previewSrc={getStaticBadgeUrl(catalogBadgeVariant, '')}
-            previewAlt={getBadgeTitle(catalogBadgeVariant)}
-            linkUrl={getServerProfileUrl(server.id)}
-            snippets={createCatalogBadgeSnippets(server.id)}
-            analyticsSurface="server_profile"
-          />
-        </div>
-      </details>
+      <section className="server-fact-section" id="server-share">
+        <BadgeEmbed
+          titleId="server-badge-embed-title"
+          titleLevel={2}
+          description={<>Maintain {server.name}? Embed this badge in your README. It follows the latest catalog validation result and links to this server profile.</>}
+          previewSrc={getStaticBadgeUrl(catalogBadgeVariant, '')}
+          previewAlt={getBadgeTitle(catalogBadgeVariant)}
+          linkUrl={getServerProfileUrl(server.id)}
+          snippets={createCatalogBadgeSnippets(server.id)}
+          analyticsSurface="server_profile"
+        />
+      </section>
 
       <div dangerouslySetInnerHTML={{ __html: renderServerNextSteps(server, getCatalogServers()) }} />
     </article>

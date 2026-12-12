@@ -298,7 +298,7 @@ function renderConnectSetup(client) {
 
 /**
  * The server page's "Connect it" section, as ServerConnect renders it: the
- * agent prompt, a client switcher that works with CSS alone, per-client setup
+ * agent prompt, an anchor index, all client instructions
  * and the compatibility table.
  */
 function renderServerConnect(server) {
@@ -306,26 +306,26 @@ function renderServerConnect(server) {
   return [
     `  <section class="card server-profile-section server-connect" aria-labelledby="${SERVER_CONNECT_TITLE_ID}"><div class="card-body">`,
     `    <div class="server-section-heading"><span class="server-section-icon"><i class="bi bi-plug" aria-hidden="true"></i></span><div><h2 id="${SERVER_CONNECT_TITLE_ID}">Client setup</h2></div></div>`,
-    '    <fieldset class="server-connect-switch" data-carry-choice><legend class="visually-hidden">MCP client</legend>',
-    ...model.clients.map((client, index) => (
-      `      <input type="radio" name="server-connect-client" id="connect-${escapeHtml(client.id)}"${index === 0 ? ' checked' : ''}><label for="connect-${escapeHtml(client.id)}">${escapeHtml(client.label)}</label>`
-    )),
-    '    </fieldset>',
+    '    <nav class="server-client-index" aria-label="Jump to client setup">',
+    ...model.clients.map(client => `      <a href="#connect-${escapeHtml(client.id)}">${escapeHtml(client.label)}</a>`),
+    '    </nav>',
+    '    <div class="server-client-grid">',
     ...model.clients.map(client => (
-      `    <section class="server-connect-panel" data-client="${escapeHtml(client.id)}"><h3>${escapeHtml(client.heading)}</h3>${renderConnectSetup(client)}</section>`
+      `    <section class="server-connect-panel" data-client="${escapeHtml(client.id)}" id="connect-${escapeHtml(client.id)}"><h3>${escapeHtml(client.heading)}</h3>${renderConnectSetup(client)}</section>`
     )),
+    '    </div>',
     ...(model.sharedNotes.length ? [`    <h3 class="server-connect-subheading">Notes for every client</h3>${renderNotes(model.sharedNotes)}`] : []),
-    '    <details id="server-agent-instructions" class="server-connect-agent-details server-connect-detail"><summary>Agent prompt for Claude Code or Codex</summary>',
+    '    <section id="server-agent-instructions" class="server-connect-agent-details server-connect-detail"><h3>Agent prompt for Claude Code or Codex</h3>',
     `      ${renderCopyButton('server-connect-agent-prompt', 'Copy as agent prompt', 'Copy as agent prompt', 'btn-ghost server-connect-agent-copy')}`,
-    `      <pre id="server-connect-agent-prompt" tabindex="0">${escapeHtml(model.agentPrompt)}</pre></details>`,
-    '    <details id="server-client-compatibility" class="server-connect-detail"><summary>Client compatibility</summary><div class="server-connect-table-scroll" tabindex="0" role="region" aria-label="Client compatibility table">',
+    `      <pre id="server-connect-agent-prompt" tabindex="0">${escapeHtml(model.agentPrompt)}</pre></section>`,
+    '    <section id="server-client-compatibility" class="server-connect-detail"><h3>Client compatibility</h3><div class="server-connect-table-scroll" tabindex="0" role="region" aria-label="Client compatibility table">',
     '    <table class="server-connect-compat"><thead><tr><th scope="col">Client</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody>',
     ...model.clients.map(client => (
       `      <tr><th scope="row"><a href="${escapeHtml(client.href)}">${escapeHtml(client.label)}</a></th><td data-level="${client.compatibility.level}">${escapeHtml(client.compatibility.label)}</td><td>${escapeHtml(client.compatibility.reason)}</td></tr>`
     )),
     '    </tbody></table></div>',
     `    <p class="server-connect-footnote">Computed from this server's validated transport, protocol and authentication against <a href="${CLIENT_COMPATIBILITY_DATA_URL}">documented client support</a>. Checks the catalog has not observed are not counted.</p>`,
-    '    </details>',
+    '    </section>',
     '  </div></section>',
   ].join('\n');
 }
@@ -335,14 +335,14 @@ function renderParameters(parameters, label, id) {
     return `<p class="server-tool-schema server-tool-schema--empty"><span class="server-tool-schema-label">${label}</span> No parameters</p>`;
   }
   return [
-    `<details id="${id}" class="server-tool-schema"><summary><span class="server-tool-schema-label">${label}</span> <code>${escapeHtml(formatInputSummary(parameters))}</code></summary>`,
+    `<div id="${id}" class="server-tool-schema"><p><span class="server-tool-schema-label">${label}</span> <code>${escapeHtml(formatInputSummary(parameters))}</code></p>`,
     `<ul class="server-tool-parameters">${parameters.map(parameter => [
       `<li><code>${escapeHtml(formatArgumentSignature(parameter))}</code>`,
       `<span>${parameter.required ? 'required' : 'optional'}</span>`,
       parameter.description ? `<p>${escapeHtml(parameter.description)}</p>` : '',
       '</li>',
     ].join('')).join('')}</ul>`,
-    '</details>',
+    '</div>',
   ].join('');
 }
 

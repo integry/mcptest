@@ -47,13 +47,13 @@ const InputSchema: React.FC<{ id: string; parameters?: CapabilityInventoryArgume
   parameters,
   label,
 }) => (parameters?.length ? (
-  <details id={id} className="server-tool-schema">
-    <summary>
+  <div id={id} className="server-tool-schema">
+    <p>
       <span className="server-tool-schema-label">{label}</span>{' '}
       <code>{formatInputSummary(parameters)}</code>
-    </summary>
+    </p>
     <ParameterList parameters={parameters} />
-  </details>
+  </div>
 ) : (
   <p className="server-tool-schema server-tool-schema--empty">
     <span className="server-tool-schema-label">{label}</span> No parameters

@@ -1,5 +1,5 @@
 /* Server page tool inventory: one dense row per tool, resource or prompt,
-   divided by hairlines; the input schema stays collapsed until asked for. */
+   divided by hairlines; all parameters stay visible. */
 
 .server-tool-inventory-provenance {
   margin: 0 0 var(--space-4);
@@ -45,7 +45,9 @@
 .server-tool-row {
   display: grid;
   gap: var(--space-1);
-  padding: var(--space-2) 0;
+  padding: var(--space-4) 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -61,7 +63,7 @@
 .server-tool-name {
   color: var(--text-color);
   font-family: var(--font-family-mono);
-  font-size: 0.8125rem;
+  font-size: 0.95rem;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
@@ -79,7 +81,8 @@
 .server-tool-description {
   margin: 0;
   color: var(--text-accent);
-  font-size: 0.8125rem;
+  max-width: 78ch;
+  font-size: var(--text-sm);
   line-height: 1.5;
 }
 
@@ -89,15 +92,9 @@
   font-size: 0.75rem;
 }
 
-.server-tool-schema summary {
-  cursor: pointer;
+.server-tool-schema > p {
+  margin: 0;
   overflow-wrap: anywhere;
-}
-
-.server-tool-schema summary:focus-visible {
-  border-radius: var(--border-radius-sm);
-  outline: 0;
-  box-shadow: var(--focus-ring);
 }
 
 .server-tool-schema code {
@@ -111,25 +108,70 @@
 }
 
 .server-tool-parameters {
-  display: grid;
-  gap: var(--space-1);
   margin: var(--space-2) 0 0;
-  padding: 0 0 0 var(--space-3);
-  border-left: 1px solid var(--border-color);
+  padding: 0;
   list-style: none;
 }
 
 .server-tool-parameters li {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 2fr);
   align-items: baseline;
-  gap: 0 var(--space-2);
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.server-tool-parameters code {
+  justify-self: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1100px) {
+  .server-tool-row:has(.server-tool-description):has(.server-tool-parameters) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+    column-gap: var(--space-6);
+    row-gap: var(--space-3);
+  }
+
+  .server-tool-row .server-tool-title {
+    grid-column: 1 / -1;
+  }
 }
 
 .server-tool-parameters p {
-  flex-basis: 100%;
   margin: 0;
   color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 720px) {
+  .server-tool-parameters li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .server-tool-parameters code {
+  justify-self: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1100px) {
+  .server-tool-row:has(.server-tool-description):has(.server-tool-parameters) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+    column-gap: var(--space-6);
+    row-gap: var(--space-3);
+  }
+
+  .server-tool-row .server-tool-title {
+    grid-column: 1 / -1;
+  }
+}
+
+.server-tool-parameters p {
+    grid-column: 1 / -1;
+  }
 }
 
 .server-tool-inventory-missing {

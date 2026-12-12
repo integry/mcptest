@@ -40,33 +40,14 @@ const renderConnect = (connectServer: CatalogServer = server) => {
 
 const panel = (view: HTMLElement, clientId: string) => view.querySelector<HTMLElement>(`.server-connect-panel[data-client="${clientId}"]`);
 
-describe('ServerConnect client switcher and copying', () => {
-  it('offers every client of the compatibility data as a radio, Claude Code first', () => {
+describe('ServerConnect client index and copying', () => {
+  it('links to every visible setup, Claude Code first, without a switcher', () => {
     const view = renderConnect();
-    const radios = Array.from(view.querySelectorAll<HTMLInputElement>('.server-connect-switch input[type="radio"]'));
-    expect(radios.map(({ id }) => id.replace(/^connect-/, '')).sort()).toEqual(CLIENT_COMPATIBILITY.clients.map(({ id }) => id).sort());
-    expect(radios[0].id).toBe('connect-claude-code');
-    expect(radios[0].checked).toBe(true);
-    expect(view.querySelector('fieldset.server-connect-switch legend')?.textContent).toBe('MCP client');
-    for (const radio of radios) {
-      expect(view.querySelector(`label[for="${radio.id}"]`), radio.id).not.toBeNull();
-    }
-
-    const cursor = view.querySelector<HTMLInputElement>('#connect-cursor');
-    act(() => cursor?.click());
-    expect(cursor?.checked).toBe(true);
-    expect(radios[0].checked).toBe(false);
-  });
-
-  it('hides unselected panels itself instead of relying on :has() CSS', () => {
-    const view = renderConnect();
-    const visible = () => Array.from(view.querySelectorAll<HTMLElement>('.server-connect-panel'))
-      .filter(({ hidden }) => !hidden)
-      .map(({ dataset }) => dataset.client);
-    expect(visible()).toEqual(['claude-code']);
-
-    act(() => view.querySelector<HTMLInputElement>('#connect-cursor')?.click());
-    expect(visible()).toEqual(['cursor']);
+    const links = Array.from(view.querySelectorAll<HTMLAnchorElement>('.server-client-index a'));
+    expect(links.map(link => link.hash.slice('#connect-'.length)).sort()).toEqual(CLIENT_COMPATIBILITY.clients.map(({ id }) => id).sort());
+    expect(links[0].hash).toBe('#connect-claude-code');
+    for (const link of links) expect(view.querySelector(link.hash)?.matches('.server-connect-panel:not([hidden])')).toBe(true);
+    expect(view.querySelector('input[type="radio"], details, summary')).toBeNull();
   });
 
   it('copies a setup snippet and announces success', async () => {
@@ -95,7 +76,7 @@ describe('ServerConnect client switcher and copying', () => {
 
     const prompt = writeText.mock.calls[0][0] as string;
     expect(prompt).toBe(view.querySelector('#server-connect-agent-prompt')?.textContent);
-    expect(view.querySelector('details.server-connect-agent-details pre')).not.toBeNull();
+    expect(view.querySelector('section.server-connect-agent-details pre')).not.toBeNull();
     expect(prompt).toContain('Add the Context7 MCP server');
     expect(prompt).toContain('Server URL: https://mcp.context7.com/mcp');
     expect(prompt).toContain('Transport: Streamable HTTP');

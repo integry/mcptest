@@ -52,13 +52,12 @@ test('catalog: a category is a page of its own, reached from the category list',
   await expect(page.locator('li.catalog-server-list-item').first()).toBeVisible();
 });
 
-test('server: shows the observed tool inventory with a collapsed input schema', async ({ page }) => {
+test('server: shows the observed tool inventory with a visible input schema', async ({ page }) => {
   await page.goto('/servers/astro-docs/');
   const inventory = page.getByRole('region', { name: 'Tool inventory' });
   await expect(inventory).toContainText('What the catalog validator observed on');
-  const schema = inventory.locator('details.server-tool-schema').first();
-  await expect(schema).not.toHaveAttribute('open', '');
-  await schema.locator('summary').click();
+  const schema = inventory.locator('div.server-tool-schema').first();
+  await expect(inventory.locator('details')).toHaveCount(0);
   await expect(schema.locator('.server-tool-parameters')).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Documentation' }))
     .toHaveAttribute('href', '/catalog/documentation');

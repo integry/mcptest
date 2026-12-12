@@ -48,6 +48,25 @@ const evidence = (server: CatalogServer, listed: string, effective: string, prov
   return `${escape(effective)}<small>${provenance} · Listed: ${escape(listed)}</small>`;
 };
 
+export function renderServerOutline(server: CatalogServer) {
+  const links = [
+    ['server-validation', 'Connection'],
+    ...(server.authType !== 'none' ? [[`authorization-setup-${server.id}-title`, 'Authorization']] : []),
+    ['server-connect-title', 'Client setup'],
+    ['server-agent-instructions', 'Agent prompt'],
+    ['server-client-compatibility', 'Compatibility'],
+    ['server-tool-inventory-title', 'Tool inventory'],
+    ...(server.capabilityInventory?.resources.items.length ? [['server-tool-inventory-resources', 'Resources']] : []),
+    ...(server.capabilityInventory?.resourceTemplates.items.length ? [['server-tool-inventory-resource-templates', 'Resource templates']] : []),
+    ...(server.capabilityInventory?.prompts.items.length ? [['server-tool-inventory-prompts', 'Prompts']] : []),
+    ['server-sources', 'Sources'],
+    ['server-share', 'Share'],
+    ['server-related', 'Similar servers'],
+  ];
+  return `<nav class="server-outline" aria-label="On this server page">${links.map(([id, title]) =>
+    `<a href="#${escape(id)}">${title}</a>`).join('')}</nav>`;
+}
+
 export function renderServerValidation(server: CatalogServer) {
   const auth = getCatalogAuthAnswer(server);
   const status = server.status === 'online' ? 'online' : server.status === 'offline' ? 'offline' : 'unknown';
@@ -55,24 +74,26 @@ export function renderServerValidation(server: CatalogServer) {
   const warning = /^OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access\.?$/i.test(rawWarning ?? '')
     ? 'The server accepts an anonymous handshake, but individual tools may still require OAuth.'
     : rawWarning;
+  const authEvidence = (method: CatalogServer['authType']) =>
+    method === 'none' && rawWarning?.includes('anonymous MCP handshake') ? 'No auth for handshake' : formatCatalogAuth(method);
   const browser = server.browserAccess === 'direct' ? 'Direct connection verified'
     : server.browserAccess === 'proxy-required' ? 'CORS proxy required' : 'Not yet measured';
   const alternatives = server.alternativeAuthTypes?.map(formatCatalogAuth) ?? [];
   const checked = server.checkedAt ? 'Last checked: ' + formatCatalogTimestamp(server.checkedAt) : 'Awaiting the first check';
-  return `<summary><span>Connection &amp; validation details</span><span class="server-status-${status}"><span class="server-status-dot" aria-hidden="true"></span>${validationStatusLabel(server)}</span></summary>
-    <div class="server-profile-disclosure-body">
+  return `<div class="server-fact-heading"><h2>Connection &amp; validation details</h2><span class="server-status-${status}"><span class="server-status-dot" aria-hidden="true"></span>${validationStatusLabel(server)}</span></div>
+    <div class="server-fact-body">
       <div class="server-check-line"><span>${escape(checked)}</span>
         <a data-compatibility-test href="${escape(serverActionPaths(server).test)}">Run a compatibility test</a>
       </div>
       ${warning ? `<p class="server-check-warning"><strong>Access note:</strong> ${escape(warning)}</p>` : ''}
       <div class="server-detail-columns">
-        <section><h2>Endpoints</h2>
+        <section><h3>Endpoints</h3>
           <dl class="server-spec-list server-connection-specs">${endpointRows(server)}</dl>
         </section>
-        <section><h2>Connection profile</h2>
+        <section><h3>Connection profile</h3>
           <dl class="server-summary-grid">
             <div><dt>Transport</dt><dd>${evidence(server, formatCatalogTransport(server.declaredTransport), formatCatalogTransport(server.transport), 'Latest check')}</dd></div>
-            <div><dt>Authentication</dt><dd>${evidence(server, formatCatalogAuth(server.declaredAuthType), formatCatalogAuth(server.authType), 'Catalog and probe data')}
+            <div><dt>Authentication</dt><dd>${evidence(server, authEvidence(server.declaredAuthType), authEvidence(server.authType), 'Catalog and probe data')}
               ${alternatives.length ? `<small><span class="visually-hidden">Alternative credential: </span>Also supports ${escape(alternatives.join(' and '))}</small>` : ''}</dd></div>
             <div><dt>Protocol</dt><dd><a href="/docs/remote-vs-local">${escape(formatProtocolEra(server.protocolEra, server.protocolVersion))}</a></dd></div>
             <div><dt><a href="/learn/mcp-cors-headers-for-browser-clients">Browser access</a></dt><dd>${browser}</dd></div>
@@ -80,10 +101,10 @@ export function renderServerValidation(server: CatalogServer) {
         </section>
       </div>
       <div class="server-detail-extras">
-        <details id="server-auth-help" aria-labelledby="server-auth-title"><summary id="server-auth-title">How do I authenticate?</summary>
+        <section id="server-auth-help" aria-labelledby="server-auth-title"><h3 id="server-auth-title">How do I authenticate?</h3>
           <p>${escape(auth.detail)} <a href="${escape(auth.guide)}">Authentication and connection guide</a></p>
-        </details>
-        <details id="server-validation-message"><summary>Full validation message</summary><p>${escape(validationDetail(server))}</p></details>
+        </section>
+        <section id="server-validation-message"><h3>Full validation message</h3><p>${escape(validationDetail(server))}</p></section>
       </div>
     </div>`;
 }
@@ -111,19 +132,19 @@ export function renderServerSources(server: CatalogServer) {
   const notes = server.caveats ?? [];
   const headers = server.requiredHeaders ?? [];
   const issuers = server.authorizationServers ?? [];
-  return `<summary>Sources and provider notes</summary>
-    <div class="server-profile-disclosure-body server-detail-columns">
-      <section><h2>Sources</h2>
+  return `<h2>Sources and provider notes</h2>
+    <div class="server-fact-body server-detail-columns">
+      <section><h3>Sources</h3>
         ${links ? `<ul class="server-reference-list">${links}</ul>` : '<p>No source links recorded.</p>'}
         <nav class="server-detail-navigation" aria-label="Explore the server catalog">
           <a href="${escape(getCatalogCategoryPath(server.category))}">More ${escape(server.category)} MCP servers</a>
           <a href="/catalog">Browse all MCP servers</a>
         </nav>
       </section>
-      <section><h2>Provider guidance</h2>
+      <section><h3>Provider guidance</h3>
         ${notes.length ? `<ul class="server-provider-notes">${notes.map(note => `<li>${escape(note)}</li>`).join('')}</ul>` : ''}
-        ${headers.length ? `<h3>Request headers</h3>${headers.map(h => `<p><code class="technical-string technical-string-inline">${escape(h.name)}</code> ${h.required === false ? 'Optional header' : 'Required header'}${h.description ? `<small>${escape(h.description)}</small>` : ''}</p>`).join('')}` : ''}
-        ${issuers.length ? `<h3>Authorization servers</h3>${issuers.map(url => `<code class="technical-string technical-string-url">${escape(url)}</code>`).join('')}` : ''}
+        ${headers.length ? `<h4>Request headers</h4>${headers.map(h => `<p><code class="technical-string technical-string-inline">${escape(h.name)}</code> ${h.required === false ? 'Optional header' : 'Required header'}${h.description ? `<small>${escape(h.description)}</small>` : ''}</p>`).join('')}` : ''}
+        ${issuers.length ? `<h4>Authorization servers</h4>${issuers.map(url => `<code class="technical-string technical-string-url">${escape(url)}</code>`).join('')}` : ''}
         ${!issuers.length && !headers.length && !notes.length ? '<p>No additional provider notes.</p>' : ''}
         <div class="server-topic-list">${(server.tags ?? []).map(tag => `<span class="server-tag">${escape(tag)}</span>`).join('')}</div>
       </section>

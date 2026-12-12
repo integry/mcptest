@@ -201,8 +201,8 @@ describe('server page SEO prerender parity', () => {
         expect(hero.querySelector('.server-endpoint-box span')?.textContent).toBe(endpoint.provenanceLabel);
         expect(hero.querySelector('.server-endpoint-copy')?.getAttribute('data-copy-from')).toBe('server-profile-endpoint');
         expect(hero.querySelector('.server-profile-facts')?.textContent).toContain(getCatalogAuthAnswer(server).label);
-        const validation = profile.querySelector('details#server-validation')!;
-        expect(validation.hasAttribute('open')).toBe(false);
+        expect(profile.querySelector('section#server-validation')).not.toBeNull();
+        expect(profile.querySelector('details, summary')).toBeNull();
         if (server.authType === 'none') expect(profile.querySelector('.authorization-setup')).toBeNull();
       }
       expect(prerendered.querySelector('[aria-labelledby="server-auth-title"] a')?.getAttribute('href'))
