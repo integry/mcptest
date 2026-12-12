@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 226">
+  <rect class="fig-box" x="64" y="8" width="352" height="56" rx="2"/>
+  <text class="fig-title" x="240" y="30" text-anchor="middle">Shared release checks</text>
+  <text class="fig-label" x="240" y="49" text-anchor="middle">Protocol negotiation, capabilities and transport</text>
+  <path class="fig-line" d="M240 64V82H122M240 82H358"/>
+  <path class="fig-line" d="M122 82V95"/>
+  <path class="fig-head" d="M122 102l-4 -8h8z"/>
+  <path class="fig-line-accent" d="M358 82V95"/>
+  <path class="fig-head-accent" d="M358 102l-4 -8h8z"/>
+  <rect class="fig-box" x="8" y="102" width="228" height="116" rx="2"/>
+  <rect class="fig-box-accent" x="244" y="102" width="228" height="116" rx="2"/>
+  <text class="fig-title" x="122" y="126" text-anchor="middle">Headless CLI</text>
+  <text class="fig-title fig-accent-text" x="358" y="126" text-anchor="middle">Browser and playground</text>
+  <text class="fig-label" x="122" y="151" text-anchor="middle">No browser CORS evidence</text>
+  <text class="fig-label" x="358" y="151" text-anchor="middle">Direct or proxy access</text>
+  <text class="fig-label" x="122" y="175" text-anchor="middle">No interactive sign-in</text>
+  <text class="fig-label" x="358" y="175" text-anchor="middle">Interactive sign-in</text>
+  <text class="fig-label" x="122" y="199" text-anchor="middle">No tool calls</text>
+  <text class="fig-label" x="358" y="199" text-anchor="middle">Validate tools you call</text>
+</svg>

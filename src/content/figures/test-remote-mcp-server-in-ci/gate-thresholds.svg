@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240">
+  <text class="fig-title" x="12" y="26">Release decision</text>
+  <text class="fig-mono" x="277" y="26" text-anchor="middle">fail-on: blocked</text>
+  <text class="fig-mono" x="408" y="26" text-anchor="middle">fail-on: review</text>
+  <path class="fig-rule" d="M8 40H472"/>
+  <text class="fig-mono" x="18" y="65">ready</text>
+  <text class="fig-title" x="277" y="65" text-anchor="middle">Pass</text>
+  <text class="fig-title" x="408" y="65" text-anchor="middle">Pass</text>
+  <rect class="fig-box-accent" x="8" y="81" width="464" height="34" rx="2"/>
+  <text class="fig-mono" x="18" y="103">review</text>
+  <text class="fig-title" x="277" y="103" text-anchor="middle">Pass</text>
+  <text class="fig-title fig-danger-text" x="408" y="103" text-anchor="middle">Fail</text>
+  <text class="fig-mono" x="18" y="141">blocked</text>
+  <text class="fig-title fig-danger-text" x="277" y="141" text-anchor="middle">Fail</text>
+  <text class="fig-title fig-danger-text" x="408" y="141" text-anchor="middle">Fail</text>
+  <path class="fig-rule" d="M8 156H472"/>
+  <text class="fig-mono" x="18" y="179">unknown</text>
+  <text class="fig-title fig-danger-text" x="277" y="179" text-anchor="middle">Fail</text>
+  <text class="fig-title fig-danger-text" x="408" y="179" text-anchor="middle">Fail</text>
+  <path class="fig-rule" d="M8 194H472"/>
+  <text class="fig-mono" x="18" y="217">authorization-required</text>
+  <text class="fig-title fig-danger-text" x="277" y="217" text-anchor="middle">Fail</text>
+  <text class="fig-title fig-danger-text" x="408" y="217" text-anchor="middle">Fail</text>
+</svg>

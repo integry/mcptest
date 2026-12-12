@@ -137,6 +137,8 @@ Run the gate against a staging deployment after it starts and before you promote
 
 A Node process is not a browser, so the CLI never claims browser access: CORS evidence is reported as unknown and is not added to the headless score. It also does not open a browser for OAuth; a target that challenges without an accepted bearer token or API key produces an `authorization-required` report and exit code 2. Run the browser report once per release candidate for those two areas, and see [CORS headers for browser clients](/learn/mcp-cors-headers-for-browser-clients) for what that report expects.
 
+![The CLI and browser check protocol, capabilities and transport. Only the browser tests direct access and interactive sign-in, and playground calls supply output validation.](../figures/test-mcp-server-before-deploying/release-evidence.svg "Use the browser to check what the headless report leaves unknown.")
+
 ## Add the gate to CI
 
 Put `npm run mcptest -- --endpoints-env MCPTEST_ENDPOINTS` in the deploy pipeline between "staging is up" and "promote to production", with the endpoint list in `MCPTEST_ENDPOINTS` and the report directory uploaded as an artifact. Start with the default thresholds, and tighten to `--fail-on-result blocked,unknown,review` once the first reports are clean.
