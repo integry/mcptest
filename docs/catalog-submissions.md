@@ -1482,3 +1482,32 @@ The MCPTop popularity snapshot is dated December 10, 2026 and has 17,021 unique 
 For each Claude-listed record, listing IDs were resolved to UUIDs (`connector.` stripped, `wf.*` mapped through the `directoryUrl` of the marketplace item, plugins skipped because the ranking lists connectors only). A score was changed only when the listing's marketplace `serverUrl`, or failing that its MCPTop Connector URL, exactly equals a primary, browser or alternative catalog URL. The one exception is `feedhive`, whose Connector URL differs from the catalog origin only by the final slash of an empty path. The best-ranked confirmed listing sets the score, and tied listings are recorded. Differences under 3 points were left alone.
 
 The [evidence table](catalog-batch-37-relevance-evidence.tsv) has one row per revision: 85 `applied`, 4 `applied-section-c` (`vapi`, `feedhive`, `valuedge`, `higgsfield`) and 23 `deferred` rows. A deferred row keeps the old score, and its note gives the listing URL that does not match the catalog (a client-specific path or query, a tenant placeholder, or no published URL). `lseg-ai` is held because its Claude listing has left the ranking. The 469 unmatched Claude connectors, the 127 URL-matched records without Claude listings and the 35 unlisted, unscored records are left for a later batch.
+
+## Batch 38 import
+
+The catalog grew from 1,442 to 1,472 records against `d2639c73`. All 30 additions are internal additions; none matched an existing record by Claude directory ID or normalized URL. Each new record carries a Claude listing `{ directory: "claude", id: "connector.<UUID>", url: "https://claude.ai/directory/<UUID>" }` and a generated monogram logo. Scores use `Math.round(100 * (17427 - rank) / 17427)` against the December 11, 2026 MCPTop snapshot (17,427 rows). [Tracking issue #838](https://github.com/integry/mcptest/issues/838)
+
+### Substitutions
+
+Strava, Udemy Business and Audible answered the validator with an HTML HTTP 403 that it classifies as bot protection (`unknown`, `bot_protection`), and ZipRecruiter answered HTTP 429 (`rate_limited`) in two of three runs. They were skipped and replaced by the reserves Modjo, Canny, Maze and Dreamdata, in that order. The reserves' Claude UUIDs and endpoints come from the MCPTop Claude directory data, and each endpoint is stated on the publisher page used as its source. Adobe for Creativity and Expedia also returned HTTP 403, but without a bot-protection page, so the validator counts them as authentication challenges and reports them online; their caveats say the handshake and tool list are unverified.
+
+### Endpoint validation
+
+`npm run validate-catalog -- --only <id>` reported all 30 primaries online on December 12, 2026:
+
+| Records | Observation |
+| --- | --- |
+| `galaxus`, `tradingcalc`, `taxdoctor-korea-tax-law` | Anonymous handshake and tool list; no authentication advertised. Galaxus has no stored capability snapshot because one of its discovery calls did not complete. |
+| `jobdatalake`, `animatedwebs`, `supraise-shopping`, `context-dev`, `telnyx-ai-connector`, `agensi`, `designmd`, `liftosaur`, `equibles` | Anonymous handshake and tool list, with OAuth authorization servers advertised. They are stored as `none` with `oauth` (and `api-key` where documented) as an alternative. |
+| `adobe-for-creativity`, `expedia` | HTTP 403 without a bot-protection page, counted as an authentication challenge. |
+| The other 17 OAuth servers | HTTP 401 with OAuth protected-resource metadata. The signed-in handshakes and tool lists are unverified. |
+
+Galaxus, Telnyx AI Connector, Agensi, Expedia and Sensor Tower use a `client-directory` source, as the issue specifies: no publisher page stating their endpoint was supplied or found (Galaxus's announcement page blocked fetches, Telnyx documents a different server and Agensi documents only `/mcp/auth`). The ZipRecruiter documentation page no longer states its endpoint either, but ZipRecruiter was skipped. The Assembled article was read through the Zendesk Help Center API because the article page returned HTTP 403.
+
+### Directory listings
+
+ChatGPT listings were added for DesignMD, Equibles, Swoogo, Slite, TradingCalc (same URL with a `?set=…` query, noted in caveats), VideoDB (`/openai-mcp`, recorded as an alternative) and JobDataLake (`/chatgpt`, HTTP 401, recorded as an alternative). The listings for SE Ranking, Hostinger Mail, Zernio, Assembled, Clozd, Context.dev and Liftosaur were not attached: their publisher pages link or mention the ChatGPT app but do not state the server URL it uses. The ChatGPT apps named Adobe, Fred and Udemy are different servers and were not attached.
+
+### Relevance updates
+
+35 existing records were rescored as listed in the tracking issue. Every record held the expected starting value, so none were left unchanged. Dropbox, Datadog, Perplexity Computer, Descript, TikTok for Business, Lusha, Motion, Retool and Loomi Connect keep their scores because their listings point at client-specific, placeholder or missing URLs.

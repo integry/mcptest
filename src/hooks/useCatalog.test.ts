@@ -188,6 +188,7 @@ describe('catalog query params', () => {
       'Crypto.com Market Data',
       'DoubleTaxation',
       'EOR Scope',
+      'Equibles',
       'ExpenseOS',
       'Gemini',
       'Hookr',
@@ -208,6 +209,7 @@ describe('catalog query params', () => {
       'Technical Analysis by ValuEdge',
       'TipRanks Financial Data',
       'Trading Journal & Backtesting by ValuEdge',
+      'TradingCalc',
       'ValuEdge Stock Research & Portfolio Analysis',
       'Yahoo Finance',
     ]);
