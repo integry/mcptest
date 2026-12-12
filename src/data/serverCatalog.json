@@ -69443,5 +69443,30 @@
     "logoRetrievedAt": "2026-12-12",
     "logoLicenseNote": "Lead Scorer icon served from the publisher's official site at lead-scorer.com; trademark rights remain with Lead Scorer.",
     "homepageUrl": "https://lead-scorer.com/docs/mcp"
+  },
+  {
+    "id": "cavalryterminal",
+    "name": "Cavalry Terminal",
+    "url": "https://cavalryterminal.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Search SEC Form 4 insider trades, Form 13F holdings, and Form 8-K disclosures with links to the original filings. The remote connector uses OAuth and requires Cavalry Premium.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://cavalryterminal.com/connect-ai"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/cavalryterminal.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-12",
+    "logoLicenseNote": "Locally generated CT monogram for a community submission; it is not an official Cavalry Terminal mark.",
+    "homepageUrl": "https://cavalryterminal.com/connect-ai"
   }
 ]
