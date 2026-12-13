@@ -60,7 +60,7 @@ export type ClientSupportLevel = 'supported' | 'partial' | 'unsupported';
 export interface ClientCompatibilityRow {
   level: ClientSupportLevel;
   label: string;
-  reason: string;
+  reasons: string[];
 }
 
 /** One way to set the client up: a generated snippet, or its documented configuration surfaces. */
@@ -373,10 +373,10 @@ export const assessClientCompatibility = (
   }
 
   const worst = checks.reduce((left, right) => (LEVEL_RANK[right.level] > LEVEL_RANK[left.level] ? right : left));
-  const reason = worst.level === 'supported'
-    ? supportedReason(server, endpoint.transport, client)
-    : checks.filter(({ level }) => level === worst.level).map(({ reason: text }) => text).filter(Boolean).join(' ');
-  return { level: worst.level, label: SUPPORT_LABELS[worst.level], reason };
+  const reasons = worst.level === 'supported'
+    ? [supportedReason(server, endpoint.transport, client)]
+    : checks.flatMap(({ level, reason }) => level === worst.level && reason ? [reason] : []);
+  return { level: worst.level, label: SUPPORT_LABELS[worst.level], reasons };
 };
 
 /** Notes every generated setup carries, shown once. */

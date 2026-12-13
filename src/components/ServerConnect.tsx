@@ -179,20 +179,19 @@ const ServerConnect: React.FC<ServerConnectProps> = ({ server }) => {
 
         <section id="server-client-compatibility" className="server-connect-detail">
           <h3><i className="bi bi-grid" aria-hidden="true"></i>Client compatibility</h3>
-          <div className="server-connect-table-scroll" tabIndex={0} role="region" aria-label="Client compatibility table">
-            <table className="server-connect-compat">
-              <thead><tr><th scope="col">Client</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead>
-              <tbody>
-                {model.clients.map((client) => (
-                  <tr key={client.id}>
-                    <th scope="row"><i className={`bi ${clientIcon(client.id)}`} aria-hidden="true"></i><ClientLink href={client.href}>{client.label}</ClientLink></th>
-                    <td data-level={client.compatibility.level}>{client.compatibility.label}</td>
-                    <td>{client.compatibility.reason}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul className="server-connect-compat" aria-label="Client compatibility" role="list">
+            {model.clients.map((client) => (
+              <li key={client.id} data-level={client.compatibility.level}>
+                <span><i className={`bi ${clientIcon(client.id)}`} aria-hidden="true"></i><ClientLink href={client.href}>{client.label}</ClientLink></span>
+                <b>{client.compatibility.label}</b>
+                <div>
+                  {client.compatibility.reasons.length > 1
+                    ? <ul>{client.compatibility.reasons.map((reason, index) => <li key={index}>{reason}</li>)}</ul>
+                    : client.compatibility.reasons[0]}
+                </div>
+              </li>
+            ))}
+          </ul>
           <p className="server-connect-footnote">
             Computed from this server&apos;s validated transport, protocol and authentication against{' '}
             <a href={CLIENT_COMPATIBILITY_DATA_URL}>documented client support</a>. Checks the catalog has not observed are not counted.

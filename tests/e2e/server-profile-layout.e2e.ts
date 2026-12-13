@@ -178,10 +178,43 @@ test.describe('catalog server profile', () => {
       await expect(profile.locator('.server-related-title span')).toHaveCount(6);
       await expect(validation.getByText('https://mcp.context7.com/mcp/oauth', { exact: true })).toBeVisible();
 
-      const compatibility = profile.getByRole('region', { name: 'Client compatibility table' });
+      const compatibility = profile.getByRole('list', { name: 'Client compatibility', exact: true });
       await expect(compatibility).toBeVisible();
-      await expect(compatibility.getByRole('row')).toHaveCount(11);
+      await expect(compatibility.locator(':scope > li')).toHaveCount(10);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    });
+  }
+
+  for (const width of [1440, 1024, 390, 320]) {
+    test(`keeps compatibility names readable and reasons visible at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/servers/context7/#server-client-compatibility');
+      const region = page.getByRole('list', { name: 'Client compatibility', exact: true });
+      const codex = region.locator(':scope > li').filter({ has: page.getByRole('link', { name: 'Codex', exact: true }) });
+      for (const mounted of [false, true]) {
+        if (mounted) {
+          await page.keyboard.press('Tab');
+          await expect(page.locator('#root > [data-deferred-mount]')).toHaveCount(0);
+        }
+        await expect(region.locator(':scope > li')).toHaveCount(10);
+        await expect(codex.locator('ul > li')).toHaveCount(2);
+        await expect(codex.getByText('Partial', { exact: true })).toBeVisible();
+        const layout = await region.evaluate((node) => {
+          const row = node.querySelector(':scope > li')!;
+          const [name, status, reason] = Array.from(row.children);
+          const n = name.getBoundingClientRect();
+          const t = status.getBoundingClientRect();
+          const r = reason.getBoundingClientRect();
+          const headerLinks = Array.from(node.querySelectorAll(':scope > li > span a'));
+          const namesFit = headerLinks.every((link) => {
+            const range = document.createRange();
+            range.selectNodeContents(link);
+            return range.getClientRects().length === 1;
+          });
+          return { namesFit, overflow: node.scrollWidth - node.clientWidth, statusNextToName: t.x > n.x, reasonBelow: r.y > n.y + 5 };
+        });
+        expect(layout).toEqual({ namesFit: true, overflow: 0, statusNextToName: true, reasonBelow: width <= 899 });
+      }
     });
   }
 

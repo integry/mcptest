@@ -1150,16 +1150,16 @@ describe('server page "Connect it" section', () => {
     const claude = section.querySelector('.server-connect-panel[data-client="claude-ai"]');
     expect(claude.textContent).toContain('Add custom connector');
 
-    const rows = Array.from(section.querySelectorAll('table.server-connect-compat tbody tr'));
-    expect(rows.map(row => row.querySelector('th').textContent)).toEqual(Array.from(section.querySelectorAll('.server-client-index a'), link => link.textContent));
+    const rows = Array.from(section.querySelectorAll('.server-connect-compat > li'));
+    expect(rows.map(row => row.querySelector('span').textContent)).toEqual(Array.from(section.querySelectorAll('.server-client-index a'), link => link.textContent));
     for (const row of rows) {
-      expect(row.querySelector('th a').getAttribute('href')).toMatch(/^(\/learn\/|https:\/\/)/);
-      expect(row.querySelector('td[data-level]').textContent).toMatch(/^(Supported|Partial|Not supported)$/);
+      expect(row.querySelector('span a').getAttribute('href')).toMatch(/^(\/learn\/|https:\/\/)/);
+      expect(row.querySelector('b').textContent).toMatch(/^(Supported|Partial|Not supported)$/);
     }
-    const cursor = rows.find(row => row.querySelector('th').textContent === 'Cursor');
+    const cursor = rows.find(row => row.querySelector('span').textContent === 'Cursor');
     expect(cursor.textContent).toContain('Supported');
     expect(cursor.textContent).toContain('Cursor supports Streamable HTTP servers and servers without authentication.');
-    const claudeRow = rows.find(row => row.querySelector('th').textContent === 'Claude');
+    const claudeRow = rows.find(row => row.querySelector('span').textContent === 'Claude');
     expect(claudeRow.querySelector('a').getAttribute('href')).toBe('/learn/add-remote-mcp-server-to-claude');
   });
 
@@ -1171,9 +1171,10 @@ describe('server page "Connect it" section', () => {
 
     const html = renderServerHtml(indexHtml, server);
     const document = parse(html);
-    const chatgpt = Array.from(document.querySelectorAll('table.server-connect-compat tbody tr'))
-      .find(row => row.querySelector('th').textContent === 'ChatGPT');
-    expect(chatgpt.querySelector('td[data-level="unsupported"]').textContent).toBe('Not supported');
+    const chatgpt = Array.from(document.querySelectorAll('.server-connect-compat > li'))
+      .find(row => row.querySelector('span').textContent === 'ChatGPT');
+    expect(chatgpt.getAttribute('data-level')).toBe('unsupported');
+    expect(chatgpt.querySelector('b').textContent).toBe('Not supported');
     expect(chatgpt.textContent).toContain('ChatGPT does not support API key headers');
 
     const description = document.querySelector('meta[name="description"]').getAttribute('content');

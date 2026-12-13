@@ -324,12 +324,12 @@ function renderServerConnect(server) {
     '    <section id="server-agent-instructions" class="server-connect-agent-details server-connect-detail"><h3><i class="bi bi-terminal" aria-hidden="true"></i>Agent prompt for Claude Code or Codex</h3>',
     `      ${renderCopyButton('server-connect-agent-prompt', 'Copy as agent prompt', 'Copy as agent prompt', 'btn-ghost server-connect-agent-copy')}`,
     `      <pre id="server-connect-agent-prompt" tabindex="0">${escapeHtml(model.agentPrompt)}</pre></section>`,
-    '    <section id="server-client-compatibility" class="server-connect-detail"><h3><i class="bi bi-grid" aria-hidden="true"></i>Client compatibility</h3><div class="server-connect-table-scroll" tabindex="0" role="region" aria-label="Client compatibility table">',
-    '    <table class="server-connect-compat"><thead><tr><th scope="col">Client</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody>',
-    ...model.clients.map(client => (
-      `      <tr><th scope="row"><i class="bi ${clientIcon(client.id)}" aria-hidden="true"></i><a href="${escapeHtml(client.href)}">${escapeHtml(client.label)}</a></th><td data-level="${client.compatibility.level}">${escapeHtml(client.compatibility.label)}</td><td>${escapeHtml(client.compatibility.reason)}</td></tr>`
+    '    <section id="server-client-compatibility" class="server-connect-detail"><h3><i class="bi bi-grid" aria-hidden="true"></i>Client compatibility</h3>',
+    '    <ul class="server-connect-compat" aria-label="Client compatibility" role="list">',
+    ...model.clients.map(({ id, href, label, compatibility: { level, label: status, reasons } }) => (
+      `<li data-level="${level}"><span><i class="bi ${clientIcon(id)}" aria-hidden="true"></i><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></span><b>${escapeHtml(status)}</b><div>${reasons.length > 1 ? `<ul>${reasons.map(reason => `<li>${escapeHtml(reason)}</li>`).join('')}</ul>` : escapeHtml(reasons[0] ?? '')}</div></li>`
     )),
-    '    </tbody></table></div>',
+    '    </ul>',
     `    <p class="server-connect-footnote">Computed from this server's validated transport, protocol and authentication against <a href="${CLIENT_COMPATIBILITY_DATA_URL}">documented client support</a>. Checks the catalog has not observed are not counted.</p>`,
     '    </section>',
     '  </div></section>',

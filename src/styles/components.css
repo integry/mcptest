@@ -248,19 +248,6 @@
   font-weight: var(--weight-medium);
 }
 
-.server-profile .server-connect-table-scroll {
-  max-width: 100%;
-}
-
-.server-connect-table-scroll {
-  overflow: auto;
-  margin-block-end: 0.5rem;
-}
-
-.server-connect-table-scroll table {
-  min-width: 36rem;
-}
-
 .server-status-dot {
   display: inline-block;
   flex: 0 0 auto;
@@ -777,24 +764,75 @@
   margin-bottom: 0.75rem;
 }
 
+/* Keep the identity and status aligned. Reasons get the full row on narrower screens. */
 .server-connect-compat {
-  width: 100%;
-  margin-bottom: 0.5rem;
-  border-collapse: collapse;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-color);
   font-size: 0.875rem;
+  line-height: 1.52;
 }
 
-.server-connect-compat th,
-.server-connect-compat td {
-  padding: 0.45rem 0.5rem;
+.server-connect-compat > li {
+  display: grid;
+  grid-template-columns: 10.5rem 8.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: .35rem var(--space-3);
+  padding: .8rem 0;
   border-bottom: 1px solid var(--border-color);
-  text-align: left;
-  vertical-align: top;
 }
 
-.server-connect-compat [data-level] {
+.server-connect-compat > li > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-weight: var(--weight-semibold);
   white-space: nowrap;
-  font-weight: 600;
+  overflow-wrap: normal;
+}
+
+.server-profile .server-connect-compat > li > span .bi {
+  flex: 0 0 1rem;
+  margin-inline-end: 0;
+  text-align: center;
+}
+
+.server-connect-compat > li > b {
+  justify-self: start;
+  padding: .14rem .55rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+
+.server-connect-compat > [data-level="supported"] > b { color: var(--success-color); }
+.server-connect-compat > [data-level="partial"] > b { color: var(--warning-color); }
+.server-connect-compat > [data-level="unsupported"] > b { color: var(--danger-color); }
+
+.server-connect-compat > li > div {
+  color: var(--text-muted);
+}
+
+.server-connect-compat ul {
+  margin: 0;
+  padding-inline-start: 1.2em;
+}
+
+.server-connect-compat ul li + li {
+  margin-top: .3rem;
+}
+
+@media (max-width: 899px) {
+  .server-connect-compat > li {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+
+  .server-connect-compat > li > div {
+    grid-column: 1 / -1;
+  }
 }
 
 .server-connect-location,

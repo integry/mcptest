@@ -183,12 +183,12 @@ describe('ServerConnect client index and copying', () => {
 describe('ServerConnect compatibility rows', () => {
   it('lists one row per client with a level, a reason and a guide link', () => {
     const view = renderConnect();
-    const rows = Array.from(view.querySelectorAll('table.server-connect-compat tbody tr'));
+    const rows = Array.from(view.querySelectorAll('.server-connect-compat > li'));
     expect(rows).toHaveLength(CLIENT_COMPATIBILITY.clients.length);
     for (const row of rows) {
-      expect(row.querySelector('th a')?.getAttribute('href')).toBeTruthy();
-      expect(row.querySelector('td[data-level]')?.textContent).toMatch(/^(Supported|Partial|Not supported)$/);
-      expect(row.querySelectorAll('td')[1]?.textContent?.length).toBeGreaterThan(10);
+      expect(row.querySelector('span a')?.getAttribute('href')).toBeTruthy();
+      expect(row.querySelector('b')?.textContent).toMatch(/^(Supported|Partial|Not supported)$/);
+      expect(row.querySelector('div')?.textContent?.length).toBeGreaterThan(10);
     }
   });
 
@@ -199,9 +199,10 @@ describe('ServerConnect compatibility rows', () => {
       authType: 'api-key',
       requiredHeaders: [{ name: 'X-API-Key', valueTemplate: '<EXAMPLE_API_KEY>', required: true, secret: true }],
     });
-    const chatgpt = Array.from(view.querySelectorAll('table.server-connect-compat tbody tr'))
-      .find((row) => row.querySelector('th')?.textContent === 'ChatGPT');
-    expect(chatgpt?.querySelector('td[data-level="unsupported"]')?.textContent).toBe('Not supported');
+    const chatgpt = Array.from(view.querySelectorAll('.server-connect-compat > li'))
+      .find((row) => row.querySelector('span')?.textContent === 'ChatGPT');
+    expect(chatgpt?.getAttribute('data-level')).toBe('unsupported');
+    expect(chatgpt?.querySelector('b')?.textContent).toBe('Not supported');
     expect(chatgpt?.textContent).toContain('ChatGPT does not support API key headers');
   });
 });
