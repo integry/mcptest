@@ -66,6 +66,22 @@ describe('ConnectionPanel landing-page states', () => {
     expect(proxyToggle?.disabled).toBe(false);
   });
 
+  it('explains the current connection route beside the URL while options are closed', () => {
+    const panel = renderPanel();
+    const input = panel.querySelector<HTMLInputElement>('#serverUrl')!;
+    const hint = panel.querySelector('.connection-advanced summary .connection-route-hint')!;
+    expect(input.getAttribute('aria-describedby')).toBe(hint.id);
+    expect(input.getAttribute('inputmode')).toBe('url');
+    expect(input.getAttribute('spellcheck')).toBe('false');
+    expect(hint.textContent).toContain('Retry via proxy on CORS errors');
+    expect(renderPanel(false).querySelector('.connection-route-hint')?.textContent).toContain('Proxy fallback off');
+
+    vi.stubEnv('VITE_PROXY_URL', '');
+    const withoutProxy = renderPanel();
+    expect(withoutProxy.querySelector('.connection-route-hint')?.textContent).toContain('Proxy fallback off');
+    expect(withoutProxy.querySelector('#proxyFallbackCheck')).toBeNull();
+  });
+
   it('describes the higher signed-in proxy limits', () => {
     authState.currentUser = { uid: 'user-1' };
     const panel = renderPanel(true);

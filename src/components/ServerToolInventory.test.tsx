@@ -78,7 +78,7 @@ describe('capability inventory outputSchema presence', () => {
 });
 
 describe('ServerToolInventory', () => {
-  it('lists tools with a collapsed input summary, outputSchema presence and the snapshot date', () => {
+  it('lists tools with visible input parameters, outputSchema presence and the snapshot date', () => {
     const container = render(<ServerToolInventory server={server({ capabilityInventory: inventory })} />);
     const rows = [...container.querySelectorAll('.server-tool-row')];
 
@@ -92,9 +92,9 @@ describe('ServerToolInventory', () => {
     const search = rows.find((row) => row.querySelector('.server-tool-name')?.textContent === 'search_docs')!;
     expect(search.querySelector('.server-tool-output')?.textContent).toBe('outputSchema declared');
     expect(search.querySelector('.server-tool-description')?.textContent).toBe('Search the documentation. Returns ranked passages.');
-    const details = search.querySelector('details.server-tool-schema')!;
-    expect(details.hasAttribute('open')).toBe(false);
-    expect(details.querySelector('summary')?.textContent).toBe('Input limit?: integer, query: string');
+    const details = search.querySelector('div.server-tool-schema')!;
+    expect(search.querySelector('details')).toBeNull();
+    expect(details.querySelector('p')?.textContent).toBe('Input limit?: integer, query: string');
     expect(details.querySelector('.server-tool-parameters')?.textContent).toContain('What to look for');
 
     const ping = rows.find((row) => row.querySelector('.server-tool-name')?.textContent === 'ping')!;
@@ -124,6 +124,13 @@ describe('ServerToolInventory', () => {
     const note = (id: string) => container
       .querySelector(`section[aria-labelledby="${id}"] .server-tool-inventory-note`)?.textContent;
 
+    const headings = [...container.querySelectorAll('h3.server-tool-inventory-heading')];
+    expect(headings.map((heading) => heading.querySelector('i[aria-hidden="true"]')?.className)).toEqual([
+      'bi bi-wrench-adjustable', 'bi bi-collection', 'bi bi-braces', 'bi bi-chat-left-text',
+    ]);
+    for (const heading of headings) {
+      expect(heading.parentElement?.getAttribute('aria-labelledby')).toBe(heading.id);
+    }
     expect(container.querySelector('#server-tool-inventory-resources')?.textContent).toBe('Resources 2');
     expect(note('server-tool-inventory-resources')).toBe('1 of 2 shown; 1 omitted to keep the page bounded.');
     expect(container.querySelector('#server-tool-inventory-resource-templates')?.textContent).toBe('Resource templates 1');

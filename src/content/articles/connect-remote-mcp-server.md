@@ -38,6 +38,8 @@ For a new remote deployment, prefer **Streamable HTTP**. It uses one endpoint: t
 
 Not every client can reach every server. Clients that run in the vendor's cloud, such as claude.ai and ChatGPT, need a public HTTPS endpoint; desktop and command-line clients connect from your own machine. The [client support matrix](/learn/mcp-client-support-matrix) lists each client's transports and sign-in options.
 
+![An open endpoint needs no sign-in. For OAuth, review the requested scopes. For a fixed API key, supply the key through a secret prompt or variable.](../figures/connect-remote-mcp-server/access-paths.svg "Follow the publisher’s access method and keep credentials out of the endpoint URL.")
+
 ## Path A: an authless endpoint
 
 Start in the [MCP Playground](/). Paste the endpoint and click **Connect**. The playground tries the exact endpoint, then the 2026 stateless protocol, then the 2025 stateful protocol, and starts OAuth only if the server sends an authorization challenge. Read **Logs & Events** before you call anything:

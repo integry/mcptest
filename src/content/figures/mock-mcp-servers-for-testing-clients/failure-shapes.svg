@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 244">
+  <rect class="fig-box" x="105" y="8" width="270" height="42" rx="2"/>
+  <text class="fig-title" x="240" y="34" text-anchor="middle">The mock returns a failure</text>
+  <path class="fig-line" d="M240 50V70H120M240 70H360"/>
+  <path class="fig-line-accent" d="M120 70V87"/>
+  <path class="fig-head-accent" d="M120 94l-4 -8h8z"/>
+  <path class="fig-line" d="M360 70V87"/>
+  <path class="fig-head" d="M360 94l-4 -8h8z"/>
+  <rect class="fig-box-accent" x="8" y="94" width="224" height="70" rx="2"/>
+  <text class="fig-title fig-accent-text" x="120" y="120" text-anchor="middle">Tool execution error</text>
+  <text class="fig-mono" x="120" y="143" text-anchor="middle">isError: true</text>
+  <rect class="fig-box" x="248" y="94" width="224" height="70" rx="2"/>
+  <text class="fig-title" x="360" y="120" text-anchor="middle">Protocol error</text>
+  <text class="fig-mono" x="360" y="143" text-anchor="middle">JSON-RPC error</text>
+  <path class="fig-line-accent" d="M120 164V181"/>
+  <path class="fig-head-accent" d="M120 188l-4 -8h8z"/>
+  <path class="fig-line" d="M360 164V181"/>
+  <path class="fig-head" d="M360 188l-4 -8h8z"/>
+  <text class="fig-title" x="120" y="207" text-anchor="middle">The call returns a result</text>
+  <text class="fig-label" x="120" y="229" text-anchor="middle">Show its text to the model</text>
+  <text class="fig-title" x="360" y="207" text-anchor="middle">The SDK call rejects</text>
+  <text class="fig-label" x="360" y="229" text-anchor="middle">Handle the rejection in the client</text>
+</svg>

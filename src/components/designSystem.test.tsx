@@ -45,11 +45,11 @@ describe('radius tokens', () => {
   it('uses one chrome radius and one small-control radius', () => {
     const scale = ruleFor(':root')!.body;
 
-    // Near-square glass panels; only the header controls soften to -lg.
-    expect(declaration(scale, '--border-radius')).toBe('0.125rem');
-    expect(declaration(scale, '--border-radius-sm')).toBe('0.125rem');
-    expect(declaration(scale, '--button-radius')).toBe('0.125rem');
-    expect(declaration(scale, '--button-radius-sm')).toBe('0.125rem');
+    // Compact controls have a smaller radius than panels and buttons.
+    expect(declaration(scale, '--border-radius')).toBe('0.5rem');
+    expect(declaration(scale, '--border-radius-sm')).toBe('0.3125rem');
+    expect(declaration(scale, '--button-radius')).toBe('0.5rem');
+    expect(declaration(scale, '--button-radius-sm')).toBe('0.3125rem');
     expect(declaration(scale, '--button-radius-lg')).toBe('0.5rem');
   });
 
@@ -163,7 +163,7 @@ describe('dead selectors', () => {
 
 describe('button shape', () => {
   it('defines a single button radius token', () => {
-    expect(declaration(ruleFor(':root')!.body, '--button-radius')).toBe('0.125rem');
+    expect(declaration(ruleFor(':root')!.body, '--button-radius')).toBe('0.5rem');
   });
 
   it('shapes every button from that token instead of hand-rolled radii', () => {

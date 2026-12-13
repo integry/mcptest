@@ -4,13 +4,34 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import ServerProfileView from './ServerProfileView';
 import generator from '../../scripts/generate-seo-pages.js';
+import { renderServerValidation, renderServerSources } from '../utils/serverProfileDetails';
 import { getCatalogAuthAnswer } from '../utils/catalogSeo';
 import { getServerPageSeo } from '../utils/serverConnect';
+import { getPreferredCatalogEndpoint } from '../utils/clientSetup';
 import { createCapabilityInventory } from '../utils/capabilityInventory';
 import type { CatalogServer } from '../types/catalog';
 import { getCatalogServerById } from '../utils/catalogUtils';
 
 describe('ServerProfileView capability inventory', () => {
+  it('keeps endpoint provenance and separates changed results from untested declarations', () => {
+    const server = getCatalogServerById('context7')!;
+    const container = document.createElement('div');
+    container.innerHTML = renderServerValidation({
+      ...server, declaredTransport: 'legacy-sse', declaredAuthType: 'oauth',
+      validationMessage: 'probe; WARNING: <test> & verify',
+    });
+    expect(container.querySelector('.server-summary-grid')?.textContent).toContain('Listed: Legacy HTTP+SSE');
+    expect(container.querySelector('.server-summary-grid')?.textContent).toContain('Listed: OAuth');
+    expect(container.querySelector('.server-check-warning')?.textContent).toContain('<test> & verify');
+    expect(container.querySelector('test')).toBeNull();
+    expect(container.querySelectorAll('.server-address code')).toHaveLength(3);
+    expect(container.querySelector('.server-connection-specs')?.textContent).toContain('Validated · Browser verified');
+    container.innerHTML = renderServerValidation({ ...server, checkedAt: undefined, transport: 'unknown', status: 'unknown' });
+    expect(container.querySelector('.server-summary-grid')?.textContent).toContain('Listed · not yet checked');
+    container.innerHTML = renderServerSources({ ...server, homepageUrl: 'javascript:unsafe', caveats: ['<test>'] });
+    expect(container.querySelector('a[href^="javascript:"], test')).toBeNull();
+  });
+
   it('distinguishes Asana desktop app setup from hosted mcptest operator setup', () => {
     const asana = getCatalogServerById('asana');
     expect(asana).toBeDefined();
@@ -70,7 +91,7 @@ describe('ServerProfileView capability inventory', () => {
     expect(markup).not.toContain('12:32:48');
     expect(markup).toContain('server-spec-list server-connection-specs');
     expect(markup).toContain('technical-string technical-string-url');
-    expect(markup).toContain('technical-string technical-string-url technical-string-inline');
+    expect(markup).toContain('data-copy-from="server-profile-endpoint"');
     expect(markup).toContain('<code>libraryId: string</code>');
     expect(markup).toContain('Also supports Bearer token');
     expect(markup).toContain('Alternative credential');
@@ -91,7 +112,7 @@ describe('ServerProfileView capability inventory', () => {
         href: '/server/example.com/mcp?transport=http',
       },
       {
-        text: 'Run the release-readiness report',
+        text: 'Run readiness report',
         action: 'report',
         href: '/report/https%3A%2F%2Fexample.com%2Fmcp',
       },
@@ -167,16 +188,26 @@ describe('server page SEO prerender parity', () => {
       const react = parse(renderToStaticMarkup(
         <MemoryRouter><ServerProfileView server={server} onTestServer={vi.fn()} /></MemoryRouter>
       ));
-      for (const selector of ['h1', '.server-profile-hero p', '[aria-labelledby="server-auth-title"]']) {
+      for (const selector of ['h1', '.server-profile-hero p', '.server-profile-facts', '[aria-labelledby="server-auth-title"]']) {
         const normalize = (doc: Document) => doc.querySelector(selector)?.textContent?.replace(/\s+/g, ' ').trim();
         expect(normalize(prerendered)).toBe(normalize(react));
       }
       expect(react.querySelector('h1')?.textContent).toBe(`${server.name} MCP server`);
-      expect(react.querySelector('h1')?.nextElementSibling?.textContent).toBe(
-        `Endpoint: ${server.url} · Authentication: ${getCatalogAuthAnswer(server).label}`
-      );
-      expect(prerendered.querySelector('h1')?.nextElementSibling?.textContent)
-        .toBe(react.querySelector('h1')?.nextElementSibling?.textContent);
+      for (const doc of [prerendered, react]) {
+        const profile = doc.querySelector('.server-profile')!;
+        const hero = profile.querySelector('.server-profile-hero')!;
+        const endpoint = getPreferredCatalogEndpoint(server);
+        expect(hero.querySelector('#server-profile-endpoint')?.textContent).toBe(endpoint.url);
+        expect(hero.querySelector('.server-endpoint-box span')?.textContent).toBe(endpoint.provenanceLabel);
+        expect(hero.querySelector('.server-endpoint-copy')?.getAttribute('data-copy-from')).toBe('server-profile-endpoint');
+        expect(hero.querySelector('.server-profile-facts')?.textContent).toContain(getCatalogAuthAnswer(server).label);
+        expect(profile.querySelector('section#server-validation')).not.toBeNull();
+        expect(profile.querySelector('details:not(#server-client-setup)')).toBeNull();
+        // renderToStaticMarkup renders the lazy client panel fallback. The
+        // browser test verifies the mounted disclosure against the prerender.
+        if (doc === prerendered) expect(profile.querySelector('details#server-client-setup:not([open]) > summary')).not.toBeNull();
+        if (server.authType === 'none') expect(profile.querySelector('.authorization-setup')).toBeNull();
+      }
       expect(prerendered.querySelector('[aria-labelledby="server-auth-title"] a')?.getAttribute('href'))
         .toBe(react.querySelector('[aria-labelledby="server-auth-title"] a')?.getAttribute('href'));
       const seo = getServerPageSeo(server);

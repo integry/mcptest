@@ -9,7 +9,6 @@
 .output-contract {
   padding: 0.5rem 0.65rem;
   border: 1px solid var(--border-color);
-  border-left-width: 3px;
   border-radius: 0.5rem;
   font-size: 0.8rem;
   line-height: 1.4;
@@ -25,12 +24,10 @@
 }
 
 .tool-result-error {
-  border-left-color: var(--warning-color);
   background: color-mix(in srgb, var(--warning-color) 8%, transparent);
 }
 
 .output-contract--pass {
-  border-left-color: var(--success-color);
   background: color-mix(in srgb, var(--success-color) 7%, transparent);
 }
 
@@ -39,7 +36,6 @@
 }
 
 .output-contract--fail {
-  border-left-color: var(--danger-color);
   background: color-mix(in srgb, var(--danger-color) 7%, transparent);
 }
 
@@ -48,7 +44,6 @@
 }
 
 .output-contract--neutral {
-  border-left-color: var(--secondary-color);
   color: var(--text-muted);
 }
 

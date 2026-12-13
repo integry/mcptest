@@ -407,6 +407,12 @@ export const LandingHero: React.FC<LandingHeroProps> = ({
               <li key={point}>{point}</li>
             ))}
           </ul>
+          {!page && (
+            <div className="landing-shortcuts">
+              <Link to="/catalog"><i className="bi bi-grid" aria-hidden="true" /> Browse catalog ({catalogCount})</Link>
+              <Link to="/guides"><i className="bi bi-book" aria-hidden="true" /> Read guides</Link>
+            </div>
+          )}
         </div>
 
         <LandingPreview idPrefix={idPrefix} />

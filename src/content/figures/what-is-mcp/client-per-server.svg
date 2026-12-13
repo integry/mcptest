@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 396 180">
+  <rect class="fig-box" x="6" y="7" width="130" height="165" rx="2"/>
+  <text class="fig-title" x="71" y="30" text-anchor="middle">Host app</text>
+  <rect class="fig-box" x="18" y="45" width="106" height="42" rx="2"/>
+  <text class="fig-title" x="71" y="70.5" text-anchor="middle">Client A</text>
+  <rect class="fig-box" x="18" y="110" width="106" height="42" rx="2"/>
+  <text class="fig-title" x="71" y="135.5" text-anchor="middle">Client B</text>
+  <text class="fig-mono" x="196" y="30" text-anchor="middle">JSON-RPC</text>
+  <text class="fig-title" x="322" y="30" text-anchor="middle">Servers</text>
+  <rect class="fig-box" x="256" y="45" width="134" height="42" rx="2"/>
+  <text class="fig-title" x="323" y="70.5" text-anchor="middle">Database tools</text>
+  <rect class="fig-box" x="256" y="110" width="134" height="42" rx="2"/>
+  <text class="fig-title" x="323" y="135.5" text-anchor="middle">Local resources</text>
+  <path class="fig-line-accent" d="M124 59H249"/>
+  <path class="fig-head-accent" d="M256 59l-8 -4v8z"/>
+  <path class="fig-line fig-dashed" d="M256 73H131"/>
+  <path class="fig-head" d="M124 73l8 -4v8z"/>
+  <path class="fig-line" d="M124 124H249"/>
+  <path class="fig-head" d="M256 124l-8 -4v8z"/>
+  <path class="fig-line fig-dashed" d="M256 138H131"/>
+  <path class="fig-head" d="M124 138l8 -4v8z"/>
+  <text class="fig-mono fig-accent-text" x="194" y="50" text-anchor="middle">tools/call</text>
+  <text class="fig-mono" x="191" y="115" text-anchor="middle">resources/read</text>
+</svg>

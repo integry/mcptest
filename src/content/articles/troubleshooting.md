@@ -43,6 +43,8 @@ Start with the actual HTTP exchange: endpoint, status, response headers, protoco
 
 Each guide covers one recurring remote-connection symptom from cited 2026 client reports and SDK documentation. Causes are ordered by how often they recur in those cases, not by a statistical census, and each guide lists the evidence that tells them apart.
 
+![Check OAuth discovery for sign-in failures, CORS for browser-only failures, buffering for batched events, replica routing for lost sessions, and capabilities when tools are missing.](../figures/troubleshooting/symptom-map.svg "Start with the symptom, then use the HTTP exchange to confirm the cause.")
+
 ### OAuth discovery and sign-in
 
 - **[Failed to discover OAuth metadata](/learn/mcp-error-failed-to-discover-oauth-metadata)** — trace discovery requests, issuer validation and failures during refresh.

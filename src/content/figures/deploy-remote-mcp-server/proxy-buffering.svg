@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 238">
+  <text class="fig-title" x="9" y="24">SSE delivery</text>
+  <text class="fig-label fig-muted" x="158" y="24">Time</text>
+  <path class="fig-line" d="M198 20H458"/>
+  <path class="fig-head" d="M465 20l-8 -4v8z"/>
+  <text class="fig-title" x="16" y="67">App sends</text>
+  <path class="fig-line" d="M155 62H462"/>
+  <circle class="fig-dot" cx="169" cy="62" r="4"/>
+  <circle class="fig-dot" cx="259" cy="62" r="4"/>
+  <circle class="fig-dot" cx="350" cy="62" r="4"/>
+  <circle class="fig-dot" cx="440" cy="62" r="4"/>
+  <path class="fig-rule" d="M6 89H474"/>
+  <text class="fig-title" x="16" y="122">Buffering on</text>
+  <path class="fig-line" d="M155 117H462"/>
+  <circle class="fig-dot" cx="410" cy="117" r="4"/>
+  <circle class="fig-dot" cx="424" cy="117" r="4"/>
+  <circle class="fig-dot" cx="438" cy="117" r="4"/>
+  <circle class="fig-dot" cx="452" cy="117" r="4"/>
+  <rect class="fig-box-accent" x="6" y="149" width="468" height="46" rx="2"/>
+  <text class="fig-title fig-accent-text" x="16" y="177">Buffering off</text>
+  <path class="fig-line-accent" d="M155 172H462"/>
+  <circle class="fig-dot-accent" cx="174" cy="172" r="4"/>
+  <circle class="fig-dot-accent" cx="264" cy="172" r="4"/>
+  <circle class="fig-dot-accent" cx="355" cy="172" r="4"/>
+  <circle class="fig-dot-accent" cx="445" cy="172" r="4"/>
+  <text class="fig-label fig-muted" x="14" y="223">Each dot is an event. Spacing shows relative arrival time.</text>
+</svg>

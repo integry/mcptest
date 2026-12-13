@@ -143,7 +143,7 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
               </p>
             </>
           )}
-          <Link to="/submit" className="btn btn-primary mt-3">
+          <Link to="/submit" className="btn btn-outline-secondary mt-3">
             <i className="bi bi-plus-lg" aria-hidden="true" /> Submit server
           </Link>
           <div className="catalog-results-bar" aria-live="polite">
@@ -165,7 +165,7 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
               aria-label="Search servers"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search by name, URL, tag, or description"
+              placeholder="Search name, URL or tag"
             />
           </div>
 

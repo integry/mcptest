@@ -6,6 +6,7 @@ import './index.css'
 // The prerendered home page paints the landing before the playground chunk
 // arrives; its styles must travel with the shell stylesheet, not that chunk.
 import './components/LandingHero.css'
+import './components/ConnectionConsole.css'
 import { loadFirebase, scheduleAnalyticsLoad, shouldRestoreAuthSession } from './firebase'
 import { deferMountUntilInput } from './staticPage/deferredMount'
 import { enhanceStaticPage, getDeferredStaticPage, isHandledByStaticPage, snapshotStaticPageState } from './staticPage/staticPage'

@@ -86,6 +86,8 @@ Do not send a literal `Access-Control-Allow-Headers: *`. The wildcard never cove
 
 ## How the preflight works for an MCP request
 
+![A browser sends OPTIONS before the MCP request when a preflight is required. Only if the response permits the origin, method and headers does the browser send the MCP request. Required response headers must also be exposed.](../figures/mcp-cors-headers-for-browser-clients/preflight-then-request.svg "The preflight decides whether the browser can send the request. Exposure controls which response headers the browser can read.")
+
 Before the first `POST`, the browser sends an `OPTIONS` request naming the method and the non-safelisted headers it wants to use. A 2026 tool call looks like this:
 
 ```http

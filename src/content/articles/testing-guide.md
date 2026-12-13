@@ -125,6 +125,8 @@ A tool can work on its own while the client still fails to finish a task that de
 
 For a read-only example, use the catalog's **BlockVectra Docs** endpoint, `https://docs.blockvectra.com/mcp/docs`. It searches and reads documentation without an account or API key; it does not execute chain RPC calls.
 
+![Call search_docs first. Stop on an error or empty results. Otherwise pass a returned path and the same language to read_doc and check for readable text.](../figures/testing-guide/two-tool-workflow.svg "A successful search supplies the exact path for the second call.")
+
 1. Call `search_docs` with:
 
    ```json

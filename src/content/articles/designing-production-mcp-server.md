@@ -138,6 +138,8 @@ Make a repeated write safe:
 3. Return the same result when a legitimate retry arrives.
 4. Scope keys by tenant, user, tool, and a bounded time window.
 
+![The server saves the result under an idempotency key before the response times out. A legitimate retry with the same scoped key returns that stored result rather than repeating the write.](../figures/designing-production-mcp-server/retry-after-write.svg "A timeout does not tell the client whether the write committed.")
+
 For high-impact actions, separate preview from commit. Before a write the user confirms, return the proposed recipients, amount, permissions or diff. Prefer reversible operations, and include stable audit IDs in results.
 
 [Tool annotations](/learn/mcp-glossary#tool) such as `readOnlyHint` or `destructiveHint` help clients decide when to ask for confirmation. They are hints only: the specification says clients **MUST** treat annotations as untrusted unless the server is trusted. Server-side authorization is still required.

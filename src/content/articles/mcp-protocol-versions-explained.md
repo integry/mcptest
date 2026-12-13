@@ -76,6 +76,8 @@ An MCP version is a date string, `YYYY-MM-DD`, naming the last day backwards-inc
 
 Header names are case-insensitive, so the `Mcp-Session-Id`/`MCP-Session-Id` spelling change is cosmetic. See the [HTTP headers reference](/learn/mcp-http-headers-reference) for each header.
 
+![The 2025 MCP lifecycle negotiates a version with initialize before follow-up requests. The 2026-07-28 lifecycle identifies the version and metadata on each POST without an initialize exchange or session header.](../figures/mcp-protocol-versions-explained/handshake-or-per-request.svg "The key distinction is whether the protocol version is negotiated once or identified per request.")
+
 ## 2024-11-05
 
 - **Transport:** stdio and HTTP with Server-Sent Events. The server exposes an SSE endpoint and a separate POST endpoint; on connect it "MUST send an `endpoint` event" naming the POST URI ([transports](https://modelcontextprotocol.io/specification/2024-11-05/basic/transports)).

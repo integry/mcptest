@@ -52,11 +52,11 @@ export const SuggestedServersPanel: React.FC<SuggestedServersPanelProps> = ({
       )}
       <div className="card-header">
         <div>
-          <h6 className="mb-0">Suggested servers</h6>
+          <h2 className="mb-0">Suggested servers</h2>
         </div>
       </div>
       <div className="card-body p-3">
-        <small className="text-muted d-block mb-3">Connect to a curated public endpoint and inspect the negotiated protocol.</small>
+        <small className="text-muted d-block mb-3">Choose a public server to connect without signing in.</small>
         <ul className="suggested-server-grid">
         {/* mcptest's own public echo server first, then the curated catalog servers. */}
         <li className="suggested-server-row" data-server-id={LANDING_FIXTURE.id}>
@@ -74,6 +74,7 @@ export const SuggestedServersPanel: React.FC<SuggestedServersPanelProps> = ({
             <div className="suggested-server-copy">
               <div className="suggested-server-title-row">
                 <strong>{LANDING_FIXTURE.name}</strong>
+                <span className="suggested-example-label">Try first</span>
                 <span aria-hidden="true">→</span>
               </div>
               <p>{LANDING_FIXTURE.description}</p>

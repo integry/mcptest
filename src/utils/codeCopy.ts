@@ -37,6 +37,12 @@ export const handleCodeCopyClick = (event: { target: EventTarget | null }): bool
 
 /** Shows a copy button's result, then restores its own label (`data-copy-label`). */
 const setCopyFromState = (button: HTMLElement, copied: boolean): void => {
+  // Preserve the target (client, badge format or endpoint) alongside the
+  // visible verb on the prerendered profile and its mounted endpoint.
+  const name = button.getAttribute('aria-label');
+  if (name && button.closest('.server-profile')) {
+    button.setAttribute('aria-label', name.replace(/^(Copy|Copied)\b/, copied ? 'Copied' : 'Copy'));
+  }
   const label = button.dataset.copyLabel ?? 'Copy';
   const labelElement = button.querySelector('span');
   if (labelElement) labelElement.textContent = copied ? 'Copied' : label;

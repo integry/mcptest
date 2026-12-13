@@ -102,6 +102,8 @@ clients. See the [client support matrix](/learn/mcp-client-support-matrix).
 `blocked`, `unknown` and `authorization-required` runs. `fail-on: review` also
 fails `review` decisions.
 
+![Only a review verdict changes between the two thresholds: it passes the default gate and fails the stricter gate. Blocked, unknown and authorization-required fail both.](../figures/test-remote-mcp-server-in-ci/gate-thresholds.svg "Only the review verdict changes when you tighten the release gate.")
+
 ## Compare against the last release
 
 Start with `baseline: none`. For later runs, choose one of:

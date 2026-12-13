@@ -484,37 +484,32 @@ input[type="url"].form-control {
   background-color: currentColor;
 }
 
-/* Alerts: a hairline box with the signal rail in the status hue. */
+/* Alerts share a neutral outline. The background gently reflects status. */
 .alert {
   border-radius: var(--border-radius);
   border-width: 1px;
   border-style: solid;
-  border-left-width: var(--rail-width);
   color: var(--text-color);
 }
 .alert-info {
   color: var(--text-color);
   background-color: color-mix(in srgb, var(--info-color) 7%, var(--card-bg));
   border-color: var(--border-color);
-  border-left-color: var(--info-color);
 }
 .alert-warning {
   color: var(--text-color);
   background-color: color-mix(in srgb, var(--warning-color) 8%, var(--card-bg));
   border-color: var(--border-color);
-  border-left-color: var(--warning-color);
 }
 .alert-danger {
   color: var(--text-color);
   background-color: color-mix(in srgb, var(--danger-color) 7%, var(--card-bg));
   border-color: var(--border-color);
-  border-left-color: var(--danger-color);
 }
 .alert-success {
   color: var(--text-color);
   background-color: color-mix(in srgb, var(--success-color) 7%, var(--card-bg));
   border-color: var(--border-color);
-  border-left-color: var(--success-color);
 }
 
 /* Button Loading States */
