@@ -23,8 +23,10 @@ export default defineConfig({
   workers: 2,
   timeout: 30_000,
   expect: { timeout: 10_000 },
-  // The whole suite must stay well under five minutes.
-  globalTimeout: 5 * 60_000,
+  // Passing CI runs take 218-297 s depending on the shared runner; a five-minute
+  // cap interrupted a passing run. Keep this within the e2e job's 30 minutes,
+  // which also covers about 15 minutes of Lighthouse.
+  globalTimeout: 8 * 60_000,
   reporter: isCI ? [['list'], ['html', { open: 'never' }], ['github'], ['json', { outputFile: 'test-results/accessibility.json' }]] : [['list']],
   use: {
     baseURL: `http://127.0.0.1:${APP_PORT}`,

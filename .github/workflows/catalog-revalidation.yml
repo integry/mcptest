@@ -32,7 +32,7 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: '^24.15.0'
           cache: npm
           cache-dependency-path: package-lock.json
 
@@ -88,6 +88,7 @@ jobs:
           add-paths: |
             src/data/catalogValidation.json
             src/data/catalogCapabilities.json
+            src/data/workerCatalogCapabilities.json
           commit-message: 'Refresh catalog validation evidence'
           title: 'Refresh catalog validation evidence'
           body-path: ${{ runner.temp }}/pr-body.md

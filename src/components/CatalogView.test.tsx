@@ -136,8 +136,10 @@ describe('CatalogView', () => {
     const testRule =
       catalogCss.match(/\.catalog-test-button\.btn-outline-primary\s*\{([^}]*)\}/)?.[1] ?? '';
 
-    expect(actionRule).toMatch(/justify-content:\s*space-between;/);
-    expect(actionRule).toMatch(/flex-wrap:\s*wrap;/);
+    expect(actionRule).toMatch(/flex-direction:\s*column;/);
+    expect(actionRule).toMatch(/align-items:\s*flex-end;/);
+    const phone = catalogCss.slice(catalogCss.indexOf('@container catalog (width < 44rem)'));
+    expect(phone).toMatch(/\.catalog-card-actions\s*\{[^}]*flex-direction:\s*row;[^}]*flex-wrap:\s*wrap;/);
     expect(reportRule).toMatch(/color:\s*var\(--catalog-secondary-text\);/);
     expect(reportRule).toMatch(/font-weight:\s*500;/);
     expect(reportRule).toMatch(/text-decoration:\s*none;/);
@@ -151,7 +153,7 @@ describe('CatalogView', () => {
   it('marks the active category like the active sidebar item: accent wash, rail and accent text', () => {
     const catalogCss = readStylesheet();
     const activeCategoryRule = catalogCss.match(
-      /\.catalog-category-option\[aria-pressed='true'\]\s*\{([^}]*)\}/
+      /\.catalog-category-option\[aria-current='page'\]\s*\{([^}]*)\}/
     )?.[1] ?? '';
 
     expect(activeCategoryRule).toMatch(/(?:^|[^-])color:\s*var\(--accent-text\);/);
@@ -195,7 +197,7 @@ describe('CatalogView', () => {
     const catalogCss = readStylesheet();
     expect(catalogCss).toMatch(/\.catalog-filter-fields\s*\{\s*display:\s*contents;\s*\}/);
     expect(catalogCss).toMatch(/\.catalog-filters-toggle\s*\{\s*display:\s*none;\s*\}/);
-    const phone = catalogCss.slice(catalogCss.indexOf('@media (max-width: 768px)'));
+    const phone = catalogCss.slice(catalogCss.indexOf('@container catalog (width < 44rem)'));
     expect(phone).toMatch(/\.catalog-filters-toggle\s*\{[^}]*display:\s*flex;[^}]*min-height:\s*2\.75rem;/);
     expect(phone).toMatch(/\.catalog-filter-fields\s*\{\s*display:\s*none;\s*\}/);
     expect(phone).toMatch(/\.catalog-filter-fields\.is-open\s*\{[^}]*display:\s*grid;/);

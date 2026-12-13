@@ -37,10 +37,6 @@
   background-color: var(--card-bg);
 }
 
-.call-history-item--error {
-  box-shadow: inset 2px 0 0 var(--danger-color);
-}
-
 .call-history-row {
   display: flex;
   flex-wrap: wrap;

@@ -116,18 +116,12 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.25rem var(--space-2);
-  padding: 0.25rem var(--space-2);
-  border-radius: var(--border-radius-sm);
-  box-shadow: inset 2px 0 0 var(--border-color);
+  padding: 0.25rem 0;
   font-size: 0.8125rem;
 }
 
-.interface-change-item.is-added {
-  box-shadow: inset 2px 0 0 var(--success-color);
-}
-
-.interface-change-item.is-removed {
-  box-shadow: inset 2px 0 0 var(--danger-color);
+.interface-change-item + .interface-change-item {
+  border-top: 1px solid var(--border-color);
 }
 
 .interface-change-item-title {

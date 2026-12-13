@@ -30,7 +30,7 @@ jobs:
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: '^24.15.0'
           cache: npm
           cache-dependency-path: package-lock.json
 
@@ -96,6 +96,7 @@ jobs:
             src/data/serverCatalog.json
             src/data/catalogValidation.json
             src/data/catalogCapabilities.json
+            src/data/workerCatalogCapabilities.json
             src/utils/catalogUtils.test.ts
             public/server-logos/${{ steps.apply.outputs.id }}.*
           commit-message: 'Add ${{ steps.apply.outputs.id }} to the catalog (community submission)'

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 397 257">
+  <text class="fig-title" x="9" y="24" text-anchor="start">Client check</text>
+  <text class="fig-title" x="174" y="24" text-anchor="start">What to verify</text>
+  <path class="fig-rule" d="M9 35H390"/>
+  <rect class="fig-box" x="9" y="46" width="144" height="36" rx="2"/>
+  <text class="fig-title" x="81" y="68.5" text-anchor="middle">Reachability</text>
+  <text class="fig-label" x="174" y="68" text-anchor="start">Local process or HTTP?</text>
+  <path class="fig-line" d="M81 82V94"/>
+  <path class="fig-head" d="M81 101l-4 -8h8z"/>
+  <rect class="fig-box" x="9" y="101" width="144" height="36" rx="2"/>
+  <text class="fig-title" x="81" y="123.5" text-anchor="middle">Capabilities</text>
+  <text class="fig-label" x="174" y="123" text-anchor="start">Tools, resources or prompts?</text>
+  <path class="fig-line" d="M81 137V149"/>
+  <path class="fig-head" d="M81 156l-4 -8h8z"/>
+  <rect class="fig-box" x="9" y="156" width="144" height="36" rx="2"/>
+  <text class="fig-title" x="81" y="178.5" text-anchor="middle">Authentication</text>
+  <text class="fig-label" x="174" y="178" text-anchor="start">Does this account work?</text>
+  <path class="fig-line" d="M81 192V204"/>
+  <path class="fig-head" d="M81 211l-4 -8h8z"/>
+  <rect class="fig-box-accent" x="9" y="211" width="144" height="36" rx="2"/>
+  <text class="fig-title fig-accent-text" x="81" y="233.5" text-anchor="middle">Write approval</text>
+  <text class="fig-label" x="174" y="233" text-anchor="start">Can I confirm each change?</text>
+</svg>

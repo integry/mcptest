@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 387 246">
+  <rect class="fig-box-accent" x="8" y="7" width="371" height="39" rx="2"/>
+  <text class="fig-title fig-accent-text" x="193.5" y="31" text-anchor="middle">Publisher’s MCP endpoint</text>
+  <path class="fig-line" d="M27 46V213"/>
+  <path class="fig-line" d="M27 85H54"/>
+  <path class="fig-head" d="M61 85l-8 -4v8z"/>
+  <rect class="fig-box" x="61" y="59" width="318" height="52" rx="2"/>
+  <text class="fig-title" x="220" y="80" text-anchor="middle">No sign-in</text>
+  <text class="fig-label" x="220" y="98" text-anchor="middle">Connect and list the tools</text>
+  <path class="fig-line" d="M27 149H54"/>
+  <path class="fig-head" d="M61 149l-8 -4v8z"/>
+  <rect class="fig-box" x="61" y="123" width="318" height="52" rx="2"/>
+  <text class="fig-title" x="220" y="144" text-anchor="middle">OAuth challenge</text>
+  <text class="fig-label" x="220" y="162" text-anchor="middle">Check the address and requested scopes</text>
+  <path class="fig-line" d="M27 213H54"/>
+  <path class="fig-head" d="M61 213l-8 -4v8z"/>
+  <rect class="fig-box" x="61" y="187" width="318" height="52" rx="2"/>
+  <text class="fig-title" x="220" y="208" text-anchor="middle">Fixed API key</text>
+  <text class="fig-label" x="220" y="226" text-anchor="middle">Use the client’s secret prompt or variable</text>
+</svg>

@@ -134,13 +134,13 @@ describe('generated page metadata', () => {
     const html = renderServerHtml(indexHtml, server);
 
     for (const [client, heading] of [['claude-code', 'Claude Code setup'], ['codex-cli', 'Codex CLI setup'], ['cursor', 'Cursor setup'], ['vscode-copilot', 'VS Code setup']]) {
-      expect(html).toContain(`<section class="server-connect-panel" data-client="${client}"><h3>${heading}</h3>`);
+      expect(html).toContain(`<section class="server-connect-panel" data-client="${client}" id="connect-${client}"><h3 id="client-${client}">${heading}</h3>`);
     }
     expect(html).toContain('claude mcp add');
     expect(html).toContain('codex mcp add');
     expect(html).toContain('&lt;unsafe&gt;');
     expect(html).not.toContain('<unsafe>');
-    expect(html).toContain('Canonical catalog endpoint: <code');
+    expect(html).toContain('Canonical catalog endpoint</span><code id="server-profile-endpoint"');
     expect(html).toContain('client will request authorization');
     expect(html).toContain('After adding the server, open Claude Code, run /mcp, select the server, and follow the browser flow to authenticate.');
     expect(html).not.toContain('claude mcp login');
@@ -345,18 +345,23 @@ describe('generated page metadata', () => {
 
     const html = renderServerHtml(indexHtml, server);
 
-    expect(html).toContain('Tools provided by Example Server');
-    expect(html).toContain('id="server-tool-inventory-resources" class="server-tool-inventory-heading">Resources <span class="server-tool-inventory-count">1</span>');
-    expect(html).toContain('id="server-tool-inventory-resource-templates" class="server-tool-inventory-heading">Resource templates <span class="server-tool-inventory-count">1</span>');
+    for (const [fragment, icon, label] of [
+      ['tools', 'wrench-adjustable', 'Tools provided by Example Server'],
+      ['resources', 'collection', 'Resources'],
+      ['resource-templates', 'braces', 'Resource templates'],
+      ['prompts', 'chat-left-text', 'Prompts'],
+    ]) {
+      const id = `server-tool-inventory-${fragment}`;
+      expect(html).toContain(`<section aria-labelledby="${id}"><h3 id="${id}" class="server-tool-inventory-heading"><i class="bi bi-${icon}" aria-hidden="true"></i><span>${label}</span> <span class="server-tool-inventory-count">1</span></h3>`);
+    }
     expect(html).toContain('Record template');
-    expect(html).toContain('id="server-tool-inventory-prompts" class="server-tool-inventory-heading">Prompts');
     expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
     expect(html).not.toContain('<script>alert(1)</script>');
     expect(html).toContain('Aug 18, 2026 at 12:32 AM');
     expect(html).not.toContain('<dd>2026-08-18T00:32:48</dd>');
     expect(html).toContain('server-spec-list server-connection-specs');
     expect(html).toContain('<code class="technical-string technical-string-url technical-string-inline">https://example.com/mcp</code>');
-    expect(html).toContain('<summary><span class="server-tool-schema-label">Input</span> <code>libraryId: string</code></summary>');
+    expect(html).toContain('<p><span class="server-tool-schema-label">Input</span> <code>libraryId: string</code></p>');
     expect(html).toContain('server-profile-breadcrumb-parent');
     expect(html).toContain('server-profile-breadcrumb-current');
     expect(html).toContain('"name":"Tools observed","value":1');
@@ -761,7 +766,7 @@ describe('generated page metadata', () => {
     expect(html).toContain(`"dateModified":"${article.lastReviewed}"`);
     expect(html).toContain(`data-article-slug="${article.slug}"`);
     expect(html).toContain('<h2 id="coverage-and-how-to-read-this-comparison">Coverage and how to read this comparison</h2>');
-    expect(html).toContain('<table><thead><tr>');
+    expect(html).toContain('<div class="reading-table"><table><thead><tr>');
     expect(html).toContain('Sources</h2>');
     expect(html).toContain('rel="prev" href="/learn/connect-remote-mcp-server"');
     expect(html).toContain('rel="next" href="/learn/oauth-for-mcp-explained"');
@@ -1126,14 +1131,12 @@ describe('server page "Connect it" section', () => {
     const server = context7();
     const document = parse(renderServerHtml(indexHtml, server));
     const section = document.querySelector('section.server-connect');
-    expect(section?.querySelector('h2#server-connect-title')?.textContent).toBe('Connect it');
+    expect(section?.querySelector('h2#server-connect-title')?.textContent).toBe('Client setup');
 
-    const radios = Array.from(section.querySelectorAll('.server-connect-switch input[type="radio"]'));
-    const clientIds = radios.map(({ id }) => id.replace(/^connect-/, ''));
+    const clientIds = Array.from(section.querySelectorAll('.server-client-index a')).map(link => link.hash.slice('#connect-'.length));
     expect(clientIds).toHaveLength(10);
     expect(clientIds.slice(0, 4)).toEqual(['claude-code', 'codex-cli', 'cursor', 'vscode-copilot']);
-    expect(radios.filter(({ checked }) => checked).map(({ id }) => id)).toEqual(['connect-claude-code']);
-    expect(section.querySelector('fieldset.server-connect-switch')?.hasAttribute('data-carry-choice')).toBe(true);
+    expect(document.querySelector('.server-profile details:not(#server-client-setup), .server-profile [hidden], .server-profile input[type="radio"]')).toBeNull();
     expect(Array.from(section.querySelectorAll('.server-connect-panel')).map(panel => panel.dataset.client)).toEqual(clientIds);
 
     // Every copy button names an element that holds its text.
@@ -1141,7 +1144,7 @@ describe('server page "Connect it" section', () => {
     expect(buttons.length).toBeGreaterThanOrEqual(5);
     for (const button of buttons) expect(document.getElementById(button.dataset.copyFrom), button.dataset.copyFrom).not.toBeNull();
 
-    const prompt = section.querySelector('details.server-connect-agent-details pre#server-connect-agent-prompt')?.textContent || '';
+    const prompt = section.querySelector('section.server-connect-agent-details pre#server-connect-agent-prompt')?.textContent || '';
     expect(section.querySelector('.server-connect-agent-copy')?.textContent).toBe('Copy as agent prompt');
     expect(prompt).toContain('Add the Context7 MCP server');
     expect(prompt).toContain('Server URL: https://mcp.context7.com/mcp');
@@ -1152,16 +1155,16 @@ describe('server page "Connect it" section', () => {
     const claude = section.querySelector('.server-connect-panel[data-client="claude-ai"]');
     expect(claude.textContent).toContain('Add custom connector');
 
-    const rows = Array.from(section.querySelectorAll('table.server-connect-compat tbody tr'));
-    expect(rows.map(row => row.querySelector('th').textContent)).toEqual(radios.map(radio => section.querySelector(`label[for="${radio.id}"]`).textContent));
+    const rows = Array.from(section.querySelectorAll('.server-connect-compat > li'));
+    expect(rows.map(row => row.querySelector('span').textContent)).toEqual(Array.from(section.querySelectorAll('.server-client-index a'), link => link.textContent));
     for (const row of rows) {
-      expect(row.querySelector('th a').getAttribute('href')).toMatch(/^(\/learn\/|https:\/\/)/);
-      expect(row.querySelector('td[data-level]').textContent).toMatch(/^(Supported|Partial|Not supported)$/);
+      expect(row.querySelector('span a').getAttribute('href')).toMatch(/^(\/learn\/|https:\/\/)/);
+      expect(row.querySelector('b').textContent).toMatch(/^(Supported|Partial|Not supported)$/);
     }
-    const cursor = rows.find(row => row.querySelector('th').textContent === 'Cursor');
+    const cursor = rows.find(row => row.querySelector('span').textContent === 'Cursor');
     expect(cursor.textContent).toContain('Supported');
     expect(cursor.textContent).toContain('Cursor supports Streamable HTTP servers and servers without authentication.');
-    const claudeRow = rows.find(row => row.querySelector('th').textContent === 'Claude');
+    const claudeRow = rows.find(row => row.querySelector('span').textContent === 'Claude');
     expect(claudeRow.querySelector('a').getAttribute('href')).toBe('/learn/add-remote-mcp-server-to-claude');
   });
 
@@ -1173,9 +1176,10 @@ describe('server page "Connect it" section', () => {
 
     const html = renderServerHtml(indexHtml, server);
     const document = parse(html);
-    const chatgpt = Array.from(document.querySelectorAll('table.server-connect-compat tbody tr'))
-      .find(row => row.querySelector('th').textContent === 'ChatGPT');
-    expect(chatgpt.querySelector('td[data-level="unsupported"]').textContent).toBe('Not supported');
+    const chatgpt = Array.from(document.querySelectorAll('.server-connect-compat > li'))
+      .find(row => row.querySelector('span').textContent === 'ChatGPT');
+    expect(chatgpt.getAttribute('data-level')).toBe('unsupported');
+    expect(chatgpt.querySelector('b').textContent).toBe('Not supported');
     expect(chatgpt.textContent).toContain('ChatGPT does not support API key headers');
 
     const description = document.querySelector('meta[name="description"]').getAttribute('content');
@@ -1185,13 +1189,31 @@ describe('server page "Connect it" section', () => {
   });
 
   it('adds the setup location, requirements and client support to the JSON-LD', () => {
-    const html = renderServerHtml(indexHtml, context7());
-    const structuredData = JSON.parse(html.match(/<script id="server-structured-data"[^>]*>(.*?)<\/script>/)?.[1] || '{}');
+    // Client support depends on the advertised capabilities (resources make ChatGPT partial), and scheduled
+    // revalidation refreshes them, so pin the inventories instead of using the live snapshot.
+    const structuredDataWith = (resources) => {
+      const server = structuredClone(context7());
+      const inventory = (items) => ({
+        status: 'complete', observedCount: items.length, retainedCount: items.length, omittedCount: 0, paginationComplete: true, items,
+      });
+      Object.assign(server.capabilityInventory, {
+        resources: inventory(resources), resourceTemplates: inventory([]), prompts: inventory([]),
+      });
+      const html = renderServerHtml(indexHtml, server);
+      return JSON.parse(html.match(/<script id="server-structured-data"[^>]*>(.*?)<\/script>/)?.[1] || '{}');
+    };
+    const clientsAt = (data, name) => data.additionalProperty.find((property) => property.name === name)?.value;
+    const structuredData = structuredDataWith([]);
     expect(structuredData.installUrl).toBe('https://mcptest.io/servers/context7/#server-connect-title');
     expect(structuredData.softwareRequirements).toMatch(/^An MCP client that connects to Streamable HTTP remote servers, such as Claude Code, /);
-    const supported = structuredData.additionalProperty.find(({ name }) => name === 'Supported MCP clients');
-    expect(supported.value).toContain('Claude Code');
-    expect(supported.value).toContain('ChatGPT');
+    const supported = clientsAt(structuredData, 'Supported MCP clients');
+    expect(supported).toContain('Claude Code');
+    expect(supported).toContain('ChatGPT');
+
+    // ChatGPT's resource support is limited, so a server that lists resources is only partly supported.
+    const withResource = structuredDataWith([{ name: 'example', uri: 'example://resource' }]);
+    expect(clientsAt(withResource, 'Supported MCP clients')).not.toContain('ChatGPT');
+    expect(clientsAt(withResource, 'Partially supported MCP clients')).toContain('ChatGPT');
   });
 
   it('keeps the section small enough for every catalog server', () => {

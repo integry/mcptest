@@ -7,11 +7,6 @@ import './ConnectedGuide.css';
  */
 export const AwaitingConnectionPanel: React.FC<{ showSteps?: boolean }> = ({ showSteps = false }) => (
   <section className="awaiting-connection-panel" aria-labelledby="awaiting-connection-title">
-    <div className="awaiting-connection-tabs" aria-hidden="true">
-      <span>Server capabilities</span>
-      <span>Inspector</span>
-      <span>Connection logs</span>
-    </div>
     <div className="awaiting-connection-empty">
       <span className="awaiting-connection-icon" aria-hidden="true">
         <i className="bi bi-terminal"></i>
@@ -19,11 +14,17 @@ export const AwaitingConnectionPanel: React.FC<{ showSteps?: boolean }> = ({ sho
       <div>
         <h2 id="awaiting-connection-title">Awaiting connection</h2>
         <p>Connect a server and its capabilities, requests, and output will appear here.</p>
-        {showSteps && <ol className="awaiting-connection-steps" aria-label="What happens next">
-          <li><strong>Connect.</strong> Each stage shows as it happens: reach the endpoint, negotiate the protocol, sign in if asked, list capabilities.</li>
-          <li><strong>Call a tool.</strong> Pick one, fill in the generated form and read the result next to its raw JSON-RPC.</li>
-          <li><strong>Share a report.</strong> Protocol, auth and CORS checks behind one link, with credentials redacted.</li>
-        </ol>}
+        {showSteps ? <ol className="workspace-tour" aria-label="What happens next">
+          <li><strong>Server capabilities</strong>See which tools, resources and prompts the server offers.</li>
+          <li><strong>Inspector</strong>Fill in a tool’s inputs and compare the result with its JSON-RPC response.</li>
+          <li><strong>Connection logs</strong>Check the exchange for errors before sharing a redacted report.</li>
+        </ol> : (
+          <ul className="workspace-areas" aria-label="Workspace sections">
+            <li>Server capabilities</li>
+            <li>Inspector</li>
+            <li>Connection logs</li>
+          </ul>
+        )}
       </div>
     </div>
   </section>

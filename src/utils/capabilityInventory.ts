@@ -114,7 +114,11 @@ const cleanText = (
     .replace(JWT_VALUE, '[REDACTED]')
     .replace(STANDALONE_CREDENTIAL, '[REDACTED]');
   if (!redacted) return { changed: value.length > 0 };
-  const bounded = redacted.length > limit ? redacted.slice(0, limit).trimEnd() : redacted;
+  // Never cut a surrogate pair in half: a lone high surrogate is not valid Unicode
+  // and makes the stored JSON snapshot unparseable for strict JSON loaders.
+  const bounded = redacted.length > limit
+    ? redacted.slice(0, limit).replace(/[\uD800-\uDBFF]$/, '').trimEnd()
+    : redacted;
   return { value: bounded, changed: bounded !== value };
 };
 
@@ -150,7 +154,16 @@ const record = (value: unknown): Record<string, unknown> | undefined => (
 );
 
 const safeType = (value: unknown): string | undefined => {
-  if (typeof value === 'string' && SCHEMA_TYPES.has(value)) return value;
+  if (typeof value === 'string') {
+    if (SCHEMA_TYPES.has(value)) return value;
+    // Accept the canonical union form this function emits for type arrays
+    // (sorted, de-duplicated, " | "-joined) so stored inventories round-trip.
+    const parts = value.split(' | ');
+    const canonical = [...new Set(parts)].sort().join(' | ');
+    return parts.length > 1 && parts.every((part) => SCHEMA_TYPES.has(part)) && canonical === value
+      ? value
+      : undefined;
+  }
   if (Array.isArray(value)) {
     const types = [...new Set(value.filter((item): item is string => (
       typeof item === 'string' && SCHEMA_TYPES.has(item)

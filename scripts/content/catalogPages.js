@@ -8,6 +8,7 @@
  */
 const { getServerUrl } = require('../../src/utils/urlUtils.ts');
 const { getPreferredCatalogEndpoint } = require('../../src/utils/clientSetup.ts');
+const { getCatalogSearchText } = require('../../src/utils/catalogSearchText.ts');
 const {
   CATALOG_PATH,
   getCatalogCategoryIntro,
@@ -20,17 +21,18 @@ const {
   formatOutputSchemaPresence,
   formatSnapshotDate,
   getMissingInventoryNotice,
+  inventoryGroupIcons,
 } = require('../../src/utils/toolInventory.ts');
 const { getCategoryGuideSlugs } = require('../../src/content/categoryGuides.ts');
 const {
   SERVER_CONNECT_TITLE_ID,
+  clientIcon,
   createServerConnectModel,
   splitInlineCode,
 } = require('../../src/utils/serverConnect.ts');
 const { CLIENT_COMPATIBILITY_DATA_URL } = require('../../src/content/compatMatrix.ts');
 const {
   formatCatalogAuth,
-  formatCatalogTransport,
   formatProtocolEra,
   getCatalogServerPath,
   getEffectiveCatalogTransport,
@@ -92,19 +94,13 @@ function hostname(url) {
   }
 }
 
-// Keep the source link and its icon: its width affects the title row on mount.
-// Share the drawing across rows so catalog growth doesn't repeat the SVG paths.
-function renderListingSourceIconDefinition() {
-  return '<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><symbol id="catalog-source-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6m-11 5 11-11M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol></defs></svg>';
-}
-
 function renderListingSource(server) {
   const label = escapeHtml(LISTING_SOURCE_LABELS[server.listingSource?.kind] || 'Community');
   if (!server.listingSource?.url) return `<span class="catalog-listing-source">${label}</span>`;
-  return `<a class="catalog-listing-source" href="${escapeHtml(server.listingSource.url)}" target="_blank" rel="noopener noreferrer">${label}<svg class="catalog-listing-source-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#catalog-source-icon"/></svg></a>`;
+  // Match the mounted card's icon without creating an SVG <use> shadow tree for every row.
+  return `<a class="catalog-listing-source" href="${escapeHtml(server.listingSource.url)}" target="_blank" rel="noopener noreferrer">${label}<svg class="catalog-listing-source-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h6v6M10 14l11-11M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>`;
 }
 
-/** The unfiltered catalog's first frame. Controls become active when React mounts. */
 /** Default catalog order, matching sortCatalogServers(..., 'catalog-order') in the app. */
 function orderByRelevance(servers) {
   return [...servers].sort((a, b) => (b.relevance ?? 0) - (a.relevance ?? 0));
@@ -115,12 +111,11 @@ function renderCatalogFallback({ servers: seedServers, summaries }) {
   const select = (field, label, options) => `<div class="catalog-${field}-field"><label class="visually-hidden" for="catalog-${field}">${label}</label><select id="catalog-${field}" class="form-select" inert>${options.map(([value, text], index) => `<option value="${escapeHtml(value)}"${index === 0 ? ' selected' : ''}>${escapeHtml(text)}</option>`).join('')}</select></div>`;
   return [
     '<div class="catalog-view"><div class="catalog-command-bar"><div class="catalog-command-copy">',
-    renderListingSourceIconDefinition(),
     '<h1 class="mb-1">Remote MCP server catalog</h1><p class="text-muted mb-0">Inspect transport, protocol era, and authentication before you connect.</p>',
-    '<a href="/submit" class="btn btn-primary mt-3"><i class="bi bi-plus-lg" aria-hidden="true"></i> Submit server</a>',
+    '<a href="/submit" class="btn btn-outline-secondary mt-3"><i class="bi bi-plus-lg" aria-hidden="true"></i> Submit server</a>',
     `<div class="catalog-results-bar" aria-live="polite"><p class="catalog-results-count">Showing <strong>${servers.length}</strong> of ${servers.length} servers</p></div>`,
-    '</div><div class="catalog-filters"><div class="catalog-search-field"><i class="bi bi-search catalog-search-icon" aria-hidden="true"></i>',
-    '<input id="catalog-search" type="search" class="form-control" aria-label="Search servers" value="" placeholder="Search by name, URL, tag, or description"></div>',
+    '</div><div class="catalog-filters"><div class="catalog-search-field" data-static-catalog-search><i class="bi bi-search catalog-search-icon" aria-hidden="true"></i>',
+    '<input id="catalog-search" type="search" class="form-control" aria-label="Search servers" value="" placeholder="Search name, URL or tag"></div>',
     '<button type="button" class="catalog-filters-toggle" aria-expanded="false" aria-controls="catalog-filter-fields"><i class="bi bi-sliders" aria-hidden="true"></i><span>Filters</span><i class="bi bi-chevron-down catalog-filters-chevron" aria-hidden="true"></i></button>',
     '<div id="catalog-filter-fields" class="catalog-filter-fields" data-active-filters="0">',
     select('auth', 'Authentication', [['all', 'All'], ['no-auth', 'No auth'], ['oauth', 'OAuth'], ['bearer-token', 'Bearer'], ['api-token', 'API token'], ['api-key', 'API key']].map(([value, label]) => [value, `Authentication: ${label}`])),
@@ -128,7 +123,14 @@ function renderCatalogFallback({ servers: seedServers, summaries }) {
     select('category', 'Category', [['all', `Category: All (${servers.length})`], ...summaries.map(({category, count}) => [category, `Category: ${category} (${count})`])]),
     '</div></div></div><div class="catalog-content-layout">',
     renderCategoryRail(summaries),
-    `<div class="catalog-results-region"><ul class="catalog-server-list" aria-label="Catalog servers">${servers.map(renderCatalogRow).join('')}</ul></div>`,
+    '<div class="catalog-results-region">',
+    `<ul class="catalog-server-list" aria-label="Catalog servers">${servers.map(server => renderCatalogRow(server, true)).join('')}</ul>`,
+    '<section class="catalog-empty-state" aria-labelledby="static-catalog-empty-title" hidden>',
+    '<div class="catalog-empty-state-icon" aria-hidden="true"><i class="bi bi-search"></i></div>',
+    '<h3 id="static-catalog-empty-title">No servers match your search and filters</h3>',
+    '<p>Change the search or filters, or clear them to see every server in scope.</p>',
+    '<button type="button" class="btn btn-outline-primary" data-static-catalog-clear>Clear all filters</button></section>',
+    '</div>',
     '</div></div>',
   ].join('');
 }
@@ -139,7 +141,7 @@ function renderCatalogFallback({ servers: seedServers, summaries }) {
  * repeating the interactive card's full attributes across hundreds of rows is costly.
  * Report and Playground actions stay native anchors before the mount.
  */
-function renderCatalogRow(server) {
+function renderCatalogRow(server, searchable = false) {
   const statusClass = server.status === 'online'
     ? 'catalog-status-dot--online'
     : server.status === 'offline' ? 'catalog-status-dot--offline' : 'catalog-status-dot--unknown';
@@ -149,7 +151,7 @@ function renderCatalogRow(server) {
       ? '<div class="catalog-browser-evidence"><span class="badge catalog-status-badge catalog-status-badge--warning">Proxy required</span></div>'
       : '';
   return [
-    '<li class="catalog-server-list-item"><article class="catalog-server-row">',
+    `<li class="catalog-server-list-item" data-catalog-server-id="${escapeHtml(server.id)}"${searchable ? ` data-catalog-search="${escapeHtml(getCatalogSearchText(server))}"` : ''}><article class="catalog-server-row">`,
     renderRowLogo(server),
     '<div class="catalog-server-heading"><div class="catalog-server-title-row"><div class="catalog-server-name-source">',
     `<h3><a class="catalog-server-title" href="${escapeHtml(getCatalogServerPath(server.id))}">${escapeHtml(server.name)}</a></h3>`,
@@ -187,8 +189,8 @@ function renderCounts(items) {
 function renderCategorySummaryList(summary) {
   return [
     `<dl class="catalog-category-summary" aria-label="${escapeHtml(summary.category)} server summary">`,
-    `<div><dt>Authentication</dt><dd>${renderCounts(summary.auth)}</dd></div>`,
-    `<div><dt>Transport</dt><dd>${renderCounts(summary.transport)}</dd></div>`,
+    `<div><dt><i class="bi bi-key" aria-hidden="true"></i>Authentication</dt><dd>${renderCounts(summary.auth)}</dd></div>`,
+    `<div><dt><i class="bi bi-arrow-left-right" aria-hidden="true"></i>Transport</dt><dd>${renderCounts(summary.transport)}</dd></div>`,
     `<div><dt>Browser ready</dt><dd><strong>${summary.browserReady}</strong> of ${summary.count}</dd></div>`,
     `<div><dt>Tool inventories</dt><dd><strong>${summary.inventories}</strong> of ${summary.count}${summary.inventories > 0 ? ` · ${summary.toolCount} tools observed` : ''}</dd></div>`,
     '</dl>',
@@ -238,19 +240,18 @@ function renderCategoryFallback({ summary, summaries, servers, articles }) {
   const members = orderByRelevance(servers).filter(server => server.category === summary.category);
   return [
     `<div class="catalog-view seo-catalog-category" data-category="${escapeHtml(summary.slug)}">`,
-    renderListingSourceIconDefinition(),
     '<div class="catalog-command-bar"><div class="catalog-command-copy">',
     `<nav aria-label="Breadcrumb" class="catalog-category-breadcrumb"><a href="${CATALOG_PATH}">Server catalog</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(summary.category)}</span></nav>`,
     `<h1 class="mb-1">${escapeHtml(summary.category)} MCP servers</h1>`,
     `<p class="catalog-category-intro">${escapeHtml(getCatalogCategoryIntro(summary).join(' '))}</p>`,
     renderCategorySummaryList(summary),
-    '<a href="/submit" class="btn btn-primary mt-3"><i class="bi bi-plus-lg" aria-hidden="true"></i> Submit server</a>',
+    '<a href="/submit" class="btn btn-outline-secondary mt-3"><i class="bi bi-plus-lg" aria-hidden="true"></i> Submit server</a>',
     `<div class="catalog-results-bar"><p class="catalog-results-count">Showing <strong>${members.length}</strong> of ${summary.count} ${escapeHtml(summary.category)} ${summary.count === 1 ? 'server' : 'servers'}</p></div>`,
     '</div></div>',
     '<div class="catalog-content-layout">',
     renderCategoryRail(summaries, summary.category),
     '<div class="catalog-results-region">',
-    `<ul class="catalog-server-list" aria-label="Catalog servers">${members.map(renderCatalogRow).join('\n')}</ul>`,
+    `<ul class="catalog-server-list" aria-label="Catalog servers">${members.map(server => renderCatalogRow(server)).join('\n')}</ul>`,
     renderCategoryFooter(summary, summaries.map(item => item.category), articles),
     '</div>',
     '</div>',
@@ -299,53 +300,56 @@ function renderConnectSetup(client) {
 
 /**
  * The server page's "Connect it" section, as ServerConnect renders it: the
- * agent prompt, a client switcher that works with CSS alone, per-client setup
+ * agent prompt, an anchor index, all client instructions
  * and the compatibility table.
  */
 function renderServerConnect(server) {
   const model = createServerConnectModel(server);
-  const { endpoint } = model;
   return [
     `  <section class="card server-profile-section server-connect" aria-labelledby="${SERVER_CONNECT_TITLE_ID}"><div class="card-body">`,
-    `    <div class="server-section-heading"><span class="server-section-icon"><i class="bi bi-plug" aria-hidden="true"></i></span><div><h2 id="${SERVER_CONNECT_TITLE_ID}">Connect it</h2></div></div>`,
-    `    <p class="server-connect-lede">${escapeHtml(endpoint.provenanceLabel)}: <code class="technical-string technical-string-url technical-string-inline">${escapeHtml(endpoint.url)}</code> · ${escapeHtml(formatCatalogTransport(endpoint.transport))}. ${escapeHtml(model.authSummary)}</p>`,
-    '    <div class="server-connect-agent">',
-    `      ${renderCopyButton('server-connect-agent-prompt', 'Copy as agent prompt', 'Copy as agent prompt', 'btn-ghost server-connect-agent-copy')}`,
-    `      <details class="server-connect-agent-details"><summary>Agent prompt for Claude Code or Codex</summary><pre id="server-connect-agent-prompt" tabindex="0">${escapeHtml(model.agentPrompt)}</pre></details>`,
+    '<details id="server-client-setup"><summary>',
+    `<h2 id="${SERVER_CONNECT_TITLE_ID}"><i class="bi bi-plug" aria-hidden="true"></i>Client setup</h2>`,
+    '<span class="server-client-preview">',
+    ...model.clients.slice(0, 3).map(client => `<span><i class="bi ${clientIcon(client.id)}" aria-hidden="true"></i>${escapeHtml(client.label)}</span>`),
+    `</span><span class="server-client-count">${model.clients.length} clients</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>`,
+    '    <nav class="server-client-index" aria-label="Jump to client setup">',
+    ...model.clients.map(client => `      <a href="#connect-${escapeHtml(client.id)}"><i class="bi ${clientIcon(client.id)}" aria-hidden="true"></i>${escapeHtml(client.label)}</a>`),
+    '    </nav>',
+    '    <div class="server-client-grid">',
+    ...model.clients.map(client => (
+      `    <section class="server-connect-panel" data-client="${escapeHtml(client.id)}" id="connect-${escapeHtml(client.id)}"><h3 id="client-${escapeHtml(client.id)}">${escapeHtml(client.heading)}</h3>${renderConnectSetup(client)}</section>`
+    )),
     '    </div>',
-    '    <fieldset class="server-connect-switch" data-carry-choice><legend class="visually-hidden">MCP client</legend>',
-    ...model.clients.map((client, index) => (
-      `      <input type="radio" name="server-connect-client" id="connect-${escapeHtml(client.id)}"${index === 0 ? ' checked' : ''}><label for="connect-${escapeHtml(client.id)}">${escapeHtml(client.label)}</label>`
-    )),
-    '    </fieldset>',
-    ...model.clients.map(client => (
-      `    <section class="server-connect-panel" data-client="${escapeHtml(client.id)}"><h3>${escapeHtml(client.heading)}</h3>${renderConnectSetup(client)}</section>`
-    )),
     ...(model.sharedNotes.length ? [`    <h3 class="server-connect-subheading">Notes for every client</h3>${renderNotes(model.sharedNotes)}`] : []),
-    '    <h3 class="server-connect-subheading">Client compatibility</h3>',
-    '    <table class="server-connect-compat"><thead><tr><th scope="col">Client</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead><tbody>',
-    ...model.clients.map(client => (
-      `      <tr><th scope="row"><a href="${escapeHtml(client.href)}">${escapeHtml(client.label)}</a></th><td data-level="${client.compatibility.level}">${escapeHtml(client.compatibility.label)}</td><td>${escapeHtml(client.compatibility.reason)}</td></tr>`
+    '</details>',
+    '    <section id="server-agent-instructions" class="server-connect-agent-details server-connect-detail"><h3><i class="bi bi-terminal" aria-hidden="true"></i>Agent prompt for Claude Code or Codex</h3>',
+    `      ${renderCopyButton('server-connect-agent-prompt', 'Copy as agent prompt', 'Copy as agent prompt', 'btn-ghost server-connect-agent-copy')}`,
+    `      <pre id="server-connect-agent-prompt" tabindex="0">${escapeHtml(model.agentPrompt)}</pre></section>`,
+    '    <section id="server-client-compatibility" class="server-connect-detail"><h3><i class="bi bi-grid" aria-hidden="true"></i>Client compatibility</h3>',
+    '    <ul class="server-connect-compat" aria-label="Client compatibility" role="list">',
+    ...model.clients.map(({ id, href, label, compatibility: { level, label: status, reasons } }) => (
+      `<li data-level="${level}"><span><i class="bi ${clientIcon(id)}" aria-hidden="true"></i><a href="${escapeHtml(href)}">${escapeHtml(label)}</a></span><b>${escapeHtml(status)}</b><div>${reasons.length > 1 ? `<ul>${reasons.map(reason => `<li>${escapeHtml(reason)}</li>`).join('')}</ul>` : escapeHtml(reasons[0] ?? '')}</div></li>`
     )),
-    '    </tbody></table>',
+    '    </ul>',
     `    <p class="server-connect-footnote">Computed from this server's validated transport, protocol and authentication against <a href="${CLIENT_COMPATIBILITY_DATA_URL}">documented client support</a>. Checks the catalog has not observed are not counted.</p>`,
+    '    </section>',
     '  </div></section>',
-  ].join('\n');
+  ].map(line => line.trimStart()).join('');
 }
 
-function renderParameters(parameters, label) {
+function renderParameters(parameters, label, id) {
   if (!parameters?.length) {
     return `<p class="server-tool-schema server-tool-schema--empty"><span class="server-tool-schema-label">${label}</span> No parameters</p>`;
   }
   return [
-    `<details class="server-tool-schema"><summary><span class="server-tool-schema-label">${label}</span> <code>${escapeHtml(formatInputSummary(parameters))}</code></summary>`,
+    `<div id="${id}" class="server-tool-schema"><p><span class="server-tool-schema-label">${label}</span> <code>${escapeHtml(formatInputSummary(parameters))}</code></p>`,
     `<ul class="server-tool-parameters">${parameters.map(parameter => [
       `<li><code>${escapeHtml(formatArgumentSignature(parameter))}</code>`,
       `<span>${parameter.required ? 'required' : 'optional'}</span>`,
       parameter.description ? `<p>${escapeHtml(parameter.description)}</p>` : '',
       '</li>',
     ].join('')).join('')}</ul>`,
-    '</details>',
+    '</div>',
   ].join('');
 }
 
@@ -363,7 +367,7 @@ function sectionNote(section) {
 function renderSectionHeading(id, label, section) {
   const note = sectionNote(section);
   return [
-    `<h3 id="${id}" class="server-tool-inventory-heading">${escapeHtml(label)} <span class="server-tool-inventory-count">${section.observedCount}</span></h3>`,
+    `<h3 id="${id}" class="server-tool-inventory-heading"><i class="bi ${inventoryGroupIcons[id]}" aria-hidden="true"></i><span>${escapeHtml(label)}</span> <span class="server-tool-inventory-count">${section.observedCount}</span></h3>`,
     note ? `<p class="server-tool-inventory-note">${escapeHtml(note)}</p>` : '',
   ].join('');
 }
@@ -407,11 +411,11 @@ function renderToolInventory(server) {
     ].join('\n');
   }
   const tools = inventory.tools.items.length
-    ? `<ul class="server-tool-list">${inventory.tools.items.map(tool => renderRow(
+    ? `<ul class="server-tool-list">${inventory.tools.items.map((tool, index) => renderRow(
       tool.name,
       `<span class="server-tool-output${tool.outputSchema ? ' server-tool-output--declared' : ''}">${escapeHtml(formatOutputSchemaPresence(tool))}</span>`,
       tool.description,
-      renderParameters(tool.input, 'Input')
+      renderParameters(tool.input, 'Input', `server-tool-schema-${index}`)
     )).join('')}</ul>`
     : `<p class="server-tool-inventory-empty">${inventory.tools.status === 'unsupported' ? 'This server does not offer tools.' : 'No tools were listed.'}</p>`;
   return [
@@ -421,11 +425,11 @@ function renderToolInventory(server) {
     ...renderResourceSection('server-tool-inventory-resources', 'Resources', inventory.resources),
     ...renderResourceSection('server-tool-inventory-resource-templates', 'Resource templates', inventory.resourceTemplates),
     ...(inventory.prompts.items.length ? [
-      `    <section aria-labelledby="server-tool-inventory-prompts">${renderSectionHeading('server-tool-inventory-prompts', 'Prompts', inventory.prompts)}<ul class="server-tool-list">${inventory.prompts.items.map(prompt => renderRow(
+      `    <section aria-labelledby="server-tool-inventory-prompts">${renderSectionHeading('server-tool-inventory-prompts', 'Prompts', inventory.prompts)}<ul class="server-tool-list">${inventory.prompts.items.map((prompt, index) => renderRow(
         prompt.name,
         '',
         prompt.description,
-        renderParameters(prompt.arguments, 'Arguments')
+        renderParameters(prompt.arguments, 'Arguments', `server-prompt-schema-${index}`)
       )).join('')}</ul></section>`,
     ] : []),
     '  </div></section>',

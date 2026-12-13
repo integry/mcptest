@@ -2,7 +2,7 @@
 
 Started: 2026-10-25T01:10:25.944Z. Completed 182/182 catalog OAuth entries.
 
-Run manually with Node 22: `npm run oauth-sweep -- --report docs/oauth-sweep-2026-10.md`. Sequential requests, 300 ms between requests, 12-second timeout per request. Uses the real `beginOAuthFlow`, SDK discovery, provider policies, PKCE and redirect construction. Redirect URI: https://mcptest.io/oauth/callback. No login, credentials, callback completion or token exchange. Public registrations are reused from a local, untracked cache; at most one registration POST per server per run. This Node probe cannot establish browser CORS compatibility. A responding HTML page is only a pre-login result, never proof of end-to-end authorization.
+Run manually with Node 24.15+: `npm run oauth-sweep -- --report docs/oauth-sweep-2026-10.md`. Sequential requests, 300 ms between requests, 12-second timeout per request. Uses the real `beginOAuthFlow`, SDK discovery, provider policies, PKCE and redirect construction. Redirect URI: https://mcptest.io/oauth/callback. No login, credentials, callback completion or token exchange. Public registrations are reused from a local, untracked cache; at most one registration POST per server per run. This Node probe cannot establish browser CORS compatibility. A responding HTML page is only a pre-login result, never proof of end-to-end authorization.
 
 Counts: {"server non-compliance": 26, "unsupported client mode": 43, "pre-login success": 64, "transient": 49, "mcptest bug": 0}.
 
@@ -34,7 +34,7 @@ The initial aggregate classifications preceded stricter login-page checks and cl
 
 ## Interpretation and reproduction
 
-- Run npm run oauth-sweep with Node 22. It uses the repository's existing vite-node runner. Optional --only github,linear restricts the probe; --report chooses the Markdown destination; --delay sets the sequential delay (minimum 100 ms); --cache chooses the local registration cache.
+- Run npm run oauth-sweep with Node 24.15+. It uses the repository's existing vite-node runner. Optional --only github,linear restricts the probe; --report chooses the Markdown destination; --delay sets the sequential delay (minimum 100 ms); --cache chooses the local registration cache.
 - This run used the app's direct public-client path, the production redirect URI and published CIMD document. No operator relay or pre-registered credentials were supplied. A confidential registration response is an unsupported mode for this credential-free run, not proof that the deployed hosted relay cannot support that provider.
 - The local cache at ~/.cache/mcptest/oauth-sweep-clients.json contains only public issuer-bound client IDs and public authentication-method information. Tokens, registration access tokens, client secrets, PKCE verifiers, authorization state and cookies are never persisted. Rejected registrations are not cached as successful clients.
 - Transient includes timeouts, WAF blocks and responses that cannot establish a login page without JavaScript or an anonymous browser session. The script does not retain cookies or execute page JavaScript. These are unverified observations, not conformance failures. A pre-login success still does not establish CORS, consent or token-exchange success.

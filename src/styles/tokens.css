@@ -37,14 +37,14 @@
   /* Radius. App chrome (cards, panels, inputs, menus) uses --border-radius;
      small controls (badges, segmented items, inline icons) use the -sm value.
      Buttons share the chrome radius so they echo the panels they sit in.
-     Corners are tight, like an instrument panel. Only status pills are
+     Corners are modest and consistent across the shell. Only status pills are
      fully round. */
-  --border-radius: 0.125rem;
-  --border-radius-sm: 0.125rem;
-  --button-radius: 0.125rem;
-  --button-radius-sm: 0.125rem;
+  --border-radius: 0.5rem;
+  --border-radius-sm: 0.3125rem;
+  --button-radius: 0.5rem;
+  --button-radius-sm: 0.3125rem;
   --radius-pill: 999px;
-  /* Header controls (theme, sign in) are the one softened corner. */
+  /* Header controls (theme, sign in) share the panel radius. */
   --button-radius-lg: 0.5rem;
 
   /* 4px spacing scale. */
@@ -62,8 +62,16 @@
   --workspace-strip-height: 2.75rem;
   --main-pad: clamp(1rem, 2.6vw, 2.5rem);
 
-  /* The signal rail: the 3px left edge that marks the active nav item, a
-     verdict, a JSON-RPC message on the wire and a callout. */
+  /* The assistant overrides its reserved width on the root while docked. */
+  --solv-chat-panel-width: 0px;
+  --site-viewport-width: calc(100% - var(--solv-chat-panel-width));
+
+  /* The sample exchange reads like a terminal in either theme. */
+  --terminal-bg: #101c2b;
+  --terminal-text: #e2e8f0;
+  --terminal-accent: #79e1c4;
+
+  /* Active navigation and selection indicators only, never content panels. */
   --rail-width: 3px;
 
   /* Motion. Short and functional; zeroed under prefers-reduced-motion. */
@@ -94,7 +102,7 @@
      light, so glass framing on it tints evenly instead of picking up loud
      colour. Decorative only; content surfaces on it are opaque. */
   --page-wash: radial-gradient(1100px 580px at 8% -5%, rgba(20, 184, 166, 0.09), transparent 65%), radial-gradient(1000px 620px at 94% 8%, rgba(100, 116, 139, 0.1), transparent 65%), radial-gradient(1100px 600px at 18% 92%, rgba(13, 148, 136, 0.06), transparent 68%), linear-gradient(135deg, #eff4f6 0%, #e8eef2 48%, #edf2f4 100%);
-  --sidebar-bg: rgba(255, 255, 255, 0.3);
+  --sidebar-bg: var(--card-bg);
   --strip-bg: rgba(255, 255, 255, 0.25);
   /* Text */
   --text-color: #0f172a;
@@ -207,10 +215,10 @@
   --card-bg: #151923;
   --card-bg-secondary: #1c212d;
   --card-header-bg: #181c27;
-  --workspace-canvas: var(--card-bg-secondary);
+  --workspace-canvas: var(--body-bg);
   /* A faint teal glow behind the glass; dark mode carries the depth. */
   --page-wash: radial-gradient(1000px 560px at 12% -8%, rgba(45, 212, 191, 0.11), transparent 65%), radial-gradient(900px 560px at 92% 6%, rgba(20, 184, 166, 0.06), transparent 65%), radial-gradient(1100px 600px at 30% 100%, rgba(15, 118, 110, 0.07), transparent 68%), linear-gradient(135deg, #0b1120 0%, #0c111c 48%, #0b131a 100%);
-  --sidebar-bg: rgba(255, 255, 255, 0.025);
+  --sidebar-bg: var(--card-bg);
   --strip-bg: rgba(255, 255, 255, 0.02);
   /* Text */
   --text-color: #e8ebf2;

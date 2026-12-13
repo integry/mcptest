@@ -15,6 +15,7 @@ This guide explains how to deploy the MCPTest State API and CORS Proxy to Cloudf
    - Select your GitHub repository
 
 2. **Configure build settings**
+   - Node.js: use the version in the root `.nvmrc` for preview and production. Remove any older `NODE_VERSION` override.
    - Build command: `npm run build`
    - Build output directory: `dist`
    - For the Worker deployment, the wrangler.toml in the root will be automatically detected

@@ -29,7 +29,7 @@ jobs:
 
 The maintainer creates `v1` when publishing; until then use a reviewed commit
 SHA. Pin a full commit SHA for reproducible production gates. No checkout or
-npm install is needed in your workflow: the composite action sets up Node 22,
+npm install is needed in your workflow: the composite action sets up Node 24,
 caches npm downloads, and installs and runs from its own action directory.
 Report artifacts are written into the caller's workspace, including on gate
 failure. Linux runners are recommended.
@@ -139,7 +139,7 @@ its original `credential_mode`, `fail_on_result`, `fail_on_severity`, and
 commit SHA and pass that identical SHA as `mcptest_ref`. It retains its broader
 CLI threshold controls; adopting the composite action is optional.
 
-The CLI remains available with Node 22 and `npm ci`:
+The CLI remains available with Node 24.15+ within 24.x or Node 26+, and `npm ci`:
 
 ```bash
 npm run mcptest -- https://mcp.example.com/mcp

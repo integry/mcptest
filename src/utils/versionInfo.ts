@@ -1,8 +1,8 @@
 // Version information - this should be updated during build process
 export const VERSION_INFO = {
-  commitHash: 'ef0a7ddfdecb9d54a5ef83a695131fd0cdad6e80',
-  commitDate: '2026-11-18T15:31:14+00:00',
-  shortHash: 'ef0a7dd'
+  commitHash: 'c59e276148c3efe0a2b8c6284ea2cff2b45800ef',
+  commitDate: '2026-11-24T16:48:48+00:00',
+  shortHash: 'c59e276'
 };
 
 export const getGithubCommitUrl = (commitHash: string): string => {

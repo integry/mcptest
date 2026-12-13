@@ -17,6 +17,7 @@ import { MENU_OPEN_CLASS } from '../utils/layoutState';
 import { logPageView, recordStaticPageEvent, trackEvent, trackGuideLinkClick } from '../utils/analytics';
 import { handleCodeCopyClick, handleCopyFromClick } from '../utils/codeCopy';
 import { setFieldValue } from './deferredMount';
+import { getPrerenderedCatalog, STATIC_CATALOG_SEARCH_ATTRIBUTE, STATIC_SEARCH_EDITED_ATTRIBUTE } from './prerenderedCatalog';
 
 /** Set by scripts/generate-seo-pages.js on the shell of pages that mount on first input. */
 export const DEFERRED_MOUNT_ATTRIBUTE = 'data-deferred-mount';
@@ -44,7 +45,6 @@ const toggleTheme = (): void => {
 
 /** Marks a sidebar group the visitor opened or closed on the static page. */
 const TOGGLED_GROUP_ATTRIBUTE = 'data-static-toggled';
-const SEARCH_EDITED_ATTRIBUTE = 'data-static-search-edited';
 
 const toggleGroup = (button: Element): void => {
   const body = document.getElementById(button.getAttribute('aria-controls') || '');
@@ -86,6 +86,9 @@ const snapshotRadioChoices = (root: HTMLElement): (() => void) => {
  */
 export const snapshotStaticPageState = (root: HTMLElement): (() => void) => {
   const restoreChoices = snapshotRadioChoices(root);
+  const setup = root.querySelector<HTMLDetailsElement>('#server-client-setup');
+  const summaryFocused = setup?.querySelector('summary') === document.activeElement;
+  const server = setup?.closest<HTMLElement>('[data-server-id]')?.dataset.serverId;
   const endpoint = root.querySelector<HTMLInputElement>('.seo-landing-fallback #serverUrl');
   // The editable static input buffers typing while React downloads. Keep the
   // node until the first commit so even edits after this snapshot survive,
@@ -95,6 +98,13 @@ export const snapshotStaticPageState = (root: HTMLElement): (() => void) => {
   const searchFocused = search !== null && document.activeElement === search;
   const restoreInputs = () => {
     restoreChoices();
+    const mounted = root.querySelector<HTMLDetailsElement>('#server-client-setup');
+    if (setup && mounted && server && mounted.closest<HTMLElement>('[data-server-id]')?.dataset.serverId === server) {
+      mounted.open = setup.open;
+      if (summaryFocused) mounted.querySelector('summary')?.focus({ preventScroll: true });
+    }
+    stopStaticSetup();
+    stopStaticSetup = () => {};
     const appEndpoint = root.querySelector<HTMLInputElement>('#serverUrl');
     if (endpoint && appEndpoint && endpoint.value !== appEndpoint.value) {
       setFieldValue(appEndpoint, endpoint.value);
@@ -112,7 +122,7 @@ export const snapshotStaticPageState = (root: HTMLElement): (() => void) => {
     const appSearch = root.querySelector<HTMLInputElement>('#catalog-search');
     // An untouched fallback is empty even for a filtered URL; React's URL
     // state wins unless the visitor actually edited the static search.
-    if (!search?.hasAttribute(SEARCH_EDITED_ATTRIBUTE) || !appSearch) return;
+    if (!search?.hasAttribute(STATIC_SEARCH_EDITED_ATTRIBUTE) || !appSearch) return;
     if (appSearch.value !== search.value) setFieldValue(appSearch, search.value);
     if (searchFocused) {
       appSearch.setSelectionRange(search.selectionStart, search.selectionEnd);
@@ -163,8 +173,25 @@ const reportPageView = (shell: HTMLElement): void => {
   }
 };
 
+let stopStaticSetup = () => {};
+
 /** Wires the static page's controls. */
 export const enhanceStaticPage = (shell: HTMLElement): void => {
+  const setup = shell.querySelector<HTMLDetailsElement>('#server-client-setup');
+  if (setup) {
+    // Only server profiles need this, so it stays out of the initial graph
+    // every prerendered page loads (scripts/bundle-graph.test.js budget).
+    stopStaticSetup();
+    let stopped = false;
+    let stop = () => { stopped = true; };
+    stopStaticSetup = () => stop();
+    void import('../utils/serverProfileBehavior').then(({ enableProfileSetup, enableRelatedLogos }) => {
+      if (stopped) return;
+      const stopSetup = enableProfileSetup(setup);
+      const stopLogos = enableRelatedLogos(shell);
+      stop = () => { stopSetup(); stopLogos(); };
+    });
+  }
 
   const endpoint = shell.querySelector<HTMLInputElement>('.seo-landing-fallback #serverUrl');
   const connect = shell.querySelector<HTMLButtonElement>('#connectBtn');
@@ -178,7 +205,18 @@ export const enhanceStaticPage = (shell: HTMLElement): void => {
   });
 
   const search = shell.querySelector<HTMLInputElement>('#catalog-search');
-  search?.addEventListener('input', () => search.setAttribute(SEARCH_EDITED_ATTRIBUTE, ''));
+  if (search) {
+    search.addEventListener('input', () => search.setAttribute(STATIC_SEARCH_EDITED_ATTRIBUTE, ''));
+    const field = search.closest(`[${STATIC_CATALOG_SEARCH_ATTRIBUTE}]`);
+    const catalog = getPrerenderedCatalog(window.location.pathname);
+    if (field && catalog) {
+      void import('./catalogSearch').then(({ enhanceCatalogSearch }) => {
+        if (shell.isConnected) enhanceCatalogSearch(shell, search, catalog, element => handledClicks.add(element));
+      }).catch(() => field.removeAttribute(STATIC_CATALOG_SEARCH_ATTRIBUTE));
+    } else {
+      field?.removeAttribute(STATIC_CATALOG_SEARCH_ATTRIBUTE);
+    }
+  }
 
   const guideSlug = shell.dataset.guideSlug;
   const trackGuideLinks = guideSlug ? trackGuideLinkClick(guideSlug) : undefined;
@@ -220,6 +258,6 @@ export const enhanceStaticPage = (shell: HTMLElement): void => {
   };
   document.addEventListener('keydown', onDocumentKeydown);
 
-  enhanceEngagement(shell, true);
+  enhanceEngagement(shell, true, path => { window.location.href = path; });
   reportPageView(shell);
 };

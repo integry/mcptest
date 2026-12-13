@@ -88,6 +88,8 @@ The assistant fetches content when it needs it. That does not guarantee it read 
 
 A tool result travels from the service, through its MCP server, to the AI app, where it becomes part of the conversation. Testing a private tool in mcptest also puts the result in your testing session. Use made-up records for the first pass, and do not share reports that contain private results or tokens.
 
+![A service returns data through its MCP server to the client that asked for it: the AI app for a chat or mcptest.io for a separate test.](../figures/chat-with-your-own-data-with-mcp/where-results-go.svg "A separate test can put private results in your testing session, so start with made-up records.")
+
 Signing in limits what the assistant can reach. It does not make the content it retrieves safe to follow as instructions: a document can contain text that tries to steer the assistant. Keep approvals for changes turned on, look into unexpected tool calls, and disconnect in both the assistant and the service when you finish. The [server trust checklist](/learn/mcp-server-trust-checklist) walks through that review.
 
 ## Test one answer before trusting ten

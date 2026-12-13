@@ -25,6 +25,8 @@ sourceLinks:
 
 MCP defines two standard transports: stdio, for a server the client launches on the user's machine, and Streamable HTTP, for a server deployed as a web service. Remote MCP also spans two lifecycle eras: stateless requests in `2026-07-28`, and the stateful `initialize` handshake of every earlier revision. Clients and production servers need to know which era each connection uses.
 
+![With stdio, two clients launch two separate server processes. Over Streamable HTTP, both clients can send requests to one hosted endpoint.](../figures/remote-vs-local/process-or-endpoint.svg "The deployment determines whether each client starts a process or calls a shared URL.")
+
 ## Local servers: stdio {#local-servers}
 
 With stdio, the client launches the server as a subprocess and exchanges newline-delimited JSON-RPC messages over standard input and output. The server must write nothing to stdout except valid MCP messages; logs go to stderr. stdio suits local files, developer tools, and anything that should have no network-facing endpoint.

@@ -66,7 +66,7 @@ A full SHA is also the safest pin for production workflows.
 
 You do not need to check out or install mcptest. The action:
 
-1. sets up Node 22 and installs its own dependencies in the action directory;
+1. sets up Node 24 and installs its own dependencies in the action directory;
 2. evaluates each endpoint and writes JSON and Markdown reports to a new
    directory under `mcptest-reports/`;
 3. writes the job summary;
@@ -101,6 +101,8 @@ clients. See the [client support matrix](/learn/mcp-client-support-matrix).
 `fail-on: blocked` (the default) lets `review` decisions pass and fails
 `blocked`, `unknown` and `authorization-required` runs. `fail-on: review` also
 fails `review` decisions.
+
+![Only a review verdict changes between the two thresholds: it passes the default gate and fails the stricter gate. Blocked, unknown and authorization-required fail both.](../figures/test-remote-mcp-server-in-ci/gate-thresholds.svg "Only the review verdict changes when you tighten the release gate.")
 
 ## Compare against the last release
 

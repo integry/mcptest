@@ -13,11 +13,6 @@
   min-width: 0;
 }
 
-.catalog-command-copy h1 {
-  font-size: 1.375rem;
-  letter-spacing: -0.02em;
-}
-
 .catalog-category-breadcrumb {
   display: flex;
   flex-wrap: wrap;
@@ -106,12 +101,6 @@ a.catalog-category-option {
 a.catalog-category-option:hover {
   color: var(--text-color);
   background: var(--hover-wash);
-}
-
-.catalog-category-option[aria-current='page'] {
-  color: var(--primary-hover);
-  background: var(--active-wash);
-  font-weight: 500;
 }
 
 .catalog-category-option[aria-disabled='true'] {

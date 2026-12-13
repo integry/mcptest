@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 365 303">
+  <rect class="fig-box" x="8" y="7" width="132" height="34" rx="2"/>
+  <text class="fig-title" x="74" y="28.5" text-anchor="middle">Model</text>
+  <rect class="fig-box" x="8" y="92" width="132" height="34" rx="2"/>
+  <text class="fig-title" x="74" y="113.5" text-anchor="middle">Host app</text>
+  <rect class="fig-box-accent" x="8" y="177" width="132" height="34" rx="2"/>
+  <text class="fig-title fig-accent-text" x="74" y="198.5" text-anchor="middle">MCP server</text>
+  <rect class="fig-box" x="8" y="262" width="132" height="34" rx="2"/>
+  <text class="fig-title" x="74" y="283.5" text-anchor="middle">Billing system</text>
+  <path class="fig-line" d="M74 41V85"/>
+  <path class="fig-head" d="M74 92l-4 -8h8z"/>
+  <path class="fig-line-accent" d="M74 126V170"/>
+  <path class="fig-head-accent" d="M74 177l-4 -8h8z"/>
+  <path class="fig-line" d="M74 211V255"/>
+  <path class="fig-head" d="M74 262l-4 -8h8z"/>
+  <text class="fig-title" x="96" y="62" text-anchor="start">Function calling</text>
+  <text class="fig-mono" x="96" y="79" text-anchor="start">list_invoices</text>
+  <text class="fig-title" x="96" y="147" text-anchor="start">MCP</text>
+  <text class="fig-mono" x="96" y="164" text-anchor="start">tools/call</text>
+  <text class="fig-title" x="96" y="232" text-anchor="start">Billing API</text>
+  <text class="fig-mono" x="96" y="249" text-anchor="start">GET /v1/invoices?status=open</text>
+</svg>

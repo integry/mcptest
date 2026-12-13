@@ -62,6 +62,28 @@ const PRODUCTION_ORIGIN = 'https://mcptest.io';
 export const OAUTH_CALLBACK_PATH = '/oauth/callback';
 export const OAUTH_CLIENT_METADATA_URL = `${PRODUCTION_ORIGIN}/oauth/client-metadata.json`;
 export const OAUTH_CLIENT_NAME = 'mcptest-io';
+export const OAUTH_CLIENT_LOGO_URL = `${PRODUCTION_ORIGIN}/logo.png`;
+// Some consent screens render logo_uri under a strict CSP img-src allow-list
+// that excludes mcptest.io, so the browser shows a broken image. For those
+// providers, advertise the same logo through an allow-listed public image CDN.
+export const OAUTH_CLIENT_LOGO_CDN_URL = `https://i0.wp.com/${new URL(OAUTH_CLIENT_LOGO_URL).host}/logo.png`;
+const CSP_RESTRICTED_LOGO_AUTHORIZATION_HOSTS = new Set([
+  'polar.sh',
+  'sandbox.polar.sh',
+]);
+
+const requiresCdnClientLogo = (
+  metadata: { authorization_endpoint?: unknown } | undefined
+): boolean => {
+  if (typeof metadata?.authorization_endpoint !== 'string') return false;
+  try {
+    return CSP_RESTRICTED_LOGO_AUTHORIZATION_HOSTS.has(
+      new URL(metadata.authorization_endpoint).hostname
+    );
+  } catch {
+    return false;
+  }
+};
 
 export const getHostedOAuthTokenProxyUrl = (
   proxyUrl: string | undefined,
@@ -1857,7 +1879,13 @@ export class BrowserOAuthProvider implements OAuthClientProvider {
       : 'none';
     if (callbackUrl.toString() === `${PRODUCTION_ORIGIN}${OAUTH_CALLBACK_PATH}`) {
       const { client_id: _clientId, ...metadata } = publishedClientMetadata;
-      return { ...metadata, token_endpoint_auth_method: tokenEndpointAuthMethod } as OAuthClientMetadata;
+      return {
+        ...metadata,
+        ...(requiresCdnClientLogo(this.discoveryState()?.authorizationServerMetadata)
+          ? { logo_uri: OAUTH_CLIENT_LOGO_CDN_URL }
+          : {}),
+        token_endpoint_auth_method: tokenEndpointAuthMethod,
+      } as OAuthClientMetadata;
     }
     return {
       redirect_uris: [callbackUrl.toString()],

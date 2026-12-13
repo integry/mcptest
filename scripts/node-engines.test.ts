@@ -41,10 +41,19 @@ describe('declared Node.js support', () => {
     expect(incompatible).toEqual([]);
   });
 
-  it('rejects Node 22 releases older than jsdom requires', () => {
-    expect(semver.satisfies('22.22.1', declaredRange)).toBe(false);
-    expect(semver.satisfies('22.22.2', declaredRange)).toBe(true);
-    expect(semver.satisfies('24.15.0', declaredRange)).toBe(true);
-    expect(semver.satisfies('24.14.9', declaredRange)).toBe(false);
+  it('pins local and Cloudflare builds to a supported Node version', () => {
+    const version = fs.readFileSync(path.join(repoRoot, '.nvmrc'), 'utf8').trim();
+    expect(semver.satisfies(version, declaredRange)).toBe(true);
+  });
+
+  it.each([
+    ['22.22.2', false],
+    ['22.23.4', false],
+    ['24.14.9', false],
+    ['24.15.0', true],
+    ['25.0.0', false],
+    ['26.0.0', true],
+  ] as const)('sets support for Node %s to %s', (version, supported) => {
+    expect(semver.satisfies(version, declaredRange)).toBe(supported);
   });
 });

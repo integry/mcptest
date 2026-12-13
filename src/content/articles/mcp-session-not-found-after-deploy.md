@@ -67,6 +67,8 @@ Sessions exist only in protocol revisions 2025-03-26 to 2025-11-25. The 2026-07-
 
 Initialization reaches replica A, and the next request goes to replica B, which keeps sessions in its own memory and never saw the id. Results alternate between success and 404. Serverless instances do the same as they start and retire. [Appsmith #42238](https://github.com/appsmithorg/appsmith/issues/42238) and [Epydemix #24](https://github.com/epistorm/epydemix/issues/24) describe this.
 
+![Replica A issues the 2025 session id. A later request goes to replica B, which has no record of it and returns 404. The client initializes again without the old id.](../figures/mcp-session-not-found-after-deploy/replica-session.svg "Compare the replica for each request in the server logs.")
+
 The failure ratio alone does not prove which replica answered: idle expiry or an application bug can also lose state. Check the load balancer's routing and which replica handled each request in the server logs.
 
 ## How to confirm the cause

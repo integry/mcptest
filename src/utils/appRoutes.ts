@@ -81,6 +81,11 @@ export const APP_ROUTE_PREFIXES: readonly string[] = [
   '/report/',
 ];
 
+/** Former server profile paths and their canonical destinations. */
+export const SERVER_PROFILE_ALIASES: ReadonlyMap<string, string> = new Map([
+  ['/servers/retell-ai-chatgpt-app/', '/servers/retell-ai-chatgpt/'],
+]);
+
 /** Whether the app has a view for `pathname`; false means the NotFound page. */
 export const isKnownAppPath = (pathname: string, options: AppRouteOptions = {}): boolean => {
   if (getExactAppRoutes(options).includes(pathname)) return true;
@@ -107,6 +112,7 @@ export const canonicalAliasPath = (pathname: string, options: AppRouteOptions = 
   // Server pages end in a slash (/servers/<id>/); every other page does not.
   if (/^\/servers\/[^/]+\/?$/.test(target)) target = target.replace(/\/?$/, '/');
   else if (target.length > 1) target = target.replace(/\/+$/, '');
+  target = SERVER_PROFILE_ALIASES.get(target) ?? target;
   return target !== pathname && isKnownAppPath(target, options) ? target : null;
 };
 
@@ -120,17 +126,3 @@ export const NOT_FOUND_LINKS = [
 export const NOT_FOUND_TITLE = 'Page not found';
 export const NOT_FOUND_SUMMARY =
   'Nothing lives at this address. It may have moved, or the link that brought you here may be mistyped.';
-
-/**
- * Reading pages (guides) scroll with the window, and on desktop their header
- * scrolls away: the sidebar already pins the primary navigation, so a sticky
- * bar would only cost reading height. The playground and the catalog keep
- * the fixed 100vh shell; the catalog's long server list still has links
- * below the fold that fall short of the 24px target size, which a
- * window-scrolled page puts in front of the accessibility checks. The
- * static shell uses this to match App.
- */
-export const READING_SHELL_CLASS = 'app-shell--reading';
-
-export const isReadingShellPath = (pathname: string): boolean =>
-  /^\/(learn|guides|docs)(\/|$)/.test(pathname);

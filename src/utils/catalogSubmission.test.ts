@@ -205,10 +205,15 @@ describe('submission draft validation', () => {
 describe('reviewed community submission entries', () => {
   const futureinfra = (serverCatalog as CatalogServerSeed[]).find((seed) => seed.id === 'futureinfra');
 
-  it('uses the FI monogram for FutureInfra in the logo and its license note', () => {
+  it('uses the official FutureInfra icon in the logo and its license note', () => {
     const svg = readFileSync(resolve('public/server-logos/futureinfra.svg'), 'utf8');
-    expect(svg).toMatch(/>FI<\/text>/);
-    expect(futureinfra?.logoLicenseNote).toContain('generated FI monogram');
+    expect(svg).toContain('aria-label="FutureInfra"');
+    expect(svg).not.toMatch(/>FI<\/text>/);
+    expect(futureinfra).toMatchObject({
+      logoSourceKind: 'official-site',
+      logoSourceUrl: 'https://futureinfra.ai/assets/favicon.svg',
+    });
+    expect(futureinfra?.logoLicenseNote).toContain('Official FutureInfra');
   });
 
   it('keeps FutureInfra limitations in caveats and records its publisher-documented OAuth flow', () => {
@@ -241,5 +246,23 @@ describe('reviewed Excession Labs CVE intelligence entry', () => {
     const server = getCatalogServers().find((entry) => entry.id === 'excessionlabs');
     expect(server?.listingSource).toEqual(publisherSource);
     expect(server?.tags).toContain('cve');
+  });
+});
+
+describe('reviewed Quote.Trade entry', () => {
+  const quote = (serverCatalog as CatalogServerSeed[]).find((seed) => seed.id === 'quote');
+
+  it('separates anonymous discovery from credentialed operations and cites the hosted MCP guide', () => {
+    expect(quote?.authType).toBe('none');
+    expect(quote?.description).toContain('Anonymous discovery lists all 25 tool definitions');
+    expect(quote?.description).toContain('private account and order operations require scoped Quote.Trade credentials');
+    expect(quote?.listingSource.url).toBe('https://quote.trade/for-agents/#hosted-mcp');
+  });
+
+  it('discloses withdrawal authority and API secret handling', () => {
+    expect(quote?.caveats).toEqual([
+      expect.stringContaining('can authorize stablecoin withdrawals'),
+      expect.stringContaining('receives the supplied API secret and uses it to sign requests'),
+    ]);
   });
 });

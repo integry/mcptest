@@ -106,6 +106,10 @@ describe('landing hero', () => {
       expect(coverage).toContain(item);
     });
 
+    const shortcuts = container.querySelectorAll<HTMLAnchorElement>('.landing-shortcuts a');
+    expect(Array.from(shortcuts, (link) => link.getAttribute('href'))).toEqual(['/catalog', '/guides']);
+    expect(shortcuts[0].textContent).toContain(`(${getCatalogServers().length})`);
+
     const catalogLink = container.querySelector<HTMLAnchorElement>('.landing-catalog a');
     expect(catalogLink?.getAttribute('href')).toBe('/catalog');
     expect(catalogLink?.textContent).toContain(`Browse ${getCatalogServers().length} public remote MCP servers`);

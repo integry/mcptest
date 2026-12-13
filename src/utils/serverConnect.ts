@@ -60,7 +60,7 @@ export type ClientSupportLevel = 'supported' | 'partial' | 'unsupported';
 export interface ClientCompatibilityRow {
   level: ClientSupportLevel;
   label: string;
-  reason: string;
+  reasons: string[];
 }
 
 /** One way to set the client up: a generated snippet, or its documented configuration surfaces. */
@@ -373,10 +373,10 @@ export const assessClientCompatibility = (
   }
 
   const worst = checks.reduce((left, right) => (LEVEL_RANK[right.level] > LEVEL_RANK[left.level] ? right : left));
-  const reason = worst.level === 'supported'
-    ? supportedReason(server, endpoint.transport, client)
-    : checks.filter(({ level }) => level === worst.level).map(({ reason: text }) => text).filter(Boolean).join(' ');
-  return { level: worst.level, label: SUPPORT_LABELS[worst.level], reason };
+  const reasons = worst.level === 'supported'
+    ? [supportedReason(server, endpoint.transport, client)]
+    : checks.flatMap(({ level, reason }) => level === worst.level && reason ? [reason] : []);
+  return { level: worst.level, label: SUPPORT_LABELS[worst.level], reasons };
 };
 
 /** Notes every generated setup carries, shown once. */
@@ -511,6 +511,8 @@ const getServerSetupPhrases = (server: CatalogServer): string[] => {
         : `${clients.slice(0, -1).join(', ')} and ${clients[clients.length - 1]}`;
       return `Setup for ${list}.`;
     }),
+    // Shortest fallback, for long names and hosts.
+    `Setup for ${names[0]}.`,
   ];
 };
 
@@ -569,3 +571,11 @@ export const getServerPageSeo = (server: CatalogServer) => {
     },
   };
 };
+
+const clientIcons: Record<string, string> = {
+  'claude-code': 'bi-claude', claude: 'bi-claude',
+  'codex-cli': 'bi-openai', chatgpt: 'bi-openai',
+  'vscode-copilot': 'bi-microsoft', cursor: 'bi-cursor',
+  'gemini-cli': 'bi-google', windsurf: 'bi-wind',
+};
+export const clientIcon = (id: string) => clientIcons[id] ?? 'bi-code-slash';

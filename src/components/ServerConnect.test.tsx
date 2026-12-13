@@ -40,33 +40,14 @@ const renderConnect = (connectServer: CatalogServer = server) => {
 
 const panel = (view: HTMLElement, clientId: string) => view.querySelector<HTMLElement>(`.server-connect-panel[data-client="${clientId}"]`);
 
-describe('ServerConnect client switcher and copying', () => {
-  it('offers every client of the compatibility data as a radio, Claude Code first', () => {
+describe('ServerConnect client index and copying', () => {
+  it('links to every client setup, Claude Code first, without a switcher', () => {
     const view = renderConnect();
-    const radios = Array.from(view.querySelectorAll<HTMLInputElement>('.server-connect-switch input[type="radio"]'));
-    expect(radios.map(({ id }) => id.replace(/^connect-/, '')).sort()).toEqual(CLIENT_COMPATIBILITY.clients.map(({ id }) => id).sort());
-    expect(radios[0].id).toBe('connect-claude-code');
-    expect(radios[0].checked).toBe(true);
-    expect(view.querySelector('fieldset.server-connect-switch legend')?.textContent).toBe('MCP client');
-    for (const radio of radios) {
-      expect(view.querySelector(`label[for="${radio.id}"]`), radio.id).not.toBeNull();
-    }
-
-    const cursor = view.querySelector<HTMLInputElement>('#connect-cursor');
-    act(() => cursor?.click());
-    expect(cursor?.checked).toBe(true);
-    expect(radios[0].checked).toBe(false);
-  });
-
-  it('hides unselected panels itself instead of relying on :has() CSS', () => {
-    const view = renderConnect();
-    const visible = () => Array.from(view.querySelectorAll<HTMLElement>('.server-connect-panel'))
-      .filter(({ hidden }) => !hidden)
-      .map(({ dataset }) => dataset.client);
-    expect(visible()).toEqual(['claude-code']);
-
-    act(() => view.querySelector<HTMLInputElement>('#connect-cursor')?.click());
-    expect(visible()).toEqual(['cursor']);
+    const links = Array.from(view.querySelectorAll<HTMLAnchorElement>('.server-client-index a'));
+    expect(links.map(link => link.hash.slice('#connect-'.length)).sort()).toEqual(CLIENT_COMPATIBILITY.clients.map(({ id }) => id).sort());
+    expect(links[0].hash).toBe('#connect-claude-code');
+    for (const link of links) expect(view.querySelector(link.hash)?.matches('.server-connect-panel:not([hidden])')).toBe(true);
+    expect(view.querySelector('input[type="radio"], details:not(#server-client-setup)')).toBeNull();
   });
 
   it('copies a setup snippet and announces success', async () => {
@@ -95,7 +76,7 @@ describe('ServerConnect client switcher and copying', () => {
 
     const prompt = writeText.mock.calls[0][0] as string;
     expect(prompt).toBe(view.querySelector('#server-connect-agent-prompt')?.textContent);
-    expect(view.querySelector('details.server-connect-agent-details pre')).not.toBeNull();
+    expect(view.querySelector('section.server-connect-agent-details pre')).not.toBeNull();
     expect(prompt).toContain('Add the Context7 MCP server');
     expect(prompt).toContain('Server URL: https://mcp.context7.com/mcp');
     expect(prompt).toContain('Transport: Streamable HTTP');
@@ -202,12 +183,12 @@ describe('ServerConnect client switcher and copying', () => {
 describe('ServerConnect compatibility rows', () => {
   it('lists one row per client with a level, a reason and a guide link', () => {
     const view = renderConnect();
-    const rows = Array.from(view.querySelectorAll('table.server-connect-compat tbody tr'));
+    const rows = Array.from(view.querySelectorAll('.server-connect-compat > li'));
     expect(rows).toHaveLength(CLIENT_COMPATIBILITY.clients.length);
     for (const row of rows) {
-      expect(row.querySelector('th a')?.getAttribute('href')).toBeTruthy();
-      expect(row.querySelector('td[data-level]')?.textContent).toMatch(/^(Supported|Partial|Not supported)$/);
-      expect(row.querySelectorAll('td')[1]?.textContent?.length).toBeGreaterThan(10);
+      expect(row.querySelector('span a')?.getAttribute('href')).toBeTruthy();
+      expect(row.querySelector('b')?.textContent).toMatch(/^(Supported|Partial|Not supported)$/);
+      expect(row.querySelector('div')?.textContent?.length).toBeGreaterThan(10);
     }
   });
 
@@ -218,9 +199,10 @@ describe('ServerConnect compatibility rows', () => {
       authType: 'api-key',
       requiredHeaders: [{ name: 'X-API-Key', valueTemplate: '<EXAMPLE_API_KEY>', required: true, secret: true }],
     });
-    const chatgpt = Array.from(view.querySelectorAll('table.server-connect-compat tbody tr'))
-      .find((row) => row.querySelector('th')?.textContent === 'ChatGPT');
-    expect(chatgpt?.querySelector('td[data-level="unsupported"]')?.textContent).toBe('Not supported');
+    const chatgpt = Array.from(view.querySelectorAll('.server-connect-compat > li'))
+      .find((row) => row.querySelector('span')?.textContent === 'ChatGPT');
+    expect(chatgpt?.getAttribute('data-level')).toBe('unsupported');
+    expect(chatgpt?.querySelector('b')?.textContent).toBe('Not supported');
     expect(chatgpt?.textContent).toContain('ChatGPT does not support API key headers');
   });
 });

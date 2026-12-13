@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 256">
+  <text class="fig-title" x="10" y="25">What you observe</text>
+  <text class="fig-title fig-accent-text" x="267" y="25">Where to look first</text>
+  <path class="fig-rule" d="M8 38H472"/>
+  <text class="fig-label" x="10" y="69">Sign-in stops</text>
+  <path class="fig-line-accent" d="M197 65H241"/>
+  <path class="fig-head-accent" d="M248 65l-8 -4v8z"/>
+  <text class="fig-title" x="267" y="69">OAuth discovery</text>
+  <path class="fig-rule" d="M8 86H472"/>
+  <text class="fig-label" x="10" y="111">Only the browser fails</text>
+  <path class="fig-line-accent" d="M197 107H241"/>
+  <path class="fig-head-accent" d="M248 107l-8 -4v8z"/>
+  <text class="fig-title" x="267" y="111">CORS headers</text>
+  <path class="fig-rule" d="M8 128H472"/>
+  <text class="fig-label" x="10" y="153">Events arrive all at once</text>
+  <path class="fig-line-accent" d="M197 149H241"/>
+  <path class="fig-head-accent" d="M248 149l-8 -4v8z"/>
+  <text class="fig-title" x="267" y="153">Stream buffering</text>
+  <path class="fig-rule" d="M8 170H472"/>
+  <text class="fig-label" x="10" y="195">Session lost after deploy</text>
+  <path class="fig-line-accent" d="M197 191H241"/>
+  <path class="fig-head-accent" d="M248 191l-8 -4v8z"/>
+  <text class="fig-title" x="267" y="195">Replica routing</text>
+  <path class="fig-rule" d="M8 212H472"/>
+  <text class="fig-label" x="10" y="237">Connected but no tools</text>
+  <path class="fig-line-accent" d="M197 233H241"/>
+  <path class="fig-head-accent" d="M248 233l-8 -4v8z"/>
+  <text class="fig-title" x="267" y="237">Capability list</text>
+</svg>

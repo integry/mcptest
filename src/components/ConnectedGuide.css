@@ -168,8 +168,6 @@
   margin: var(--space-2) var(--space-3);
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--primary-soft-border);
-  border-left-width: var(--rail-width);
-  border-left-color: var(--primary-color);
   border-radius: var(--border-radius);
   background: var(--accent-wash);
   color: var(--text-color);
@@ -251,21 +249,6 @@
 .request-empty-state p,
 .result-empty-state p {
   margin: 0 0 var(--space-1);
-}
-
-.awaiting-connection-steps {
-  margin: var(--space-3) 0 0;
-  padding-left: var(--space-5);
-  color: var(--text-muted);
-  font-size: var(--text-sm);
-}
-
-.awaiting-connection-steps li + li {
-  margin-top: var(--space-1);
-}
-
-.awaiting-connection-steps strong {
-  color: var(--text-accent);
 }
 
 /* --- Request form --- */
@@ -735,3 +718,39 @@
 .next-step-completed { color: var(--success-color); }
 
 .result-empty-state > .btn { margin-bottom: var(--space-3); }
+
+/* Session identity, route and inventory stay legible on a compact workbench. */
+.connected-summary-title-row .connected-status {
+  background: var(--accent-wash) !important;
+  color: var(--accent-text) !important;
+  border-color: var(--primary-soft-border);
+  font-family: inherit;
+  font-size: var(--text-xs);
+}
+.connected-summary-title-row .connected-status::before { margin: 0; }
+.connected-summary-metadata .connected-summary-endpoint {
+  max-width: 100%;
+  flex-wrap: nowrap;
+  overflow-wrap: anywhere;
+}
+.connected-summary-endpoint .connected-endpoint-copy {
+  min-width: 2rem;
+  min-height: 2rem;
+  flex-shrink: 0;
+}
+.connected-summary-metadata .connected-summary-counts {
+  font-weight: var(--weight-medium);
+  color: var(--text-color);
+}
+@media (max-width: 768px) {
+  .connected-summary-metadata .connected-summary-counts { margin-left: 0; }
+  .connected-summary-metadata .connected-summary-endpoint { flex-wrap: wrap; }
+  .connected-summary-next > :not(p) + .connection-details {
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+  .connected-summary-next .btn,
+  .connected-summary-endpoint .connected-endpoint-copy { min-height: 2.75rem; }
+  .connected-summary-endpoint .connected-endpoint-copy { min-width: 2.75rem; }
+}

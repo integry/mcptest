@@ -131,7 +131,11 @@ export const getCatalogAuthAnswer = (server: CatalogServer) => {
       detail: 'Create a scoped provider token and supply it using the credential header and value format documented in the client setup below. Keep credentials out of shared URLs and logs.',
       guide: '/learn/mcp-server-authentication-patterns',
     };
-    case 'none': return {
+    case 'none': return /an anonymous MCP handshake does not establish anonymous tool access/i.test(server.validationMessage ?? '') ? {
+      label: 'Tools may require OAuth',
+      detail: 'Start with the listed endpoint. The handshake worked without sign-in, but the server advertises OAuth. If a tool requests access, follow the provider’s sign-in instructions.',
+      guide: '/learn/oauth-for-mcp-explained',
+    } : {
       label: 'No auth',
       detail: 'Add the endpoint directly in your client. The catalog records no authentication requirement; no OAuth sign-in or API key is configured in this setup. The live server may change.',
       guide: '/learn/connect-remote-mcp-server',

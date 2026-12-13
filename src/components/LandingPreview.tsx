@@ -39,10 +39,10 @@ export const LandingPreview: React.FC<{ idPrefix?: string }> = ({ idPrefix = 'la
       </ul>
     </div>
     {SAMPLE.exchange.map((message) => (
-      <div key={message.direction} className="landing-preview-section">
-        <p className="landing-preview-heading">{message.direction === 'request' ? 'Request' : 'Result'}</p>
+      <div key={message.direction} className="landing-preview-section landing-preview-message">
+        <p className="landing-preview-heading">{message.direction === 'request' ? 'Request' : 'Response'}</p>
         <p className="landing-preview-direction">{message.label}</p>
-        <code className="landing-preview-json">{JSON.stringify(JSON.parse(message.body), null, 2)}</code>
+        <code className="landing-preview-json">{message.body}</code>
       </div>
     ))}
   </figure>

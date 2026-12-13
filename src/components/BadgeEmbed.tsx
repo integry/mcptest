@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { trackEvent, type BadgeSurface } from '../utils/analytics';
 import { getStaticBadgeWidth, type BadgeSnippets } from '../utils/badges';
 import './BadgeEmbed.css';
@@ -37,6 +37,12 @@ const BadgeEmbed: React.FC<BadgeEmbedProps> = ({
   const Heading = titleLevel === 2 ? 'h2' : 'h3';
 
   const [copyFailed, setCopyFailed] = useState(false);
+
+  useEffect(() => {
+    if (!copied || analyticsSurface !== 'server_profile') return;
+    const timeout = window.setTimeout(() => setCopied(null), 2000);
+    return () => window.clearTimeout(timeout);
+  }, [analyticsSurface, copied]);
 
   const copy = async (key: keyof BadgeSnippets) => {
     // Checked per click: the clipboard API can be absent in insecure contexts or older browsers.
@@ -82,7 +88,7 @@ const BadgeEmbed: React.FC<BadgeEmbedProps> = ({
                   type="button"
                   className="btn btn-sm btn-ghost badge-embed-copy"
                   onClick={() => void copy(key)}
-                  aria-label={`Copy ${label} badge snippet`}
+                  aria-label={`${analyticsSurface === 'server_profile' && copied === key ? 'Copied' : 'Copy'} ${label} badge snippet`}
                 >
                   <i className={`bi ${copied === key ? 'bi-check2' : 'bi-copy'} me-1`} aria-hidden="true"></i>
                   {copied === key ? 'Copied' : 'Copy'}

@@ -50,7 +50,7 @@ describe('prerendered catalog category pages', () => {
       );
       expect(html).toContain(`<h1 class="mb-1">${summary.category.replace(/&/g, '&amp;')} MCP servers</h1>`);
       expect(decode(html)).toContain(getCatalogCategoryIntro(summary).join(' '));
-      expect(html.match(/<li class="catalog-server-list-item">/g)).toHaveLength(summary.count);
+      expect(html.match(/<li class="catalog-server-list-item" data-catalog-server-id="/g)).toHaveLength(summary.count);
       expect(html).toContain(`aria-current="page"><span>${summary.category}</span><span aria-label="${summary.count} servers">`);
       expect(html.match(/class="catalog-category-option"/g)).toHaveLength(summaries.length + 1);
     }
@@ -120,7 +120,7 @@ describe('prerendered server tool inventory', () => {
     expect(html).toContain('<h2 id="server-tool-inventory-title">Tool inventory</h2>');
     expect(html).toContain('What the catalog validator observed on <time datetime="');
     expect(html).toContain(`<code class="server-tool-name">${tool.name}</code>`);
-    expect(html).toContain('<details class="server-tool-schema"><summary><span class="server-tool-schema-label">Input</span> <code>query: string</code></summary>');
+    expect(html).toContain('<div id="server-tool-schema-0" class="server-tool-schema"><p><span class="server-tool-schema-label">Input</span> <code>query: string</code></p>');
     expect(html).toMatch(/class="server-tool-output[^"]*">(outputSchema declared|No outputSchema|outputSchema not recorded)</);
     expect(html).toContain('<a href="/catalog/documentation">Documentation</a>');
     expect(data['@type']).toEqual(['WebAPI', 'SoftwareApplication']);
