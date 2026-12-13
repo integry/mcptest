@@ -15,7 +15,7 @@
   <text class="fig-label" x="78" y="230" text-anchor="middle">Metadata and</text>
   <text class="fig-label" x="78" y="247" text-anchor="middle">client registration</text>
   <rect class="fig-box" x="168" y="187" width="148" height="74" rx="2"/>
-  <text class="fig-title" x="242" y="207" text-anchor="middle">Yes, still 401 · 5 to 8</text>
+  <text class="fig-title" x="242" y="207" text-anchor="middle">Retry fails · 5 to 8</text>
   <text class="fig-label" x="242" y="230" text-anchor="middle">Audience, scopes,</text>
   <text class="fig-label" x="242" y="247" text-anchor="middle">expiry and proxy</text>
 </svg>

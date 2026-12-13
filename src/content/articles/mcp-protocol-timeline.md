@@ -113,4 +113,4 @@ If you connect remote servers from a chat app or editor, the practical effect of
 
 ## See which revision a server speaks
 
-[Open DeepWiki in the mcptest.io playground](/server/mcp.deepwiki.com/mcp/mcp) to see which version it negotiates, or browse the [catalog](/catalog) for the protocol era recorded at each server’s last check.
+[Open DeepWiki in the mcptest.io playground](/server/mcp.deepwiki.com/mcp) to see which version it negotiates, or browse the [catalog](/catalog) for the protocol era recorded at each server’s last check.

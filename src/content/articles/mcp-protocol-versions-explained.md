@@ -122,7 +122,7 @@ From the [changelog](https://modelcontextprotocol.io/specification/2025-11-25/ch
 From the [changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog):
 
 - **Lifecycle:** the `initialize`/`notifications/initialized` handshake is removed. Every request carries `io.modelcontextprotocol/protocolVersion` and `io.modelcontextprotocol/clientCapabilities` in `params._meta`. Servers MUST implement `server/discover`.
-- **Transport:** protocol-level sessions and `Mcp-Session-Id` are removed. The GET stream and `resources/subscribe` are replaced by `subscriptions/listen`, a long-lived POST response stream. `Last-Event-ID` resumption is removed; a broken stream loses the in-flight request and the client re-issues it with a new ID.
+- **Transport:** protocol-level sessions and `Mcp-Session-Id` are removed. The GET stream and `resources/subscribe` are replaced by `subscriptions/listen`, a long-lived POST response stream. `Last-Event-ID` resumption is removed; a broken stream can leave the outcome unknown. Verify whether a write took effect before repeating it. Retry only when safe, with a new request ID.
 - **Headers:** `Mcp-Method` on every POST, `Mcp-Name` on `tools/call`, `resources/read` and `prompts/get`, and optional `Mcp-Param-*` headers declared with `x-mcp-header`.
 - **Server-to-client requests:** sampling, elicitation and roots requests are replaced by multi round-trip requests: the server returns `resultType: "input_required"` and the client retries with `inputResponses`. All results carry `resultType`.
 - **Removed methods:** `ping`, `logging/setLevel`, `notifications/roots/list_changed`. The log level is set per request with `io.modelcontextprotocol/logLevel` in `_meta`.
