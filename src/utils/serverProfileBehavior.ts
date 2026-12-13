@@ -1,19 +1,20 @@
 /** Keep bookmark navigation functional before and after the app mounts. */
 export function enableProfileSetup(setup: HTMLDetailsElement) {
   const profile = setup.closest<HTMLElement>('.server-profile');
-  function reveal(hash: string) {
+  function reveal(hash: string, scroll: boolean) {
     const target = document.getElementById(hash.slice(1));
     if (!target || !setup.contains(target)) return;
     setup.open = true;
-    target.scrollIntoView?.({ block: 'start' });
+    if (scroll) target.scrollIntoView?.({ block: 'start' });
   }
-  const followHash = () => reveal(location.hash);
+  const followHash = () => reveal(location.hash, true);
   // Router navigation via pushState and repeat activations of the same
-  // bookmark do not emit hashchange. Leave history ownership to the router.
+  // bookmark do not emit hashchange. Only open here: the router must save
+  // the current reading position for Back before it scrolls to the target.
   function followLink(event: MouseEvent) {
     if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
-    if (link && !link.target && !link.hasAttribute('download')) reveal(link.hash);
+    if (link && !link.target && !link.hasAttribute('download')) reveal(link.hash, false);
   }
   followHash();
   profile?.addEventListener('click', followLink, true);

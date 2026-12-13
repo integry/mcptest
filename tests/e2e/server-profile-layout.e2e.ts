@@ -45,7 +45,24 @@ test.describe('catalog server profile', () => {
       const setup = page.locator('#server-client-setup');
       const link = page.locator('.server-outline a[href="#server-connect-title"]');
       await expect(setup).toHaveJSProperty('open', false);
-      for (const activation of ['click', 'keyboard', 'click']) {
+      const offset = () => page.locator('.main-content').evaluate(panel => panel.scrollTop);
+      await link.scrollIntoViewIfNeeded();
+      const readingPosition = await offset();
+      await link.click();
+      await expect(setup).toHaveJSProperty('open', true);
+      await expect(setup.locator('summary')).toBeInViewport();
+      const setupPosition = await offset();
+      expect(setupPosition).toBeGreaterThan(readingPosition);
+      await page.goBack();
+      await expect(page).toHaveURL(url => !url.hash);
+      await expect.poll(offset).toBe(readingPosition);
+      await page.goForward();
+      await expect(page).toHaveURL(/#server-connect-title$/);
+      await expect.poll(offset).toBe(setupPosition);
+      await setup.locator('summary').press('Enter');
+      await expect(setup).toHaveJSProperty('open', false);
+
+      for (const activation of ['keyboard', 'click']) {
         if (activation === 'click') await link.click();
         else await link.press('Enter');
         await expect(page).toHaveURL(/#server-connect-title$/);
