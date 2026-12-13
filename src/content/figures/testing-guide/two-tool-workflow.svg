@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 288">
+  <rect class="fig-box" x="8" y="8" width="464" height="52" rx="2"/>
+  <text class="fig-mono" x="240" y="29" text-anchor="middle">search_docs</text>
+  <text class="fig-label" x="240" y="47" text-anchor="middle">Search the documentation in English</text>
+  <path class="fig-line" d="M240 60V75"/>
+  <path class="fig-head" d="M240 82l-4 -8h8z"/>
+  <rect class="fig-box" x="8" y="82" width="464" height="42" rx="2"/>
+  <text class="fig-title" x="240" y="108" text-anchor="middle">Did the search return usable results?</text>
+  <path class="fig-line" d="M240 124V141H112M240 141H350"/>
+  <path class="fig-line-danger" d="M112 141V162"/>
+  <path class="fig-head-danger" d="M112 169l-4 -8h8z"/>
+  <path class="fig-line-accent" d="M350 141V162"/>
+  <path class="fig-head-accent" d="M350 169l-4 -8h8z"/>
+  <text class="fig-label fig-danger-text" x="124" y="159">No</text>
+  <text class="fig-label fig-accent-text" x="362" y="159">Yes</text>
+  <rect class="fig-box" x="8" y="169" width="208" height="64" rx="2"/>
+  <text class="fig-title" x="112" y="194" text-anchor="middle">Stop on error or empty list</text>
+  <text class="fig-label" x="112" y="215" text-anchor="middle">Do not invent a path</text>
+  <rect class="fig-box-accent" x="228" y="169" width="244" height="64" rx="2"/>
+  <text class="fig-mono fig-accent-text" x="350" y="193" text-anchor="middle">read_doc</text>
+  <text class="fig-label" x="350" y="215" text-anchor="middle">Use that path and keep English</text>
+  <path class="fig-line-accent" d="M350 233V249"/>
+  <path class="fig-head-accent" d="M350 256l-4 -8h8z"/>
+  <text class="fig-title" x="350" y="274" text-anchor="middle">Check for readable text</text>
+</svg>

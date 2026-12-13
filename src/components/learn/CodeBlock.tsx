@@ -56,6 +56,7 @@ const CodeBlock: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
 
   return (
     <div className="reading-code">
+      <span className="reading-code-language">{language || 'Text'}</span>
       <button
         type="button"
         className="reading-code-copy"

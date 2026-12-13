@@ -1,10 +1,11 @@
+import { enableProfileSetup } from '../utils/serverProfileBehavior';
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { CatalogServer } from '../types/catalog';
 import { trackEvent } from '../utils/analytics';
-import { formatCatalogTransport } from '../utils/catalogSeo';
 import {
   SERVER_CONNECT_TITLE_ID,
+  clientIcon,
   createServerConnectModel,
   splitInlineCode,
   type ServerConnectClient,
@@ -50,7 +51,7 @@ const CopyButton: React.FC<CopyButtonProps> = ({ sourceId, label, ariaLabel, cla
     className={`btn btn-sm ${className}`}
     data-copy-from={sourceId}
     data-copy-label={label}
-    aria-label={ariaLabel}
+    aria-label={copied ? ariaLabel.replace(/^Copy\b/, 'Copied') : ariaLabel}
     onClick={onCopy}
   >
     <i className={`bi ${copied ? 'bi-check-lg' : 'bi-copy'}`} aria-hidden="true"></i>
@@ -59,17 +60,17 @@ const CopyButton: React.FC<CopyButtonProps> = ({ sourceId, label, ariaLabel, cla
 );
 
 /**
- * "Connect it" on a server page (issue #444): the agent prompt, per-client
- * setup behind a radio switcher that also works in the prerendered page with
- * CSS alone, and a compatibility row per client. scripts/content/catalogPages.js
+ * "Connect it" on a server page (issue #444): the agent prompt, all client
+ * instructions in reading order, and a compatibility row per client.
+ * scripts/content/catalogPages.js
  * renders the same markup from the same model.
  */
 const ServerConnect: React.FC<ServerConnectProps> = ({ server }) => {
+  const setupRef = React.useRef<HTMLDetailsElement>(null);
+  React.useLayoutEffect(() => setupRef.current ? enableProfileSetup(setupRef.current) : undefined, [server.id]);
   const model = useMemo(() => createServerConnectModel(server), [server]);
-  const [selectedId, setSelectedId] = useState(model.clients[0]?.id);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copyStatus, setCopyStatus] = useState('');
-  const { endpoint } = model;
 
   const copy = async (sourceId: string, text: string, label: string, target: string) => {
     if (!navigator.clipboard?.writeText) {
@@ -134,16 +135,37 @@ const ServerConnect: React.FC<ServerConnectProps> = ({ server }) => {
   return (
     <section className="card server-profile-section server-connect" aria-labelledby={SERVER_CONNECT_TITLE_ID}>
       <div className="card-body">
-        <div className="server-section-heading">
-          <span className="server-section-icon"><i className="bi bi-plug" aria-hidden="true"></i></span>
-          <div><h2 id={SERVER_CONNECT_TITLE_ID}>Connect it</h2></div>
-        </div>
-        <p className="server-connect-lede">
-          {endpoint.provenanceLabel}: <code className="technical-string technical-string-url technical-string-inline">{endpoint.url}</code>
-          {' · '}{formatCatalogTransport(endpoint.transport)}. {model.authSummary}
-        </p>
+        <details id="server-client-setup" ref={setupRef} key={server.id}>
+          <summary>
+            <h2 id={SERVER_CONNECT_TITLE_ID}><i className="bi bi-plug" aria-hidden="true"></i>Client setup</h2>
+            <span className="server-client-preview">
+              {model.clients.slice(0, 3).map(client => <span key={client.id}><i className={`bi ${clientIcon(client.id)}`} aria-hidden="true"></i>{client.label}</span>)}
+            </span>
+            <span className="server-client-count">{model.clients.length} clients</span>
+            <i className="bi bi-chevron-down" aria-hidden="true"></i>
+          </summary>
+          <nav className="server-client-index" aria-label="Jump to client setup">
+            {model.clients.map(client => <a key={client.id} href={`#connect-${client.id}`}><i className={`bi ${clientIcon(client.id)}`} aria-hidden="true"></i>{client.label}</a>)}
+          </nav>
+          <div className="server-client-grid">
+            {model.clients.map(client => (
+              <section key={client.id} className="server-connect-panel" data-client={client.id} id={`connect-${client.id}`}>
+                <h3 id={`client-${client.id}`}>{client.heading}</h3>
+                {renderSetup(client)}
+              </section>
+            ))}
+          </div>
 
-        <div className="server-connect-agent">
+          {model.sharedNotes.length > 0 && (
+            <>
+              <h3 className="server-connect-subheading">Notes for every client</h3>
+              <Notes notes={model.sharedNotes} />
+            </>
+          )}
+        </details>
+
+        <section id="server-agent-instructions" className="server-connect-agent-details server-connect-detail">
+          <h3><i className="bi bi-terminal" aria-hidden="true"></i>Agent prompt for Claude Code or Codex</h3>
           <CopyButton
             sourceId={AGENT_PROMPT_ID}
             label="Copy as agent prompt"
@@ -152,58 +174,29 @@ const ServerConnect: React.FC<ServerConnectProps> = ({ server }) => {
             copied={copiedId === AGENT_PROMPT_ID}
             onCopy={() => copy(AGENT_PROMPT_ID, model.agentPrompt, 'agent prompt', 'agent_prompt')}
           />
-          <details className="server-connect-agent-details">
-            <summary>Agent prompt for Claude Code or Codex</summary>
-            <pre id={AGENT_PROMPT_ID} tabIndex={0}>{model.agentPrompt}</pre>
-          </details>
-        </div>
+          <pre id={AGENT_PROMPT_ID} tabIndex={0}>{model.agentPrompt}</pre>
+        </section>
 
-        <fieldset className="server-connect-switch" data-carry-choice="">
-          <legend className="visually-hidden">MCP client</legend>
-          {model.clients.map((client) => (
-            <React.Fragment key={client.id}>
-              <input
-                type="radio"
-                name="server-connect-client"
-                id={`connect-${client.id}`}
-                checked={client.id === selectedId}
-                onChange={() => setSelectedId(client.id)}
-              />
-              <label htmlFor={`connect-${client.id}`}>{client.label}</label>
-            </React.Fragment>
-          ))}
-        </fieldset>
-        {model.clients.map((client) => (
-          <section key={client.id} className="server-connect-panel" data-client={client.id} hidden={client.id !== selectedId}>
-            <h3>{client.heading}</h3>
-            {renderSetup(client)}
-          </section>
-        ))}
-
-        {model.sharedNotes.length > 0 && (
-          <>
-            <h3 className="server-connect-subheading">Notes for every client</h3>
-            <Notes notes={model.sharedNotes} />
-          </>
-        )}
-
-        <h3 className="server-connect-subheading">Client compatibility</h3>
-        <table className="server-connect-compat">
-          <thead><tr><th scope="col">Client</th><th scope="col">Status</th><th scope="col">Why</th></tr></thead>
-          <tbody>
+        <section id="server-client-compatibility" className="server-connect-detail">
+          <h3><i className="bi bi-grid" aria-hidden="true"></i>Client compatibility</h3>
+          <ul className="server-connect-compat" aria-label="Client compatibility" role="list">
             {model.clients.map((client) => (
-              <tr key={client.id}>
-                <th scope="row"><ClientLink href={client.href}>{client.label}</ClientLink></th>
-                <td data-level={client.compatibility.level}>{client.compatibility.label}</td>
-                <td>{client.compatibility.reason}</td>
-              </tr>
+              <li key={client.id} data-level={client.compatibility.level}>
+                <span><i className={`bi ${clientIcon(client.id)}`} aria-hidden="true"></i><ClientLink href={client.href}>{client.label}</ClientLink></span>
+                <b>{client.compatibility.label}</b>
+                <div>
+                  {client.compatibility.reasons.length > 1
+                    ? <ul>{client.compatibility.reasons.map((reason, index) => <li key={index}>{reason}</li>)}</ul>
+                    : client.compatibility.reasons[0]}
+                </div>
+              </li>
             ))}
-          </tbody>
-        </table>
-        <p className="server-connect-footnote">
-          Computed from this server&apos;s validated transport, protocol and authentication against{' '}
-          <a href={CLIENT_COMPATIBILITY_DATA_URL}>documented client support</a>. Checks the catalog has not observed are not counted.
-        </p>
+          </ul>
+          <p className="server-connect-footnote">
+            Computed from this server&apos;s validated transport, protocol and authentication against{' '}
+            <a href={CLIENT_COMPATIBILITY_DATA_URL}>documented client support</a>. Checks the catalog has not observed are not counted.
+          </p>
+        </section>
 
         <div className="visually-hidden" role="status" aria-live="polite" aria-atomic="true">
           {copyStatus}

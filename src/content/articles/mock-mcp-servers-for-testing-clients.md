@@ -67,6 +67,8 @@ MCP has two kinds of failure, and clients must treat them differently:
 - **Tool execution errors** are normal results with `isError: true`. The model should see the text and can correct its arguments or try something else. Input validation failures belong here since 2025-11-25.
 - **Protocol errors** are JSON-RPC `error` objects, such as `-32602` for an unknown tool or `-32601` for an unknown method. The SDK call rejects; there is nothing for the model to read unless your client passes it on.
 
+![A tool execution failure returns an isError result whose text can reach the model. A JSON-RPC error rejects the SDK call and must be handled by the client.](../figures/mock-mcp-servers-for-testing-clients/failure-shapes.svg "Exercise both response shapes even if your usual server returns only one.")
+
 SDKs differ here. Calling an unknown tool on the TypeScript mock below returned protocol error `-32602` ("Tool nope not found"), while the Python mock returned a result with `isError: true`. A client that only handles one shape will mishandle the other. The [JSON-RPC error codes reference](/learn/mcp-json-rpc-error-codes) lists every code.
 
 ### Slow tools, timeouts and cancellation

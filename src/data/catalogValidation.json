@@ -20015,6 +20015,20 @@
     ]
   },
   {
+    "serverId": "cavalryterminal",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-12T18:18:17.000Z",
+    "message": "Authentication challenge at https://cavalryterminal.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://cavalryterminal.com/mcp",
+    "authorizationServers": [
+      "https://cavalryterminal.com"
+    ]
+  },
+  {
     "serverId": "polradar",
     "status": "online",
     "transport": "streamable-http",

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 312">
+  <rect class="fig-box" x="9" y="8" width="130" height="38" rx="2"/>
+  <text class="fig-title" x="74" y="32" text-anchor="middle">Client</text>
+  <path class="fig-guide" d="M74 46V302"/>
+  <rect class="fig-box" x="175" y="8" width="130" height="38" rx="2"/>
+  <text class="fig-title" x="240" y="32" text-anchor="middle">Server</text>
+  <path class="fig-guide" d="M240 46V302"/>
+  <rect class="fig-box" x="341" y="8" width="130" height="38" rx="2"/>
+  <text class="fig-title" x="406" y="32" text-anchor="middle">Stored result</text>
+  <path class="fig-guide" d="M406 46V302"/>
+  <text class="fig-label" x="157" y="74" text-anchor="middle">Write with key</text>
+  <path class="fig-line" d="M74 83H233"/>
+  <path class="fig-head" d="M240 83l-8 -4v8z"/>
+  <text class="fig-label" x="323" y="114" text-anchor="middle">Save result by key</text>
+  <path class="fig-line" d="M240 123H399"/>
+  <path class="fig-head" d="M406 123l-8 -4v8z"/>
+  <text class="fig-label fig-danger-text" x="157" y="156" text-anchor="middle">Response times out</text>
+  <path class="fig-line-danger fig-dashed" d="M240 165H104"/>
+  <path class="fig-line-danger" d="M94 160l10 10M94 170l10 -10"/>
+  <text class="fig-label" x="157" y="196" text-anchor="middle">Retry with same key</text>
+  <path class="fig-line-accent" d="M74 205H233"/>
+  <path class="fig-head-accent" d="M240 205l-8 -4v8z"/>
+  <text class="fig-label" x="323" y="240" text-anchor="middle">Read saved result</text>
+  <path class="fig-line-accent fig-dashed" d="M406 249H247"/>
+  <path class="fig-head-accent" d="M240 249l8 -4v8z"/>
+  <text class="fig-label" x="157" y="280" text-anchor="middle">Return same result</text>
+  <path class="fig-line-accent fig-dashed" d="M240 289H81"/>
+  <path class="fig-head-accent" d="M74 289l8 -4v8z"/>
+</svg>

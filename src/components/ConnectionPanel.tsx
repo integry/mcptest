@@ -99,6 +99,7 @@ const ConnectionPanel: React.FC<ConnectionPanelProps> = ({
   showConnectionShare = true,
   defaultAdvancedOpen = false,
 }) => {
+  const routeHintId = React.useId();
   const [connectionTimer, setConnectionTimer] = useState(0);
   const [placeholder] = useState(() => {
     const randomIndex = Math.floor(Math.random() * SUGGESTED_SERVERS.length);
@@ -214,7 +215,7 @@ const ConnectionPanel: React.FC<ConnectionPanelProps> = ({
           {isConnected && (typeof connectedSummary === 'function' ? connectedSummary(connectedControls) : connectedSummary)}
           {isConnected && connectionActions}
           <div className={`connection-title-row ${isConnected && connectedSummary ? 'visually-hidden' : ''}`}>
-            <h5 className="mb-0">{isConnected ? 'MCP connection ready' : 'Connect a remote endpoint'}</h5>
+            <h2 className="mb-0">{isConnected ? 'MCP connection ready' : 'Connect a remote endpoint'}</h2>
             {!isConnected && (
               <span id="connectionStatus" className={`badge bg-${connectionStatusClass}`} aria-live="polite">
                 {connectionStatus}
@@ -234,7 +235,11 @@ const ConnectionPanel: React.FC<ConnectionPanelProps> = ({
               type="text"
               className="form-control"
               id="serverUrl"
-              placeholder={`e.g., ${placeholder}`}
+              placeholder={`https://${placeholder}/mcp`}
+              inputMode="url"
+              autoCapitalize="none"
+              spellCheck={false}
+              aria-describedby={routeHintId}
               value={serverUrl}
               onChange={(e: React.ChangeEvent<HTMLInputElement>) => setServerUrl(e.target.value)}
               onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -311,10 +316,15 @@ const ConnectionPanel: React.FC<ConnectionPanelProps> = ({
             </div>
           )}
           {!isConnected && (
-            <details className="connection-advanced mt-3" open={defaultAdvancedOpen || undefined}>
+            <details className="connection-advanced" open={defaultAdvancedOpen || undefined}>
               <summary>
                 <i className="bi bi-gear me-2" aria-hidden="true"></i>
                 Advanced options
+                <span className="connection-route-hint" id={routeHintId}>
+                  {import.meta.env.VITE_PROXY_URL && setUseProxy && useProxy !== false
+                    ? 'Direct first. Retry via proxy on CORS errors.'
+                    : 'Direct connection. Proxy fallback off.'}
+                </span>
               </summary>
               <div className="connection-advanced-body">
                 <div className="form-text connection-help">
@@ -325,7 +335,7 @@ const ConnectionPanel: React.FC<ConnectionPanelProps> = ({
                     <li>2025 stateful fallback</li>
                     <li>OAuth discovery after a verified authorization challenge</li>
                   </ol>
-                  <span className="connection-example">For example, https://{placeholder}/ or http://localhost:3001</span>
+                  <span className="connection-example">For example, https://{placeholder}/mcp or http://localhost:3001</span>
                 </div>
                 {import.meta.env.VITE_PROXY_URL && setUseProxy && (
                   <div className="mt-3 proxy-setting">

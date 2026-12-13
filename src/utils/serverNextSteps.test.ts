@@ -15,6 +15,19 @@ describe('server landing next steps', () => {
     expect(selectSimilarServers(server, [server, ...items]).map(s => s.id)).toEqual(['b', 'c', 'a', 'd']);
     expect(items.map(s => s.id)).toEqual(['a', 'b', 'c', 'd']);
   });
+  it('only uses bundled marks and retains initials for missing artwork', () => {
+    const item = { ...catalog[0], id: 'target', name: 'Example Studio' };
+    const render = (logoUrl: string) => renderServerNextSteps(catalog[0], [{ ...item, logoUrl }]);
+    expect(render('/server-logos/example.svg')).toContain('src="/server-logos/example.svg"');
+    for (const url of ['', 'https://other.invalid/example.png', '/server-logos/../file.svg']) {
+      expect(render(url)).toContain('class="server-related-mark">ES</span>');
+      expect(render(url)).not.toContain('<img');
+    }
+  });
+  it('does not split a product name beginning with a dot into separate sentences', () => {
+    const item = { ...catalog[0], id: 'target', description: 'Docs for Azure, .NET and Windows. No authentication is required.' };
+    expect(renderServerNextSteps(catalog[0], [item])).toContain('<p>Docs for Azure, .NET and Windows.</p>');
+  });
   it.each(catalog)(
     'checks guide selection, canonical test path, and rendered next steps for $id',
     (server) => {

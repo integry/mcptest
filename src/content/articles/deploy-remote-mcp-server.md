@@ -201,6 +201,8 @@ Without an `OPTIONS` export, Next.js answers preflights itself with an `Allow` h
 
 On a VM, container platform, or Kubernetes, the server listens on a private port and a reverse proxy terminates TLS. The application is unchanged; the proxy configuration is where streaming breaks.
 
+![The app sends four events over time. A buffering proxy can deliver all four at the end, while a streaming proxy forwards each as it arrives.](../figures/deploy-remote-mcp-server/proxy-buffering.svg "When the client sees one burst instead of a stream, check proxy buffering.")
+
 ```nginx
 location /mcp {
     proxy_pass http://127.0.0.1:3000;

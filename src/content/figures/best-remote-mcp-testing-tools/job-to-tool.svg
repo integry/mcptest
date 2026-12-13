@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 242">
+  <text class="fig-mono fig-muted" x="16" y="20" text-anchor="start">YOUR TASK</text>
+  <text class="fig-mono fig-accent-text" x="205" y="20" text-anchor="start">TOOL FAMILY</text>
+  <rect class="fig-box" x="7" y="33" width="183" height="35" rx="7"/>
+  <rect class="fig-box-accent" x="196" y="33" width="187" height="35" rx="7"/>
+  <text class="fig-title" x="16" y="55" text-anchor="start">Explore an endpoint</text>
+  <text class="fig-label" x="205" y="55" text-anchor="start">Browser or local inspector</text>
+  <rect class="fig-box" x="7" y="75" width="183" height="35" rx="7"/>
+  <rect class="fig-box-accent" x="196" y="75" width="187" height="35" rx="7"/>
+  <text class="fig-title" x="16" y="97" text-anchor="start">Prevent regressions</text>
+  <text class="fig-label" x="205" y="97" text-anchor="start">Protocol and contract tests</text>
+  <rect class="fig-box" x="7" y="117" width="183" height="35" rx="7"/>
+  <rect class="fig-box-accent" x="196" y="117" width="187" height="35" rx="7"/>
+  <text class="fig-title" x="16" y="139" text-anchor="start">Measure model choices</text>
+  <text class="fig-label" x="205" y="139" text-anchor="start">Tool-use evals</text>
+  <rect class="fig-box" x="7" y="159" width="183" height="35" rx="7"/>
+  <rect class="fig-box-accent" x="196" y="159" width="187" height="35" rx="7"/>
+  <text class="fig-title" x="16" y="181" text-anchor="start">Check throughput</text>
+  <text class="fig-label" x="205" y="181" text-anchor="start">Load test</text>
+  <rect class="fig-box" x="7" y="201" width="183" height="35" rx="7"/>
+  <rect class="fig-box-accent" x="196" y="201" width="187" height="35" rx="7"/>
+  <text class="fig-title" x="16" y="223" text-anchor="start">Test a client</text>
+  <text class="fig-label" x="205" y="223" text-anchor="start">Deterministic mock server</text>
+</svg>

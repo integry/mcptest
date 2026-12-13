@@ -92,6 +92,8 @@ Suppose you have connected Microsoft's public documentation server and you ask: 
 4. **The server does the work.** The app sends the request to the server's web address. The server runs the search and returns the matching passages.
 5. **The assistant answers.** It reads the returned text and writes a reply, usually pointing to the pages it used.
 
+![The client inside the app sends a search to Microsoft’s documentation server and gets matching text back for the assistant to use.](../figures/mcp-explained-for-everyone/documentation-search.svg "The server finds the passages that the assistant uses to write the answer.")
+
 The assistant never logged in to Microsoft's systems or browsed the web on its own. It asked a server to run one named tool, the server answered, and the answer came back into the chat. Every MCP tool call follows this pattern, whether the tool searches documents, reads your calendar or creates an invoice.
 
 ## What MCP does not do

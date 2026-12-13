@@ -37,6 +37,8 @@ MCP defines three roles:
 
 Clients and servers exchange [JSON-RPC 2.0](https://www.jsonrpc.org/specification) messages over a transport: stdio for a local process, or Streamable HTTP for a remote server. The [glossary](/learn/mcp-glossary) defines these and other terms.
 
+![One host uses separate MCP clients to call a database tool and read a local resource. Each server replies to its own client.](../figures/what-is-mcp/client-per-server.svg "Each client speaks to one server, even when both connections belong to the same app.")
+
 ## What a server exposes
 
 A server can expose three kinds of capability.

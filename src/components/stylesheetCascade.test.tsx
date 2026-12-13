@@ -107,7 +107,7 @@ describe('mobile input font size', () => {
   });
 });
 
-describe('traffic rails on ResponsePanel log entries', () => {
+describe('ResponsePanel log entries', () => {
   let container: HTMLDivElement;
   let root: Root;
 
@@ -159,19 +159,16 @@ describe('traffic rails on ResponsePanel log entries', () => {
     expect(container.querySelectorAll('.response-area .response-entry')).toHaveLength(entries.length);
   });
 
-  it('hangs each rendered entry from the rail', () => {
-    entries.forEach(({ type }) => {
-      expect(winning(entry(type), 'border-left', 1280)).toBe('var(--rail-width) solid var(--border-strong)');
-    });
-  });
-
   it.each([
-    ['request', 'var(--wire-request)'],
-    ['response', 'var(--wire-response)'],
-    ['error', 'var(--danger-color)'],
-    ['warning', 'var(--warning-color)'],
-  ])('colours the %s rail', (type, colour) => {
-    expect(winning(entry(type), 'border-left-color', 1280)).toBe(colour);
+    ['request', 'bg-light'],
+    ['response', 'bg-success'],
+    ['error', 'bg-danger'],
+    ['warning', 'bg-warning'],
+  ])('marks %s with a badge instead of an accent border', (type, tone) => {
+    const row = entry(type);
+    expect(row.querySelector(`.badge.${tone}`)?.textContent).toBe(type);
+    expect(winning(row, 'border-left', 1280)).toBeUndefined();
+    expect(winning(row, 'border-left-color', 1280)).toBeUndefined();
   });
 });
 

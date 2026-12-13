@@ -201,6 +201,8 @@ The server-side and client-side checks do not always agree. Here is a common cas
 3. So a handler that returns `{ id, total, currency, note }` passes the server's check.
 4. The TypeScript client then rejects it with `Structured content does not match the tool's output schema: data must NOT have additional properties`.
 
+![The server’s Zod check can ignore an extra note field, but the client rejects it when the advertised schema disallows extra properties. Return only id, total and currency.](../figures/mcp-tool-output-schemas-and-structured-content/extra-property.svg "The client validates the actual response against the advertised schema.")
+
 Build `structuredContent` from the declared type. Do not spread an upstream response into it.
 
 ## Common violations

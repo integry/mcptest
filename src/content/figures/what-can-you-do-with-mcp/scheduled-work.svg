@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 392 235">
+  <rect class="fig-box" x="90" y="8" width="212" height="42" rx="2"/>
+  <text class="fig-title" x="196" y="33.5" text-anchor="middle">Scheduled task</text>
+  <path class="fig-line" d="M196 50V66"/>
+  <path class="fig-head" d="M196 73l-4 -8h8z"/>
+  <rect class="fig-box-accent" x="50" y="73" width="292" height="40" rx="2"/>
+  <text class="fig-title fig-accent-text" x="196" y="97.5" text-anchor="middle">Are the steps always the same?</text>
+  <path class="fig-line" d="M196 113V134H99M196 134H293"/>
+  <path class="fig-line" d="M99 134V163"/>
+  <path class="fig-head" d="M99 170l-4 -8h8z"/>
+  <path class="fig-line" d="M293 134V163"/>
+  <path class="fig-head" d="M293 170l-4 -8h8z"/>
+  <text class="fig-title" x="112" y="155" text-anchor="start">Yes</text>
+  <text class="fig-title" x="306" y="155" text-anchor="start">No</text>
+  <rect class="fig-box" x="7" y="170" width="184" height="57" rx="2"/>
+  <text class="fig-title" x="99" y="193.5" text-anchor="middle">Use ordinary code</text>
+  <text class="fig-label" x="99" y="211.5" text-anchor="middle">Call the product API</text>
+  <rect class="fig-box" x="201" y="170" width="184" height="57" rx="2"/>
+  <text class="fig-title" x="293" y="193.5" text-anchor="middle">Consider a model</text>
+  <text class="fig-label" x="293" y="211.5" text-anchor="middle">Limit access and log calls</text>
+</svg>

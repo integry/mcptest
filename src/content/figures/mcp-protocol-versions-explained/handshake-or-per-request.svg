@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 205">
+  <rect class="fig-box" x="6" y="5" width="378" height="87" rx="7"/>
+  <rect class="fig-box-accent" x="6" y="112" width="378" height="87" rx="7"/>
+  <text class="fig-title" x="20" y="29" text-anchor="start">2025: negotiate once, then send requests</text>
+  <text class="fig-mono" x="20" y="52" text-anchor="start">initialize → notifications/initialized</text>
+  <text class="fig-label" x="20" y="72" text-anchor="start">Follow-up requests carry the negotiated version.</text>
+  <text class="fig-title" x="20" y="136" text-anchor="start">2026: identify the version on each request</text>
+  <text class="fig-mono" x="20" y="159" text-anchor="start">POST + version header + request metadata</text>
+  <text class="fig-label" x="20" y="179" text-anchor="start">No initialize exchange or session header.</text>
+</svg>

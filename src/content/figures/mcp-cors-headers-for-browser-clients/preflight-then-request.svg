@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 278">
+  <rect class="fig-box" x="10" y="4" width="360" height="76" rx="7"/>
+  <text class="fig-title" x="24" y="27" text-anchor="start">01  Browser sends a preflight</text>
+  <text class="fig-label" x="24" y="48" text-anchor="start">OPTIONS asks whether this origin,</text>
+  <text class="fig-label" x="24" y="66" text-anchor="start">method and request headers are allowed.</text>
+  <path class="fig-line-accent" d="M190 82V93"/>
+  <path class="fig-head-accent" d="M190 98l-4 -6h8z"/>
+  <rect class="fig-box-accent" x="10" y="101" width="360" height="76" rx="7"/>
+  <text class="fig-title" x="24" y="124" text-anchor="start">02  Server answers with its CORS rules</text>
+  <text class="fig-label" x="24" y="145" text-anchor="start">The browser compares the response</text>
+  <text class="fig-label" x="24" y="163" text-anchor="start">against what the request needs.</text>
+  <path class="fig-line-accent" d="M190 179V190"/>
+  <path class="fig-head-accent" d="M190 195l-4 -6h8z"/>
+  <rect class="fig-box" x="10" y="198" width="360" height="76" rx="7"/>
+  <text class="fig-title" x="24" y="221" text-anchor="start">03  Browser sends the MCP request</text>
+  <text class="fig-label" x="24" y="242" text-anchor="start">Only after an allowed preflight.</text>
+  <text class="fig-label" x="24" y="260" text-anchor="start">Expose required response headers too.</text>
+</svg>

@@ -10,6 +10,14 @@ import type {
 } from '../types/capabilityInventory';
 import type { CatalogAuthType } from '../types/catalog';
 
+/** Stable fragment IDs shared by the static and interactive inventory. */
+export const inventoryGroupIcons = {
+  'server-tool-inventory-tools': 'bi-wrench-adjustable',
+  'server-tool-inventory-resources': 'bi-collection',
+  'server-tool-inventory-resource-templates': 'bi-braces',
+  'server-tool-inventory-prompts': 'bi-chat-left-text',
+} as const;
+
 export type ToolInventoryAvailability = 'observed' | 'requires-authorization' | 'not-observed';
 
 interface InventoryServer {

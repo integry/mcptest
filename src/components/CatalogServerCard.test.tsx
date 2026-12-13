@@ -153,7 +153,7 @@ describe('CatalogServerCard presentation', () => {
     const rowRule = catalogCss.match(/\.catalog-server-row\s*\{([^}]*)\}/)?.[1] ?? '';
     const listItemRule = catalogCss.match(/\.catalog-server-list-item\s*\{([^}]*)\}/)?.[1] ?? '';
     const stackedRule = catalogCss.match(
-      /@media \(max-width: ([\d.]+)px\) \{[^@]*?\.catalog-server-row\s*\{([^}]*)\}[^@]*?\.catalog-server-title-row\s*\{([^}]*)\}/
+      /@container catalog \(width < ([\d.]+)rem\) \{[^@]*?\.catalog-server-row\s*\{([^}]*)\}[^@]*?\.catalog-server-title-row\s*\{([^}]*)\}/
     );
 
     expect(title?.textContent).toBe(longName);
@@ -168,7 +168,7 @@ describe('CatalogServerCard presentation', () => {
     expect(listItemRule).toMatch(/border-bottom:\s*1px solid var\(--border-color\);/);
     expect(rowRule).not.toMatch(/box-shadow/);
     // Phones: the identity column keeps the logo beside it, badges and actions wrap underneath.
-    expect(Number(stackedRule?.[1])).toBeLessThanOrEqual(768);
+    expect(Number(stackedRule?.[1])).toBe(44);
     expect(stackedRule?.[2]).toMatch(/grid-template-columns:\s*2\.5rem minmax\(0, 1fr\);/);
     expect(stackedRule?.[3]).toMatch(/flex-wrap:\s*wrap;/);
   });
