@@ -1,14 +1,27 @@
 /** Keep bookmark navigation functional before and after the app mounts. */
 export function enableProfileSetup(setup: HTMLDetailsElement) {
-  function reveal() {
-    const target = document.getElementById(location.hash.slice(1));
+  const profile = setup.closest<HTMLElement>('.server-profile');
+  function reveal(hash: string) {
+    const target = document.getElementById(hash.slice(1));
     if (!target || !setup.contains(target)) return;
     setup.open = true;
     target.scrollIntoView?.({ block: 'start' });
   }
-  reveal();
-  window.addEventListener('hashchange', reveal);
-  return () => window.removeEventListener('hashchange', reveal);
+  const followHash = () => reveal(location.hash);
+  // Router navigation via pushState and repeat activations of the same
+  // bookmark do not emit hashchange. Leave history ownership to the router.
+  function followLink(event: MouseEvent) {
+    if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href^="#"]') : null;
+    if (link && !link.target && !link.hasAttribute('download')) reveal(link.hash);
+  }
+  followHash();
+  profile?.addEventListener('click', followLink, true);
+  window.addEventListener('hashchange', followHash);
+  return () => {
+    profile?.removeEventListener('click', followLink, true);
+    window.removeEventListener('hashchange', followHash);
+  };
 }
 
 export function enableRelatedLogos(profile: HTMLElement) {

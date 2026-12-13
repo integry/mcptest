@@ -36,6 +36,27 @@ test.describe('catalog server profile', () => {
     });
   }
 
+  for (const [slug, width] of [['context7', 320], ['asana', 390], ['signal8', 1440]] as const) {
+    test(`reopens setup via the same mounted outline link on ${slug} at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/servers/${slug}/`);
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#root > [data-deferred-mount]')).toHaveCount(0);
+      const setup = page.locator('#server-client-setup');
+      const link = page.locator('.server-outline a[href="#server-connect-title"]');
+      await expect(setup).toHaveJSProperty('open', false);
+      for (const activation of ['click', 'keyboard', 'click']) {
+        if (activation === 'click') await link.click();
+        else await link.press('Enter');
+        await expect(page).toHaveURL(/#server-connect-title$/);
+        await expect(setup).toHaveJSProperty('open', true);
+        await expect(setup.locator('summary')).toBeInViewport();
+        await setup.locator('summary').press('Enter');
+        await expect(setup).toHaveJSProperty('open', false);
+      }
+    });
+  }
+
   for (const fragment of ['server-connect-title', 'connect-codex-cli', 'client-claude-code']) {
     test(`opens setup directly at #${fragment}, then preserves a manual close`, async ({ page }) => {
       await page.goto(`/servers/context7/#${fragment}`);
