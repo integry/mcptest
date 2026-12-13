@@ -5651,7 +5651,7 @@ pre.bg-light code {
     gap: 0;
     padding-inline: var(--space-4);
     border-radius: var(--border-radius);
-    background: var(--bg-secondary, color-mix(in srgb, currentColor 4%, transparent));
+    background: color-mix(in srgb, currentColor 4%, transparent);
   }
 
   .server-profile-facts > div {
