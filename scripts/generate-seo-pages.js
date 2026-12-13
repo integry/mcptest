@@ -19,7 +19,7 @@ const {
 } = require('../src/content/contentModel.ts');
 const { extractHeadings, splitHeadingAnchor } = require('../src/content/outline.ts');
 const { FIGURES_DIR, loadArticles } = require('./content/loadArticles.js');
-const { getFigureCanvasClass, parseFigureLine, parseFigureSvg, renderFigureSvgHtml, RASTER_WIDTH, RASTER_HEIGHT, rasterFigurePath } = require('../src/content/figures.ts');
+const { getFigureCanvasClass, parseFigureLine, parseFigureSvg, renderFigureSvgHtml, RASTER_WIDTH, RASTER_HEIGHT, RASTER_COMPACT_WIDTH, RASTER_COMPACT_HEIGHT, RASTER_COMPACT_MEDIA, rasterFigurePath } = require('../src/content/figures.ts');
 const { SEARCH_INDEX_PATH, buildSearchIndex, serializeSearchIndex } = require('../src/content/searchIndex.ts');
 const {
   FEED_PATH,
@@ -676,7 +676,10 @@ function renderMarkdown(markdown, context = undefined) {
     if (figure?.raster) {
       html.push([
         '<figure class="reading-figure reading-figure--image">',
+        '<picture>',
+        `<source media="${RASTER_COMPACT_MEDIA}" srcset="${rasterFigurePath(figure.slug, figure.name, true)}" width="${RASTER_COMPACT_WIDTH}" height="${RASTER_COMPACT_HEIGHT}">`,
         `<img src="${rasterFigurePath(figure.slug, figure.name)}" alt="${escapeHtml(figure.alt)}" width="${RASTER_WIDTH}" height="${RASTER_HEIGHT}" loading="lazy" decoding="async">`,
+        '</picture>',
         figure.caption ? `<figcaption>${escapeHtml(figure.caption)}</figcaption>` : '',
         '</figure>',
       ].join(''));

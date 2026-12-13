@@ -56,7 +56,7 @@ A v1 server keeps working on `mcp<2` or `@modelcontextprotocol/sdk` 1.x, but sta
 | Security boundary | The process that launched it | `Host` and `Origin` validation, authorization, rate limits |
 | Logging | Anything on stdout corrupts the protocol | Normal HTTP service logging |
 
-![A desktop unit holds three brass disks; two other units share a separate drive.](../figures/convert-local-stdio-mcp-server-to-remote/state-boundary.webp "Local processes already have separate memory. When an HTTP service is shared, isolate each user’s state explicitly.")
+![Local stdio runs one process for each client. Remote HTTP shares a service, so store state separately for each authenticated user.](../figures/convert-local-stdio-mcp-server-to-remote/state-boundary.webp "Local processes already have separate memory. When an HTTP service is shared, isolate each user’s state explicitly.")
 
 The state row causes the most surprises. A module-level variable that held "the current project" was safe when each user had a private process. On a shared HTTP service it leaks between callers. Fix it in one of two ways:
 

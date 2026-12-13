@@ -269,6 +269,7 @@
   margin: 1.75rem 0;
 }
 
+.reading-figure--image picture,
 .reading-figure--image img {
   display: block;
   width: 100%;

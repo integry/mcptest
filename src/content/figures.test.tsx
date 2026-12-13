@@ -138,7 +138,9 @@ describe('figure rendering', () => {
     expect(img.getAttribute('alt')).toBe('Two keys rest on the same table');
     expect(img.getAttribute('loading')).toBe('lazy');
     expect(img.getAttribute('width')).toBe('1200');
-    expect(img.getAttribute('height')).toBe('800');
+    expect(img.getAttribute('height')).toBe('700');
+    expect(figure.querySelector('source')?.getAttribute('srcset')).toBe('/article-images/example/key-choice-compact.webp');
+    expect(figure.querySelector('source')?.getAttribute('width')).toBe('640');
     expect(figure.querySelector('svg')).toBeNull();
     const fallback = new DOMParser().parseFromString(generator.renderMarkdown(raster), 'text/html');
     const prerendered = fallback.querySelector('figure.reading-figure--image')!;

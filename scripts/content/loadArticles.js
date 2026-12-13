@@ -13,7 +13,7 @@ const {
   validateArticles,
 } = require('../../src/content/contentModel.ts');
 const { extractOutline } = require('../../src/content/outline.ts');
-const { findFigures, validateFigureSvg, validateFigureUsage, RASTER_MAX_BYTES, RASTER_WIDTH, RASTER_HEIGHT } = require('../../src/content/figures.ts');
+const { findFigures, validateFigureSvg, validateFigureUsage, RASTER_MAX_BYTES, RASTER_WIDTH, RASTER_HEIGHT, RASTER_COMPACT_WIDTH, RASTER_COMPACT_HEIGHT } = require('../../src/content/figures.ts');
 
 const ARTICLES_DIR = path.join(__dirname, '..', '..', 'src', 'content', 'articles');
 const FIGURES_DIR = path.join(__dirname, '..', '..', 'src', 'content', 'figures');
@@ -35,24 +35,32 @@ function validateArticleFigures(articles, figuresDirectory = FIGURES_DIR, raster
       errors.push(`${article.slug}: ${error}`);
     }
     for (const figure of findFigures(article.content)) {
-      const relative = path.join(figure.slug, `${figure.name}.${figure.raster ? 'webp' : 'svg'}`);
-      used.add(relative);
-      const file = path.join(figure.raster ? rasterDirectory : figuresDirectory, relative);
-      if (!fs.existsSync(file)) {
-        errors.push(`${article.slug}: figure file ${relative} does not exist`);
+      if (figure.raster) {
+        for (const [suffix, width, height] of [['', RASTER_WIDTH, RASTER_HEIGHT], ['-compact', RASTER_COMPACT_WIDTH, RASTER_COMPACT_HEIGHT]]) {
+          const relative = path.join(figure.slug, `${figure.name}${suffix}.webp`);
+          used.add(relative);
+          const file = path.join(rasterDirectory, relative);
+          if (!fs.existsSync(file)) {
+            errors.push(`${article.slug}: figure file ${relative} does not exist`);
+            continue;
+          }
+          const image = fs.readFileSync(file);
+          // Keep illustration assets in the small, single-frame lossy WebP format.
+          // Validate the container, key-frame signature and intrinsic dimensions.
+          const valid = image.length >= 30 && image.toString('ascii', 0, 4) === 'RIFF'
+            && image.readUInt32LE(4) === image.length - 8 && image.toString('ascii', 8, 16) === 'WEBPVP8 '
+            && (image[20] & 1) === 0 && image[23] === 0x9d && image[24] === 1 && image[25] === 0x2a
+            && (image.readUInt16LE(26) & 0x3fff) === width && (image.readUInt16LE(28) & 0x3fff) === height;
+          if (!valid) errors.push(`${relative}: expected a ${width}×${height} single-frame lossy WebP`);
+          if (image.length > RASTER_MAX_BYTES) errors.push(`${relative}: illustration exceeds ${RASTER_MAX_BYTES} bytes`);
+        }
         continue;
       }
-      if (figure.raster) {
-        const image = fs.readFileSync(file);
-        // Keep illustration assets in the small, single-frame lossy WebP format.
-        // Validate the container, key-frame signature and intrinsic dimensions.
-        const valid = image.length >= 30 && image.toString('ascii', 0, 4) === 'RIFF'
-          && image.readUInt32LE(4) === image.length - 8 && image.toString('ascii', 8, 16) === 'WEBPVP8 '
-          && (image[20] & 1) === 0 && image[23] === 0x9d && image[24] === 1 && image[25] === 0x2a
-          && (image.readUInt16LE(26) & 0x3fff) === RASTER_WIDTH
-          && (image.readUInt16LE(28) & 0x3fff) === RASTER_HEIGHT;
-        if (!valid) errors.push(`${relative}: expected a ${RASTER_WIDTH}×${RASTER_HEIGHT} single-frame lossy WebP`);
-        if (image.length > RASTER_MAX_BYTES) errors.push(`${relative}: illustration exceeds ${RASTER_MAX_BYTES} bytes`);
+      const relative = path.join(figure.slug, `${figure.name}.svg`);
+      used.add(relative);
+      const file = path.join(figuresDirectory, relative);
+      if (!fs.existsSync(file)) {
+        errors.push(`${article.slug}: figure file ${relative} does not exist`);
         continue;
       }
       for (const error of validateFigureSvg(fs.readFileSync(file, 'utf8'))) {

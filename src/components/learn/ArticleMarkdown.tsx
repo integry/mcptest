@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import { splitAtComponentMarker } from '../../content/contentModel';
 import { extractSegmentHeadingIds, remarkHeadingIds } from '../../content/outline';
-import { parseFigureSrc, RASTER_WIDTH, RASTER_HEIGHT, rasterFigurePath } from '../../content/figures';
+import { parseFigureSrc, RASTER_WIDTH, RASTER_HEIGHT, RASTER_COMPACT_WIDTH, RASTER_COMPACT_HEIGHT, RASTER_COMPACT_MEDIA, rasterFigurePath } from '../../content/figures';
 import ArticleFigure from './ArticleFigure';
 import CodeBlock from './CodeBlock';
 import { getSiteRelativePath } from '../../content/siteUrl';
@@ -38,7 +38,10 @@ const markdownComponents: Components = {
     if (figure?.raster) {
       return (
         <figure className="reading-figure reading-figure--image">
-          <img src={rasterFigurePath(figure.slug, figure.name)} alt={alt} width={RASTER_WIDTH} height={RASTER_HEIGHT} loading="lazy" decoding="async" />
+          <picture>
+            <source media={RASTER_COMPACT_MEDIA} srcSet={rasterFigurePath(figure.slug, figure.name, true)} width={RASTER_COMPACT_WIDTH} height={RASTER_COMPACT_HEIGHT} />
+            <img src={rasterFigurePath(figure.slug, figure.name)} alt={alt} width={RASTER_WIDTH} height={RASTER_HEIGHT} loading="lazy" decoding="async" />
+          </picture>
           {title && <figcaption>{title}</figcaption>}
         </figure>
       );

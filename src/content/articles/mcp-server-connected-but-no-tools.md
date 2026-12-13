@@ -48,7 +48,7 @@ Then find out which protocol era the server speaks:
 
 Each cause below says which era it applies to.
 
-![A signal probe and an orange cable lie beside a tool tray with a conspicuous empty slot.](../figures/mcp-server-connected-but-no-tools/trace-tool-discovery.webp "A working connection doesn’t guarantee tools are available. Inspect tools/list to distinguish a missing call, a protocol error, and an empty list.")
+![For no tools/list call, check capabilities and cache. For an error, inspect the response. For an empty list, check the caller’s permissions.](../figures/mcp-server-connected-but-no-tools/trace-tool-discovery.webp "A working connection doesn’t guarantee tools are available. Inspect tools/list to distinguish a missing call, a protocol error, and an empty list.")
 
 ## The expected exchange
 

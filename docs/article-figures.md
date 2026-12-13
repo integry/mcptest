@@ -7,7 +7,7 @@ keep the article's technical explanation in readable text. This note covers the 
 the backlog of articles that still need a figure. `src/content/figures.ts`
 holds the rules and `src/content/figures.test.tsx` and the build enforce them.
 
-## Adding a figure
+## Adding an inline SVG
 
 1. Save the SVG as `src/content/figures/<article-slug>/<name>.svg`. The
    directory is the slug of the one article that uses it; `<name>` is
@@ -33,16 +33,17 @@ build, as does a placed figure with no file.
 
 ## Editorial illustrations
 
-- Save single-frame lossy WebP at 1200×800, at most 160 KiB, under
+- Save single-frame lossy WebP at 1200×700 and a reflowed 640×780
+  `<name>-compact.webp` version for phones, each at most 160 KiB, under
   `public/article-images/<article-slug>/<name>.webp`.
 - Use the existing Markdown syntax with `.webp` instead of `.svg`:
   `![Describe what is pictured](../figures/<article-slug>/<name>.webp "Explain its connection to the guide.")`.
-- Show one subject or workflow per image. Do not rely on an image for
-  commands, labels, or guidance readers need to copy. Alt text describes what
-  is pictured; the caption connects it to the article.
-- The editorial still lifes in the deployment, troubleshooting, and
-  architecture guides are original generated illustrations, not vendor
-  screenshots. Check every image at desktop and phone width before publishing.
+- Show one subject or workflow per image. Keep commands and guidance readers need to copy in the prose. Alt text
+  describes the workflow; the caption connects it to the article.
+- The workflow illustrations use technical labels from the guide, not stock
+  metaphors. Edit `scripts/guide-workflow-art.json` and regenerate with
+  `node scripts/render-guide-workflows.mjs` (Chromium and ImageMagick).
+  Check every image at desktop and phone width before publishing.
 
 ## SVG contract
 

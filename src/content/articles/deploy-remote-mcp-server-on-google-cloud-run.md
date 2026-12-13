@@ -95,7 +95,7 @@ import app from './app.mjs';
 serve({ fetch: app.fetch, hostname: '0.0.0.0', port: Number(process.env.PORT ?? 3000) });
 ```
 
-![A cable crosses a transparent partition between two compact machines.](../figures/deploy-remote-mcp-server-on-google-cloud-run/tls-boundary.webp "Cloud Run terminates public HTTPS at its edge and forwards the request to your container on its assigned port.")
+![The client sends HTTPS to the Cloud Run edge. The edge terminates TLS and hands HTTP to the container on its assigned port.](../figures/deploy-remote-mcp-server-on-google-cloud-run/tls-boundary.webp "Cloud Run terminates public HTTPS at its edge and forwards the request to your container on its assigned port.")
 
 [Cloud Run's container contract](https://docs.cloud.google.com/run/docs/container-contract) requires the container to listen on `0.0.0.0` at the port in the `PORT` environment variable, not only on loopback. TLS ends before the container, so the process serves plain HTTP while clients use HTTPS.
 

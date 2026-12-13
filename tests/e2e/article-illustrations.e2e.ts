@@ -12,15 +12,16 @@ for (const width of [320, 1440]) {
           await expect(page.locator('.seo-shell-fallback')).toHaveCount(0);
         }
         const figure = page.locator('.reading-prose figure.reading-figure--image');
-        const image = figure.getByRole('img', { name: /stopwatch/i });
+        const image = figure.getByRole('img', { name: /buffered response/i });
         await image.scrollIntoViewIfNeeded();
         await expect(figure.locator('figcaption')).toContainText('streaming Lambda function URL');
+        const expected = width < 768 ? [640, 780] : [1200, 700];
         await expect.poll(() => image.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight]))
-          .toEqual([1200, 800]);
+          .toEqual(expected);
         const bounds = await image.boundingBox();
         expect(bounds?.x).toBeGreaterThanOrEqual(0);
         expect((bounds?.x ?? 0) + (bounds?.width ?? 0)).toBeLessThanOrEqual(width);
-        expect((bounds?.width ?? 0) / (bounds?.height ?? 1)).toBeCloseTo(1.5, 1);
+        expect((bounds?.width ?? 0) / (bounds?.height ?? 1)).toBeCloseTo(expected[0] / expected[1], 1);
       });
     });
   }

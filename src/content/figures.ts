@@ -1,5 +1,5 @@
 /**
- * Article figures: hand-authored SVG diagrams in `src/content/figures/<article-slug>/<name>.svg`,
+ * Article figures: WebP workflow graphics or hand-authored SVG diagrams in `src/content/figures/<article-slug>/<name>.svg`,
  * placed in an article with a standalone Markdown image line:
  *
  *   ![Alt text](../figures/<article-slug>/<name>.svg "Caption")
@@ -23,9 +23,13 @@ export interface FigureReference {
 
 /** Local WebP illustrations have consistent dimensions and no layout shift. */
 export const RASTER_WIDTH = 1200;
-export const RASTER_HEIGHT = 800;
+export const RASTER_HEIGHT = 700;
+export const RASTER_COMPACT_WIDTH = 640;
+export const RASTER_COMPACT_HEIGHT = 780;
 export const RASTER_MAX_BYTES = 160 * 1024;
-export const rasterFigurePath = (slug: string, name: string) => `/article-images/${slug}/${name}.webp`;
+export const RASTER_COMPACT_MEDIA = '(max-width: 767.98px)';
+export const rasterFigurePath = (slug: string, name: string, compact = false) =>
+  `/article-images/${slug}/${name}${compact ? '-compact' : ''}.webp`;
 
 export interface FigureSvg {
   /** Value of the root `viewBox`, always `0 0 <width> <height>`. */

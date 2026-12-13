@@ -45,7 +45,7 @@ A remote MCP server needs to know who is calling before it runs a tool. The MCP 
 
 ## The three patterns
 
-![A brass key and a graphite security key lie on a dark blue surface.](../figures/mcp-server-authentication-patterns/choose-credential.webp "Choose credentials the client can actually send: a configured key or bearer token for static access, or OAuth for interactive sign-in.")
+![Use an API key for controlled automation, a static bearer token if the client can send an Authorization header, or OAuth for interactive sign-in.](../figures/mcp-server-authentication-patterns/choose-credential.webp "Choose credentials the client can actually send: a configured key or bearer token for static access, or OAuth for interactive sign-in.")
 
 | Pattern | Who issues the credential | Per-user identity | Clients that can use it |
 | --- | --- | --- | --- |

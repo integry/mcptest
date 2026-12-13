@@ -1,0 +1,119 @@
+[
+  {
+    "article": "convert-local-stdio-mcp-server-to-remote",
+    "name": "state-boundary",
+    "style": "compare",
+    "title": "Where state lives",
+    "items": [
+      ["LOCAL STDIO", "One process per client", "The client launches a separate process. Its memory is not shared with other users."],
+      ["REMOTE HTTP", "One service, many users", "Associate state with the authenticated user. Don’t keep user data in a shared global."]
+    ],
+    "note": "The transport changes the isolation boundary."
+  },
+  {
+    "article": "deploy-remote-mcp-server-on-aws-lambda",
+    "name": "response-timing",
+    "style": "timeline",
+    "title": "When progress arrives",
+    "items": [
+      ["BUFFERED", "Call starts", "Progress + result"],
+      ["STREAMING", "Call starts", "Progress", "Result"]
+    ],
+    "note": "Send a test call that emits progress before it finishes."
+  },
+  {
+    "article": "deploy-remote-mcp-server-on-fly-io",
+    "name": "fly-service-routing",
+    "style": "route",
+    "title": "From client to Fly Machine",
+    "items": [
+      ["01", "MCP client", "HTTPS :443"],
+      ["02", "Fly Proxy", "Routes the request"],
+      ["03", "Your app", "HTTP :8080"]
+    ],
+    "note": "Health check: /healthz, not /mcp."
+  },
+  {
+    "article": "deploy-remote-mcp-server-on-google-cloud-run",
+    "name": "tls-boundary",
+    "style": "route",
+    "title": "Where TLS ends",
+    "items": [
+      ["01", "MCP client", "Public HTTPS"],
+      ["02", "Cloud Run edge", "Terminates TLS"],
+      ["03", "Your container", "HTTP on PORT"]
+    ],
+    "note": "Listen on the platform’s assigned port, not loopback."
+  },
+  {
+    "article": "deploy-remote-mcp-server-on-vercel",
+    "name": "vercel-rewrite",
+    "style": "route",
+    "title": "How Vercel routes /mcp",
+    "items": [
+      ["01", "Public endpoint", "/mcp"],
+      ["02", "Function route", "/api/mcp"],
+      ["03", "Shared handler", "app.mjs"]
+    ],
+    "note": "Clients use the public URL; the function imports the handler."
+  },
+  {
+    "article": "mcp-406-not-acceptable-415-and-405",
+    "name": "request-status",
+    "style": "check",
+    "title": "Which request field to check",
+    "items": [
+      ["405", "Method and URL", "Confirm the endpoint accepts POST."],
+      ["406", "Accept", "Accept both JSON and an event stream."],
+      ["415", "Content-Type", "Send the JSON body with application/json."]
+    ],
+    "note": "A GET stream may be unsupported by design."
+  },
+  {
+    "article": "mcp-server-authentication-patterns",
+    "name": "choose-credential",
+    "style": "check",
+    "title": "Pick an authentication mode",
+    "items": [
+      ["KEY", "API key", "For controlled automation, if the client can send the key."],
+      ["TOKEN", "Static bearer", "For a client that accepts an Authorization header."],
+      ["OAUTH", "OAuth", "For interactive sign-in with clients that support it."]
+    ],
+    "note": "Start with what the target client supports."
+  },
+  {
+    "article": "mcp-server-connected-but-no-tools",
+    "name": "trace-tool-discovery",
+    "style": "check",
+    "title": "Connected, but no tools?",
+    "items": [
+      ["ABSENT", "No tools/list call", "Check advertised capabilities and the client’s cached list."],
+      ["ERROR", "Call returns an error", "Read the protocol error; check auth on 401."],
+      ["EMPTY", "Call returns an empty list", "Check what the current identity can access."]
+    ],
+    "note": "Inspect the raw exchange before changing the configuration."
+  },
+  {
+    "article": "remote-mcp-server-401-unauthorized",
+    "name": "challenge-or-rejection",
+    "style": "compare",
+    "title": "What did the client send?",
+    "items": [
+      ["NO TOKEN YET", "Treat 401 as a challenge", "Follow OAuth discovery and check client registration if sign-in stalls."],
+      ["TOKEN SENT", "Check a rejected retry", "For 401 or 403, inspect the token’s scope and audience, and confirm the proxy forwarded it."]
+    ],
+    "note": "The right next step depends on whether a token arrived."
+  },
+  {
+    "article": "should-you-build-mcp-server",
+    "name": "distribution-choice",
+    "style": "check",
+    "title": "Choose for your audience",
+    "items": [
+      ["API", "A software consumer", "Expose an ordinary HTTP API."],
+      ["DIRECT", "One model loop or host", "Use function calling or a host-specific plugin."],
+      ["MCP", "Several compatible hosts", "Share a stable tool surface through MCP."]
+    ],
+    "note": "Start with distribution, not the protocol."
+  }
+]
