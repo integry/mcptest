@@ -16,6 +16,12 @@ relatedSlugs:
   - mcp-error-sse-stream-disconnected
   - mcp-error-posting-to-endpoint
 sourceLinks:
+  - title: "MCP request cancellation"
+    url: "https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/cancellation"
+  - title: "Python SDK HTTP timeouts"
+    url: "https://github.com/modelcontextprotocol/python-sdk/blob/main/src/mcp/shared/_httpx_utils.py"
+  - title: "Python SDK session and per-call deadlines"
+    url: "https://github.com/modelcontextprotocol/python-sdk/blob/main/src/mcp/client/session.py"
   - title: "TypeScript SDK 1.x error codes (RequestTimeout = -32001)"
     url: "https://github.com/modelcontextprotocol/typescript-sdk/blob/v1.x/src/types.ts"
   - title: "TypeScript SDK 1.x request timeout default"
@@ -44,7 +50,9 @@ The client sent a request and gave up waiting for its reply. The deadline belong
 - TypeScript SDK 2.x prints `Request timed out`, as an `SdkError` with the string code `REQUEST_TIMEOUT`. If `maxTotalTimeout` runs out, the message is `Maximum total timeout exceeded`.
 - Python SDK 2.x raises `MCPError` with code `-32001` and a message such as `Request 'tools/call' timed out`. Python 1.x used code `408` and `Timed out while waiting for response to ClientRequest. Waited 5.0 seconds.`
 
-**Default deadline:** both TypeScript SDK lines wait 60 seconds per request (`DEFAULT_REQUEST_TIMEOUT_MSEC = 60000`). The Python client has no default: it times out only when `read_timeout_seconds` is set. Hosts can set their own value. An error at almost exactly 60 seconds therefore usually means the TypeScript default, as in [Obsidian connector #300](https://github.com/istefox/obsidian-mcp-connector/issues/300) and [REA #1720](https://github.com/morluto/rea/issues/1720).
+**Which clock expired?** The TypeScript SDK defaults to 60 seconds per request (`DEFAULT_REQUEST_TIMEOUT_MSEC`), so check the call options if failures cluster at one minute. An exact interval is a clue, not proof: a host or proxy can impose the same limit.
+
+In Python, [`ClientSession`](https://github.com/modelcontextprotocol/python-sdk/blob/main/src/mcp/client/session.py) defaults to no session-wide request deadline. A tool call can set its own `read_timeout_seconds`. The [default HTTP client](https://github.com/modelcontextprotocol/python-sdk/blob/main/src/mcp/shared/_httpx_utils.py) still has separate limits: 30 seconds for connection, write and pool operations and 300 seconds waiting for data. A read timeout measures a gap in traffic, not the total duration of the job.
 
 Do not confuse this with a `-32001` in an HTTP 404 body. TypeScript SDK servers use that code for `Session not found`; see the [session guide](/learn/mcp-session-not-found-after-deploy).
 
@@ -76,7 +84,7 @@ A fast direct reply with a slow or missing reply through the host points to an i
 
 - Find out which method timed out, and how long it ran. `initialize` timing out is a different problem from one slow tool call.
 - Raise the host's request timeout only when the work is known to be slow but bounded. A connection or startup timeout setting does not change the per-request deadline.
-- Do not retry a write automatically. On timeout the client cancels the request, but the server may already have done the work.
+- Do not repeat a write automatically. A [cancellation signal](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/cancellation) can arrive after the write has committed. Check the operation’s status first.
 - If the response says `Gateway Timeout`, a proxy gave up, not the MCP client. Follow [HTTP POST failures](/learn/mcp-error-posting-to-endpoint).
 
 ## Fix for SDK client and server authors

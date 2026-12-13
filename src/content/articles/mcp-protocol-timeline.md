@@ -17,6 +17,16 @@ relatedSlugs:
   - remote-vs-local
   - mcp-glossary
 sourceLinks:
+  - title: "SEP-3415: Events extension"
+    url: "https://modelcontextprotocol.io/seps/3415-events-extension"
+  - title: "Events specification"
+    url: "https://github.com/modelcontextprotocol/ext-events"
+  - title: "MCP extension stages"
+    url: "https://modelcontextprotocol.io/extensions/overview"
+  - title: "Deprecated MCP features"
+    url: "https://modelcontextprotocol.io/specification/2026-07-28/deprecated"
+  - title: "MCP release cycle"
+    url: "https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/"
   - title: "Anthropic: Introducing the Model Context Protocol (November 25, 2024)"
     url: "https://www.anthropic.com/news/model-context-protocol"
   - title: "Anthropic: Donating MCP and establishing the Agentic AI Foundation (December 9, 2025)"
@@ -89,7 +99,13 @@ The same announcement listed ChatGPT, Cursor, Gemini, Microsoft Copilot and Visu
 
 This is the largest change so far. MCP became stateless: there is no opening handshake and no session, and every request carries the information the server needs. For users, this mostly shows up as reliability. Remote servers can run behind ordinary load balancers, and a restart or redeploy no longer ends a session, because there is none. Servers can also tell clients how long a tool list stays valid, so clients ask for it less often.
 
-Sign-in was hardened again. Clients must check which authorization server answered a sign-in, and keep each set of credentials tied to the authorization server that issued it. Three older features (roots, sampling and protocol logging) and the original HTTP-plus-Server-Sent-Events transport were formally deprecated. A deprecated feature stays in the specification for at least twelve months before removal. Apps and servers built for 2025 revisions keep working during that window, which is why many clients, including the [mcptest.io playground](/docs/testing-guide), try the 2026 protocol first and fall back to the older handshake.
+Clients now check the issuer on sign-in and keep credentials tied to that issuer. Roots, sampling, logging and Dynamic Client Registration were deprecated. Under the [deprecation register](https://modelcontextprotocol.io/specification/2026-07-28/deprecated), the earliest they can leave the specification is the first revision on or after July 28, 2027. That is not a removal date or a guarantee of support in any particular app.
+
+The old HTTP+SSE transport has a separate transition rule. Servers can still stream replies over SSE on a modern HTTP POST. If a client and server support different revisions, they need a shared fallback, such as the older handshake in the [mcptest.io playground](/docs/testing-guide).
+
+### What is next?
+
+The [release schedule](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/) targets March 30, 2027 for the next core revision. An SDK can ship sooner without changing the protocol. [Extensions](https://modelcontextprotocol.io/extensions/overview) also have their own stages: for example, the [Events proposal](https://modelcontextprotocol.io/seps/3415-events-extension) reached Final, but the [Events specification](https://github.com/modelcontextprotocol/ext-events) is still Beta. Check the client and server before relying on an extension.
 
 ## Where this leaves users
 
@@ -97,4 +113,4 @@ If you connect remote servers from a chat app or editor, the practical effect of
 
 ## See which revision a server speaks
 
-Servers in the wild run every revision on this page. [Open DeepWiki in the mcptest.io playground](/server/mcp.deepwiki.com/mcp/mcp) to see the protocol version it negotiates (2025-11-25 at its last check), or browse the [catalog](/catalog), where each entry shows the protocol era found in its latest check.
+[Open DeepWiki in the mcptest.io playground](/server/mcp.deepwiki.com/mcp/mcp) to see which version it negotiates, or browse the [catalog](/catalog) for the protocol era recorded at each server’s last check.

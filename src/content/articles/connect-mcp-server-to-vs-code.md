@@ -49,6 +49,8 @@ For the general checks on an endpoint before you configure it, see [How to conne
 
 ## Compatibility at a glance
 
+The table is a snapshot from VS Code 1.142, before the Copilot harness became the default. For new sessions, use the Copilot format below.
+
 <!-- compat-matrix clients="vscode-copilot" limitations="true" -->
 
 ## Which configuration format to use
@@ -180,7 +182,9 @@ VS Code allows at most 128 enabled tools in a chat request. Above that, deselect
 
 The server shows as needing authentication, but no browser window, consent prompt or Accounts entry ever appears. The output shows `MCP server "<server>" still requires authentication`.
 
-The most likely cause is [microsoft/vscode#341574](https://github.com/microsoft/vscode/issues/341574), still open on 11 November 2026. In sessions on the Copilot harness (the reporter's logs call it the Agent Host), the transport closes when it receives the OAuth challenge and never passes the authorization URL back to VS Code. The same server signs in normally in a Local session. Until the issue is fixed, and only if your organization allows it, start a new session and select **Local** under **Session Target**, then sign in. This stops working when the Local harness is removed in February 2027.
+First open the server actions in the affected session and choose **Authenticate** if offered. Check the [configuration format](https://code.visualstudio.com/docs/agents/reference/mcp-configuration): a Copilot session reads `mcpServers` directly, but not every editor-managed entry is forwarded. For a remote workspace, check the configuration on the machine where the harness runs.
+
+If the logs show a `401` followed immediately by the transport closing, compare them with [microsoft/vscode#341574](https://github.com/microsoft/vscode/issues/341574). That report describes one Agent Host failure, not every missing sign-in prompt. The reporter could sign in from a Local session. Treat this as a diagnostic comparison only where Local is still available and permitted.
 
 If that does not apply, check the server side. A bare `401` with no `WWW-Authenticate: Bearer resource_metadata="..."` header and no protected resource metadata at the well-known path gives a client nothing to discover; see [Failed to discover OAuth metadata](/learn/mcp-error-failed-to-discover-oauth-metadata). Then check that the organization's `chat.mcp.access` policy or GitHub enterprise MCP allowlist is not blocking the server.
 
@@ -202,4 +206,4 @@ The token was issued but the server rejects it, usually because its audience doe
 
 ## Verify the endpoint before you add it
 
-When VS Code stays in "needs authentication", the fault can be the server or the client. Open the [MCP Playground](/), paste the endpoint and click **Connect** before you add it. If the playground completes OAuth and lists tools, the server is fine and the problem is in VS Code. A link such as `https://mcptest.io/server/mcp.example.com/mcp` opens the playground with `https://mcp.example.com/mcp` already filled in.
+When VS Code stays in "needs authentication", the fault can be the server or the client. Open the [MCP Playground](/), paste the endpoint and click **Connect** before you add it. If the playground lists tools, compare its registration method, redirect URI and scopes with VS Code’s. A provider can accept one client and reject another. A link such as `https://mcptest.io/server/mcp.example.com/mcp` opens the playground with `https://mcp.example.com/mcp` already filled in.
