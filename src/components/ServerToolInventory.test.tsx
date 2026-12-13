@@ -124,6 +124,13 @@ describe('ServerToolInventory', () => {
     const note = (id: string) => container
       .querySelector(`section[aria-labelledby="${id}"] .server-tool-inventory-note`)?.textContent;
 
+    const headings = [...container.querySelectorAll('h3.server-tool-inventory-heading')];
+    expect(headings.map((heading) => heading.querySelector('i[aria-hidden="true"]')?.className)).toEqual([
+      'bi bi-wrench-adjustable', 'bi bi-collection', 'bi bi-braces', 'bi bi-chat-left-text',
+    ]);
+    for (const heading of headings) {
+      expect(heading.parentElement?.getAttribute('aria-labelledby')).toBe(heading.id);
+    }
     expect(container.querySelector('#server-tool-inventory-resources')?.textContent).toBe('Resources 2');
     expect(note('server-tool-inventory-resources')).toBe('1 of 2 shown; 1 omitted to keep the page bounded.');
     expect(container.querySelector('#server-tool-inventory-resource-templates')?.textContent).toBe('Resource templates 1');

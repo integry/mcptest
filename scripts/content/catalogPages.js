@@ -21,6 +21,7 @@ const {
   formatOutputSchemaPresence,
   formatSnapshotDate,
   getMissingInventoryNotice,
+  inventoryGroupIcons,
 } = require('../../src/utils/toolInventory.ts');
 const { getCategoryGuideSlugs } = require('../../src/content/categoryGuides.ts');
 const {
@@ -366,7 +367,7 @@ function sectionNote(section) {
 function renderSectionHeading(id, label, section) {
   const note = sectionNote(section);
   return [
-    `<h3 id="${id}" class="server-tool-inventory-heading">${escapeHtml(label)} <span class="server-tool-inventory-count">${section.observedCount}</span></h3>`,
+    `<h3 id="${id}" class="server-tool-inventory-heading"><i class="bi ${inventoryGroupIcons[id]}" aria-hidden="true"></i><span>${escapeHtml(label)}</span> <span class="server-tool-inventory-count">${section.observedCount}</span></h3>`,
     note ? `<p class="server-tool-inventory-note">${escapeHtml(note)}</p>` : '',
   ].join('');
 }

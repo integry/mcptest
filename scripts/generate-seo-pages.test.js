@@ -345,11 +345,16 @@ describe('generated page metadata', () => {
 
     const html = renderServerHtml(indexHtml, server);
 
-    expect(html).toContain('Tools provided by Example Server');
-    expect(html).toContain('id="server-tool-inventory-resources" class="server-tool-inventory-heading">Resources <span class="server-tool-inventory-count">1</span>');
-    expect(html).toContain('id="server-tool-inventory-resource-templates" class="server-tool-inventory-heading">Resource templates <span class="server-tool-inventory-count">1</span>');
+    for (const [fragment, icon, label] of [
+      ['tools', 'wrench-adjustable', 'Tools provided by Example Server'],
+      ['resources', 'collection', 'Resources'],
+      ['resource-templates', 'braces', 'Resource templates'],
+      ['prompts', 'chat-left-text', 'Prompts'],
+    ]) {
+      const id = `server-tool-inventory-${fragment}`;
+      expect(html).toContain(`<section aria-labelledby="${id}"><h3 id="${id}" class="server-tool-inventory-heading"><i class="bi bi-${icon}" aria-hidden="true"></i><span>${label}</span> <span class="server-tool-inventory-count">1</span></h3>`);
+    }
     expect(html).toContain('Record template');
-    expect(html).toContain('id="server-tool-inventory-prompts" class="server-tool-inventory-heading">Prompts');
     expect(html).toContain('&lt;script&gt;alert(1)&lt;/script&gt;');
     expect(html).not.toContain('<script>alert(1)</script>');
     expect(html).toContain('Aug 18, 2026 at 12:32 AM');

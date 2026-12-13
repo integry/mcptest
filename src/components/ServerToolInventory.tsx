@@ -12,6 +12,7 @@ import {
   formatOutputSchemaPresence,
   formatSnapshotDate,
   getMissingInventoryNotice,
+  inventoryGroupIcons,
 } from '../utils/toolInventory';
 import './ServerToolInventory.css';
 
@@ -60,16 +61,17 @@ const InputSchema: React.FC<{ id: string; parameters?: CapabilityInventoryArgume
   </p>
 ));
 
-const SectionHeading: React.FC<{ id: string; label: string; section: CapabilityInventorySectionV1<unknown> }> = ({
-  id,
-  label,
-  section,
-}) => {
+const SectionHeading: React.FC<{
+  id: keyof typeof inventoryGroupIcons;
+  label: string;
+  section: CapabilityInventorySectionV1<unknown>;
+}> = ({ id, label, section }) => {
   const note = sectionNote(section);
   return (
     <>
       <h3 id={id} className="server-tool-inventory-heading">
-        {label} <span className="server-tool-inventory-count">{section.observedCount}</span>
+        <i className={`bi ${inventoryGroupIcons[id]}`} aria-hidden="true"></i>
+        <span>{label}</span> <span className="server-tool-inventory-count">{section.observedCount}</span>
       </h3>
       {note && <p className="server-tool-inventory-note">{note}</p>}
     </>
@@ -78,7 +80,7 @@ const SectionHeading: React.FC<{ id: string; label: string; section: CapabilityI
 
 /** Resources and resource templates are listed by separate discovery calls, so each keeps its own completeness note. */
 const ResourceSection: React.FC<{
-  id: string;
+  id: keyof typeof inventoryGroupIcons;
   label: string;
   section: CapabilityInventorySectionV1<CapabilityInventoryResourceV1>;
 }> = ({ id, label, section }) => (section.items.length > 0 ? (
