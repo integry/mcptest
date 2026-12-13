@@ -201,9 +201,12 @@ describe('SideNav information architecture', () => {
     ['report', '/report'],
     ['breaking-changes', '/tools/breaking-changes'],
     ['dashboards', '/space'],
-  ] as const)('keeps only the Guides hub link on the app page %s', (view, path) => {
+  ] as const)('links directly to common guide topics on the app page %s', (view, path) => {
     const container = renderStatic(view, path);
-    expect(container.querySelector('a[href="/guides"]')).not.toBeNull();
+    expect(groupLinks(container, 'learn')).toEqual([
+      ['Guides', '/guides'], ['Client setup', '/guides#track-use'],
+      ['Build servers', '/guides#track-build'], ['Troubleshooting', '/guides#track-troubleshoot'],
+    ]);
     expect(container.querySelector('.content-track-nav')).toBeNull();
   });
 
@@ -353,7 +356,8 @@ describe('SideNav mobile drawer', () => {
     // The primary action is the drawer's first control: one tap after opening.
     expect(focusable[0].getAttribute('href')).toBe('/');
     expect(focusable[0].classList).toContain('sidenav-link--primary');
-    // Learn is folded on app pages, so the drawer's tab order skips its guide links.
+    // Topic links are in the drawer tab order; the full article tree is not.
+    expect(focusable.some(element => element.getAttribute('href') === '/guides#track-use')).toBe(true);
     expect(focusable.some(element => element.closest('.sidenav-learn-body'))).toBe(false);
     // Signing in is explained in the drawer too.
     const signIn = Array.from(drawer.querySelectorAll('button')).find(button => button.textContent === 'Login with Google')!;

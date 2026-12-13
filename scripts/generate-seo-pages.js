@@ -1083,14 +1083,14 @@ function renderHeaderFallback({ authEnabled }) {
 }
 
 /** Desktop app/hub navigation, matching SideNav before hydration. */
-function renderSideNavFallback({ view = 'playground' }) {
+function renderSideNavFallback({ view = 'playground', pathname }) {
   const idSuffix = 'desktop';
   const sidenavLink = (item, className, extra = '') => (
     `<a href="${escapeHtml(item.path)}" class="${className}"${extra}><i class="bi ${escapeHtml(item.icon)} sidenav-icon" aria-hidden="true"></i><span class="sidenav-label">${escapeHtml(item.label)}</span></a>`
   );
   // SideNav's renderLink: the description is a sibling of the link, named by aria-describedby.
   const groupLink = (item, extraItemClass = '') => {
-    const active = isNavigationItemActive(item, view);
+    const active = isNavigationItemActive(item, view, pathname);
     const descriptionId = navigationDescriptionId(item, idSuffix);
     const title = navigationTooltip(item, false);
     const className = `nav-link sidenav-link${item === PLAYGROUND_NAVIGATION ? ' sidenav-link--primary' : ''}${active ? ' active' : ''}`;
@@ -1111,7 +1111,6 @@ function renderSideNavFallback({ view = 'playground' }) {
       '    </ul>',
       '  </section>',
     ]),
-    '<section class="sidenav-group" aria-labelledby="sidenav-learn-heading-desktop"><h2 id="sidenav-learn-heading-desktop" class="sidenav-section-label">Learn</h2><a href="/guides" class="nav-link sidenav-link" title="Guides"><i class="bi bi-book sidenav-icon" aria-hidden="true"></i><span class="sidenav-label">Guides</span></a></section>',
     '</nav>',
   ].join('\n');
 }
