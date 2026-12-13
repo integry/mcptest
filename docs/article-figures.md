@@ -108,15 +108,15 @@ The table tracks the original editorial backlog; mark new figures as they land.
 | `remote-vs-local` | Structure: stdio next to Streamable HTTP |  Illustrated |
 | `mcp-vs-api-vs-function-calling` | Structure: where each one sits between model and service |  Illustrated |
 | `troubleshooting` | Decision tree: from symptom to the guide that fixes it |  Illustrated |
-| `remote-mcp-server-401-unauthorized` | Sequence: challenge, discovery and retry, with the failure points | |
+| `remote-mcp-server-401-unauthorized` | Sequence: challenge, discovery and retry, with the failure points |  Illustrated |
 | `mcp-cors-headers-for-browser-clients` | Sequence: preflight and the actual request |  Illustrated |
 | `mcp-session-not-found-after-deploy` | Sequence: a session id reaching an instance that does not have it |  Illustrated |
 | `mcp-long-running-tools` | Sequence: progress and completion of a long call | |
-| `mcp-406-not-acceptable-415-and-405` | Decision tree: which header or method produces each status | |
-| `should-you-build-mcp-server` | Decision tree: build, wrap an API, or neither | |
-| `mcp-server-authentication-patterns` | Decision tree: choosing an authentication pattern | |
-| `mcp-server-connected-but-no-tools` | Decision tree: why a connected server lists no tools | |
-| `convert-local-stdio-mcp-server-to-remote` | Structure: before and after the conversion | |
+| `mcp-406-not-acceptable-415-and-405` | Decision tree: which header or method produces each status |  Illustrated |
+| `should-you-build-mcp-server` | Decision tree: build, wrap an API, or neither |  Illustrated |
+| `mcp-server-authentication-patterns` | Decision tree: choosing an authentication pattern |  Illustrated |
+| `mcp-server-connected-but-no-tools` | Decision tree: why a connected server lists no tools |  Illustrated |
+| `convert-local-stdio-mcp-server-to-remote` | Structure: before and after the conversion |  Illustrated |
 | `mcp-bot-protection-blocking-clients` | Sequence: a client request stopped at the bot-protection layer | |
 | `mcp-oauth-2-1-reference` | Structure: the metadata documents and what points to what | |
 | `mcp-protocol-timeline` | Timeline: protocol revisions | |

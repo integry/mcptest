@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <text class="fig-title" x="6" y="18" text-anchor="start">Who will use the integration?</text>
+  <path class="fig-line" d="M12 30V210"/>
+  <path class="fig-line" d="M12 48H31"/>
+  <path class="fig-head" d="M36 48l-6 -3v6z"/>
+  <text class="fig-label" x="46" y="51" text-anchor="start">Software calling a service</text>
+  <text class="fig-title" x="46" y="69" text-anchor="start">Normal API</text>
+  <path class="fig-line" d="M12 102H31"/>
+  <path class="fig-head" d="M36 102l-6 -3v6z"/>
+  <text class="fig-label" x="46" y="105" text-anchor="start">One app running a model loop</text>
+  <text class="fig-title" x="46" y="123" text-anchor="start">Direct function calling</text>
+  <path class="fig-line" d="M12 156H31"/>
+  <path class="fig-head" d="M36 156l-6 -3v6z"/>
+  <text class="fig-label" x="46" y="159" text-anchor="start">One host with a custom UI</text>
+  <text class="fig-title" x="46" y="177" text-anchor="start">Client-specific plugin</text>
+  <path class="fig-line-accent" d="M12 210H31"/>
+  <path class="fig-head-accent" d="M36 210l-6 -3v6z"/>
+  <text class="fig-label" x="46" y="213" text-anchor="start">Several hosts sharing tools</text>
+  <text class="fig-title fig-accent-text" x="46" y="231" text-anchor="start">MCP server</text>
+</svg>

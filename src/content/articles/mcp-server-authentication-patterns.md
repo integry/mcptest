@@ -45,6 +45,8 @@ A remote MCP server needs to know who is calling before it runs a tool. The MCP 
 
 ## The three patterns
 
+![For automation, consider an API key. For users, choose a static bearer token if the client accepts headers, or OAuth for interactive browser sign-in.](../figures/mcp-server-authentication-patterns/choose-credential.svg "Check the target client’s sign-in and header support before choosing a credential.")
+
 | Pattern | Who issues the credential | Per-user identity | Clients that can use it |
 | --- | --- | --- | --- |
 | **API key** in `Authorization: Bearer` or a custom header | You, once, out of band | Per key, not per user | Any client that lets you set a header: Claude Code, Cursor, VS Code, Codex, Gemini CLI, Windsurf, Zed, Copilot CLI and cloud agent. Not ChatGPT. |

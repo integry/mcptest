@@ -48,6 +48,8 @@ Then find out which protocol era the server speaks:
 
 Each cause below says which era it applies to.
 
+![A missing tools/list suggests checking capabilities and cache. Inspect protocol errors separately from an empty list or a 401, which can reflect permissions.](../figures/mcp-server-connected-but-no-tools/trace-tool-discovery.svg "Use the raw exchange to choose where to look first.")
+
 ## The expected exchange
 
 For a 2025-era server, a working exchange has four messages:

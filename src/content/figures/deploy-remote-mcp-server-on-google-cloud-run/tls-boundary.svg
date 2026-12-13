@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <rect class="fig-box" x="5" y="5" width="104" height="40" rx="2"/>
+  <text class="fig-title" x="57" y="29" text-anchor="middle">MCP client</text>
+  <path class="fig-line" d="M109 25H204"/>
+  <path class="fig-head" d="M209 25l-6 -3v6z"/>
+  <text class="fig-mono" x="159" y="17" text-anchor="middle">HTTPS</text>
+  <rect class="fig-box-accent" x="209" y="5" width="106" height="40" rx="2"/>
+  <text class="fig-title" x="262" y="29" text-anchor="middle">Cloud Run</text>
+  <path class="fig-line" d="M262 45V82"/>
+  <path class="fig-head" d="M262 88l-3 -6h6z"/>
+  <text class="fig-label fig-muted" x="12" y="70" text-anchor="start">TLS ends before the container</text>
+  <rect class="fig-box" x="5" y="89" width="310" height="104" rx="2"/>
+  <text class="fig-title" x="160" y="111" text-anchor="middle">Ingress container</text>
+  <text class="fig-mono" x="160" y="136" text-anchor="middle">HTTP · 0.0.0.0:$PORT</text>
+  <path class="fig-rule" d="M22 149H298"/>
+  <text class="fig-mono" x="160" y="175" text-anchor="middle">Sample listener: 0.0.0.0:8080</text>
+</svg>

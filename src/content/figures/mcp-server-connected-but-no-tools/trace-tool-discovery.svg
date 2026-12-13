@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 247">
+  <rect class="fig-box-accent" x="5" y="5" width="310" height="36" rx="2"/>
+  <text class="fig-mono" x="160" y="27" text-anchor="middle">tools/list</text>
+  <path class="fig-line" d="M17 41V213"/>
+  <path class="fig-line" d="M17 57H30"/>
+  <path class="fig-head" d="M35 57l-6 -3v6z"/>
+  <text class="fig-title" x="43" y="61" text-anchor="start">Not sent</text>
+  <text class="fig-label" x="43" y="79" text-anchor="start">Check capabilities and the client cache.</text>
+  <path class="fig-line" d="M17 109H30"/>
+  <path class="fig-head" d="M35 109l-6 -3v6z"/>
+  <text class="fig-title" x="43" y="113" text-anchor="start">Error or timeout</text>
+  <text class="fig-label" x="43" y="131" text-anchor="start">Check the version and session handling.</text>
+  <path class="fig-line" d="M17 161H30"/>
+  <path class="fig-head" d="M35 161l-6 -3v6z"/>
+  <text class="fig-title" x="43" y="165" text-anchor="start">Empty list or 401</text>
+  <text class="fig-label" x="43" y="183" text-anchor="start">Check access for the current identity.</text>
+  <path class="fig-line" d="M17 213H30"/>
+  <path class="fig-head" d="M35 213l-6 -3v6z"/>
+  <text class="fig-title" x="43" y="217" text-anchor="start">Tools returned, old list shown</text>
+  <text class="fig-label" x="43" y="235" text-anchor="start">Refresh the client’s cached list.</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 265">
+  <rect class="fig-box" x="76" y="4" width="168" height="34" rx="2"/>
+  <text class="fig-title" x="160" y="25" text-anchor="middle">First request</text>
+  <path class="fig-line" d="M160 38V56"/>
+  <path class="fig-head" d="M160 61l-3 -6h6z"/>
+  <rect class="fig-box-accent" x="48" y="62" width="224" height="53" rx="2"/>
+  <text class="fig-mono" x="160" y="83" text-anchor="middle">401 · WWW-Authenticate</text>
+  <text class="fig-label" x="160" y="102" text-anchor="middle">Discovery and sign-in</text>
+  <path class="fig-line" d="M160 115V132"/>
+  <path class="fig-head" d="M160 137l-3 -6h6z"/>
+  <text class="fig-title" x="160" y="155" text-anchor="middle">Did the client get a token?</text>
+  <path class="fig-line" d="M160 163V173H78V187M160 173H242V187"/>
+  <rect class="fig-box" x="4" y="187" width="148" height="74" rx="2"/>
+  <text class="fig-title" x="78" y="207" text-anchor="middle">No · checks 1 to 4</text>
+  <text class="fig-label" x="78" y="230" text-anchor="middle">Metadata and</text>
+  <text class="fig-label" x="78" y="247" text-anchor="middle">client registration</text>
+  <rect class="fig-box" x="168" y="187" width="148" height="74" rx="2"/>
+  <text class="fig-title" x="242" y="207" text-anchor="middle">Yes, still 401 · 5 to 8</text>
+  <text class="fig-label" x="242" y="230" text-anchor="middle">Audience, scopes,</text>
+  <text class="fig-label" x="242" y="247" text-anchor="middle">expiry and proxy</text>
+</svg>

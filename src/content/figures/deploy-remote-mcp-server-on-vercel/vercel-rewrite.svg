@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 222">
+  <rect class="fig-box" x="140" y="6" width="170" height="34" rx="2"/>
+  <text class="fig-mono" x="225" y="27" text-anchor="middle">/mcp</text>
+  <text class="fig-title" x="9" y="27" text-anchor="start">Public route</text>
+  <path class="fig-line-accent" d="M225 40V58"/>
+  <path class="fig-head-accent" d="M225 63l-3 -6h6z"/>
+  <rect class="fig-box-accent" x="140" y="64" width="170" height="34" rx="2"/>
+  <text class="fig-mono" x="225" y="85" text-anchor="middle">/api/mcp</text>
+  <text class="fig-title" x="9" y="85" text-anchor="start">Rewrite target</text>
+  <path class="fig-line" d="M225 98V116"/>
+  <path class="fig-head" d="M225 121l-3 -6h6z"/>
+  <rect class="fig-box" x="140" y="122" width="170" height="34" rx="2"/>
+  <text class="fig-mono" x="225" y="143" text-anchor="middle">api/mcp.mjs</text>
+  <text class="fig-title" x="9" y="143" text-anchor="start">Function file</text>
+  <path class="fig-line" d="M225 156V174"/>
+  <path class="fig-head" d="M225 179l-3 -6h6z"/>
+  <rect class="fig-box" x="140" y="180" width="170" height="34" rx="2"/>
+  <text class="fig-mono" x="225" y="201" text-anchor="middle">app.mjs</text>
+  <text class="fig-title" x="9" y="201" text-anchor="start">Shared app</text>
+</svg>

@@ -68,6 +68,8 @@ The sample pins `@modelcontextprotocol/server` 2.3.1, `@hono/node-server` 2.1.5 
 
 ## Step 2: Edit `fly.toml`
 
+![Clients use HTTPS on port 443. Fly routes to the app on port 8080 and checks /healthz rather than the MCP endpoint.](../figures/deploy-remote-mcp-server-on-fly-io/fly-service-routing.svg "Keep the listener and internal port in sync without adding the internal port to the public URL.")
+
 The sample has a Node.js 22 Dockerfile and a `node.mjs` entry that listens on `0.0.0.0` at `PORT`, which is 8080 in the container. This is the complete `fly.toml`:
 
 ```toml

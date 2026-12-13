@@ -56,6 +56,8 @@ A v1 server keeps working on `mcp<2` or `@modelcontextprotocol/sdk` 1.x, but sta
 | Security boundary | The process that launched it | `Host` and `Origin` validation, authorization, rate limits |
 | Logging | Anything on stdout corrupts the protocol | Normal HTTP service logging |
 
+![Two local users have separate processes. A shared HTTP service must separate their state explicitly, for example by authenticated user.](../figures/convert-local-stdio-mcp-server-to-remote/state-boundary.svg "Moving the transport changes where user isolation has to happen.")
+
 The state row causes the most surprises. A module-level variable that held "the current project" was safe when each user had a private process. On a shared HTTP service it leaks between callers. Fix it in one of two ways:
 
 - Move it into a database keyed by the authenticated user.

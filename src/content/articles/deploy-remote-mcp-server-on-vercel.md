@@ -92,6 +92,8 @@ export default app;
 
 Do not add a catch-all rewrite to a page, a redirect, or response caching on `/mcp`.
 
+![Vercel rewrites /mcp to /api/mcp. The function in api/mcp.mjs imports the shared app.mjs handler.](../figures/deploy-remote-mcp-server-on-vercel/vercel-rewrite.svg "Use the public route in the client and the function file path in the deployment settings.")
+
 ## Step 3: Deploy to Vercel
 
 1. Push the downloaded sample to a Git repository and import it into Vercel. Set the root directory to the sample directory, the framework preset to **Other**, and leave the build command and output directory empty. The server files are plain JavaScript.

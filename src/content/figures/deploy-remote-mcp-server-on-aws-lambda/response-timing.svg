@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 192">
+  <text class="fig-title" x="160" y="18" text-anchor="middle">When the client sees each event</text>
+  <text class="fig-title" x="8" y="44" text-anchor="start">Buffered</text>
+  <path class="fig-line" d="M10 72H305"/>
+  <path class="fig-head" d="M310 72l-6 -3v6z"/>
+  <path class="fig-line" d="M278 65v14"/>
+  <text class="fig-label" x="300" y="93" text-anchor="end">Progress + result</text>
+  <text class="fig-mono" x="8" y="130" text-anchor="start">RESPONSE_STREAM</text>
+  <path class="fig-line-accent" d="M10 158H305"/>
+  <path class="fig-head-accent" d="M310 158l-6 -3v6z"/>
+  <path class="fig-line-accent" d="M86 151v14"/>
+  <text class="fig-label" x="86" y="179" text-anchor="middle">Progress</text>
+  <path class="fig-line-accent" d="M278 151v14"/>
+  <text class="fig-label" x="278" y="179" text-anchor="middle">Result</text>
+  <path class="fig-guide" d="M278 52V67M278 101V151"/>
+</svg>
