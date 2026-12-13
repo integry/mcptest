@@ -1,5 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title id="title">Polradar US generated fallback monogram</title>
-  <rect width="128" height="128" rx="24" fill="#047857"/>
-  <text x="64" y="75" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="middle">PU</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="8" fill="#f9f8f3"/>
+  <g transform="translate(2 0)" fill="none" stroke="#193744" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="2.8" d="M6.5 41V22a16 16 0 0 1 24.2-13.7M37.3 15.9A16 16 0 0 1 22.5 38h-6"/>
+    <path stroke-width="1.8" d="M13 34V22a9.5 9.5 0 0 1 13-8.8M31.8 20a9.5 9.5 0 0 1-9.3 11.5h-3"/>
+    <path stroke="#8d3934" stroke-width="2.35" d="m22.5 22 16-16"/>
+    <circle cx="22.5" cy="22" r="2.55" fill="#193744" stroke="none"/>
+  </g>
 </svg>
