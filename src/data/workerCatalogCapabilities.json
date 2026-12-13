@@ -26914,6 +26914,81 @@
       "items": []
     }
   },
+  "polradar": {
+    "observedAt": "2026-12-12T20:40:51.451Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 17,
+      "retainedCount": 17,
+      "items": [
+        {
+          "name": "chercher_votes"
+        },
+        {
+          "name": "comparer_indicateurs"
+        },
+        {
+          "name": "croiser_donnees"
+        },
+        {
+          "name": "etat_des_connaissances"
+        },
+        {
+          "name": "fetch"
+        },
+        {
+          "name": "historique_decision"
+        },
+        {
+          "name": "lire_economie"
+        },
+        {
+          "name": "lire_sondages"
+        },
+        {
+          "name": "lister_articles"
+        },
+        {
+          "name": "loyers_hud"
+        },
+        {
+          "name": "nouveautes"
+        },
+        {
+          "name": "profil_elu"
+        },
+        {
+          "name": "profil_etat"
+        },
+        {
+          "name": "search"
+        },
+        {
+          "name": "suivre_dossiers"
+        },
+        {
+          "name": "suivre_promesse"
+        },
+        {
+          "name": "verifier_affirmation"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Catalogue des collections"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "pophive": {
     "observedAt": "2026-12-07T19:42:41.024Z",
     "authentication": "unauthenticated",

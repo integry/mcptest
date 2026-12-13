@@ -71043,5 +71043,31 @@
     "logoRetrievedAt": "2026-12-13",
     "logoLicenseNote": "Official Cavalry site icon (192x192 PNG) from cavalryterminal.com, re-encoded losslessly with an opaque alpha channel and no pixel changes; trademark rights remain with Cavalry.",
     "homepageUrl": "https://cavalryterminal.com"
+  },
+  {
+    "id": "polradar",
+    "name": "Polradar US",
+    "url": "https://polradar.com/fr/mcp",
+    "browserAccess": "proxy-required",
+    "description": "French-language edition of Polradar covering U.S. politics: 17 read-only tools for polls, congressional votes, economic indicators and campaign promises, with sources and dates given in French. It uses Streamable HTTP and requires no authentication.",
+    "category": "Reference",
+    "tags": [
+      "reference",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://polradar.com/fr/api/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/polradar.svg",
+    "logoSourceUrl": "https://polradar.com/mark.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-13",
+    "logoLicenseNote": "Official Polradar site mark, the publisher’s own mark; trademark rights remain with Polradar.",
+    "homepageUrl": "https://polradar.com"
   }
 ]
