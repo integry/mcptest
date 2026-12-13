@@ -19,7 +19,7 @@ const {
 } = require('../src/content/contentModel.ts');
 const { extractHeadings, splitHeadingAnchor } = require('../src/content/outline.ts');
 const { FIGURES_DIR, loadArticles } = require('./content/loadArticles.js');
-const { getFigureCanvasClass, parseFigureLine, parseFigureSvg, renderFigureSvgHtml } = require('../src/content/figures.ts');
+const { getFigureCanvasClass, parseFigureLine, parseFigureSvg, renderFigureSvgHtml, RASTER_WIDTH, RASTER_HEIGHT, rasterFigurePath } = require('../src/content/figures.ts');
 const { SEARCH_INDEX_PATH, buildSearchIndex, serializeSearchIndex } = require('../src/content/searchIndex.ts');
 const {
   FEED_PATH,
@@ -673,6 +673,16 @@ function renderMarkdown(markdown, context = undefined) {
     }
 
     const figure = parseFigureLine(line);
+    if (figure?.raster) {
+      html.push([
+        '<figure class="reading-figure reading-figure--image">',
+        `<img src="${rasterFigurePath(figure.slug, figure.name)}" alt="${escapeHtml(figure.alt)}" width="${RASTER_WIDTH}" height="${RASTER_HEIGHT}" loading="lazy" decoding="async">`,
+        figure.caption ? `<figcaption>${escapeHtml(figure.caption)}</figcaption>` : '',
+        '</figure>',
+      ].join(''));
+      index += 1;
+      continue;
+    }
     if (figure) {
       // Same markup as ArticleFigure, from the same parsed SVG.
       const svg = parseFigureSvg(fs.readFileSync(path.join(FIGURES_DIR, figure.slug, `${figure.name}.svg`), 'utf8'));

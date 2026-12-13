@@ -1,8 +1,9 @@
 # Article figures
 
-Learn articles can carry diagrams. A figure is a hand-authored SVG file that
-is inlined into the page, so it uses the site's tokens and follows the light
-and dark themes. This note covers the syntax, the SVG contract, the style and
+Learn articles can carry editorial WebP illustrations or precise inline SVG
+diagrams. Use an illustration when a concrete image makes the topic easier
+to grasp. Reserve screenshots for articles that discuss an interface, and
+keep the article's technical explanation in readable text. This note covers the syntax, the SVG contract, the style and
 the backlog of articles that still need a figure. `src/content/figures.ts`
 holds the rules and `src/content/figures.test.tsx` and the build enforce them.
 
@@ -29,6 +30,19 @@ holds the rules and `src/content/figures.test.tsx` and the build enforce them.
 
 Articles take no other images. A figure file that no article places fails the
 build, as does a placed figure with no file.
+
+## Editorial illustrations
+
+- Save single-frame lossy WebP at 1200×800, at most 160 KiB, under
+  `public/article-images/<article-slug>/<name>.webp`.
+- Use the existing Markdown syntax with `.webp` instead of `.svg`:
+  `![Describe what is pictured](../figures/<article-slug>/<name>.webp "Explain its connection to the guide.")`.
+- Show one subject or workflow per image. Do not rely on an image for
+  commands, labels, or guidance readers need to copy. Alt text describes what
+  is pictured; the caption connects it to the article.
+- The editorial still lifes in the deployment, troubleshooting, and
+  architecture guides are original generated illustrations, not vendor
+  screenshots. Check every image at desktop and phone width before publishing.
 
 ## SVG contract
 

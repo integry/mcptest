@@ -49,7 +49,7 @@ A `401 Unauthorized` from an MCP server means one of two things:
 
 A 401 on the very first request is expected. It proves the server is reachable and starts sign-in. Only a 401 after the client has signed in, or a sign-in that never starts, is a failure.
 
-![A first 401 can start discovery. If no token arrives, check metadata and registration. If the retry returns 401 or 403, check the token and proxy.](../figures/remote-mcp-server-401-unauthorized/challenge-or-rejection.svg "Pick the next check based on whether the client obtained a token.")
+![A brass key sits near a keyway next to a separate deadbolt thumbturn.](../figures/remote-mcp-server-401-unauthorized/challenge-or-rejection.webp "A first 401 can start discovery. If a retry is rejected after the client gets a token, check the token and the proxy.")
 
 Work through the checks in order, because each one depends on the one before. Each check gives the symptom, the cause, how to confirm it, the fix, and what the mcptest playground shows. The checks follow the MCP authorization specification, revisions 2025-11-25 and 2026-07-28. The discovery order is the same in both; 2026-07-28 adds stricter issuer and registration rules, noted where they apply. For the full sequence explained step by step, read [OAuth for MCP explained](/learn/oauth-for-mcp-explained).
 

@@ -13,11 +13,19 @@
 export interface FigureReference {
   /** Article slug that owns the figure; also its directory name. */
   slug: string;
-  /** File name without `.svg`. */
+  /** File name without the extension. */
   name: string;
+  /** Omitted for the existing inline SVG format. */
+  raster?: true;
   alt: string;
   caption?: string;
 }
+
+/** Local WebP illustrations have consistent dimensions and no layout shift. */
+export const RASTER_WIDTH = 1200;
+export const RASTER_HEIGHT = 800;
+export const RASTER_MAX_BYTES = 160 * 1024;
+export const rasterFigurePath = (slug: string, name: string) => `/article-images/${slug}/${name}.webp`;
 
 export interface FigureSvg {
   /** Value of the root `viewBox`, always `0 0 <width> <height>`. */
@@ -54,14 +62,14 @@ export const FIGURE_CLASSES = [
 /** Widest figure the reading column shows without scaling it down. */
 export const FIGURE_MAX_WIDTH = 720;
 
-const SRC_PATTERN = /^\.\.\/figures\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.svg$/;
+const SRC_PATTERN = /^\.\.\/figures\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.(svg|webp)$/;
 const LINE_PATTERN = /^!\[([^\]]+)\]\((\S+?)(?:\s+"([^"]+)")?\)$/;
 const FENCE_PATTERN = /^(`{3,}|~{3,})/;
 
 /** The figure a Markdown image `src` points to, or null for any other URL. */
-export const parseFigureSrc = (src: string): Pick<FigureReference, 'slug' | 'name'> | null => {
+export const parseFigureSrc = (src: string): Pick<FigureReference, 'slug' | 'name' | 'raster'> | null => {
   const match = SRC_PATTERN.exec(src);
-  return match ? { slug: match[1], name: match[2] } : null;
+  return match ? { slug: match[1], name: match[2], ...(match[3] === 'webp' ? { raster: true } : {}) } : null;
 };
 
 /** The figure a whole Markdown line places, or null when the line is not a figure. */
@@ -116,7 +124,7 @@ export const validateFigureUsage = (markdown: string, slug: string): string[] =>
     const where = `line ${line.index + 1}`;
     const figure = parseFigureLine(line.text);
     if (!figure) {
-      errors.push(`${where}: an image must be a figure on its own line, ![alt](../figures/${slug}/<name>.svg "Caption")`);
+      errors.push(`${where}: an image must be a figure on its own line, ![alt](../figures/${slug}/<name>.svg "Caption") or the same path with .webp`);
       return;
     }
     if (figure.slug !== slug) errors.push(`${where}: figure belongs to ${figure.slug}, not ${slug}`);

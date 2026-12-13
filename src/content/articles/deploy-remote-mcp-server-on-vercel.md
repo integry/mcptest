@@ -92,7 +92,7 @@ export default app;
 
 Do not add a catch-all rewrite to a page, a redirect, or response caching on `/mcp`.
 
-![Vercel rewrites /mcp to /api/mcp. The function in api/mcp.mjs imports the shared app.mjs handler.](../figures/deploy-remote-mcp-server-on-vercel/vercel-rewrite.svg "Use the public route in the client and the function file path in the deployment settings.")
+![A cable passes through a patch panel before reaching a separate computing unit.](../figures/deploy-remote-mcp-server-on-vercel/vercel-rewrite.webp "Vercel forwards the public /mcp URL to /api/mcp, where the deployed function imports the shared handler.")
 
 ## Step 3: Deploy to Vercel
 

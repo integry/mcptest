@@ -38,7 +38,7 @@ sourceLinks:
 
 These three statuses come from the HTTP layer, before any JSON-RPC is processed, which is why clients often report them as a generic connection failure. Each maps to one rule in the Streamable HTTP transport. The tables below record what the current SDKs actually return, measured in November 2026: TypeScript `@modelcontextprotocol/server` 2.4.0 through `createMcpHandler`, and Python `mcp` 2.3.0 through `MCPServer.streamable_http_app()`, both with default settings. mcptest reports each failure under a stable diagnostic id, shown in each section.
 
-![For POST, check Accept for 406, Content-Type for 415 and the endpoint URL for 405. A GET stream can be unavailable by design.](../figures/mcp-406-not-acceptable-415-and-405/request-status.svg "Check the method before changing headers or routes.")
+![Three different cable plugs sit in front of three equipment sockets.](../figures/mcp-406-not-acceptable-415-and-405/request-status.webp "Check the request method and URL for 405, the Accept header for 406, and the Content-Type header for 415.")
 
 ## 406 Not Acceptable: the Accept header rule
 

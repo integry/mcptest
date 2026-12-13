@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import { splitAtComponentMarker } from '../../content/contentModel';
 import { extractSegmentHeadingIds, remarkHeadingIds } from '../../content/outline';
-import { parseFigureSrc } from '../../content/figures';
+import { parseFigureSrc, RASTER_WIDTH, RASTER_HEIGHT, rasterFigurePath } from '../../content/figures';
 import ArticleFigure from './ArticleFigure';
 import CodeBlock from './CodeBlock';
 import { getSiteRelativePath } from '../../content/siteUrl';
@@ -35,6 +35,14 @@ const markdownComponents: Components = {
   },
   img: ({ src, alt = '', title, node: _node, ...props }) => {
     const figure = typeof src === 'string' ? parseFigureSrc(src) : null;
+    if (figure?.raster) {
+      return (
+        <figure className="reading-figure reading-figure--image">
+          <img src={rasterFigurePath(figure.slug, figure.name)} alt={alt} width={RASTER_WIDTH} height={RASTER_HEIGHT} loading="lazy" decoding="async" />
+          {title && <figcaption>{title}</figcaption>}
+        </figure>
+      );
+    }
     return figure
       ? <ArticleFigure slug={figure.slug} name={figure.name} alt={alt} caption={title} />
       : <img src={src} alt={alt} title={title} {...props} />;

@@ -13,19 +13,21 @@ const {
   validateArticles,
 } = require('../../src/content/contentModel.ts');
 const { extractOutline } = require('../../src/content/outline.ts');
-const { findFigures, validateFigureSvg, validateFigureUsage } = require('../../src/content/figures.ts');
+const { findFigures, validateFigureSvg, validateFigureUsage, RASTER_MAX_BYTES, RASTER_WIDTH, RASTER_HEIGHT } = require('../../src/content/figures.ts');
 
 const ARTICLES_DIR = path.join(__dirname, '..', '..', 'src', 'content', 'articles');
 const FIGURES_DIR = path.join(__dirname, '..', '..', 'src', 'content', 'figures');
+const RASTER_DIR = path.join(__dirname, '..', '..', 'public', 'article-images');
 
 /**
  * Fails the build on a figure that is placed wrongly, missing, breaks the SVG
- * contract (docs/article-figures.md), or sits in the figures directory unused.
+ * contract (docs/article-figures.md), or sits in an asset directory unused.
  *
  * @param {import('../../src/content/contentModel').LearnArticle[]} articles
  * @param {string} [figuresDirectory]
+ * @param {string} [rasterDirectory]
  */
-function validateArticleFigures(articles, figuresDirectory = FIGURES_DIR) {
+function validateArticleFigures(articles, figuresDirectory = FIGURES_DIR, rasterDirectory = RASTER_DIR) {
   const errors = [];
   const used = new Set();
   for (const article of articles) {
@@ -33,11 +35,24 @@ function validateArticleFigures(articles, figuresDirectory = FIGURES_DIR) {
       errors.push(`${article.slug}: ${error}`);
     }
     for (const figure of findFigures(article.content)) {
-      const relative = path.join(figure.slug, `${figure.name}.svg`);
+      const relative = path.join(figure.slug, `${figure.name}.${figure.raster ? 'webp' : 'svg'}`);
       used.add(relative);
-      const file = path.join(figuresDirectory, relative);
+      const file = path.join(figure.raster ? rasterDirectory : figuresDirectory, relative);
       if (!fs.existsSync(file)) {
         errors.push(`${article.slug}: figure file ${relative} does not exist`);
+        continue;
+      }
+      if (figure.raster) {
+        const image = fs.readFileSync(file);
+        // Keep illustration assets in the small, single-frame lossy WebP format.
+        // Validate the container, key-frame signature and intrinsic dimensions.
+        const valid = image.length >= 30 && image.toString('ascii', 0, 4) === 'RIFF'
+          && image.readUInt32LE(4) === image.length - 8 && image.toString('ascii', 8, 16) === 'WEBPVP8 '
+          && (image[20] & 1) === 0 && image[23] === 0x9d && image[24] === 1 && image[25] === 0x2a
+          && (image.readUInt16LE(26) & 0x3fff) === RASTER_WIDTH
+          && (image.readUInt16LE(28) & 0x3fff) === RASTER_HEIGHT;
+        if (!valid) errors.push(`${relative}: expected a ${RASTER_WIDTH}×${RASTER_HEIGHT} single-frame lossy WebP`);
+        if (image.length > RASTER_MAX_BYTES) errors.push(`${relative}: illustration exceeds ${RASTER_MAX_BYTES} bytes`);
         continue;
       }
       for (const error of validateFigureSvg(fs.readFileSync(file, 'utf8'))) {
@@ -45,9 +60,10 @@ function validateArticleFigures(articles, figuresDirectory = FIGURES_DIR) {
       }
     }
   }
-  if (fs.existsSync(figuresDirectory)) {
-    for (const slug of fs.readdirSync(figuresDirectory).sort()) {
-      for (const file of fs.readdirSync(path.join(figuresDirectory, slug)).sort()) {
+  for (const directory of [figuresDirectory, rasterDirectory]) {
+    if (!fs.existsSync(directory)) continue;
+    for (const slug of fs.readdirSync(directory).sort()) {
+      for (const file of fs.readdirSync(path.join(directory, slug)).sort()) {
         const relative = path.join(slug, file);
         if (!used.has(relative)) errors.push(`${relative}: no article places this figure`);
       }

@@ -127,6 +127,24 @@ describe('figure rendering', () => {
     expect(fallback.querySelector('figure.reading-figure')!.outerHTML).toBe(figure.outerHTML);
   });
 
+  it('renders the same raster illustration before and after hydration', async () => {
+    const raster = '![Two keys rest on the same table](../figures/example/key-choice.webp "Choose a credential mode.")';
+    await loadFiguresFor(raster);
+    const container = await mount(raster);
+    const figure = container.querySelector('figure.reading-figure--image')!;
+    const img = figure.querySelector('img')!;
+    expect(figure.closest('p')).toBeNull();
+    expect(img.getAttribute('src')).toBe('/article-images/example/key-choice.webp');
+    expect(img.getAttribute('alt')).toBe('Two keys rest on the same table');
+    expect(img.getAttribute('loading')).toBe('lazy');
+    expect(img.getAttribute('width')).toBe('1200');
+    expect(img.getAttribute('height')).toBe('800');
+    expect(figure.querySelector('svg')).toBeNull();
+    const fallback = new DOMParser().parseFromString(generator.renderMarkdown(raster), 'text/html');
+    const prerendered = fallback.querySelector('figure.reading-figure--image')!;
+    expect(prerendered.isEqualNode(figure)).toBe(true);
+  });
+
   it('loads a figure that was not preloaded and keeps the alt text when it cannot be loaded', async () => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
     const missing = `![Sequence diagram that is not in the repository](../figures/${SLUG}/missing.svg "Caption.")`;

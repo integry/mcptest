@@ -263,10 +263,17 @@
   font-weight: 600;
 }
 
-/* Figures: inlined SVG diagrams, styled only through these classes (docs/article-figures.md) */
+/* Article figures: editorial images and theme-aware inline diagrams. */
 
 .reading-figure {
   margin: 1.75rem 0;
+}
+
+.reading-figure--image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius-sm);
 }
 
 .reading-figure-canvas {
