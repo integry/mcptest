@@ -1,4 +1,3 @@
-import { enableProfileSetup, enableRelatedLogos } from '../utils/serverProfileBehavior';
 import { enhanceEngagement } from '../utils/pageEngagement';
 /**
  * Prerendered content pages (guides, docs articles, the Learn index, server
@@ -104,8 +103,8 @@ export const snapshotStaticPageState = (root: HTMLElement): (() => void) => {
       mounted.open = setup.open;
       if (summaryFocused) mounted.querySelector('summary')?.focus({ preventScroll: true });
     }
-    stopStaticSetup?.();
-    stopStaticSetup = undefined;
+    stopStaticSetup();
+    stopStaticSetup = () => {};
     const appEndpoint = root.querySelector<HTMLInputElement>('#serverUrl');
     if (endpoint && appEndpoint && endpoint.value !== appEndpoint.value) {
       setFieldValue(appEndpoint, endpoint.value);
@@ -174,15 +173,24 @@ const reportPageView = (shell: HTMLElement): void => {
   }
 };
 
-let stopStaticSetup: (() => void) | undefined;
+let stopStaticSetup = () => {};
 
 /** Wires the static page's controls. */
 export const enhanceStaticPage = (shell: HTMLElement): void => {
   const setup = shell.querySelector<HTMLDetailsElement>('#server-client-setup');
   if (setup) {
-    stopStaticSetup?.();
-    stopStaticSetup = enableProfileSetup(setup);
-    enableRelatedLogos(shell);
+    // Only server profiles need this, so it stays out of the initial graph
+    // every prerendered page loads (scripts/bundle-graph.test.js budget).
+    stopStaticSetup();
+    let stopped = false;
+    let stop = () => { stopped = true; };
+    stopStaticSetup = () => stop();
+    void import('../utils/serverProfileBehavior').then(({ enableProfileSetup, enableRelatedLogos }) => {
+      if (stopped) return;
+      const stopSetup = enableProfileSetup(setup);
+      const stopLogos = enableRelatedLogos(shell);
+      stop = () => { stopSetup(); stopLogos(); };
+    });
   }
 
   const endpoint = shell.querySelector<HTMLInputElement>('.seo-landing-fallback #serverUrl');
