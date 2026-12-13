@@ -50,8 +50,8 @@ describe('catalog submission workflow', () => {
     expect(workflow).toContain('persist-credentials: false');
   });
 
-  it('installs on Node 22, validates the single server and the assets, and opens a labeled pull request', () => {
-    expect(workflow).toContain('node-version: 22');
+  it('installs on Node 24, validates the single server and the assets, and opens a labeled pull request', () => {
+    expect(workflow).toContain("node-version: '^24.15.0'");
     expect(workflow).toContain('npm run validate-catalog -- --only "$SERVER_ID"');
     expect(workflow).toContain('npm run validate-catalog-assets');
     // The branch comes from the validated submission id, never from the derived catalog id.

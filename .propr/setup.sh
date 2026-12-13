@@ -5,14 +5,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKSPACE="${PROPR_WORKSPACE:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 PROPR_CACHE_DIR="${PROPR_CACHE_DIR:-/tmp/propr-setup-cache}"
 
-if ! command -v node >/dev/null 2>&1; then
-  echo "Node.js 22 or newer is required to prepare this workspace." >&2
-  exit 1
-fi
-
-NODE_MAJOR="$(node -p "process.versions.node.split('.')[0]")"
-if [ "$NODE_MAJOR" -lt 22 ]; then
-  echo "Workspace setup requires Node.js 22 or newer. Current version: $(node -v)" >&2
+if ! command -v node >/dev/null 2>&1 || ! node -e '
+  const [major, minor] = process.versions.node.split(".").map(Number);
+  process.exit((major === 24 && minor >= 15) || major >= 26 ? 0 : 1);
+'; then
+  echo "Workspace setup requires Node.js 24.15+ within 24.x or Node.js 26+. Current version: $(node -v 2>/dev/null || echo missing)" >&2
   exit 1
 fi
 

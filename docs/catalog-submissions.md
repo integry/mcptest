@@ -36,7 +36,7 @@ The page then shows a submission id and the proposed catalog id. The check resul
    - endpoints that the catalog already lists. The URL is normalized before the comparison (lowercase host, no `www.`, no trailing slash, and no final `/mcp` or `/sse`);
    - more than 10 submissions per client address, or more than 5 per endpoint host name (on any port), in 24 hours.
 2. The Worker triggers the `catalog-submission` [`repository_dispatch`](https://docs.github.com/en/rest/repos/repos#create-a-repository-dispatch-event) event with the submission as the payload.
-3. The [`Catalog submission`](../.github/workflows/catalog-submission.yml) workflow runs `npm ci` on Node 22, then:
+3. The [`Catalog submission`](../.github/workflows/catalog-submission.yml) workflow runs `npm ci` on Node 24, then:
    1. `scripts/apply-catalog-submission.ts` (through `npm run apply-catalog-submission -- apply`) re-validates the payload with the same schema and appends the entry to `serverCatalog.json`. The id is derived from the endpoint host (`https://mcp.acme.dev/mcp` becomes `acme`, with `-2` appended if `acme` is taken). The entry gets `listingSource: { "kind": "community-submission" }` and transport and auth taken from the browser evidence. A licensed logo is downloaded to `public/server-logos/<id>.svg` or `.png` with its license note. Redirects are followed by hand, at most 3, and every hop must pass the same HTTPS and public-host rules as the submitted URL before it is requested. A logo that cannot be downloaded or fails the asset rules, or a submission without one, gets a generated monogram (`generated-fallback`). Catalog tests derive membership from the seed; ordinary submissions do not require an expected-count update.
    2. `npm run validate-catalog -- --only <id>` probes the new server from the runner and merges its result into `catalogValidation.json` and `catalogCapabilities.json`. The command fails unless the server is `online`.
    3. `npm run validate-catalog-assets` checks the logo and provenance fields.
@@ -149,7 +149,7 @@ The evidence in `src/data/catalogValidation.json` and `src/data/catalogCapabilit
 
 **How often.** The workflow runs every Monday at 06:17 UTC. It runs only on that schedule and on manual dispatch. Pull requests and pushes never trigger it.
 
-**What it does.** On Node 22 it runs `npm ci`, then:
+**What it does.** On Node 24 it runs `npm ci`, then:
 
 1. `npm run validate-catalog` probes every live endpoint. Each request times out after 12 seconds, and each server gets at most 120 seconds for all its probes. A server that runs out of time is recorded as `offline` with `errorCode: "timeout"`. Responses that are not the MCP server failing are named with `responseClass` (the same classifier as the playground, `src/utils/responseClassification.ts`): a CDN or WAF challenge is `unknown` with `responseClass: "bot-protection"` and `errorCode: "bot_protection"`, a `429` is `unknown` with `"rate-limited"` and `errorCode: "rate_limited"`, and a `402` (including x402) stays `online` with `responseClass: "payment-required"` and gets the "payment required" badge instead of a broken one. A `403` from bot protection does not count as an authentication challenge; a `403` with `WWW-Authenticate` does.
 2. `npm run import-catalog-capabilities -- --all` checks every stored capability snapshot against the canonical schema, including authenticated inventories that were imported from public reports, and drops snapshots for servers that are no longer in the catalog.
@@ -1273,7 +1273,7 @@ On December 3, 2026, fresh anonymous listings reproduced every section of all 25
 | `have-i-been-pwned` resources | 1,064 | 100 | 100-item limit |
 | `streamline-icons` resources | 8 | 1 | Seven names are `skill://` URIs, which the sanitizer rejects |
 
-Byte counts use the section's final metadata. The other sections omit nothing. Run this from the repository root after `npm ci`, on Node.js 22.18 or later. With `LIVE=1` it also lists (never calls) tools on the 25 servers; leave it unset to check only the stored files.
+Byte counts use the section's final metadata. The other sections omit nothing. Run this from the repository root after `npm ci`, on a supported Node.js version (24.15+ within 24.x, or 26+). With `LIVE=1` it also lists (never calls) tools on the 25 servers; leave it unset to check only the stored files.
 
 ```bash
 LIVE=1 node --input-type=module <<'JS'

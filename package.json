@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Browser-based tester and catalog for remote MCP servers",
   "engines": {
-    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+    "node": "^24.15.0 || >=26.0.0"
   },
   "scripts": {
     "predev": "node scripts/generate-version.js",
@@ -44,7 +44,7 @@
     "@modelcontextprotocol/core": "^2.3.1",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
-    "firebase": "^12.17.1",
+    "firebase": "^13.3.0",
     "highlight.js": "^11.12.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -66,7 +66,7 @@ A full SHA is also the safest pin for production workflows.
 
 You do not need to check out or install mcptest. The action:
 
-1. sets up Node 22 and installs its own dependencies in the action directory;
+1. sets up Node 24 and installs its own dependencies in the action directory;
 2. evaluates each endpoint and writes JSON and Markdown reports to a new
    directory under `mcptest-reports/`;
 3. writes the job summary;

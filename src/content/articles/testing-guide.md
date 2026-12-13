@@ -284,7 +284,7 @@ DeepWiki issues no session ID, so these requests carry none. Omit the session he
 
 ## Test from a script or CI
 
-The headless mcptest CLI runs the same evaluator, client profiles and release decision as the browser report. It needs Node.js 22 and a checkout of the [mcptest repository](https://github.com/integry/mcptest):
+The headless mcptest CLI runs the same evaluator, client profiles and release decision as the browser report. It needs Node.js 24.15+ within 24.x or Node.js 26+, and a checkout of the [mcptest repository](https://github.com/integry/mcptest):
 
 ```bash
 npm ci

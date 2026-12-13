@@ -59,7 +59,7 @@ runs:
       run: printf 'lockfile=%s/package-lock.json\n' "$(pwd -P)" >> "$GITHUB_OUTPUT"
     - uses: actions/setup-node@v7
       with:
-        node-version: '22'
+        node-version: '^24.15.0'
         cache: npm
         cache-dependency-path: ${{ steps.cache-path.outputs.lockfile }}
     - name: Install mcptest dependencies

@@ -1966,7 +1966,7 @@ function writeCiPage(indexHtml) {
     '', '## Copy this workflow', '',
     'Create `.github/workflows/mcp-gate.yml` in your server repository. Deploy a reachable preview endpoint first, then replace the example URL.',
     '', '```yaml', CI_WORKFLOW, '```', '',
-    'The maintainer creates `v1` when publishing. Until then use a reviewed commit SHA; pin a full SHA for reproducible production gates. The action sets up Node 22 and installs itself.',
+    'The maintainer creates `v1` when publishing. Until then use a reviewed commit SHA; pin a full SHA for reproducible production gates. The action sets up Node 24 and installs itself.',
     '', '## Compare with the last release', '',
     'Start with `baseline: none`. Then use `baseline: published` to compare with the latest published report for the same endpoint, or supply a previous release JSON path. Missing baselines fail closed. Only publish from trusted release jobs if published history should represent the last release.',
     '', 'Set `publish: true` to make the redacted report public and include a permalink. Publishing is off by default. Use secret environment variable names in `bearer-token` or `api-key`, never literal credentials.',

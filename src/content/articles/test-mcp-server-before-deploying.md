@@ -100,7 +100,7 @@ A first report against a small stateless server often reads `review`, with an un
 
 ## Run the same checks in CI
 
-The headless command uses the same evaluator, profiles, and release-decision logic as the web report. It needs Node.js 22 and a checkout of the mcptest repository with dependencies installed:
+The headless command uses the same evaluator, profiles, and release-decision logic as the web report. It needs Node.js 24.15+ within 24.x or Node.js 26+, and a checkout of the mcptest repository with dependencies installed:
 
 ```bash
 npm ci
