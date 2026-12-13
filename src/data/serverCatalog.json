@@ -71003,7 +71003,7 @@
     "name": "Cavalry Terminal",
     "url": "https://cavalryterminal.com/mcp",
     "browserAccess": "proxy-required",
-    "description": "Search SEC Form 4 insider trades, Form 13F holdings, and Form 8-K disclosures with links to the original filings. The remote connector uses OAuth and requires Cavalry Premium.",
+    "description": "Search SEC filing records from Form 8-K, Forms 3, 4, 5 and 144, Schedule 13D and 13G, Form 13F, and financing filings, with links to the original filings where available. The remote connector uses OAuth and requires Cavalry Premium, the plan that includes API and MCP access.",
     "category": "Finance",
     "tags": [
       "finance",
@@ -71037,10 +71037,11 @@
       "reviewedAt": "2026-12-13",
       "evidenceUrl": "https://cavalryterminal.com/.well-known/oauth-authorization-server"
     },
-    "logoUrl": "/server-logos/cavalryterminal.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-12-12",
-    "logoLicenseNote": "Locally generated CT monogram for a community submission; it is not an official Cavalry Terminal mark.",
+    "logoUrl": "/server-logos/cavalryterminal.png",
+    "logoSourceUrl": "https://cavalryterminal.com/static/cavalry-red-favicon-192.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-13",
+    "logoLicenseNote": "Official Cavalry site icon (192x192 PNG) from cavalryterminal.com, re-encoded losslessly with an opaque alpha channel and no pixel changes; trademark rights remain with Cavalry.",
     "homepageUrl": "https://cavalryterminal.com"
   }
 ]
