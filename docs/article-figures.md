@@ -43,7 +43,8 @@ build, as does a placed figure with no file.
 - The workflow illustrations use technical labels from the guide, not stock
   metaphors. Edit `scripts/guide-workflow-art.json` and regenerate with
   `node scripts/render-guide-workflows.mjs` (Chromium and ImageMagick).
-  Check every image at desktop and phone width before publishing.
+  Pass one or more guide slugs to regenerate just that batch. Check each image
+  at desktop and phone width before publishing.
 
 ## SVG contract
 
@@ -126,16 +127,22 @@ The table tracks the original editorial backlog; mark new figures as they land.
 | `remote-mcp-server-401-unauthorized` | Sequence: challenge, discovery and retry, with the failure points |  Illustrated |
 | `mcp-cors-headers-for-browser-clients` | Sequence: preflight and the actual request |  Illustrated |
 | `mcp-session-not-found-after-deploy` | Sequence: a session id reaching an instance that does not have it |  Illustrated |
-| `mcp-long-running-tools` | Sequence: progress and completion of a long call | |
+| `mcp-long-running-tools` | Compare native Tasks and the portable job/status pattern | Illustrated |
 | `mcp-406-not-acceptable-415-and-405` | Decision tree: which header or method produces each status |  Illustrated |
 | `should-you-build-mcp-server` | Decision tree: build, wrap an API, or neither |  Illustrated |
 | `mcp-server-authentication-patterns` | Decision tree: choosing an authentication pattern |  Illustrated |
 | `mcp-server-connected-but-no-tools` | Decision tree: why a connected server lists no tools |  Illustrated |
 | `convert-local-stdio-mcp-server-to-remote` | Structure: before and after the conversion |  Illustrated |
 | `mcp-bot-protection-blocking-clients` | Sequence: a client request stopped at the bot-protection layer | |
-| `mcp-oauth-2-1-reference` | Structure: the metadata documents and what points to what | |
+| `mcp-oauth-2-1-reference` | Request path: the challenge, protected resource and issuer documents | Illustrated |
 | `mcp-protocol-timeline` | Timeline: protocol revisions | |
 | `mcp-protocol-versions-explained` | Sequence: version negotiation |  Illustrated |
+| `mcp-tool-errors-agents-can-act-on` | Compare protocol and tool-result failures | Illustrated |
+| `which-mcp-tool-changes-break-clients` | Decision guide: additive changes, breaks and manual review | Illustrated |
+| `make-mcp-server-discoverable` | Decision guide: Server Card, AI Catalog and Registry | Illustrated |
+| `how-to-vet-an-mcp-server` | Workflow: scope, limited pilot and approval decision | Illustrated |
+| `remote-mcp-server-with-express` | Request path: CORS, bearer authentication and the MCP handler | Illustrated |
+| `test-mcp-server-with-curl-and-postman` | Compare stateless requests and stateful initialization | Illustrated |
 
 Not planned: the client connection guides (`connect-mcp-server-to-*`,
 `add-remote-mcp-server-to-claude`), which need screenshots of signed-in

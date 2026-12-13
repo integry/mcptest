@@ -70,6 +70,8 @@ Use synthetic data and the narrowest credential available.
 
 Keep credentials out of exported evidence.
 
+![Vetting starts by defining the endpoint and allowed permissions, continues with a limited synthetic-data pilot, and ends with a documented decision.](../figures/how-to-vet-an-mcp-server/limited-pilot.webp "Check both the permitted actions and the actions that should be denied.")
+
 ## Organisation allowlisting: enforce approval in the client
 
 Keep a list of approved endpoints, versions and actions. Enforce it through each client's own controls: a network firewall allowlist alone does not restrict which tools an assistant can call. Controls differ by plan and deployment, so check the linked documentation against your own tenant.

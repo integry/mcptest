@@ -54,6 +54,8 @@ Every `POST` needs two headers, whatever the era:
 
 Add `-i` to every `curl` command while you test. The headers are half of the answer.
 
+![Stateless requests describe themselves with version and method information. Stateful 2025 servers require initialization and may issue a session ID for later requests.](../figures/test-mcp-server-with-curl-and-postman/choose-curl-sequence.webp "Pick a curl example that matches the server’s protocol era.")
+
 ## Stateless 2026 servers with curl
 
 The examples use [Context7](/server/mcp.context7.com/mcp/mcp), a public server that needs no sign-in and served 2026-07-28 on the review date. Substitute your own URL.

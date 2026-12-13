@@ -115,5 +115,182 @@
       ["MCP", "Several compatible hosts", "Share a stable tool surface through MCP."]
     ],
     "note": "Start with distribution, not the protocol."
+  },
+  {
+    "article": "mcp-long-running-tools",
+    "name": "task-or-job",
+    "style": "compare",
+    "title": "Two ways to finish later",
+    "items": [
+      [
+        "TASKS EXTENSION",
+        "Keep the task ID",
+        "Poll tasks/get. If the task requests input, answer with tasks/update."
+      ],
+      [
+        "ORDINARY TOOLS",
+        "Keep the job ID",
+        "The start tool returns immediately. Call a status tool for progress or the result."
+      ]
+    ],
+    "note": "Return a task only when the current call advertises Tasks."
+  },
+  {
+    "article": "mcp-oauth-2-1-reference",
+    "name": "metadata-chain",
+    "style": "route",
+    "title": "Follow the OAuth metadata",
+    "items": [
+      [
+        "01",
+        "MCP challenge",
+        "Read the 401 hint"
+      ],
+      [
+        "02",
+        "Resource document",
+        "Find the issuer"
+      ],
+      [
+        "03",
+        "Issuer document",
+        "Verify issuer and PKCE"
+      ]
+    ],
+    "note": "No discovery hint? Try the well-known resource metadata URL."
+  },
+  {
+    "article": "mcp-tool-errors-agents-can-act-on",
+    "name": "failure-channel",
+    "style": "compare",
+    "title": "Where the failure belongs",
+    "items": [
+      [
+        "JSON-RPC ERROR",
+        "Invalid request",
+        "The request itself could not be processed, such as a malformed call."
+      ],
+      [
+        "TOOL RESULT",
+        "Tool could not finish",
+        "Return isError: true and explain what the caller can do next."
+      ]
+    ],
+    "note": "A valid call can still return a failure the agent can act on."
+  },
+  {
+    "article": "which-mcp-tool-changes-break-clients",
+    "name": "compatibility-choices",
+    "style": "check",
+    "title": "Will an old call still work?",
+    "items": [
+      [
+        "ADD",
+        "Add an optional input",
+        "Old clients can continue calling without it."
+      ],
+      [
+        "BREAK",
+        "Rename a tool",
+        "Cached clients may still call the original name."
+      ],
+      [
+        "CHECK",
+        "Rewrite a schema rule",
+        "Review changed patterns or alternatives manually."
+      ]
+    ],
+    "note": "Compare the tool contract before each deploy."
+  },
+  {
+    "article": "make-mcp-server-discoverable",
+    "name": "discovery-start-points",
+    "style": "check",
+    "title": "Where discovery starts",
+    "items": [
+      [
+        "URL",
+        "Server Card",
+        "An endpoint leads to its capabilities and metadata."
+      ],
+      [
+        "DOMAIN",
+        "AI Catalog",
+        "A domain-level catalog links to the server card."
+      ],
+      [
+        "REGISTRY",
+        "Official MCP Registry",
+        "Registry clients find a published listing."
+      ]
+    ],
+    "note": "OAuth discovery is separate from finding the server."
+  },
+  {
+    "article": "how-to-vet-an-mcp-server",
+    "name": "limited-pilot",
+    "style": "route",
+    "title": "Pilot before approval",
+    "items": [
+      [
+        "01",
+        "Scope",
+        "Pin endpoint and permissions"
+      ],
+      [
+        "02",
+        "Pilot",
+        "Use synthetic data"
+      ],
+      [
+        "03",
+        "Decide",
+        "Record evidence and limits"
+      ]
+    ],
+    "note": "A successful connection is not a security review."
+  },
+  {
+    "article": "remote-mcp-server-with-express",
+    "name": "middleware-order",
+    "style": "route",
+    "title": "CORS before credentials",
+    "items": [
+      [
+        "01",
+        "Handle CORS",
+        "OPTIONS can finish here"
+      ],
+      [
+        "02",
+        "Verify bearer",
+        "POST requires a valid token"
+      ],
+      [
+        "03",
+        "Handle MCP",
+        "Pass parsed request body"
+      ]
+    ],
+    "note": "An unauthenticated preflight must not reach the bearer check."
+  },
+  {
+    "article": "test-mcp-server-with-curl-and-postman",
+    "name": "choose-curl-sequence",
+    "style": "compare",
+    "title": "Choose the request sequence",
+    "items": [
+      [
+        "2026 STATELESS",
+        "Describe each request",
+        "Send the version and method headers and the version in the request metadata."
+      ],
+      [
+        "2025 STATEFUL",
+        "Initialize first",
+        "Complete the handshake. Carry a session ID on later requests if issued."
+      ]
+    ],
+    "note": "Inspect the response headers as well as the body."
   }
 ]

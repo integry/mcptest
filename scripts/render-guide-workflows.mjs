@@ -9,7 +9,12 @@ import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 
-const data = JSON.parse(await fs.readFile(new URL('guide-workflow-art.json', import.meta.url), 'utf8'));
+const allRows = JSON.parse(await fs.readFile(new URL('guide-workflow-art.json', import.meta.url), 'utf8'));
+const slugs = process.argv.slice(2);
+const data = slugs.length ? allRows.filter(row => slugs.includes(row.article)) : allRows;
+for (const slug of slugs) {
+  if (!data.some(row => row.article === slug)) throw new Error(`Unknown guide slug: ${slug}`);
+}
 const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'mcptest-workflows-'));
 const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const css = `

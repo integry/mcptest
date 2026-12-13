@@ -155,6 +155,8 @@ To ask the server to stop a task, use `tasks/cancel`. Closing one poll is not th
 
 Even within one product, support varies. [Claude Code](https://code.claude.com/docs/en/mcp#what-a-call-needs-to-become-an-mcp-task) can use Tasks in eligible interactive sessions on `2026-07-28`, but a one-shot `claude -p "prompt"` call does not advertise Tasks. Test the fallback in the same execution mode your users run.
 
+![Two long-running tool paths: clients that advertise Tasks can poll with a task ID and supply input; ordinary clients use a start tool and a status tool.](../figures/mcp-long-running-tools/task-or-job.webp "Check the capability on the current call, not just the client’s name.")
+
 ## The portable fallback: a job ID and a status tool
 
 Every client can call two ordinary tools. Split the work into a tool that starts a job and returns at once, and a tool that reports on it:
