@@ -146,7 +146,7 @@ curl -i "$URL" \
   -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"echo","arguments":{"text":"hello"}}}'
 ```
 
-The notification gets `202 Accepted` with an empty body. If the server issued no session ID, delete the `Mcp-Session-Id` lines entirely; do not send an empty value. [DeepWiki](/server/https://mcp.deepwiki.com/mcp/mcp) is a public 2025-11-25 server without sessions if you want to try the flow on a real endpoint.
+The notification gets `202 Accepted` with an empty body. If the server issued no session ID, delete the `Mcp-Session-Id` lines entirely; do not send an empty value. [DeepWiki](/server/mcp.deepwiki.com/mcp) is a public 2025-11-25 server without sessions if you want to try the flow on a real endpoint.
 
 To end a session, send `DELETE` with the session header. On the Python SDK's stateful server it returned `200`, and the next request with the same ID got `404`.
 

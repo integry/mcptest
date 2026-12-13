@@ -299,6 +299,16 @@
   .reading-figure-canvas { padding: .5rem; }
 }
 
+/* Use the shell's 1rem gutters for compact diagrams on small phones.
+   Keep captions aligned to the prose and wide diagrams locally scrollable. */
+@media (max-width: 380px) {
+  .reading-figure-canvas--compact {
+    margin-inline: -1rem;
+    padding-inline: 0;
+    border-inline: 0;
+  }
+}
+
 .reading-figure figcaption,
 .reading-figure-missing {
   margin: 0.6rem 0 0;

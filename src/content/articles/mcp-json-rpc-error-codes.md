@@ -250,4 +250,4 @@ Neither the TypeScript SDK nor mcptest checks an `isError: true` result against 
 
 ## Try it
 
-Open [DeepWiki in the playground](/server/https://mcp.deepwiki.com/mcp/mcp), a public 2025-11-25 catalog server. Call a tool with a deliberately wrong argument to see whether the server returns a protocol error or an `isError` result.
+Open [DeepWiki in the playground](/server/mcp.deepwiki.com/mcp), a public 2025-11-25 catalog server. Call a tool with a deliberately wrong argument to see whether the server returns a protocol error or an `isError` result.
