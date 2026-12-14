@@ -71069,5 +71069,30 @@
     "logoRetrievedAt": "2026-12-13",
     "logoLicenseNote": "Official Polradar site mark, the publisher’s own mark; trademark rights remain with Polradar.",
     "homepageUrl": "https://polradar.com"
+  },
+  {
+    "id": "phoneandcbd",
+    "name": "PHONE & CBD Storefront",
+    "url": "https://phoneandcbd.fr/api/ucp/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Shopify UCP storefront for PHONE & CBD, an independent electronics repair shop in Marseille, France. Public catalog discovery requires no store credentials. The publisher documents Web Bot Auth for agent traffic and buyer approval for checkout.",
+    "category": "Marketplace",
+    "tags": [
+      "marketplace",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://phoneandcbd.fr/llms.txt"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/phoneandcbd.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-14",
+    "logoLicenseNote": "Locally generated PC monogram for a community submission; it is not an official PHONE & CBD Storefront mark.",
+    "homepageUrl": "https://phoneandcbd.fr/llms.txt"
   }
 ]
