@@ -71069,5 +71069,30 @@
     "logoRetrievedAt": "2026-12-13",
     "logoLicenseNote": "Official Polradar site mark, the publisher’s own mark; trademark rights remain with Polradar.",
     "homepageUrl": "https://polradar.com"
+  },
+  {
+    "id": "seiche",
+    "name": "LiquiLens Undertow",
+    "url": "https://api.seiche.info/undertow/mcp",
+    "browserAccess": "direct",
+    "description": "Market and crypto liquidity research: estimated exit cost for a stated size, venue depth and concentration, and an unwind watch. Estimates, never executable quotes. Anonymous use needs no key within a daily quota; paid access adds a token.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://liquilens-undertow.com/research"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/seiche.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-14",
+    "logoLicenseNote": "Locally generated LU monogram for a community submission; it is not an official LiquiLens Undertow mark.",
+    "homepageUrl": "https://liquilens-undertow.com/research"
   }
 ]
