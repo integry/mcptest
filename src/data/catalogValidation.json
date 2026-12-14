@@ -20039,5 +20039,19 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://polradar.com/fr/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://polradar.com/fr/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "notfair",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-14T05:43:47.699Z",
+    "message": "Authentication challenge at https://notfair.co/api/mcp/notfair returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://notfair.co/api/mcp/notfair",
+    "authorizationServers": [
+      "https://notfair.co"
+    ]
   }
 ]

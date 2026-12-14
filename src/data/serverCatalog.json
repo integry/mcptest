@@ -71069,5 +71069,30 @@
     "logoRetrievedAt": "2026-12-13",
     "logoLicenseNote": "Official Polradar site mark, the publisher’s own mark; trademark rights remain with Polradar.",
     "homepageUrl": "https://polradar.com"
+  },
+  {
+    "id": "notfair",
+    "name": "NotFair",
+    "url": "https://notfair.co/api/mcp/notfair",
+    "browserAccess": "proxy-required",
+    "description": "NotFair connects AI assistants to advertising, analytics, CRM and WordPress accounts using OAuth. It exposes campaign metrics, GA4 reports and Search Console queries, and supports changes such as updating campaign budgets within the connected account’s permissions.",
+    "category": "Analytics",
+    "tags": [
+      "analytics",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://notfair.co/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/notfair.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-14",
+    "logoLicenseNote": "Locally generated NO monogram for a community submission; it is not an official NotFair mark.",
+    "homepageUrl": "https://notfair.co/"
   }
 ]
