@@ -71089,10 +71089,25 @@
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-14",
+      "evidenceUrl": "https://notfair.co/mcp"
+    },
     "logoUrl": "/server-logos/notfair.svg",
-    "logoSourceKind": "generated-fallback",
+    "logoSourceUrl": "https://notfair.co/notfiar_logo/notfair-mark-light.svg",
+    "logoSourceKind": "official-site",
     "logoRetrievedAt": "2026-12-14",
-    "logoLicenseNote": "Locally generated NO monogram for a community submission; it is not an official NotFair mark.",
+    "logoLicenseNote": "Official NotFair mark (light-background variant) from notfair.co; trademark rights remain with NotFair.",
     "homepageUrl": "https://notfair.co/"
   }
 ]
