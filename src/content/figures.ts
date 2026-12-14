@@ -25,7 +25,7 @@ export interface FigureReference {
 export const RASTER_WIDTH = 1200;
 export const RASTER_HEIGHT = 700;
 export const RASTER_COMPACT_WIDTH = 640;
-export const RASTER_COMPACT_HEIGHT = 780;
+export const RASTER_COMPACT_HEIGHT = 360;
 export const RASTER_MAX_BYTES = 160 * 1024;
 export const RASTER_COMPACT_MEDIA = '(max-width: 767.98px)';
 export const rasterFigurePath = (slug: string, name: string, compact = false) =>

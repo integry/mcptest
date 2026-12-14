@@ -15,7 +15,7 @@ for (const width of [320, 1440]) {
         const image = figure.getByRole('img', { name: /buffered response/i });
         await image.scrollIntoViewIfNeeded();
         await expect(figure.locator('figcaption')).toContainText('streaming Lambda function URL');
-        const expected = width < 768 ? [640, 780] : [1200, 700];
+        const expected = width < 768 ? [640, 360] : [1200, 700];
         await expect.poll(() => image.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight]))
           .toEqual(expected);
         const bounds = await image.boundingBox();

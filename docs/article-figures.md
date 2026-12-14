@@ -33,18 +33,18 @@ build, as does a placed figure with no file.
 
 ## Editorial illustrations
 
-- Save single-frame lossy WebP at 1200×700 and a reflowed 640×780
+- Save single-frame lossy WebP at 1200×700 and a tightly composed 640×360
   `<name>-compact.webp` version for phones, each at most 160 KiB, under
   `public/article-images/<article-slug>/<name>.webp`.
 - Use the existing Markdown syntax with `.webp` instead of `.svg`:
   `![Describe what is pictured](../figures/<article-slug>/<name>.webp "Explain its connection to the guide.")`.
 - Show one subject or workflow per image. Keep commands and guidance readers need to copy in the prose. Alt text
   describes the workflow; the caption connects it to the article.
-- The workflow illustrations use technical labels from the guide, not stock
-  metaphors. Edit `scripts/guide-workflow-art.json` and regenerate with
-  `node scripts/render-guide-workflows.mjs` (Chromium and ImageMagick).
-  Pass one or more guide slugs to regenerate just that batch. Check each image
-  at desktop and phone width before publishing.
+- Workflow art should explain something that prose or a card cannot: request
+  direction, elapsed time, branching, trust boundaries, or shared state. Use
+  original artwork and keep labels short. Check every arrow and end state
+  against the guide, then inspect the exported images at both desktop and
+  phone widths. Do not rasterize HTML cards or copy guide text into the art.
 
 ## SVG contract
 
