@@ -29925,6 +29925,57 @@
       "items": []
     }
   },
+  "seiche": {
+    "observedAt": "2026-12-14T00:27:49.594Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 8,
+      "retainedCount": 8,
+      "items": [
+        {
+          "name": "data_health"
+        },
+        {
+          "name": "gift_city_context"
+        },
+        {
+          "name": "gold_inventory_carry"
+        },
+        {
+          "name": "market_workbench"
+        },
+        {
+          "name": "money_market_context"
+        },
+        {
+          "name": "research_network"
+        },
+        {
+          "name": "source_rights_status"
+        },
+        {
+          "name": "world_markets_context"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "money_market_deep_dive"
+        },
+        {
+          "name": "world_markets_briefing"
+        }
+      ]
+    }
+  },
   "seo-operator": {
     "observedAt": "2026-12-07T19:44:20.426Z",
     "authentication": "unauthenticated",

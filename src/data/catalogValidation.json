@@ -20039,5 +20039,17 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://polradar.com/fr/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://polradar.com/fr/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "seiche",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-14T00:27:50.226Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://api.seiche.info/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://api.seiche.info/mcp",
+    "protocolVersion": "2025-11-25"
   }
 ]
