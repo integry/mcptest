@@ -71071,7 +71071,7 @@
     "homepageUrl": "https://polradar.com"
   },
   {
-    "id": "seiche",
+    "id": "liquilens-undertow",
     "name": "LiquiLens Undertow",
     "url": "https://api.seiche.info/undertow/mcp",
     "browserAccess": "direct",
@@ -71089,7 +71089,7 @@
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
-    "logoUrl": "/server-logos/seiche.svg",
+    "logoUrl": "/server-logos/liquilens-undertow.svg",
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-12-14",
     "logoLicenseNote": "Locally generated LU monogram for a community submission; it is not an official LiquiLens Undertow mark.",

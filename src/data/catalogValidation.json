@@ -20041,7 +20041,7 @@
     "protocolVersion": "2026-07-28"
   },
   {
-    "serverId": "seiche",
+    "serverId": "liquilens-undertow",
     "status": "online",
     "transport": "streamable-http",
     "authType": "none",
