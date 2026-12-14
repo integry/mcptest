@@ -31,6 +31,47 @@ export const RASTER_COMPACT_MEDIA = '(max-width: 767.98px)';
 export const rasterFigurePath = (slug: string, name: string, compact = false) =>
   `/article-images/${slug}/${name}${compact ? '-compact' : ''}.webp`;
 
+// Editorial annotation coordinates are percentages of each source image,
+// not of the article or the caption. Mobile art has its own composition.
+type DiagramLabel = readonly [text: string, x: number, y: number, compactX: number, compactY: number];
+const DIAGRAM_LABELS: Record<string, readonly DiagramLabel[]> = {
+  'deploy-remote-mcp-server-on-fly-io/fly-service-routing': [
+    ['MCP client', 14, 67, 12, 68],
+    ['HTTPS :443', 27, 44, 26, 40],
+    ['Fly Proxy', 41, 69, 41, 70],
+    ['/healthz probe', 57, 27, 57, 20],
+    ['App Machines', 78, 78, 79, 80],
+  ],
+  'deploy-remote-mcp-server-on-google-cloud-run/tls-boundary': [
+    ['MCP client', 14, 69, 13, 69],
+    ['Public HTTPS', 34, 43, 33, 42],
+    ['Cloud Run edge', 63, 28, 63, 26],
+    ['HTTP', 77, 43, 79, 43],
+    ['Container', 88, 72, 89, 73],
+  ],
+  'deploy-remote-mcp-server-on-vercel/vercel-rewrite': [
+    ['Vercel', 15, 62, 14, 62],
+    ['MCP function', 67, 66, 68, 67],
+  ],
+  'mcp-406-not-acceptable-415-and-405/request-status': [
+    ['Method / URL', 68, 27, 69, 23],
+    ['Accept', 68, 45, 69, 41],
+    ['Content-Type', 68, 63, 69, 59],
+  ],
+  'mcp-server-connected-but-no-tools/trace-tool-discovery': [
+    ['tools/list', 31, 65, 30, 65],
+    ['No call', 65, 24, 66, 23],
+    ['Error response', 65, 42, 66, 41],
+    ['Empty list', 65, 59, 66, 59],
+  ],
+};
+export const rasterDiagramLabels = (slug: string, name: string) =>
+  DIAGRAM_LABELS[`${slug}/${name}`] ?? [];
+export const rasterDiagramLabelStyle = ([, x, y, compactX, compactY]: DiagramLabel) => ({
+  '--label-x': `${x}%`, '--label-y': `${y}%`,
+  '--label-compact-x': `${compactX}%`, '--label-compact-y': `${compactY}%`,
+});
+
 export interface FigureSvg {
   /** Value of the root `viewBox`, always `0 0 <width> <height>`. */
   viewBox: string;

@@ -277,6 +277,36 @@
   border-radius: var(--border-radius-sm);
 }
 
+.reading-diagram {
+  position: relative;
+  container-type: inline-size;
+}
+
+.reading-diagram-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.reading-diagram-labels span {
+  position: absolute;
+  left: var(--label-x);
+  top: var(--label-y);
+  transform: translate(-50%, -50%);
+  color: #172941; /* Contrast is against the fixed, light artwork, not the page theme. */
+  font-size: clamp(0.6875rem, 2.45cqi, 1rem);
+  line-height: 1;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+@media (max-width: 767.98px) {
+  .reading-diagram-labels span {
+    left: var(--label-compact-x);
+    top: var(--label-compact-y);
+  }
+}
+
 .reading-figure-canvas {
   overflow-x: auto;
   padding: 1rem;

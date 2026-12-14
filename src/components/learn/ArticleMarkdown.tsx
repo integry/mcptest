@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import remarkGfm from 'remark-gfm';
 import { splitAtComponentMarker } from '../../content/contentModel';
 import { extractSegmentHeadingIds, remarkHeadingIds } from '../../content/outline';
-import { parseFigureSrc, RASTER_WIDTH, RASTER_HEIGHT, RASTER_COMPACT_WIDTH, RASTER_COMPACT_HEIGHT, RASTER_COMPACT_MEDIA, rasterFigurePath } from '../../content/figures';
+import { parseFigureSrc, RASTER_WIDTH, RASTER_HEIGHT, RASTER_COMPACT_WIDTH, RASTER_COMPACT_HEIGHT, RASTER_COMPACT_MEDIA, rasterFigurePath, rasterDiagramLabels, rasterDiagramLabelStyle } from '../../content/figures';
 import ArticleFigure from './ArticleFigure';
 import CodeBlock from './CodeBlock';
 import { getSiteRelativePath } from '../../content/siteUrl';
@@ -36,12 +36,22 @@ const markdownComponents: Components = {
   img: ({ src, alt = '', title, node: _node, ...props }) => {
     const figure = typeof src === 'string' ? parseFigureSrc(src) : null;
     if (figure?.raster) {
+      const labels = rasterDiagramLabels(figure.slug, figure.name);
       return (
         <figure className="reading-figure reading-figure--image">
-          <picture>
-            <source media={RASTER_COMPACT_MEDIA} srcSet={rasterFigurePath(figure.slug, figure.name, true)} width={RASTER_COMPACT_WIDTH} height={RASTER_COMPACT_HEIGHT} />
-            <img src={rasterFigurePath(figure.slug, figure.name)} alt={alt} width={RASTER_WIDTH} height={RASTER_HEIGHT} loading="lazy" decoding="async" />
-          </picture>
+          <div className="reading-diagram">
+            <picture>
+              <source media={RASTER_COMPACT_MEDIA} srcSet={rasterFigurePath(figure.slug, figure.name, true)} width={RASTER_COMPACT_WIDTH} height={RASTER_COMPACT_HEIGHT} />
+              <img src={rasterFigurePath(figure.slug, figure.name)} alt={alt} width={RASTER_WIDTH} height={RASTER_HEIGHT} loading="lazy" decoding="async" />
+            </picture>
+            {labels.length > 0 && (
+              <div className="reading-diagram-labels" aria-hidden="true">
+                {labels.map(label => (
+                  <span key={label[0]} style={rasterDiagramLabelStyle(label) as React.CSSProperties}>{label[0]}</span>
+                ))}
+              </div>
+            )}
+          </div>
           {title && <figcaption>{title}</figcaption>}
         </figure>
       );

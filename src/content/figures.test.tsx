@@ -147,6 +147,30 @@ describe('figure rendering', () => {
     expect(prerendered.isEqualNode(figure)).toBe(true);
   });
 
+  it('keeps annotated figures consistent in the client and static HTML', async () => {
+    const raster = '![Client reaches Fly Proxy over HTTPS, and Fly checks /healthz on the app.](../figures/deploy-remote-mcp-server-on-fly-io/fly-service-routing.webp "Flow to app Machines.")';
+    const container = await mount(raster);
+    const figure = container.querySelector('figure')!;
+    const labels = figure.querySelector('.reading-diagram-labels')!;
+    expect(labels.getAttribute('aria-hidden')).toBe('true');
+    expect([...labels.children].map(label => label.textContent)).toEqual([
+      'MCP client', 'HTTPS :443', 'Fly Proxy', '/healthz probe', 'App Machines',
+    ]);
+    const rendered = new DOMParser().parseFromString(generator.renderMarkdown(raster), 'text/html');
+    const staticFigure = rendered.querySelector('figure')!;
+    expect(staticFigure.querySelector('img')?.getAttribute('alt')).toBe(figure.querySelector('img')?.getAttribute('alt'));
+    expect(staticFigure.querySelector('figcaption')?.textContent).toBe(figure.querySelector('figcaption')?.textContent);
+    expect(staticFigure.querySelector('.reading-diagram-labels')?.textContent).toBe(labels.textContent);
+    [...labels.children].forEach((label, index) => {
+      const renderedLabel = staticFigure.querySelectorAll<HTMLSpanElement>('.reading-diagram-labels span')[index];
+      for (const property of ['--label-x', '--label-y', '--label-compact-x', '--label-compact-y']) {
+        const coordinate = (label as HTMLSpanElement).style.getPropertyValue(property);
+        expect(coordinate).toMatch(/^\d+%$/);
+        expect(renderedLabel.style.getPropertyValue(property)).toBe(coordinate);
+      }
+    });
+  });
+
   it('loads a figure that was not preloaded and keeps the alt text when it cannot be loaded', async () => {
     (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
     const missing = `![Sequence diagram that is not in the repository](../figures/${SLUG}/missing.svg "Caption.")`;
