@@ -71069,5 +71069,30 @@
     "logoRetrievedAt": "2026-12-13",
     "logoLicenseNote": "Official Polradar site mark, the publisher’s own mark; trademark rights remain with Polradar.",
     "homepageUrl": "https://polradar.com"
+  },
+  {
+    "id": "liquilens",
+    "name": "LiquiLens",
+    "url": "https://api.liquilens.in/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Read-only research on India's banks, NBFCs and co-operative lenders from public filings and RBI records, with the source and dates on every figure. No authentication: the public endpoint answers without a key, within bounded rate limits.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://liquilens.in/agents/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/liquilens.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-14",
+    "logoLicenseNote": "Locally generated LI monogram for a community submission; it is not an official LiquiLens mark.",
+    "homepageUrl": "https://liquilens.in/agents/"
   }
 ]
