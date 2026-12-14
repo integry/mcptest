@@ -14,6 +14,7 @@ import {
   findFigures,
   parseFigureLine,
   parseFigureSvg,
+  rasterDiagramLabels,
   validateFigureSvg,
   validateFigureUsage,
 } from './figures';
@@ -98,6 +99,21 @@ describe('figures in the repository', () => {
     const article = { ...articles[0], slug: 'example', content: `Intro\n\n${LINE.replace(SLUG, 'example')}\n\nMore` };
     expect(() => loader.validateArticleFigures([article])).toThrow(/figure file .* does not exist[^]*no article places this figure/);
   });
+});
+
+it('annotates every icon-only workflow without re-labeling the three self-explanatory graphics', () => {
+  const builtInLabels = new Set(['response-timing', 'metadata-chain', 'middleware-order']);
+  const figures = loader.loadArticles()
+    .flatMap(article => findFigures(article.content))
+    .filter(figure => figure.raster);
+  expect(figures.length).toBeGreaterThanOrEqual(18);
+  for (const { slug, name } of figures) {
+    const labels = rasterDiagramLabels(slug, name);
+    if (builtInLabels.has(name)) expect(labels, name).toHaveLength(0);
+    else expect(labels.length, name).toBeGreaterThanOrEqual(2);
+  }
+  expect(rasterDiagramLabels('should-you-build-mcp-server', 'distribution-choice').map(([label]) => label))
+    .toContain('Direct call / plugin');
 });
 
 describe('figure rendering', () => {

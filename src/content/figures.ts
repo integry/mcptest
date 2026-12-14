@@ -64,6 +64,57 @@ const DIAGRAM_LABELS: Record<string, readonly DiagramLabel[]> = {
     ['Error response', 65, 42, 66, 41],
     ['Empty list', 65, 59, 66, 59],
   ],
+  'convert-local-stdio-mcp-server-to-remote/state-boundary': [
+    ['Local stdio', 29, 15, 29, 15],
+    ['Remote HTTP', 74, 15, 75, 12],
+    ['Process per client', 29, 87, 29, 89],
+    ['State per user', 74, 87, 74, 91],
+  ],
+  'how-to-vet-an-mcp-server/limited-pilot': [
+    ['Scope access', 25, 34, 24, 33],
+    ['Synthetic-data pilot', 46, 75, 46, 78],
+    ['Document decision', 79, 33, 79, 32],
+  ],
+  'make-mcp-server-discoverable/discovery-start-points': [
+    ['Server Card', 53, 19, 53, 19],
+    ['AI Catalog', 62, 40, 62, 41],
+    ['MCP Registry', 64, 62, 65, 63],
+  ],
+  'mcp-long-running-tools/task-or-job': [
+    ['Tasks extension', 61, 25, 62, 23],
+    ['Start + status tools', 62, 83, 62, 85],
+  ],
+  'mcp-server-authentication-patterns/choose-credential': [
+    ['API key', 66, 23, 66, 23],
+    ['Static bearer', 69, 41, 69, 41],
+    ['OAuth sign-in', 68, 61, 68, 62],
+  ],
+  'mcp-tool-errors-agents-can-act-on/failure-channel': [
+    ['Malformed request', 36, 20, 35, 18],
+    ['JSON-RPC error', 77, 29, 76, 29],
+    ['Valid request', 32, 54, 31, 51],
+    ['Tool error result', 69, 84, 69, 87],
+  ],
+  'remote-mcp-server-401-unauthorized/challenge-or-rejection': [
+    ['No token: OAuth discovery', 73, 21, 72, 20],
+    ['Rejected retry: check token and proxy', 57, 84, 56, 86],
+  ],
+  'should-you-build-mcp-server/distribution-choice': [
+    ['Consumers', 19, 67, 18, 68],
+    ['HTTP API', 66, 18, 67, 16],
+    ['Direct call / plugin', 64, 36, 61, 35],
+    ['MCP', 51, 79, 51, 83],
+    ['Compatible hosts', 82, 86, 81, 89],
+  ],
+  'test-mcp-server-with-curl-and-postman/choose-curl-sequence': [
+    ['Stateless HTTP', 47, 14, 47, 13],
+    ['Stateful 2025', 48, 86, 48, 89],
+  ],
+  'which-mcp-tool-changes-break-clients/compatibility-choices': [
+    ['Add optional input', 73, 20, 72, 19],
+    ['Rename a tool', 73, 40, 73, 38],
+    ['Schema change', 73, 60, 73, 57],
+  ],
 };
 export const rasterDiagramLabels = (slug: string, name: string) =>
   DIAGRAM_LABELS[`${slug}/${name}`] ?? [];
