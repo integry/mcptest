@@ -20041,6 +20041,18 @@
     "protocolVersion": "2026-07-28"
   },
   {
+    "serverId": "magdir",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-14T03:28:35.595Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://magdir.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://magdir.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
     "serverId": "liquilens-undertow",
     "status": "online",
     "transport": "streamable-http",
