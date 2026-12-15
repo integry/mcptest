@@ -91,8 +91,8 @@ const DIAGRAM_LABELS: Record<string, readonly DiagramLabel[]> = {
   'mcp-406-not-acceptable-415-and-405/request-status': [
     ['HTTP request', 15, 70, 16, 70],
     ['Method / URL', 68, 26, 73, 19],
-    ['Bad Accept', 68, 42, 68.75, 36.25, 0.9],
-    ['Content-Type', 68, 62, 70.25, 55.75, 0.9],
+    ['Bad Accept', 68, 42, 70, 38.5, 0.9],
+    ['Content-Type', 68, 62, 72.25, 57.75, 0.9],
   ],
   'mcp-long-running-tools/task-or-job': [
     ['Native Tasks', 18, 16, 19, 12.5],
