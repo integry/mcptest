@@ -16,6 +16,7 @@ const fs = require('fs');
 const http = require('http');
 const os = require('os');
 const path = require('path');
+const zlib = require('zlib');
 const { spawn } = require('child_process');
 
 const DEFAULTS = {
@@ -36,6 +37,19 @@ const BROWSER_CANDIDATES = [
   '/usr/bin/google-chrome',
   '/usr/bin/google-chrome-stable',
 ].filter(Boolean);
+
+// Text assets the deployed host serves compressed. The app bundle carries the
+// whole catalog, so sending it raw through the throttled link would time a
+// download several times larger than a visitor's.
+const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.json', '.svg', '.xml', '.txt']);
+const gzipCache = new Map();
+
+function gzipped(file) {
+  const { mtimeMs, size } = fs.statSync(file);
+  const key = `${file}:${mtimeMs}:${size}`;
+  if (!gzipCache.has(key)) gzipCache.set(key, zlib.gzipSync(fs.readFileSync(file)));
+  return gzipCache.get(key);
+}
 
 const CONTENT_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -71,10 +85,18 @@ function serveDist(distDir) {
   const server = http.createServer((request, response) => {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
     const file = resolve(pathname);
-    response.writeHead(200, {
+    const headers = {
       'Content-Type': CONTENT_TYPES[path.extname(file)] || 'application/octet-stream',
       'Cache-Control': 'no-store',
-    });
+      Vary: 'Accept-Encoding',
+    };
+    if (COMPRESSIBLE.has(path.extname(file)) && /\bgzip\b/.test(request.headers['accept-encoding'] || '')) {
+      const body = gzipped(file);
+      response.writeHead(200, { ...headers, 'Content-Encoding': 'gzip', 'Content-Length': body.length });
+      response.end(body);
+      return;
+    }
+    response.writeHead(200, headers);
     fs.createReadStream(file).pipe(response);
   });
   return new Promise((resolvePromise) => {
