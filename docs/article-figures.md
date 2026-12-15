@@ -50,8 +50,11 @@ For workflow art, label what begins the flow, what makes each branch distinct,
 and what the reader receives at the end. Use short, editable labels in the
 shared raster annotation map in `src/content/figures.ts`.
 Set separate percentage coordinates for the wide and compact compositions.
-Keep each label in empty space or directly next to its node. Use the same
-facts in the alt text or caption so they are available without CSS or images.
+Leave visible clearance between labels and arrows, outlines, dividing rules,
+and neighboring labels. At narrow widths, shorten the label or adjust the
+diagram rather than moving its label so far that it appears to name a different
+node. Use the same facts in the alt text or caption so they are available
+without CSS or images.
 Already clear labels and brand marks in the illustration do not need duplicates.
 Use lettering in the artwork only where its composition calls for it; export it
 at a readable size in both versions and include the labeled relationships in the
