@@ -1540,3 +1540,11 @@ ChatGPT listings were added for Atlan and Luma. Each publisher page links the sa
 ### Relevance updates
 
 `lacuna-research` 94 → 97 (rank 642), `icons8` 91 → 94 (rank 1,196), `paddle` 91 → 94 (rank 1,258), `vapi` 91 → 94 (rank 1,266), `weinc-instant-website` 90 → 93 (rank 1,462) and `coworkingview` 87 → 90 (rank 2,062). No other existing score changed.
+
+### First-paint harness change
+
+This batch also changes `scripts/first-paint.js` so its local test server gzips text assets (`.html`, `.js`, `.css`, `.json`, `.svg`, `.xml`, `.txt`) when the browser sends `Accept-Encoding: gzip`, as the deployed host does. The app bundle (`bootstrapApp-*.js`) carries the whole catalog: about 9.7 MB raw and about 2.0 MB gzipped. The harness used to send it uncompressed through the throttled link (about 20 Mbit/s), so it timed a download several times larger than a visitor's.
+
+Before the change, filtered catalog links (`?auth=oauth`, `?category=...`) took about 6.5 s to mount locally against the 7 s capture window. After it they take about 1.9–2.0 s (local measurements from commit `829d52d`). On commit `9c049d3`, which added this batch's 30 records without the change, CI failed in the filtered-catalog tests of `scripts/first-paint.test.js`: the final sample's phase was `static` instead of `react`. Each later catalog batch grows the bundle and would hit the same limit.
+
+No first-paint budgets, thresholds, capture windows or assertions changed. Only the transport encoding changed, to match production.
