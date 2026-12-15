@@ -72548,5 +72548,30 @@
     "logoSourceKind": "official-site",
     "logoRetrievedAt": "2026-12-15",
     "logoLicenseNote": "Official Scalable Capital site icon from scalable.capital; trademark rights remain with Scalable Capital."
+  },
+  {
+    "id": "magdir",
+    "name": "Magdir",
+    "url": "https://magdir.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Look up electronic components by part number, retrieve available inductor datasheet links, and compare magnetic parts. The public Streamable HTTP endpoint does not require an account or API key.",
+    "category": "Reference",
+    "tags": [
+      "reference",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://magdir.com/mcp-server/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/magdir.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-14",
+    "logoLicenseNote": "Locally generated MA monogram for a community submission; it is not an official Magdir mark.",
+    "homepageUrl": "https://magdir.com/mcp-server/"
   }
 ]

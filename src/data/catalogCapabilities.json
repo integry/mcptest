@@ -132474,6 +132474,214 @@
       ]
     }
   },
+  "magdir": {
+    "version": 1,
+    "observedAt": "2026-12-14T03:28:35.178Z",
+    "provenance": {
+      "testedEndpoint": "https://magdir.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 7,
+      "retainedCount": 7,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "check_bom",
+          "description": "Check up to 20 MPNs against engineering records. Optional manufacturer must match. Missing evidence does not imply unavailability. Submit only permitted public part data.",
+          "input": [
+            {
+              "name": "items",
+              "type": "array",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "compare_inductors",
+          "description": "Compare two different exact ordering codes. Check matching test conditions and same-temperature DCR differences. Unknown conditions fail the equality check.",
+          "input": [
+            {
+              "name": "base",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "candidate",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "find_alternatives",
+          "description": "Shortlist other confirmed ordering codes of the same nominal inductance. Review each candidate with compare_inductors. No interchangeability verdict.",
+          "input": [
+            {
+              "name": "manufacturer",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "maxDcrMohm",
+              "type": "number",
+              "description": "Maximum DCR in milliohms, never typical DCR",
+              "required": false
+            },
+            {
+              "name": "maxHeightMm",
+              "type": "number",
+              "required": false
+            },
+            {
+              "name": "minIrmsA",
+              "type": "number",
+              "description": "Published thermal current in A at each stated temperature rise",
+              "required": false
+            },
+            {
+              "name": "minIsatA",
+              "type": "number",
+              "description": "Published Isat in A at each stated inductance drop",
+              "required": false
+            },
+            {
+              "name": "mpn",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_dc_bias",
+          "description": "Estimate effective µH at a DC current by interpolation inside a sampled manufacturer curve. Respect review flags. No extrapolation or guaranteed minimum.",
+          "input": [
+            {
+              "name": "currentA",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "mpn",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_inductor_specs",
+          "description": "Exact full-catalog lookup by complete manufacturer part number. Preserve punctuation, spaces and suffixes. Cite catalogUrl for catalog data or sourceUrl for engineering evidence.",
+          "input": [
+            {
+              "name": "mpn",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "request_quote",
+          "description": "Prepare an unsent draft only. No email, submission, order, price or reservation. The user must review and submit the selected lines separately in Magdir.",
+          "input": [
+            {
+              "name": "destination",
+              "type": "string",
+              "description": "Country or region only. No street address or contact details.",
+              "required": true
+            },
+            {
+              "name": "items",
+              "type": "array",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "search_inductors",
+          "description": "Filter a curated subset of power inductors by nominal µH, exact manufacturer, electrical ratings and dimensions. Up to 8 per page. Follow nextOffset.",
+          "input": [
+            {
+              "name": "inductanceUh",
+              "type": "number",
+              "required": false
+            },
+            {
+              "name": "manufacturer",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "maxDcrMohm",
+              "type": "number",
+              "description": "Maximum DCR in milliohms, never typical DCR",
+              "required": false
+            },
+            {
+              "name": "maxHeightMm",
+              "type": "number",
+              "required": false
+            },
+            {
+              "name": "minIrmsA",
+              "type": "number",
+              "description": "Published thermal current in A at each stated temperature rise",
+              "required": false
+            },
+            {
+              "name": "minIsatA",
+              "type": "number",
+              "description": "Published Isat in A at each stated inductance drop",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "magic-hour-ai": {
     "version": 1,
     "observedAt": "2026-12-07T19:44:30.374Z",
