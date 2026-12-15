@@ -70,7 +70,7 @@ Use synthetic data and the narrowest credential available.
 
 Keep credentials out of exported evidence.
 
-![Vetting starts by defining the endpoint and allowed permissions, continues with a limited synthetic-data pilot, and ends with a documented decision.](../figures/how-to-vet-an-mcp-server/limited-pilot.webp "Check both the permitted actions and the actions that should be denied.")
+![Define allowed access, run a synthetic-data pilot, record the results, then approve or pause the rollout.](../figures/how-to-vet-an-mcp-server/limited-pilot.webp "Check both the permitted actions and the actions that should be denied.")
 
 ## Organisation allowlisting: enforce approval in the client
 

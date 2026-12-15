@@ -12,7 +12,7 @@ for (const width of [320, 1440]) {
           await expect(page.locator('.seo-shell-fallback')).toHaveCount(0);
         }
         const figure = page.locator('.reading-prose figure.reading-figure--image');
-        const image = figure.getByRole('img', { name: /buffered response/i });
+        const image = figure.getByRole('img', { name: /buffered progress/i });
         await image.scrollIntoViewIfNeeded();
         await expect(figure.locator('figcaption')).toContainText('streaming Lambda function URL');
         const expected = width < 768 ? [640, 360] : [1200, 700];
@@ -70,3 +70,29 @@ for (const { width, javascriptEnabled } of [
     }
   });
 }
+
+test.describe('meaning-bearing labels are visible on the narrow figure', () => {
+  test.use({ viewport: { width: 320, height: 900 }, javaScriptEnabled: false });
+
+  test('shows the three integration paths without needing the caption', async ({ page }) => {
+    await page.goto('/learn/should-you-build-mcp-server');
+    const diagram = page.locator('.reading-diagram');
+    await diagram.scrollIntoViewIfNeeded();
+    const labels = await diagram.locator('.reading-diagram-labels span').allTextContents();
+    expect(labels).toEqual(expect.arrayContaining(['HTTP API', 'One host: direct call / plugin', 'MCP server', 'Many MCP hosts']));
+    const layout = await diagram.evaluate(async element => {
+      await document.fonts.ready;
+      await element.querySelector('img')?.decode();
+      const bounds = element.getBoundingClientRect();
+      const boxes = Array.from(element.querySelectorAll('.reading-diagram-labels span'), label => label.getBoundingClientRect());
+      return {
+        allInside: boxes.every(box => box.width > 0 && box.left >= bounds.left - 1 && box.right <= bounds.right + 1
+          && box.top >= bounds.top - 1 && box.bottom <= bounds.bottom + 1),
+        anyOverlap: boxes.some((a, i) => boxes.slice(i + 1).some(b =>
+          Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5
+          && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5)),
+      };
+    });
+    expect(layout).toEqual({ allInside: true, anyOverlap: false });
+  });
+});

@@ -77,7 +77,7 @@ The sample pins `@modelcontextprotocol/server` 2.3.1, `@hono/node-server` 2.1.5 
 
 ## Step 2: Review the function URL adapter
 
-![A buffered response sends progress and result together at the end. A streaming response can send progress before the result.](../figures/deploy-remote-mcp-server-on-aws-lambda/response-timing.webp "A buffered response arrives at the end. A streaming Lambda function URL can deliver progress while the tool is still running.")
+![Both Lambda invocations start at the left. Buffered progress and the result arrive together at the end, while a streaming response can deliver progress earlier.](../figures/deploy-remote-mcp-server-on-aws-lambda/response-timing.webp "A buffered response arrives at the end. A streaming Lambda function URL can deliver progress while the tool is still running.")
 
 `lambda/index.mjs` turns a function URL event into a web `Request`, calls the shared app, and streams the `Response` back:
 

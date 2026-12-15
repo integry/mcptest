@@ -46,12 +46,15 @@ build, as does a placed figure with no file.
   against the guide, then inspect the exported images at both desktop and
   phone widths. Do not rasterize HTML cards or copy guide text into the art.
 
-For icons or branches that are unclear on their own, add short, editable
-labels to the shared raster annotation map in `src/content/figures.ts`.
+For workflow art, label what begins the flow, what makes each branch distinct,
+and what the reader receives at the end. Use short, editable labels in the
+shared raster annotation map in `src/content/figures.ts`.
 Set separate percentage coordinates for the wide and compact compositions.
 Keep each label in empty space or directly next to its node. Use the same
 facts in the alt text or caption so they are available without CSS or images.
 Already clear labels and brand marks in the illustration do not need duplicates.
+These annotations render in the article, not in GitHub’s raw WebP preview;
+review the rendered article at a phone and desktop width with the caption hidden.
 
 ## SVG contract
 

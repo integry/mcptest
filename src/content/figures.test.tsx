@@ -101,19 +101,25 @@ describe('figures in the repository', () => {
   });
 });
 
-it('annotates every icon-only workflow without re-labeling the three self-explanatory graphics', () => {
-  const builtInLabels = new Set(['response-timing', 'metadata-chain', 'middleware-order']);
+it('annotates the beginning, branches and outcomes of each workflow', () => {
   const figures = loader.loadArticles()
     .flatMap(article => findFigures(article.content))
     .filter(figure => figure.raster);
   expect(figures.length).toBeGreaterThanOrEqual(18);
   for (const { slug, name } of figures) {
     const labels = rasterDiagramLabels(slug, name);
-    if (builtInLabels.has(name)) expect(labels, name).toHaveLength(0);
-    else expect(labels.length, name).toBeGreaterThanOrEqual(2);
+    expect(labels.length, name).toBeGreaterThanOrEqual(2);
+    expect(new Set(labels.map(([text]) => text)).size, name).toBe(labels.length);
+    labels.forEach(([, ...positions]) => positions.forEach(n => expect(n).toBeGreaterThan(0)));
+    labels.forEach(([, ...positions]) => positions.forEach(n => expect(n).toBeLessThan(100)));
   }
-  expect(rasterDiagramLabels('should-you-build-mcp-server', 'distribution-choice').map(([label]) => label))
-    .toContain('Direct call / plugin');
+  const copy = (slug: string, name: string) => rasterDiagramLabels(slug, name).map(([label]) => label);
+  expect(copy('should-you-build-mcp-server', 'distribution-choice'))
+    .toEqual(expect.arrayContaining(['HTTP API', 'One host: direct call / plugin', 'MCP server', 'Many MCP hosts']));
+  expect(copy('mcp-long-running-tools', 'task-or-job'))
+    .toEqual(expect.arrayContaining(['Native Tasks', 'tasks/get', 'Tool result', 'Portable job', 'Job ID', 'Poll status']));
+  expect(copy('which-mcp-tool-changes-break-clients', 'compatibility-choices'))
+    .toEqual(expect.arrayContaining(['Compatible', 'Breaking', 'Manual review']));
 });
 
 describe('figure rendering', () => {
@@ -170,7 +176,7 @@ describe('figure rendering', () => {
     const labels = figure.querySelector('.reading-diagram-labels')!;
     expect(labels.getAttribute('aria-hidden')).toBe('true');
     expect([...labels.children].map(label => label.textContent)).toEqual([
-      'MCP client', 'HTTPS :443', 'Fly Proxy', '/healthz probe', 'App Machines',
+      'MCP client', 'HTTPS :443', 'Fly Proxy', '/healthz probe', 'HTTP :8080', 'App Machines',
     ]);
     const rendered = new DOMParser().parseFromString(generator.renderMarkdown(raster), 'text/html');
     const staticFigure = rendered.querySelector('figure')!;
