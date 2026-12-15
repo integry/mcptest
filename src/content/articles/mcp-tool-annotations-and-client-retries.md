@@ -192,6 +192,8 @@ assert.notEqual(second.isError, true, 'the retry reported a failure');
 
 Against a real backend, replace `snapshot` with queries of the records the tool can touch in a staging account. Also test the case the hint exists for: drop the connection after the server commits but before the response arrives, then repeat the call.
 
+![After a reply is lost, repeating a read makes no write. The same interruption after a committed non-idempotent write can cause a second change if the caller retries.](../figures/mcp-tool-annotations-and-client-retries/lost-reply-retry.webp "Test a lost reply after commit: an annotation alone does not prevent a duplicate write.")
+
 Treat a later change to the hints as a contract change. Dropping `readOnlyHint` or adding `destructiveHint: true` can move a tool from auto-approved to prompted, which the [breaking-change guide](/learn/which-mcp-tool-changes-break-clients#changing-annotations) classifies as risky. The [breaking-change check](/tools/breaking-changes) flags annotation changes between two `tools/list` results, so run it before each deploy.
 
 ## FAQ

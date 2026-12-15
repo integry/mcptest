@@ -60,6 +60,8 @@ Revisions through `2025-11-25` start with an `initialize` POST. The server retur
 
 Session IDs must be secure and unpredictable, and must stay out of URLs and logs. A stateful server running on several instances needs shared session storage or session affinity; otherwise users see intermittent `404` responses when calls land on an instance that does not know the session.
 
+![Stateless HTTP can start with optional discovery and then send independent POSTs. Stateful HTTP starts by initializing and acknowledging; calls carry a session ID if the server issued one.](../figures/remote-vs-local/http-session-lifecycles.webp "Two generations of Streamable HTTP: the difference is whether later requests depend on an established session.")
+
 ### Streaming and compatibility {#streaming}
 
 In both eras, clients send an `Accept` header that offers both `application/json` and `text/event-stream`, and a request gets either one JSON response or an SSE stream that ends with the response. A POST that carries a notification or a response, not a request, gets `202 Accepted` with no body. In 2025 revisions, SSE event IDs and `Last-Event-ID` let a client resume a broken stream where the server supports it. `2026-07-28` removes resumption: when a stream breaks, the in-flight response is lost, and any new attempt is a new request with a new ID. The server may already have finished the work, so a tool that creates an invoice or sends a message may have done so even though no result arrived. Retry automatically only when repeating the call is safe, for example a read or a tool that takes an application-level idempotency key; otherwise check the outcome first, or ask the user, before sending a consequential call again.

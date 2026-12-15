@@ -61,6 +61,8 @@ The specification says senders **should** set timeouts on every request and SDKs
 
 A hosting platform or load balancer can close the connection before the client gives up. Measure the shortest limit on the actual path, including any proxy.
 
+![A fixed deadline ends at the original hard stop. In a separate timeline, received progress can refresh an idle timer when the client supports it, but never moves that fixed stop.](../figures/mcp-long-running-tools/deadline-versus-idle.webp "Where supported, progress can refresh an idle timer. It cannot extend a fixed wall-clock deadline.")
+
 ## Progress notifications
 
 A client that wants progress puts a `progressToken` in the request's `_meta`. The server **may** then send `notifications/progress` with that token, a `progress` value that **must** increase with each notification, an optional `total` and an optional `message`. Over Streamable HTTP these notifications travel on the response stream of the request they belong to.

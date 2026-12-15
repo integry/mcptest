@@ -176,6 +176,41 @@ const DIAGRAM_LABELS: Record<string, readonly DiagramLabel[]> = {
     ['Breaking', 80, 59, 77, 59],
     ['Manual review', 82, 91, 81, 92],
   ],
+  'mcp-tool-output-schemas-and-structured-content/two-result-channels': [
+    ['Tool result', 15.5, 65.91, 15.5, 65.91],
+    ['outputSchema', 53.25, 11.36, 53.25, 11.36],
+    ['structuredContent', 56.5, 35.45, 56.5, 35.45],
+    ['content', 53, 67.73, 53, 67.73],
+    ['Application code', 76.5, 44.09, 76.5, 44.09],
+    ['Model', 76.5, 91.36, 76.5, 91.36],
+  ],
+  'designing-production-mcp-server/shared-workflow-state': [
+    ['Call 1', 28.25, 41.82, 28.25, 41.82],
+    ['Call 2: job ID', 26, 63.18, 26, 63.18],
+    ['Worker A', 57.25, 12.27, 57.25, 12.27],
+    ['Worker B', 57.25, 89.09, 57.25, 89.09],
+    ['MCP client', 15, 80.91, 15, 80.91],
+    ['Shared store', 85, 67, 85, 67],
+  ],
+  'mcp-long-running-tools/deadline-versus-idle': [
+    ['Fixed deadline', 28.5, 17.27, 28.5, 17.27],
+    ['Call starts', 16.75, 40, 16.75, 40],
+    ['Hard stop', 71, 17.73, 71, 17.73],
+    ['Idle timer', 24.75, 62.27, 24.75, 62.27],
+    ['Progress', 40.75, 87.73, 40.75, 87.73],
+    ['Idle window', 59.75, 62.27, 59.75, 62.27],
+    ['Time', 87.5, 89.09, 87.5, 89.09],
+  ],
+  'mcp-tool-annotations-and-client-retries/lost-reply-retry': [
+    ['Read tool', 17, 15.91, 17, 15.91],
+    ['Write tool', 17.25, 57.27, 17.25, 57.27],
+    ['Reply lost', 38.25, 48.18, 38.25, 48.18],
+    ['Retry', 57.5, 25.91, 57.5, 25.91],
+    ['Repeat', 57.75, 67.73, 57.75, 67.73],
+    ['No write', 82.75, 46.36, 82.75, 46.36],
+    ['Duplicate risk', 82.25, 90.45, 82.25, 90.45],
+    ['Commit', 26.25, 84.09, 26.25, 84.09],
+  ],
 };
 export const rasterDiagramLabels = (slug: string, name: string) =>
   DIAGRAM_LABELS[`${slug}/${name}`] ?? [];

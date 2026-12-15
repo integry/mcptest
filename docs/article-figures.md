@@ -53,6 +53,9 @@ Set separate percentage coordinates for the wide and compact compositions.
 Keep each label in empty space or directly next to its node. Use the same
 facts in the alt text or caption so they are available without CSS or images.
 Already clear labels and brand marks in the illustration do not need duplicates.
+Use lettering in the artwork only where its composition calls for it; export it
+at a readable size in both versions and include the labeled relationships in the
+alt text. The figure test tracks which art has its own lettering.
 These annotations render in the article, not in GitHub’s raw WebP preview;
 review the rendered article at a phone and desktop width with the caption hidden.
 
@@ -154,6 +157,18 @@ The table tracks the original editorial backlog; mark new figures as they land.
 | `remote-mcp-server-with-express` | Request path: CORS, bearer authentication and the MCP handler | Illustrated |
 | `test-mcp-server-with-curl-and-postman` | Compare stateless requests and stateful initialization | Illustrated |
 
+| `connect-remote-mcp-server` | OAuth: challenge, consent and authenticated retry | Illustrated |
+| `remote-vs-local` | Side-by-side 2025 and 2026 HTTP lifecycles | Illustrated |
+| `mcp-vs-api-vs-function-calling` | One server shared by several hosts | Illustrated |
+| `deploy-remote-mcp-server` | The request path from public edge to handler | Illustrated |
+| `mcp-session-not-found-after-deploy` | Stateless placement versus sticky routing | Illustrated |
+| `mcp-error-connection-closed` | Local process evidence versus remote HTTP evidence | Illustrated |
+| `mcp-error-request-timed-out` | Three handler outcomes against one client deadline | Illustrated |
+| `designing-production-mcp-server` | Two workers using the same workflow store | Illustrated |
+| `mcp-tool-output-schemas-and-structured-content` | One result, separate destinations for text and structured data | Illustrated |
+| `mcp-tool-annotations-and-client-retries` | A lost reply after a read versus a committed write | Illustrated |
+| `mcp-long-running-tools` | Fixed deadline versus refreshable idle timer | Illustrated |
+
 Not planned: the client connection guides (`connect-mcp-server-to-*`,
 `add-remote-mcp-server-to-claude`), which need screenshots of signed-in
-clients, and the short `mcp-error-*` articles.
+clients. Illustrate short error articles when the comparison is more useful than the text alone.

@@ -101,13 +101,34 @@ describe('figures in the repository', () => {
   });
 });
 
-it('annotates the beginning, branches and outcomes of each workflow', () => {
+it('labels workflow artwork and places each raster exactly once', () => {
+  // These assets have lettering in both WebPs; overlaying it would duplicate
+  // it. Confirm the full description remains available as article text.
+  const labelsInArtwork = new Set([
+    'mcp-explained-for-everyone/host-client-server',
+    'connect-remote-mcp-server/oauth-round-trip',
+    'mcp-vs-api-vs-function-calling/one-server-many-hosts',
+    'remote-vs-local/http-session-lifecycles',
+    'deploy-remote-mcp-server/public-request-path',
+    'mcp-error-connection-closed/disconnect-evidence',
+    'mcp-error-request-timed-out/deadline-timeline',
+    'mcp-session-not-found-after-deploy/state-placement',
+  ]);
   const figures = loader.loadArticles()
     .flatMap(article => findFigures(article.content))
     .filter(figure => figure.raster);
-  expect(figures.length).toBeGreaterThanOrEqual(18);
-  for (const { slug, name } of figures) {
+  expect(figures.length).toBeGreaterThanOrEqual(30);
+  const keys = figures.map(({ slug, name }) => `${slug}/${name}`);
+  expect(new Set(keys).size).toBe(keys.length);
+  for (const key of labelsInArtwork) expect(keys).toContain(key);
+  for (const { slug, name, alt, caption } of figures) {
     const labels = rasterDiagramLabels(slug, name);
+    if (labelsInArtwork.has(`${slug}/${name}`)) {
+      expect(labels, name).toEqual([]);
+      expect(alt.length, name).toBeGreaterThan(55);
+      expect(caption?.length, name).toBeGreaterThan(35);
+      continue;
+    }
     expect(labels.length, name).toBeGreaterThanOrEqual(2);
     expect(new Set(labels.map(([text]) => text)).size, name).toBe(labels.length);
     labels.forEach(([, ...positions]) => positions.forEach(n => expect(n).toBeGreaterThan(0)));

@@ -57,6 +57,8 @@ You will see three words in MCP writing:
 
 A server mostly offers **tools**, which are actions with a name and a description, such as "search documentation" or "create task". Some servers also offer **resources** (data the app can read) and **prompts** (ready-made instructions). The [glossary](/learn/mcp-glossary) defines these and other terms in one or two sentences each.
 
+![You use a host app. Its MCP client sends requests to a server, which returns results and can offer tools, data and prompts.](../figures/mcp-explained-for-everyone/host-client-server.webp "The host is the app you use. Its client is the part that speaks MCP.")
+
 ## What a remote server is
 
 A server can run in two places.

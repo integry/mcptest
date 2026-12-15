@@ -36,6 +36,18 @@ const additionalIllustrations = [
   ['how-to-vet-an-mcp-server', 'limited-pilot'],
   ['remote-mcp-server-with-express', 'middleware-order'],
   ['test-mcp-server-with-curl-and-postman', 'choose-curl-sequence'],
+  ['mcp-explained-for-everyone', 'host-client-server'],
+  ['connect-remote-mcp-server', 'oauth-round-trip'],
+  ['mcp-vs-api-vs-function-calling', 'one-server-many-hosts'],
+  ['remote-vs-local', 'http-session-lifecycles'],
+  ['deploy-remote-mcp-server', 'public-request-path'],
+  ['mcp-error-connection-closed', 'disconnect-evidence'],
+  ['mcp-error-request-timed-out', 'deadline-timeline'],
+  ['mcp-session-not-found-after-deploy', 'state-placement'],
+  ['designing-production-mcp-server', 'shared-workflow-state'],
+  ['mcp-long-running-tools', 'deadline-versus-idle'],
+  ['mcp-tool-annotations-and-client-retries', 'lost-reply-retry'],
+  ['mcp-tool-output-schemas-and-structured-content', 'two-result-channels'],
 ] as const;
 
 for (const { width, javascriptEnabled } of [
@@ -46,13 +58,16 @@ for (const { width, javascriptEnabled } of [
     test.use({ viewport: { width, height: 900 }, javaScriptEnabled: javascriptEnabled });
 
     for (const [slug, art] of additionalIllustrations) {
-      test(`${slug} renders its caption and responsive image`, async ({ page }) => {
-        await page.goto(`/learn/${slug}`);
+      test(`${slug}/${art} renders its caption and responsive image`, async ({ page }) => {
+        await page.goto(slug === 'remote-vs-local' ? '/docs/remote-vs-local/' : `/learn/${slug}`);
         if (javascriptEnabled) {
           await page.keyboard.press('Shift');
           await expect(page.locator('.seo-shell-fallback')).toHaveCount(0);
         }
-        const figure = page.locator('.reading-prose figure.reading-figure--image');
+        const figure = page.locator('.reading-prose figure.reading-figure--image').filter({
+          has: page.locator(`img[src$="/${art}.webp"]`),
+        });
+        await expect(figure).toHaveCount(1);
         const image = figure.getByRole('img');
         await image.scrollIntoViewIfNeeded();
         await expect(image).toHaveAttribute('alt', /\S.{20}/);
@@ -66,6 +81,20 @@ for (const { width, javascriptEnabled } of [
         }));
         expect(measured.path).toBe(`/article-images/${slug}/${art}${suffix}.webp`);
         expect(measured.right).toBeLessThanOrEqual(width);
+        const geometry = await figure.evaluate(async element => {
+          await document.fonts.ready;
+          const picture = element.querySelector('img')!.getBoundingClientRect();
+          const boxes = Array.from(element.querySelectorAll('.reading-diagram-labels span'),
+            label => label.getBoundingClientRect());
+          return {
+            contained: boxes.every(box => box.width > 0 && box.left >= picture.left - 1
+              && box.right <= picture.right + 1 && box.top >= picture.top - 1 && box.bottom <= picture.bottom + 1),
+            intersect: boxes.some((a, i) => boxes.slice(i + 1).some(b =>
+              Math.min(a.right, b.right) - Math.max(a.left, b.left) > 0.5
+              && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0.5)),
+          };
+        });
+        expect(geometry).toEqual({ contained: true, intersect: false });
       });
     }
   });

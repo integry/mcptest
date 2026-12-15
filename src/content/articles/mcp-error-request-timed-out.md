@@ -64,6 +64,8 @@ Do not confuse this with a `-32001` in an HTTP 404 body. TypeScript SDK servers 
 
 ## How to confirm the cause
 
+![Compare handler completion with the client deadline: the handler completed before the deadline but the reply did not reach the client, completed too late, or never completed.](../figures/mcp-error-request-timed-out/deadline-timeline.webp "Correlate the same request ID in client and handler logs before changing the timeout.")
+
 - **Measure the deadline.** Note the time between sending the request and the error. A fixed value (60.0 seconds, for example) is a client deadline. A varying value suggests a proxy or network limit.
 - **Check whether the handler finished.** Log the request id and method when the handler starts and ends. If the server logged a finished response before the client gave up, the reply was lost (cause 2). If it finished later, the work is too slow (cause 1). If it never finished, the handler is stuck (cause 3).
 - **Time the same request directly, without the host or proxy.** For a 2025 server, initialize first and send the returned `Mcp-Session-Id` (if any) with the call:
