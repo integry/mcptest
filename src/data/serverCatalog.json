@@ -71094,5 +71094,49 @@
     "logoRetrievedAt": "2026-12-14",
     "logoLicenseNote": "Locally generated MA monogram for a community submission; it is not an official Magdir mark.",
     "homepageUrl": "https://magdir.com/mcp-server/"
+  },
+  {
+    "id": "playablenotes",
+    "name": "PlayableNotes",
+    "url": "https://playablenotes.com/mcp",
+    "description": "Turns photos of piano sheet music into editable scores and lets musicians transpose a piece, simplify one hand, or create a practice link for a student. Sign in with a PlayableNotes account through OAuth.",
+    "category": "Design",
+    "tags": [
+      "sheet-music",
+      "piano",
+      "music-notation",
+      "music-education",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://playablenotes.com/claude"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://playablenotes.com/claude"
+    },
+    "caveats": [
+      "The public endpoint returned HTTP 401 with an OAuth challenge. The signed-in handshake and tool list have not been verified."
+    ],
+    "logoUrl": "/server-logos/playablenotes.svg",
+    "logoSourceUrl": "https://playablenotes.com/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Favicon from the official PlayableNotes site. Trademark rights remain with PlayableNotes.",
+    "homepageUrl": "https://playablenotes.com/"
   }
 ]

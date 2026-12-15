@@ -20051,5 +20051,19 @@
     "message": "Negotiated stateful MCP 2025-11-25 at https://magdir.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://magdir.com/mcp",
     "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "playablenotes",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T06:45:09.076Z",
+    "message": "Authentication challenge at https://playablenotes.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://playablenotes.com/mcp",
+    "authorizationServers": [
+      "https://playablenotes.com"
+    ]
   }
 ]
