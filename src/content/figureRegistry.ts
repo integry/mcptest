@@ -41,5 +41,5 @@ export const loadFigure = (slug: string, name: string): Promise<FigureSvg> => {
 
 /** Loads every figure the Markdown places. A figure that fails to load is left for ArticleFigure to report. */
 export const loadFiguresFor = async (markdown: string): Promise<void> => {
-  await Promise.all(findFigures(markdown).map(figure => loadFigure(figure.slug, figure.name).catch(() => undefined)));
+  await Promise.all(findFigures(markdown).filter(figure => !figure.raster).map(figure => loadFigure(figure.slug, figure.name).catch(() => undefined)));
 };

@@ -40,7 +40,7 @@ An SSE response stream that the client was reading ended with a network error. T
 
 The SDK reports this through the transport's `onerror` and then tries to recover. On 2025 connections it reconnects a `GET` stream, or a `POST` stream that sent a resumable event id. 2026-07-28 streams cannot be resumed. The SDK never reconnects once the request's reply has already arrived. So the message is sometimes harmless noise and sometimes a lost reply.
 
-**Which era:** 2025 servers may keep a standalone `GET` stream open for server messages. 2026-07-28 servers have no `GET` stream; long-lived streams there are `subscriptions/listen` responses. Legacy HTTP+SSE clients report a different error: see [SSE error: Non-200 status code](/learn/mcp-error-sse-non-200-404).
+**Which stream failed?** On 2025 connections a standalone `GET` can carry server messages. On `2026-07-28`, a `subscriptions/listen` POST carries change notifications. A long tool call can also stream progress on its own POST. Reopening the subscription will not recover a lost tool result. For the older two-endpoint HTTP+SSE transport, see [SSE error: Non-200 status code](/learn/mcp-error-sse-non-200-404).
 
 ## Likely causes {#likely-causes-ranked-by-the-report-evidence}
 
@@ -70,7 +70,7 @@ Run the same command against the origin, bypassing the proxy. If the origin stre
 
 ## Fix for client users
 
-- Check whether a new read-only request works after the error. If it does, the reconnect worked.
+- Try a new read-only request. Success shows the endpoint is reachable again, not that the earlier call completed or the subscription is active.
 - If the error repeats at a fixed idle interval, give the publisher the interval and timestamps.
 - If it follows every request, include the method and whether the request completed.
 - Do not repeat a write automatically. A lost reply does not tell you whether the server ran it.

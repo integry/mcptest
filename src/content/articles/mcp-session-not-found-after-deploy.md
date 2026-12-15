@@ -138,6 +138,8 @@ Keep returning 404 for an unknown id. A 400, 401 or 500 hides the signal that te
 
 ### Choose where the state lives
 
+![Without a transport session, a request can reach either replica. With sticky routing, requests for the same session keep reaching its owner.](../figures/mcp-session-not-found-after-deploy/state-placement.webp "Sticky routing preserves the route, not in-memory state when the owner restarts.")
+
 | Approach | Helps with | Limitation |
 | --- | --- | --- |
 | Stateless serving | No session lookup at all, on any replica | Server-initiated requests (sampling, elicitation) and standalone streams need sessions in 2025 |

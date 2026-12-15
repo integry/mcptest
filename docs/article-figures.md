@@ -1,12 +1,13 @@
 # Article figures
 
-Learn articles can carry diagrams. A figure is a hand-authored SVG file that
-is inlined into the page, so it uses the site's tokens and follows the light
-and dark themes. This note covers the syntax, the SVG contract, the style and
+Learn articles can carry editorial WebP illustrations or precise inline SVG
+diagrams. Use an illustration when a concrete image makes the topic easier
+to grasp. Reserve screenshots for articles that discuss an interface, and
+keep the article's technical explanation in readable text. This note covers the syntax, the SVG contract, the style and
 the backlog of articles that still need a figure. `src/content/figures.ts`
 holds the rules and `src/content/figures.test.tsx` and the build enforce them.
 
-## Adding a figure
+## Adding an inline SVG
 
 1. Save the SVG as `src/content/figures/<article-slug>/<name>.svg`. The
    directory is the slug of the one article that uses it; `<name>` is
@@ -29,6 +30,37 @@ holds the rules and `src/content/figures.test.tsx` and the build enforce them.
 
 Articles take no other images. A figure file that no article places fails the
 build, as does a placed figure with no file.
+
+## Editorial illustrations
+
+- Save single-frame lossy WebP at 1200×700 and a tightly composed 640×360
+  `<name>-compact.webp` version for phones, each at most 160 KiB, under
+  `public/article-images/<article-slug>/<name>.webp`.
+- Use the existing Markdown syntax with `.webp` instead of `.svg`:
+  `![Describe what is pictured](../figures/<article-slug>/<name>.webp "Explain its connection to the guide.")`.
+- Show one subject or workflow per image. Keep commands and guidance readers need to copy in the prose. Alt text
+  describes the workflow; the caption connects it to the article.
+- Workflow art should explain something that prose or a card cannot: request
+  direction, elapsed time, branching, trust boundaries, or shared state. Use
+  original artwork and keep labels short. Check every arrow and end state
+  against the guide, then inspect the exported images at both desktop and
+  phone widths. Do not rasterize HTML cards or copy guide text into the art.
+
+For workflow art, label what begins the flow, what makes each branch distinct,
+and what the reader receives at the end. Use short, editable labels in the
+shared raster annotation map in `src/content/figures.ts`.
+Set separate percentage coordinates for the wide and compact compositions.
+Leave visible clearance between labels and arrows, outlines, dividing rules,
+and neighboring labels. At narrow widths, shorten the label or adjust the
+diagram rather than moving its label so far that it appears to name a different
+node. Use the same facts in the alt text or caption so they are available
+without CSS or images.
+Already clear labels and brand marks in the illustration do not need duplicates.
+Use lettering in the artwork only where its composition calls for it; export it
+at a readable size in both versions and include the labeled relationships in the
+alt text. The figure test tracks which art has its own lettering.
+These annotations render in the article, not in GitHub’s raw WebP preview;
+review the rendered article at a phone and desktop width with the caption hidden.
 
 ## SVG contract
 
@@ -108,20 +140,38 @@ The table tracks the original editorial backlog; mark new figures as they land.
 | `remote-vs-local` | Structure: stdio next to Streamable HTTP |  Illustrated |
 | `mcp-vs-api-vs-function-calling` | Structure: where each one sits between model and service |  Illustrated |
 | `troubleshooting` | Decision tree: from symptom to the guide that fixes it |  Illustrated |
-| `remote-mcp-server-401-unauthorized` | Sequence: challenge, discovery and retry, with the failure points | |
+| `remote-mcp-server-401-unauthorized` | Sequence: challenge, discovery and retry, with the failure points |  Illustrated |
 | `mcp-cors-headers-for-browser-clients` | Sequence: preflight and the actual request |  Illustrated |
 | `mcp-session-not-found-after-deploy` | Sequence: a session id reaching an instance that does not have it |  Illustrated |
-| `mcp-long-running-tools` | Sequence: progress and completion of a long call | |
-| `mcp-406-not-acceptable-415-and-405` | Decision tree: which header or method produces each status | |
-| `should-you-build-mcp-server` | Decision tree: build, wrap an API, or neither | |
-| `mcp-server-authentication-patterns` | Decision tree: choosing an authentication pattern | |
-| `mcp-server-connected-but-no-tools` | Decision tree: why a connected server lists no tools | |
-| `convert-local-stdio-mcp-server-to-remote` | Structure: before and after the conversion | |
+| `mcp-long-running-tools` | Compare native Tasks and the portable job/status pattern | Illustrated |
+| `mcp-406-not-acceptable-415-and-405` | Decision tree: which header or method produces each status |  Illustrated |
+| `should-you-build-mcp-server` | Decision tree: build, wrap an API, or neither |  Illustrated |
+| `mcp-server-authentication-patterns` | Decision tree: choosing an authentication pattern |  Illustrated |
+| `mcp-server-connected-but-no-tools` | Decision tree: why a connected server lists no tools |  Illustrated |
+| `convert-local-stdio-mcp-server-to-remote` | Structure: before and after the conversion |  Illustrated |
 | `mcp-bot-protection-blocking-clients` | Sequence: a client request stopped at the bot-protection layer | |
-| `mcp-oauth-2-1-reference` | Structure: the metadata documents and what points to what | |
+| `mcp-oauth-2-1-reference` | Request path: the challenge, protected resource and issuer documents | Illustrated |
 | `mcp-protocol-timeline` | Timeline: protocol revisions | |
 | `mcp-protocol-versions-explained` | Sequence: version negotiation |  Illustrated |
+| `mcp-tool-errors-agents-can-act-on` | Compare protocol and tool-result failures | Illustrated |
+| `which-mcp-tool-changes-break-clients` | Decision guide: additive changes, breaks and manual review | Illustrated |
+| `make-mcp-server-discoverable` | Decision guide: Server Card, AI Catalog and Registry | Illustrated |
+| `how-to-vet-an-mcp-server` | Workflow: scope, limited pilot and approval decision | Illustrated |
+| `remote-mcp-server-with-express` | Request path: CORS, bearer authentication and the MCP handler | Illustrated |
+| `test-mcp-server-with-curl-and-postman` | Compare stateless requests and stateful initialization | Illustrated |
+
+| `connect-remote-mcp-server` | OAuth: challenge, consent and authenticated retry | Illustrated |
+| `remote-vs-local` | Side-by-side 2025 and 2026 HTTP lifecycles | Illustrated |
+| `mcp-vs-api-vs-function-calling` | One server shared by several hosts | Illustrated |
+| `deploy-remote-mcp-server` | The request path from public edge to handler | Illustrated |
+| `mcp-session-not-found-after-deploy` | Stateless placement versus sticky routing | Illustrated |
+| `mcp-error-connection-closed` | Local process evidence versus remote HTTP evidence | Illustrated |
+| `mcp-error-request-timed-out` | Three handler outcomes against one client deadline | Illustrated |
+| `designing-production-mcp-server` | Two workers using the same workflow store | Illustrated |
+| `mcp-tool-output-schemas-and-structured-content` | One result, separate destinations for text and structured data | Illustrated |
+| `mcp-tool-annotations-and-client-retries` | A lost reply after a read versus a committed write | Illustrated |
+| `mcp-long-running-tools` | Fixed deadline versus refreshable idle timer | Illustrated |
 
 Not planned: the client connection guides (`connect-mcp-server-to-*`,
 `add-remote-mcp-server-to-claude`), which need screenshots of signed-in
-clients, and the short `mcp-error-*` articles.
+clients. Illustrate short error articles when the comparison is more useful than the text alone.

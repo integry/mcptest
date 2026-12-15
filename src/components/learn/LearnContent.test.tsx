@@ -236,28 +236,29 @@ describe('Learn index', () => {
     ]);
   });
 
-  it('renders a track-grouped list with title, summary, reading time, and level', () => {
+  it('groups all canonical articles exactly once under linkable topics without changing reading tracks', () => {
     const container = render(<LearnIndex />);
-
     expect(container.querySelector('h1')?.textContent).toBe('Learn MCP');
-    expect(container.querySelector('.learn-grid, .learn-card')).toBeNull();
-    const trackHeadings = Array.from(container.querySelectorAll('.learn-track h2'), heading => heading.textContent);
-    expect(trackHeadings).toEqual(['Understand', 'Use', 'Build', 'Reference', 'Compare']);
-    for (const link of container.querySelectorAll<HTMLAnchorElement>('.learn-track-jumps a')) {
+    const jumps = container.querySelectorAll<HTMLAnchorElement>('.learn-track-jumps a');
+    expect(jumps.length).toBeGreaterThan(TRACK_NAVIGATION.length);
+    for (const link of jumps) {
       expect(container.querySelector(link.hash)?.querySelector('h2')?.textContent).toBe(link.textContent);
     }
-    expect(container.querySelectorAll('.learn-track-description')).toHaveLength(5);
+    for (const track of TRACK_NAVIGATION) {
+      expect(container.querySelector(`#track-${track.id}`)).not.toBeNull();
+    }
     expect(container.querySelectorAll('.learn-track-item')).toHaveLength(LEARN_ARTICLES.length);
     for (const article of LEARN_ARTICLES) {
       const link = container.querySelector<HTMLAnchorElement>(`.learn-track-item-link[href="${article.path}"]`);
-      expect(link?.querySelector('.learn-track-item-title')?.textContent).toBe(`${article.title} →`);
+      expect(link?.querySelector('.learn-track-item-title')?.textContent).toBe(article.navTitle);
+      expect(link?.title).toBe(article.title);
+      expect(link?.querySelector('.learn-track-item-meta')?.textContent).toBe(`${article.readingTimeMinutes} min`);
       expect(getLearnArticleFromPath(link!.getAttribute('href')!)).toBe(article);
-      const item = link!.closest('.learn-track-item')!;
-      expect(item.querySelector('.learn-track-item-summary')?.textContent).toBe(article.summary);
-      expect(item.querySelector('.learn-track-item-meta')?.textContent).toContain(`${article.readingTimeMinutes} min read`);
     }
-    expect(container.textContent).toContain(`${LEARN_ARTICLES[0].readingTimeMinutes} min read`);
-    expect(container.textContent).toContain('Practitioner');
+    expect(container.querySelector('#track-troubleshoot a[href="/docs/troubleshooting"]')).not.toBeNull();
+    expect(container.querySelector('#track-troubleshoot a[href$="/mcp-error-invalid-host-header"]')).not.toBeNull();
+    expect(container.querySelector('#track-build a[href$="/remote-mcp-server-with-express"]')).not.toBeNull();
+    expect(container.querySelector('#track-testing a[href="/docs/testing-guide"]')).not.toBeNull();
   });
 });
 

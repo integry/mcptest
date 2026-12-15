@@ -75,6 +75,8 @@ Client schemas differ. VS Code's older `.vscode/mcp.json` uses `servers` instead
 
 Add the same endpoint without copying an access token into the URL. On the first protocol request, a protected server should return `401 Unauthorized` with a `WWW-Authenticate: Bearer` challenge. MCP authorization uses protected resource metadata to tell the client which authorization server can issue a token for this MCP server.
 
+![The client calls the MCP server and receives a 401 challenge. It opens sign-in and consent, obtains a token and retries the server call with that token.](../figures/connect-remote-mcp-server/oauth-round-trip.webp "Sign-in happens with the authorization service. After consent, the client uses the resulting token to retry the MCP server.")
+
 A conforming client then opens a browser. Check the address bar before you sign in, review the requested scopes, approve, and return to the client. After the code exchange, the client retries the MCP request with a bearer access token. The server must check that the token was issued for this server, not merely that its signature is valid.
 
 When a client offers manual OAuth fields, do not assume you need them. The client can usually identify itself automatically, with a Client ID Metadata Document (CIMD) or Dynamic Client Registration (DCR). The `2026-07-28` specification deprecates DCR in favour of CIMD, but many clients and providers still use it. Enter a manual client ID (and, for confidential clients, a secret) only when the authorization server requires a pre-registered client. See [OAuth for MCP explained](/learn/oauth-for-mcp-explained) for the full sequence, and the [MCP OAuth checker](/tools/oauth-check) to test each discovery step without signing in.

@@ -59,6 +59,26 @@ for (const entry of ['landing page', 'in-app navigation'] as const) {
   });
 }
 
+for (const width of [1440, 390]) {
+  test(`reaches a topic straight from the main menu at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/tools/discovery');
+    await expect(page.locator('.seo-shell-fallback')).toHaveCount(0);
+    if (width < 1180) await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
+    const nav = page.getByRole('navigation', { name: 'Main', exact: true });
+    const shortcut = nav.getByRole('link', { name: 'Troubleshooting', exact: true });
+    await shortcut.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/guides#track-troubleshoot$/);
+    await expect(page.locator('.mobile-sidebar')).toBeHidden();
+    const section = page.locator('#track-troubleshoot');
+    await expect(section.locator('h2')).toBeInViewport();
+    await expect(section).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(section.getByRole('link').first()).toBeFocused();
+  });
+}
+
 test.describe('sidebar navigation', () => {
   test('groups hub destinations and reaches every entry by keyboard', async ({ page }) => {
     // Wait for the app to replace the static shell, so the mount does not
@@ -240,7 +260,8 @@ test('router restores the content column and focuses the new page', async ({ pag
 });
 
 for (const { path, selector } of [
-  { path: '/learn', selector: '.learn-track-jumps a[href^="#track-"]' },
+  // Use a middle topic: compact final groups reach the end before they can align at 16px.
+  { path: '/learn', selector: '.learn-track-jumps a[href="#track-build"]' },
   { path: '/learn/mcp-clients-compared', selector: '.reading-outline a[href^="#"]' },
 ]) {
   test(`restores native fragment history created on ${path} before the router mounts`, async ({ page }) => {

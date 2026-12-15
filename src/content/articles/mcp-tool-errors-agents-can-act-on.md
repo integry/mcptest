@@ -55,6 +55,8 @@ The SDKs mostly make that choice for you. Measured with TypeScript SDK 2.4.0 and
 
 The Python row matters most: an unexpected exception reaches the model with no detail, by design, so nothing internal leaks. Raise `ToolError` with a message written for the model, or return an `isError` result yourself. In TypeScript, every thrown message reaches the model, including whatever an upstream library put in it, so catch unexpected exceptions, log them, and return a generic `isError` result, as the samples below do.
 
+![A malformed request belongs in the JSON-RPC error channel. When a valid call cannot complete its tool operation, an error result gives the agent a way to recover.](../figures/mcp-tool-errors-agents-can-act-on/failure-channel.webp "Use the tool result to communicate actionable failures from an otherwise valid call.")
+
 ## Say how to fix it and whether to retry
 
 An agent decides its next step from the text alone. Every error message should answer three questions:
