@@ -6141,7 +6141,7 @@
       "kind": "publisher",
       "url": "https://developer.paddle.com/sdks/ai/paddle-mcp/"
     },
-    "relevance": 91,
+    "relevance": 94,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -11495,7 +11495,7 @@
       "kind": "publisher",
       "url": "https://docs.vapi.ai/sdk/mcp-server"
     },
-    "relevance": 91,
+    "relevance": 94,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -13173,7 +13173,7 @@
       "kind": "mcp-registry",
       "url": "https://registry.modelcontextprotocol.io/v0.1/servers/com.icons8%2Ficons8/versions/1.0.0"
     },
-    "relevance": 91,
+    "relevance": 94,
     "transport": "streamable-http",
     "requiresOAuth": true,
     "authType": "oauth",
@@ -19560,7 +19560,7 @@
         "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aea436503648191bc0e28ec0aa2a046"
       }
     ],
-    "relevance": 94,
+    "relevance": 97,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -35529,7 +35529,7 @@
         "url": "https://claude.ai/directory/9b3ad81e-d911-450f-b295-795a31cde29f"
       }
     ],
-    "relevance": 87,
+    "relevance": 90,
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
@@ -45163,7 +45163,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-11-25",
     "logoLicenseNote": "Unofficial, locally generated fallback monogram for WeInc Instant Website.",
-    "relevance": 90
+    "relevance": 93
   },
   {
     "id": "weinc-domain-for-anything",
@@ -71069,5 +71069,1484 @@
     "logoRetrievedAt": "2026-12-13",
     "logoLicenseNote": "Official Polradar site mark, the publisher’s own mark; trademark rights remain with Polradar.",
     "homepageUrl": "https://polradar.com"
+  },
+  {
+    "id": "homh",
+    "name": "Homh",
+    "url": "https://mcp-prod.homh.com/mcp",
+    "description": "Finds HVAC, plumbing and electrical contractors that can service a residential problem at a given location, asks each contractor's booking questions, and books, checks or cancels real appointments. No authentication is required.",
+    "category": "Marketplace",
+    "tags": [
+      "home-services",
+      "contractors",
+      "booking",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/c0c916c9-cb3d-48ad-9ba3-323077d08849"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.c0c916c9-cb3d-48ad-9ba3-323077d08849",
+        "url": "https://claude.ai/directory/c0c916c9-cb3d-48ad-9ba3-323077d08849"
+      }
+    ],
+    "relevance": 93,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Anonymous initialization lists 5 tools on December 15, 2026.",
+      "book-appointment creates a real job in the contractor's scheduling system and shares the homeowner's details with that contractor.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://www.homh.com",
+    "logoUrl": "/server-logos/homh.svg",
+    "logoSourceUrl": "https://www.homh.com/icon.svg?icon.0zqu31vj44i_-.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Homh site icon from homh.com; trademark rights remain with Homh."
+  },
+  {
+    "id": "r3",
+    "name": "R3",
+    "url": "https://mcp.r3js.org/mcp",
+    "description": "Builds and edits projects in R3, a browser studio for 3D worlds, music and games: scenes, physics, scripts, songs, voxel worlds, textures, sounds and shared code modules, and publishes or rolls back releases. Sign in with an R3 account through OAuth; R3 also issues keys for headless use.",
+    "category": "Design",
+    "tags": [
+      "3d",
+      "game-development",
+      "music",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/ebdb78b1-78bf-4f82-a977-2c6fb05d8455"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.ebdb78b1-78bf-4f82-a977-2c6fb05d8455",
+        "url": "https://claude.ai/directory/ebdb78b1-78bf-4f82-a977-2c6fb05d8455"
+      }
+    ],
+    "relevance": 93,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://r3js.org/documentation/mcp"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "The directory import recorded an anonymous handshake for this endpoint, but the validator received an OAuth challenge on December 15, 2026.",
+      "Some tools, such as client management and release delivery, need a paid R3 plan.",
+      "The R3 MCP documentation at r3js.org/documentation/mcp does not print the endpoint URL, so the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://r3js.org",
+    "logoUrl": "/server-logos/r3.png",
+    "logoSourceUrl": "https://r3js.org/apple-touch-icon.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official R3 app icon (180x180 transparent PNG) from r3js.org; trademark rights remain with R3."
+  },
+  {
+    "id": "optimnow-cloud-finops",
+    "name": "OptimNow Cloud FinOps",
+    "url": "https://mcp.optimnow.io/mcp",
+    "description": "Reads OptimNow's FinOps guidance on cloud and AI spend (billing mechanics, commitments, allocation and chargeback, forecasting and governance) and step-by-step runbooks for detecting and fixing cloud waste on AWS, Azure, GCP and OCI. No authentication is required.",
+    "category": "Cloud",
+    "tags": [
+      "finops",
+      "cloud-costs",
+      "knowledge-base",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://github.com/OptimNow/cloud-finops-skills"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.d5331d2a-bd3e-49d6-bd55-f166ed07df24",
+        "url": "https://claude.ai/directory/d5331d2a-bd3e-49d6-bd55-f166ed07df24"
+      }
+    ],
+    "relevance": 92,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Anonymous initialization lists 7 tools on December 15, 2026."
+    ],
+    "homepageUrl": "https://www.optimnow.io",
+    "sourceUrl": "https://github.com/OptimNow/cloud-finops-skills",
+    "logoUrl": "/server-logos/optimnow-cloud-finops.png",
+    "logoSourceUrl": "https://static.wixstatic.com/media/a0969b_a4c99cb1c640475fbd83babe6bee2912%7Emv2.png/v1/fill/w_192%2Ch_192%2Clg_1%2Cusm_0.66_1.00_0.01/a0969b_a4c99cb1c640475fbd83babe6bee2912%7Emv2.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official OptimNow site icon (192x192 PNG) from optimnow.io, re-encoded losslessly with an opaque alpha channel and no pixel changes; trademark rights remain with OptimNow."
+  },
+  {
+    "id": "backstage",
+    "name": "Backstage",
+    "url": "https://mcp.backstage.com/mcp",
+    "description": "Searches public casting calls and paid or gifted UGC creator jobs on Backstage, the casting and talent marketplace, and reads listing details and similar listings. This is Backstage the casting platform, not Spotify's Backstage developer portal. Searching needs no sign-in.",
+    "category": "Search",
+    "tags": [
+      "casting",
+      "jobs",
+      "entertainment",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://mcp.backstage.com/docs/ai-connector"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.510df260-8bc1-461b-a2cf-4a3b9ee84f36",
+        "url": "https://claude.ai/directory/510df260-8bc1-461b-a2cf-4a3b9ee84f36"
+      }
+    ],
+    "relevance": 92,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 7 tools on December 15, 2026. The server also publishes OAuth protected-resource metadata; authenticated tool calls are unverified.",
+      "The connector is read-only: it searches public listings, and applying happens on backstage.com."
+    ],
+    "homepageUrl": "https://www.backstage.com",
+    "logoUrl": "/server-logos/backstage.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "podscribe",
+    "name": "Podscribe",
+    "url": "https://backend.podscribe.ai/api/public/mcp",
+    "description": "Answers questions about podcast and audio advertising from the Podscribe data the user can access: campaigns, attribution, audience, shows, publishers, creatives and planning. Tool calls need a Podscribe MCP API key or an OAuth sign-in.",
+    "category": "Analytics",
+    "tags": [
+      "podcast-advertising",
+      "attribution",
+      "audio-ads",
+      "api-key"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://help.podscribe.com/faq/pwCgkb2r3NPdJp2Dt8Kknp/mcp-faq/8sYQazzBRDbx7gwqqdKkwd"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.415c44e0-9055-46d0-bf51-dbe425b160ff",
+        "url": "https://claude.ai/directory/415c44e0-9055-46d0-bf51-dbe425b160ff"
+      }
+    ],
+    "relevance": 92,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "api-key",
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 1 tool on December 15, 2026. The server also publishes OAuth protected-resource metadata; authenticated tool calls are unverified.",
+      "Tool calls need an MCP API key created under Settings → AI Chat → External Access in Podscribe, or an OAuth sign-in; anonymous tool calls are not supported."
+    ],
+    "homepageUrl": "https://podscribe.com",
+    "logoUrl": "/server-logos/podscribe.png",
+    "logoSourceUrl": "https://res.cloudinary.com/helpkit/image/upload/v1723582649/podscribe_favicon_Image_Url_fe857a0055.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Podscribe icon used as the favicon of the publisher's help center at help.podscribe.com; trademark rights remain with Podscribe."
+  },
+  {
+    "id": "gondola-ai",
+    "name": "Gondola",
+    "url": "https://mcp.gondola.ai/mcp",
+    "description": "Searches hotels with cash and loyalty-points prices, flights with optional award pricing, rental cars and live events, and reads the user's loyalty balances, trips and rate alerts. After an OAuth sign-in it can also book hotels, flights and rental cars with a saved payment method.",
+    "category": "Search",
+    "tags": [
+      "travel",
+      "hotels",
+      "loyalty-points",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.gondola.ai/help/mcp-oauth-integration"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.f43501a4-8d9a-4bc5-9c2f-622e5d04563c",
+        "url": "https://claude.ai/directory/f43501a4-8d9a-4bc5-9c2f-622e5d04563c"
+      }
+    ],
+    "relevance": 92,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "alternativeEndpoints": [
+      {
+        "url": "https://mcp.gondola.ai/mcp/auth",
+        "authType": "oauth",
+        "description": "Interactive endpoint for signed-in clients (OAuth with PKCE), documented by Gondola. It returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026."
+      }
+    ],
+    "caveats": [
+      "Anonymous initialization on December 15, 2026 completed and tools/list returned 47 tools, each declaring an OAuth scope (mcp:read, mcp:write or mcp:book). resources/list and prompts/list answered \"authentication required\", so no capability snapshot is stored.",
+      "Gondola documents /mcp as a public registry-discovery endpoint that serves initialize, ping and tools/list anonymously with a per-IP rate limit. Tool calls need the OAuth endpoint /mcp/auth."
+    ],
+    "homepageUrl": "https://www.gondola.ai",
+    "logoUrl": "/server-logos/gondola-ai.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "pci-concursos",
+    "name": "PCI Concursos",
+    "url": "https://mcp.pciconcursos.com.br/mcp",
+    "description": "Searches open Brazilian public-sector job competitions (concursos públicos) by role, city, region or free text, and finds past exam papers with answer keys in the PCI Concursos archive. No authentication is required.",
+    "category": "Search",
+    "tags": [
+      "jobs",
+      "public-sector",
+      "brazil",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.pciconcursos.com.br/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.7c92b180-5e58-45c3-90ce-b344915d7fa9",
+        "url": "https://claude.ai/directory/7c92b180-5e58-45c3-90ce-b344915d7fa9"
+      }
+    ],
+    "relevance": 92,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Anonymous initialization lists 5 tools on December 15, 2026.",
+      "Tool descriptions and results are in Portuguese."
+    ],
+    "homepageUrl": "https://www.pciconcursos.com.br",
+    "logoUrl": "/server-logos/pci-concursos.png",
+    "logoSourceUrl": "https://www.pciconcursos.com.br/logo.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official PCI Concursos logo (512x512 PNG) from pciconcursos.com.br, re-encoded losslessly with an opaque alpha channel and no pixel changes; trademark rights remain with PCI Concursos."
+  },
+  {
+    "id": "sketchy-medical",
+    "name": "Sketchy",
+    "url": "https://cortex-api.sketchy.com/mcp",
+    "description": "Searches the Sketchy visual-learning library for the Medical, MCAT, PA and NP programs: lessons by course and chapter, the symbols and scenes in each sketch, and clinical cases with chief complaint and diagnosis.",
+    "category": "Reference",
+    "tags": [
+      "medical-education",
+      "study",
+      "exam-prep",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://help.sketchy.com/content/sketchy-ai-plugin-connector-mcp-integration-faqs"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.654d3a64-8682-49a1-9037-9b43766fc670",
+        "url": "https://claude.ai/directory/654d3a64-8682-49a1-9037-9b43766fc670"
+      }
+    ],
+    "relevance": 91,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Anonymous initialization lists 2 tools on December 15, 2026.",
+      "Sketchy's setup steps for Claude and ChatGPT include a sign-in; tool results without a Sketchy account are unverified."
+    ],
+    "homepageUrl": "https://www.sketchy.com",
+    "logoUrl": "/server-logos/sketchy-medical.png",
+    "logoSourceUrl": "https://cdn.prod.website-files.com/5ff7c807d65e6f24ae2a3369/615474283cc2d97ca13dd5e6_sketchy-webclip.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Sketchy web clip icon (256x256 transparent PNG) from sketchy.com; trademark rights remain with Sketchy."
+  },
+  {
+    "id": "musicatlas",
+    "name": "MusicAtlas",
+    "url": "https://mcp.musicatlas.ai/mcp",
+    "description": "Finds tracks and artists that sound similar to a given recording or artist, describes a released recording's sound, style and instrumentation, and finds MusicAtlas playlists for a mood, genre or activity. No authentication is required.",
+    "category": "Search",
+    "tags": [
+      "music",
+      "recommendations",
+      "audio-similarity",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://musicatlas.ai/developer/mcp/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.7cb7c48f-4544-4a80-8585-8c1d82473dc1",
+        "url": "https://claude.ai/directory/7cb7c48f-4544-4a80-8585-8c1d82473dc1"
+      }
+    ],
+    "relevance": 91,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Anonymous initialization lists 5 tools on December 15, 2026. The server also exposes 1 UI resource for an interactive player.",
+      "MusicAtlas describes the MCP server as available for public music discovery and experimentation, with access and rate limits."
+    ],
+    "homepageUrl": "https://musicatlas.ai",
+    "logoUrl": "/server-logos/musicatlas.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "entscheidsuche",
+    "name": "entscheidsuche.ch",
+    "url": "https://mcp.entscheidsuche.ch/mcp",
+    "description": "Searches Swiss court decisions on entscheidsuche.ch, from the Federal Supreme Court and cantonal courts in German, French and Italian, by keyword, meaning or case number, lists courts and chambers, and fetches full decision texts. No authentication is required.",
+    "category": "Reference",
+    "tags": [
+      "case-law",
+      "switzerland",
+      "legal-research",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://github.com/entscheidsuche/entscheidsuche-mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.989c33ef-5a3d-4bfd-9fc8-dc9efc76a973",
+        "url": "https://claude.ai/directory/989c33ef-5a3d-4bfd-9fc8-dc9efc76a973"
+      }
+    ],
+    "relevance": 91,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "caveats": [
+      "Anonymous initialization lists 9 tools on December 15, 2026."
+    ],
+    "homepageUrl": "https://entscheidsuche.ch",
+    "sourceUrl": "https://github.com/entscheidsuche/entscheidsuche-mcp",
+    "logoUrl": "/server-logos/entscheidsuche.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "easygerber",
+    "name": "EasyGerber",
+    "url": "https://www.easygerber.com/api/mcp",
+    "description": "Designs printed circuit boards: searches published parts, creates and edits boards, routes layouts and exports editable backups or Gerber manufacturing packages. Guests can start without signing in; saved account boards need an OAuth sign-in.",
+    "category": "Design",
+    "tags": [
+      "pcb-design",
+      "electronics",
+      "gerber",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.easygerber.com/agents"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.0ac65b0a-ae37-4a75-ac8d-4aaf780cb473",
+        "url": "https://claude.ai/directory/0ac65b0a-ae37-4a75-ac8d-4aaf780cb473"
+      }
+    ],
+    "relevance": 91,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "alternativeEndpoints": [
+      {
+        "url": "https://www.easygerber.com/api/mcp/account",
+        "authType": "oauth",
+        "description": "Account-first endpoint documented by EasyGerber for clients that authorize only during setup. It uses a separate authorization from /api/mcp and returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026."
+      }
+    ],
+    "caveats": [
+      "Anonymous initialization lists 16 tools on December 15, 2026. The server also publishes OAuth protected-resource metadata; authenticated tool calls are unverified."
+    ],
+    "homepageUrl": "https://www.easygerber.com",
+    "logoUrl": "/server-logos/easygerber.svg",
+    "logoSourceUrl": "https://www.easygerber.com/icon.svg?icon.39xgox6oh_5pq.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official EasyGerber site icon from easygerber.com; trademark rights remain with EasyGerber."
+  },
+  {
+    "id": "newsflash",
+    "name": "Newsflash",
+    "url": "https://newsflash.sh/mcp",
+    "description": "Queries a deduplicated graph of news events built from tracked sources, fetches each event with its corroborating articles, searches raw articles and lists sources. Works without a key; a free or paid key passed as a bearer token raises the limits and the lookback window.",
+    "category": "Search",
+    "tags": [
+      "news",
+      "events",
+      "articles",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://github.com/zatmonkey/newsflash"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.11318e67-3abc-41a1-923f-79fe66eeffcf",
+        "url": "https://claude.ai/directory/11318e67-3abc-41a1-923f-79fe66eeffcf"
+      }
+    ],
+    "relevance": 91,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "api-key",
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous initialization lists 5 tools on December 15, 2026. The server also publishes OAuth protected-resource metadata; authenticated tool calls are unverified.",
+      "Without a key the server allows 50 requests per day per IP address with a 24-hour lookback; the free key allows 1,000 requests per day and the premium tier the full five-year archive."
+    ],
+    "homepageUrl": "https://newsflash.sh",
+    "sourceUrl": "https://github.com/zatmonkey/newsflash",
+    "logoUrl": "/server-logos/newsflash.svg",
+    "logoSourceUrl": "https://newsflash.sh/icon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Newsflash site icon from newsflash.sh; trademark rights remain with Newsflash."
+  },
+  {
+    "id": "epidemic-sound",
+    "name": "Epidemic Sound",
+    "url": "https://mcp.epidemicsound.com/mcp-service/mcp",
+    "description": "Searches Epidemic Sound music and sound effects, works with track versions, and creates track adaptations and voiceovers. Sign in with an Epidemic Sound account through OAuth, or send an MCP Server API key as a bearer token.",
+    "category": "Design",
+    "tags": [
+      "music",
+      "sound-effects",
+      "royalty-free",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://developers.epidemicsound.com/docs/mcp/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.22881af6-2167-48e7-9c94-85faf7e3aff7",
+        "url": "https://claude.ai/directory/22881af6-2167-48e7-9c94-85faf7e3aff7"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "alternativeAuthTypes": [
+      "api-key"
+    ],
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://developers.epidemicsound.com/docs/mcp/"
+    },
+    "alternativeEndpoints": [
+      {
+        "url": "https://www.epidemicsound.com/a/mcp-service/listed/mcp",
+        "authType": "oauth",
+        "description": "Client-directory-specific path used by the Claude directory listing, which leaves out the voiceover and track adaptation tools. It returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026."
+      }
+    ],
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.epidemicsound.com",
+    "logoUrl": "/server-logos/epidemic-sound.png",
+    "logoSourceUrl": "https://www.epidemicsound.com/staticfiles/public-pages/icon.ico",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Epidemic Sound site icon (128x128 PNG served as icon.ico) from epidemicsound.com; trademark rights remain with Epidemic Sound."
+  },
+  {
+    "id": "swifteq-zendesk",
+    "name": "Swifteq Zendesk MCP",
+    "url": "https://mcp.swifteq.com/api/mcp/mcp",
+    "description": "Connects a Zendesk Support or Suite account through Swifteq to search and update tickets, build KPI reports, and curate macros and Help Center articles. Sign in with a Swifteq account through OAuth.",
+    "category": "CRM",
+    "tags": [
+      "zendesk",
+      "customer-support",
+      "tickets",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.swifteq.com/zendesk-mcp-server"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.f255dec4-f95e-4abf-8373-6d890625f767",
+        "url": "https://claude.ai/directory/f255dec4-f95e-4abf-8373-6d890625f767"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://www.swifteq.com/zendesk-mcp-server"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "Swifteq includes 500 tool calls a month free, shared by everyone connected to the same Zendesk account. What a user can do follows their Zendesk role."
+    ],
+    "homepageUrl": "https://www.swifteq.com",
+    "logoUrl": "/server-logos/swifteq-zendesk.png",
+    "logoSourceUrl": "https://www.swifteq.com/icon-192.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Swifteq site icon (192x192 transparent PNG) from swifteq.com; trademark rights remain with Swifteq."
+  },
+  {
+    "id": "perk",
+    "name": "Perk",
+    "url": "https://mcp.perk.com/api/mcp/mcp",
+    "description": "Queries the signed-in user's Perk business travel and spend data. Sign in with a Perk account through OAuth 2.0; dynamic client registration handles client credentials.",
+    "category": "Finance",
+    "tags": [
+      "business-travel",
+      "expenses",
+      "bookings",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://developers.perk.com/docs/connect-a-client-to-the-perk-mcp-server.md"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.b1a4e6d1-7b0c-4bc7-8849-07837de42605",
+        "url": "https://claude.ai/directory/b1a4e6d1-7b0c-4bc7-8849-07837de42605"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://developers.perk.com/docs/connect-a-client-to-the-perk-mcp-server.md"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.perk.com",
+    "logoUrl": "/server-logos/perk.png",
+    "logoSourceUrl": "https://www.perk.com/favicon-192x192.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Perk site icon (192x192 transparent PNG) from perk.com; trademark rights remain with Perk."
+  },
+  {
+    "id": "jumpcloud",
+    "name": "JumpCloud",
+    "url": "https://mcp.jumpcloud.com/v1",
+    "description": "Finds and changes objects in a JumpCloud organization for administrators: users, admins, devices, groups, SSO applications and Directory Insights events, including access grants, password and MFA resets, device commands and bulk changes. Sign in through OAuth, or send a JumpCloud API key as a bearer token.",
+    "category": "Security",
+    "tags": [
+      "identity",
+      "device-management",
+      "sso",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://jumpcloud.com/support/get-started-jumpcloud-mcp-server"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.5e69ad4b-9f81-466b-84b9-145996b51f7a",
+        "url": "https://claude.ai/directory/5e69ad4b-9f81-466b-84b9-145996b51f7a"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "alternativeAuthTypes": [
+      "api-key"
+    ],
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://jumpcloud.com/support/get-started-jumpcloud-mcp-server"
+    },
+    "alternativeEndpoints": [
+      {
+        "url": "https://mcp.eu.jumpcloud.com/v1",
+        "authType": "oauth",
+        "description": "EU data center endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026."
+      },
+      {
+        "url": "https://mcp.in.jumpcloud.com/v1",
+        "authType": "oauth",
+        "description": "India data center endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026."
+      }
+    ],
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "An administrator must enable the MCP server for admins in the JumpCloud Admin Portal first. API keys go in the Authorization header with the Bearer scheme, not in x-api-key."
+    ],
+    "homepageUrl": "https://jumpcloud.com",
+    "logoUrl": "/server-logos/jumpcloud.png",
+    "logoSourceUrl": "https://jumpcloud.com/wp-content/themes/jumpcloud/assets/images/favicons/android-icon-192x192-light.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official JumpCloud site icon (192x192 transparent PNG) from jumpcloud.com; trademark rights remain with JumpCloud."
+  },
+  {
+    "id": "ryze-ai",
+    "name": "Ryze AI",
+    "url": "https://connector.get-ryze.ai/mcp",
+    "description": "Reads and analyzes Google Ads and Meta Ads data connected to a Ryze AI workspace, such as spend and performance by campaign. Sign in with a Ryze account through OAuth.",
+    "category": "Analytics",
+    "tags": [
+      "google-ads",
+      "meta-ads",
+      "advertising",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://help.get-ryze.ai/claude/connect"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.051284f8-652d-4b6b-ad98-edf23a44bf21",
+        "url": "https://claude.ai/directory/051284f8-652d-4b6b-ad98-edf23a44bf21"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://help.get-ryze.ai/claude/connect"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "Needs an active Ryze plan or free trial."
+    ],
+    "homepageUrl": "https://www.get-ryze.ai",
+    "logoUrl": "/server-logos/ryze-ai.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "moengage",
+    "name": "MoEngage",
+    "url": "https://mcp.moengage.com",
+    "description": "Works with a MoEngage workspace: builds campaign drafts and content, creates and counts segments, reads flows and dashboards, and analyzes campaign performance and catalogs. Sign in with MoEngage through OAuth.",
+    "category": "CRM",
+    "tags": [
+      "customer-engagement",
+      "campaigns",
+      "segmentation",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.moengage.com/docs/user-guide/ai-and-intelligence/merlin-ai/moengage-mcp-server"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.099ccc70-ee36-4adf-9941-f75ce6800588",
+        "url": "https://claude.ai/directory/099ccc70-ee36-4adf-9941-f75ce6800588"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://www.moengage.com/docs/user-guide/ai-and-intelligence/merlin-ai/moengage-mcp-server"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "Available in MoEngage data centers DC01 to DC04. MoEngage's separate documentation MCP server at https://www.moengage.com/docs/mcp is a different server."
+    ],
+    "homepageUrl": "https://www.moengage.com",
+    "logoUrl": "/server-logos/moengage.png",
+    "logoSourceUrl": "https://nitrocdn.com/lPdPiSKyFszhocOmwSaWwELodnnFnZFA/assets/images/optimized/rev-9e55ec1/www.moengage.com/wp-content/uploads/cropped-Favicon_MoEngage-192x192.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official MoEngage site icon (192x192 transparent PNG) served for moengage.com; trademark rights remain with MoEngage."
+  },
+  {
+    "id": "numeric",
+    "name": "Numeric",
+    "url": "https://api.numeric.io/mcp",
+    "description": "Reads Numeric close-management data, including reports, financial accounts, transaction lines and close tasks, and can create tasks and write flux explanations back. Sign in with Numeric credentials through OAuth.",
+    "category": "Finance",
+    "tags": [
+      "accounting",
+      "month-end-close",
+      "flux-analysis",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.numeric.io/blog/numeric-mcp-server"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.5e24272b-98c0-4d42-9ff8-0c86a65cf00d",
+        "url": "https://claude.ai/directory/5e24272b-98c0-4d42-9ff8-0c86a65cf00d"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://www.numeric.io/blog/numeric-mcp-server"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.numeric.io",
+    "logoUrl": "/server-logos/numeric.png",
+    "logoSourceUrl": "https://cdn.prod.website-files.com/683907d38b135da8b22f5ce5/687592f8f903aeac1110a06e_numeric-webclip.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Numeric web clip icon (256x256 transparent PNG) from numeric.io; trademark rights remain with Numeric."
+  },
+  {
+    "id": "vitally",
+    "name": "Vitally",
+    "url": "https://mcp.vitally.io/mcp/v0",
+    "description": "Queries customer data in a Vitally workspace and creates tasks, notes and custom objects, and saves draft conversations for review. Sign in with Vitally through OAuth; access follows the user's Vitally permissions.",
+    "category": "CRM",
+    "tags": [
+      "customer-success",
+      "accounts",
+      "tasks",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://docs.vitally.io/en/articles/15862100-vitally-mcp-server"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.cdd97349-b858-4912-a1c1-f26504362b3f",
+        "url": "https://claude.ai/directory/cdd97349-b858-4912-a1c1-f26504362b3f"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://docs.vitally.io/en/articles/15862100-vitally-mcp-server"
+    },
+    "alternativeEndpoints": [
+      {
+        "url": "https://mcp.vitally.io/mcp/readonly/v0",
+        "authType": "oauth",
+        "description": "Read-only endpoint documented by Vitally that exposes only read tools. It returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026."
+      }
+    ],
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.vitally.io",
+    "logoUrl": "/server-logos/vitally.png",
+    "logoSourceUrl": "https://cdn.prod.website-files.com/63d3e5f547ca0a274b2e07e1/63e3cff3c65bec5bbc39f16b_vitally-256x256.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Vitally site icon (256x256 PNG) from vitally.io, re-encoded losslessly with an opaque alpha channel and no pixel changes; trademark rights remain with Vitally."
+  },
+  {
+    "id": "mercadolibre-devsite",
+    "name": "Mercado Libre DevSite",
+    "url": "https://mcp.mercadolibre.com/devsite/v1/mcp",
+    "description": "Searches the Mercado Libre developer documentation by term, language and country site and retrieves full documentation pages for API integrations. Sign in with a Mercado Libre account through OAuth 2.0.",
+    "category": "Documentation",
+    "tags": [
+      "marketplace-api",
+      "developer-docs",
+      "latin-america",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://developers.mercadolibre.com.ar/en_us/mcp-server"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.32a16669-9839-43f9-a5ee-b7c4c9c77e12",
+        "url": "https://claude.ai/directory/32a16669-9839-43f9-a5ee-b7c4c9c77e12"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://developers.mercadolibre.com.ar/en_us/mcp-server"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "This is the developer-documentation server. Mercado Libre's https://mcp.mercadolibre.com/mcp is a different, token-based server and is not an alternative for this entry."
+    ],
+    "homepageUrl": "https://developers.mercadolibre.com.ar",
+    "logoUrl": "/server-logos/mercadolibre-devsite.png",
+    "logoSourceUrl": "https://http2.mlstatic.com/ui/navigation/5.9.1/mercadolibre/152x152-precomposed.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Mercado Libre touch icon (152x152 PNG) from the Mercado Libre developer site, re-encoded losslessly with an opaque alpha channel and no pixel changes; trademark rights remain with Mercado Libre."
+  },
+  {
+    "id": "jamie",
+    "name": "Jamie",
+    "url": "https://mcp.meetjamie.ai/mcp",
+    "description": "Searches the user's Jamie meeting notes, finds topics discussed in past meetings, extracts action items and answers questions from meeting history. Sign in with a Jamie account through OAuth.",
+    "category": "Productivity",
+    "tags": [
+      "meeting-notes",
+      "transcripts",
+      "action-items",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://docs.meetjamie.ai/integrations/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.9537c47c-d806-4d5c-b9c5-5c398aac491a",
+        "url": "https://claude.ai/directory/9537c47c-d806-4d5c-b9c5-5c398aac491a"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://docs.meetjamie.ai/integrations/mcp"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "MCP access needs a Jamie Pro, Team or Enterprise plan."
+    ],
+    "homepageUrl": "https://www.meetjamie.ai",
+    "logoUrl": "/server-logos/jamie.svg",
+    "logoSourceUrl": "https://www.meetjamie.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Jamie site icon from meetjamie.ai; trademark rights remain with Jamie."
+  },
+  {
+    "id": "autods",
+    "name": "AutoDS",
+    "url": "https://mcp.autods.com/mcp",
+    "description": "Connects to an AutoDS dropshipping account, the platform that imports supplier products and automates orders for stores on Shopify, Amazon, eBay, Etsy, TikTok, Wix and WooCommerce. Sign in with AutoDS through OAuth.",
+    "category": "Marketplace",
+    "tags": [
+      "dropshipping",
+      "e-commerce",
+      "orders",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/637146fd-4fdc-4098-9c90-1e8c4063ca3a"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.637146fd-4fdc-4098-9c90-1e8c4063ca3a",
+        "url": "https://claude.ai/directory/637146fd-4fdc-4098-9c90-1e8c4063ca3a"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://claude.ai/directory/637146fd-4fdc-4098-9c90-1e8c4063ca3a"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://www.autods.com",
+    "logoUrl": "/server-logos/autods.png",
+    "logoSourceUrl": "https://pictures.autods.com/OfficialSite/New/20230517051811/favicon1.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official AutoDS site icon (192x192 PNG) from autods.com, re-encoded losslessly with an opaque alpha channel and no pixel changes; trademark rights remain with AutoDS."
+  },
+  {
+    "id": "torii",
+    "name": "Torii",
+    "url": "https://api.toriihq.com/mcp",
+    "description": "Queries a Torii SaaS management workspace: apps, users, contracts and renewals, and workflows such as offboarding. Sign in with a Torii account through OAuth; access follows the user's Torii role.",
+    "category": "Productivity",
+    "tags": [
+      "saas-management",
+      "it-operations",
+      "contracts",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.toriihq.com/blog/introducing-model-context-protocol-in-torii"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.d52e1a55-0733-4c17-8ef3-16c5710f5abf",
+        "url": "https://claude.ai/directory/d52e1a55-0733-4c17-8ef3-16c5710f5abf"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://www.toriihq.com/blog/introducing-model-context-protocol-in-torii"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.toriihq.com",
+    "logoUrl": "/server-logos/torii.svg",
+    "logoSourceUrl": "https://www.toriihq.com/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Torii site icon from toriihq.com; trademark rights remain with Torii."
+  },
+  {
+    "id": "luma",
+    "name": "Luma",
+    "url": "https://mcp.luma.com",
+    "description": "Searches public Luma events and looks up event and calendar links. For events and calendars the user manages, it reads details, guests, ticket types and calendar contacts. Sign in with a Luma account through OAuth.",
+    "category": "Productivity",
+    "tags": [
+      "events",
+      "calendars",
+      "ticketing",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://help.luma.com/p/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.b29f76fb-0aba-485e-9c0b-7ab105e9e8f4",
+        "url": "https://claude.ai/directory/b29f76fb-0aba-485e-9c0b-7ab105e9e8f4"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a82e719c090819198c38d465cf13874",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a82e719c090819198c38d465cf13874"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://help.luma.com/p/mcp"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "Any Luma account can connect; Luma Plus is not required."
+    ],
+    "homepageUrl": "https://luma.com",
+    "logoUrl": "/server-logos/luma.png",
+    "logoSourceUrl": "https://luma.com/apple-touch-icon.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Luma touch icon (512x512 PNG) from luma.com, re-encoded losslessly with an opaque alpha channel and no pixel changes; trademark rights remain with Luma."
+  },
+  {
+    "id": "atlan",
+    "name": "Atlan",
+    "url": "https://mcp.atlan.com/mcp",
+    "description": "Searches and reads metadata in an Atlan data catalog, such as assets, lineage, glossary terms and ownership, with the signed-in user's permissions. Sign in with an Atlan account through OAuth after entering the tenant domain, or use an Atlan API key.",
+    "category": "Analytics",
+    "tags": [
+      "data-catalog",
+      "metadata",
+      "lineage",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://docs.atlan.com/product/capabilities/atlan-ai/how-tos/remote-mcp-overview"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.1f9ac316-e81d-40eb-b798-5aef745a26a4",
+        "url": "https://claude.ai/directory/1f9ac316-e81d-40eb-b798-5aef745a26a4"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a204b2923fc8191bcbd87ec6dc9d382",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a204b2923fc8191bcbd87ec6dc9d382"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "alternativeAuthTypes": [
+      "api-key"
+    ],
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://docs.atlan.com/product/capabilities/atlan-ai/how-tos/remote-mcp-overview"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "This is the Agentic Data Catalog server. Atlan documents a separate server at https://api.atlan.com/mcp with its own sign-in; it is not an alternative for this entry."
+    ],
+    "homepageUrl": "https://atlan.com",
+    "logoUrl": "/server-logos/atlan.svg",
+    "logoSourceUrl": "https://atlan.com/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Atlan site icon from atlan.com; trademark rights remain with Atlan."
+  },
+  {
+    "id": "avoma",
+    "name": "Avoma",
+    "url": "https://mcp.avoma.com/mcp",
+    "description": "Reads Avoma meeting data and insights, such as recordings, transcripts, notes and conversation analytics, with the signed-in user's access. Sign in with Avoma through OAuth.",
+    "category": "CRM",
+    "tags": [
+      "conversation-intelligence",
+      "meetings",
+      "sales-calls",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://help.avoma.com/avoma-mcp-server-user-guide"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.59b487c2-a8e5-45b2-b780-8c78b9b0fb47",
+        "url": "https://claude.ai/directory/59b487c2-a8e5-45b2-b780-8c78b9b0fb47"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://help.avoma.com/avoma-mcp-server-user-guide"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "Needs an Avoma Organization or Enterprise plan, or the API Access add-on."
+    ],
+    "homepageUrl": "https://www.avoma.com",
+    "logoUrl": "/server-logos/avoma.png",
+    "logoSourceUrl": "https://cdn.prod.website-files.com/5de236b4d41434460ade73ac/5de60e45eee20578cc43a906_Avoma-Icon-Color-256.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Avoma icon (256x256 transparent PNG) from avoma.com; trademark rights remain with Avoma."
+  },
+  {
+    "id": "uxkin",
+    "name": "UXKIN",
+    "url": "https://uxkin.com/mcp",
+    "description": "Searches the UXKIN library of real mobile app screens, user journeys and website design systems, opens whole flows and reads saved collections, with prompts for UI research and review. Sign in through OAuth, or send a UXKIN token as a bearer token.",
+    "category": "Design",
+    "tags": [
+      "ui-references",
+      "design-systems",
+      "user-flows",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://uxkin.com/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.3bb8946c-00ed-48e9-9fa4-794a07993436",
+        "url": "https://claude.ai/directory/3bb8946c-00ed-48e9-9fa4-794a07993436"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "alternativeAuthTypes": [
+      "bearer-token"
+    ],
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://uxkin.com/mcp"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "Searching needs a UXKIN plan.",
+      "The same URL serves UXKIN's setup documentation to browsers that request HTML; MCP clients receive the server."
+    ],
+    "homepageUrl": "https://uxkin.com",
+    "logoUrl": "/server-logos/uxkin.svg",
+    "logoSourceUrl": "https://uxkin.com/icon.svg?icon.08qenw7nbh_qy.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official UXKIN site icon from uxkin.com; trademark rights remain with UXKIN."
+  },
+  {
+    "id": "octus",
+    "name": "Octus",
+    "url": "https://mcp.octus.com/mcp",
+    "description": "Brings Octus credit intelligence, such as news, analysis and data on leveraged finance, distressed debt and CLO markets, into an AI client, limited to what the user's Octus subscription covers. Sign in with Octus credentials through OAuth.",
+    "category": "Finance",
+    "tags": [
+      "credit-markets",
+      "distressed-debt",
+      "research",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://octus.com/products/mcp-connector/resources/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.4d8eeaef-6356-4d36-918c-4767a974eb93",
+        "url": "https://claude.ai/directory/4d8eeaef-6356-4d36-918c-4767a974eb93"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://octus.com/products/mcp-connector/resources/"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "Needs an Octus subscription. The publisher page writes the URL with a trailing slash (https://mcp.octus.com/mcp/); the validator accepted the form without it."
+    ],
+    "homepageUrl": "https://octus.com",
+    "logoUrl": "/server-logos/octus.png",
+    "logoSourceUrl": "https://cdn-ilfaomp.nitrocdn.com/TTxoaUqinkUTpcdkjuHBktlTpEzEKiag/assets/images/optimized/rev-b93cfd3/octus.com/wp-content/uploads/2024/10/cropped-android-chrome-512x512-1-192x192.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Octus site icon (192x192 PNG) served for octus.com, re-encoded losslessly with an opaque alpha channel and no pixel changes; trademark rights remain with Octus."
+  },
+  {
+    "id": "scalable-capital",
+    "name": "Scalable Capital",
+    "url": "https://mcp.scalable.capital/mcp",
+    "description": "Reads a Scalable Capital brokerage account's portfolio, market data and personalized news, and prepares buy, sell and savings-plan orders that must be approved in the Scalable app before they execute. Sign in through OAuth after activating MCP access in the account.",
+    "category": "Finance",
+    "tags": [
+      "brokerage",
+      "investing",
+      "portfolio",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://es.scalable.capital/en/agentic-investing"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.d5285c7e-7837-479e-afe3-72fa5f455b56",
+        "url": "https://claude.ai/directory/d5285c7e-7837-479e-afe3-72fa5f455b56"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://es.scalable.capital/en/agentic-investing"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 15, 2026; the signed-in handshake and tool list are unverified.",
+      "MCP access must first be activated on the web under Profile > Security > Agentic Investing. Agents never handle payments."
+    ],
+    "homepageUrl": "https://scalable.capital",
+    "logoUrl": "/server-logos/scalable-capital.svg",
+    "logoSourceUrl": "https://scalable.capital/icon.svg?icon.2t3yg8dtjrpqz.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Official Scalable Capital site icon from scalable.capital; trademark rights remain with Scalable Capital."
   }
 ]

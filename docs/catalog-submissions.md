@@ -1511,3 +1511,32 @@ ChatGPT listings were added for DesignMD, Equibles, Swoogo, Slite, TradingCalc (
 ### Relevance updates
 
 35 existing records were rescored as listed in the tracking issue. Every record held the expected starting value, so none were left unchanged. Dropbox, Datadog, Perplexity Computer, Descript, TikTok for Business, Lusha, Motion, Retool and Loomi Connect keep their scores because their listings point at client-specific, placeholder or missing URLs.
+
+## Batch 39 import
+
+The catalog grew from 1,477 to 1,507 records against `6857509b`. All 30 additions are internal additions; none matched an existing record by Claude directory ID or normalized URL. Each new record carries a Claude listing `{ directory: "claude", id: "connector.<UUID>", url: "https://claude.ai/directory/<UUID>" }`. Scores use `Math.round(100 * (19646 - rank) / 19646)` against the Claude ranking snapshot of December 14, 2026 (19,646 rows). Official site icons were used for 25 records; `backstage`, `gondola-ai`, `musicatlas`, `entscheidsuche` and `ryze-ai` have generated monograms because no clean square mark was available (MusicAtlas's SVG embeds a data URL and entscheidsuche's icon is a generic magnifier). [Tracking issue #857](https://github.com/integry/mcptest/issues/857)
+
+### Held servers and substitutions
+
+The four servers held from batch 38 were validated again on December 15, 2026. Strava, Udemy Business and Audible still answered with an HTML HTTP 403 that the validator classifies as bot protection, and ZipRecruiter answered HTTP 429 (`rate_limited`) in three of four runs, so none of them replaced a section B record. All 30 servers listed in the issue validated online, so no reserves were used.
+
+### Endpoint validation
+
+`npm run validate-catalog -- --only <id>` reported all 30 primaries online on December 15, 2026:
+
+| Records | Observation |
+| --- | --- |
+| `homh`, `optimnow-cloud-finops`, `pci-concursos`, `sketchy-medical`, `musicatlas`, `entscheidsuche` | Anonymous handshake and tool list; no authentication advertised. |
+| `backstage`, `podscribe`, `gondola-ai`, `easygerber`, `newsflash` | Anonymous handshake and tool list, with OAuth authorization servers advertised. They are stored as `none` with `oauth` (and `api-key` where documented) as an alternative. Gondola has no stored capability snapshot because `resources/list` and `prompts/list` answer "authentication required"; its `tools/list` returned 47 tools. |
+| `r3` | HTTP 401 with OAuth protected-resource metadata, although the directory import recorded an anonymous handshake. It is stored as `oauth` and the difference is noted in its caveats. |
+| The other 18 OAuth servers | HTTP 401 with OAuth protected-resource metadata. The signed-in handshakes and tool lists are unverified. |
+
+`homh`, `r3` and `autods` use a `client-directory` source: no publisher page stating their endpoint was supplied or found. The alternative endpoints for Gondola (`/mcp/auth`), EasyGerber (`/api/mcp/account`), Epidemic Sound (the directory-specific `/a/mcp-service/listed/mcp` path), JumpCloud (EU and India) and Vitally (read-only) each returned HTTP 401 with OAuth metadata.
+
+### Directory listings
+
+ChatGPT listings were added for Atlan and Luma. Each publisher page links the same ChatGPT app ID and states a single server URL equal to the catalog URL. The pending ChatGPT apps for Homh, Backstage, Gondola, Sketchy, MusicAtlas, EasyGerber, Perk, Jamie, Avoma, UXKIN and Octus were not attached. Their pages either mention the ChatGPT app without stating which server URL it uses or have no publisher page. EasyGerber documents two endpoints with separate authorizations.
+
+### Relevance updates
+
+`lacuna-research` 94 → 97 (rank 642), `icons8` 91 → 94 (rank 1,196), `paddle` 91 → 94 (rank 1,258), `vapi` 91 → 94 (rank 1,266), `weinc-instant-website` 90 → 93 (rank 1,462) and `coworkingview` 87 → 90 (rank 2,062). No other existing score changed.
