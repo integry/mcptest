@@ -108,7 +108,7 @@ test.describe('meaning-bearing labels are visible on the narrow figure', () => {
     const diagram = page.locator('.reading-diagram');
     await diagram.scrollIntoViewIfNeeded();
     const labels = await diagram.locator('.reading-diagram-labels span').allTextContents();
-    expect(labels).toEqual(expect.arrayContaining(['HTTP API', 'One host: direct call / plugin', 'MCP server', 'Many MCP hosts']));
+    expect(labels).toEqual(expect.arrayContaining(['HTTP API', '1 host: call / plugin', 'MCP server', 'Many MCP hosts']));
     const layout = await diagram.evaluate(async element => {
       await document.fonts.ready;
       await element.querySelector('img')?.decode();

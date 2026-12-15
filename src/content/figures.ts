@@ -32,8 +32,8 @@ export const rasterFigurePath = (slug: string, name: string, compact = false) =>
   `/article-images/${slug}/${name}${compact ? '-compact' : ''}.webp`;
 
 // Editorial annotation coordinates are percentages of each source image,
-// not of the article or the caption. Mobile art has its own composition.
-type DiagramLabel = readonly [text: string, x: number, y: number, compactX: number, compactY: number];
+// not of the article or the caption. Mobile art has its own composition and a few tighter label positions.
+type DiagramLabel = readonly [text: string, x: number, y: number, compactX: number, compactY: number, compactScale?: number, compactWidthCh?: number];
 const DIAGRAM_LABELS: Record<string, readonly DiagramLabel[]> = {
   'convert-local-stdio-mcp-server-to-remote/state-boundary': [
     ['Local: stdio', 29, 15, 29, 15],
@@ -51,16 +51,16 @@ const DIAGRAM_LABELS: Record<string, readonly DiagramLabel[]> = {
   'deploy-remote-mcp-server-on-fly-io/fly-service-routing': [
     ['MCP client', 14, 67, 13, 68],
     ['HTTPS :443', 27, 42, 26, 39],
-    ['Fly Proxy', 41, 69, 41, 79],
+    ['Fly Proxy', 41, 69, 41, 81.5],
     ['/healthz probe', 57, 27, 57, 20],
-    ['HTTP :8080', 55, 67, 58, 70],
+    ['HTTP :8080', 55, 67, 50.5, 72],
     ['App Machines', 79, 81, 79, 82],
   ],
   'deploy-remote-mcp-server-on-google-cloud-run/tls-boundary': [
     ['MCP client', 14, 69, 13, 70],
     ['Public HTTPS', 34, 43, 33, 42],
     ['Cloud Run edge', 63, 28, 63, 26],
-    ['TLS ends here', 61, 84, 61, 84],
+    ['TLS ends here', 61, 84, 61, 84.5],
     ['HTTP', 78, 43, 80, 41],
     ['Container', 86, 77, 86, 75],
   ],
@@ -72,9 +72,9 @@ const DIAGRAM_LABELS: Record<string, readonly DiagramLabel[]> = {
   ],
   'how-to-vet-an-mcp-server/limited-pilot': [
     ['Endpoint + access', 20, 23, 21, 20],
-    ['Limit scope', 26, 68, 21, 69],
+    ['Limit scope', 26, 68, 21, 68.5],
     ['Synthetic-data pilot', 46, 75, 45, 78],
-    ['Record results', 64, 24, 64, 20],
+    ['Record results', 64, 24, 64, 19.5],
     ['Approve', 88, 30, 88, 29],
     ['Pause', 84, 82, 84, 83],
   ],
@@ -84,19 +84,19 @@ const DIAGRAM_LABELS: Record<string, readonly DiagramLabel[]> = {
     ['Search', 13, 90, 13, 90],
     ['Server Card', 49, 19, 49, 19],
     ['AI Catalog', 61, 42, 60, 36],
-    ['MCP Registry', 61, 80, 65, 82],
+    ['MCP Registry', 61, 80, 67.5, 83.5],
     ['MCP server', 85, 25, 84, 21],
-    ['Registry results', 82, 91, 82, 91],
+    ['Registry results', 82, 91, 82, 93],
   ],
   'mcp-406-not-acceptable-415-and-405/request-status': [
     ['HTTP request', 15, 70, 16, 70],
     ['Method / URL', 68, 26, 73, 19],
-    ['Accept mismatch', 68, 42, 77, 39],
-    ['Content-Type', 68, 62, 73, 58],
+    ['Bad Accept', 68, 42, 68.75, 36.25, 0.9],
+    ['Content-Type', 68, 62, 70.25, 55.75, 0.9],
   ],
   'mcp-long-running-tools/task-or-job': [
-    ['Native Tasks', 18, 16, 19, 13],
-    ['Task ID', 35, 37, 37, 22],
+    ['Native Tasks', 18, 16, 19, 12.5],
+    ['Task ID', 35, 35.5, 37, 22],
     ['tasks/get', 59, 30, 59, 29],
     ['Tool result', 84, 23, 84, 22],
     ['Portable job', 17, 92, 17, 93],
@@ -129,14 +129,14 @@ const DIAGRAM_LABELS: Record<string, readonly DiagramLabel[]> = {
   'mcp-tool-errors-agents-can-act-on/failure-channel': [
     ['Bad request', 32, 19, 31, 16],
     ['JSON-RPC error', 70, 25, 70, 22],
-    ['Valid request', 30, 54, 34, 55],
+    ['Valid request', 30, 54, 34, 67.5],
     ['Tool runs', 59, 47, 50, 46],
-    ['Tool result', 84, 86, 83, 90],
+    ['Tool result', 84, 86, 83, 90.5],
     ['isError: true', 84, 78, 84, 81],
   ],
   'remote-mcp-server-401-unauthorized/challenge-or-rejection': [
     ['MCP client', 13, 73, 13, 73],
-    ['First call: no token', 35, 13, 37, 12],
+    ['First call: no token', 35, 13, 37, 11.5],
     ['401 challenge', 48, 19, 47, 21],
     ['OAuth discovery', 81, 23, 81, 20],
     ['Retry + token', 27, 86, 22, 90],
@@ -150,9 +150,9 @@ const DIAGRAM_LABELS: Record<string, readonly DiagramLabel[]> = {
   ],
   'should-you-build-mcp-server/distribution-choice': [
     ['Who needs it?', 16, 70, 17, 72],
-    ['HTTP API', 56, 17, 55, 18],
+    ['HTTP API', 56, 17, 55, 18.5],
     ['Apps / services', 81, 9, 80, 9],
-    ['One host: direct call / plugin', 57, 39, 52, 36],
+    ['1 host: call / plugin', 56.5, 39, 52, 36, 0.9],
     ['MCP server', 49, 82, 49, 83],
     ['Many MCP hosts', 79, 93, 79, 93],
   ],
@@ -161,36 +161,36 @@ const DIAGRAM_LABELS: Record<string, readonly DiagramLabel[]> = {
     ['Version', 54, 17, 55, 16],
     ['Method', 60, 37, 62, 27],
     ['Parameters', 72, 50, 59, 37],
-    ['Stateful 2025', 18, 92, 16, 94],
+    ['Stateful 2025', 18, 92, 16, 94.5],
     ['Initialize', 34, 79, 31, 85],
-    ['Session ID', 71, 59, 78, 58],
+    ['Session ID', 71, 59, 78, 49, 0.9],
     ['Initialized', 56, 87, 56, 89],
     ['tools/list', 77, 87, 78, 89],
   ],
   'which-mcp-tool-changes-break-clients/compatibility-choices': [
     ['Tool change', 15, 72, 15, 74],
     ['Optional input', 59, 16, 54, 15],
-    ['Rename tool', 47, 40, 58, 40],
-    ['Schema change', 47, 59, 56, 77],
+    ['Rename tool', 47, 40, 73.5, 40, 0.9, 7],
+    ['Schema change', 41.5, 70.5, 56, 82],
     ['Compatible', 84, 12, 83, 11],
     ['Breaking', 80, 59, 77, 59],
     ['Manual review', 82, 91, 81, 92],
   ],
   'mcp-tool-output-schemas-and-structured-content/two-result-channels': [
     ['Tool result', 15.5, 65.91, 15.5, 65.91],
-    ['outputSchema', 53.25, 11.36, 53.25, 11.36],
-    ['structuredContent', 56.5, 35.45, 56.5, 35.45],
+    ['outputSchema', 53.25, 11.36, 53.25, 10.36],
+    ['structuredContent', 56.5, 35.45, 61, 49.95],
     ['content', 53, 67.73, 53, 67.73],
-    ['Application code', 76.5, 44.09, 76.5, 44.09],
+    ['Application code', 76.5, 44.09, 76.5, 40.59],
     ['Model', 76.5, 91.36, 76.5, 91.36],
   ],
   'designing-production-mcp-server/shared-workflow-state': [
     ['Call 1', 28.25, 41.82, 28.25, 41.82],
-    ['Call 2: job ID', 26, 63.18, 26, 63.18],
+    ['Call 2: job ID', 26, 63.18, 25, 63.18],
     ['Worker A', 57.25, 12.27, 57.25, 12.27],
     ['Worker B', 57.25, 89.09, 57.25, 89.09],
     ['MCP client', 15, 80.91, 15, 80.91],
-    ['Shared store', 85, 67, 85, 67],
+    ['Shared store', 85, 67, 85, 79.5],
   ],
   'mcp-long-running-tools/deadline-versus-idle': [
     ['Fixed deadline', 28.5, 17.27, 28.5, 17.27],
@@ -198,25 +198,27 @@ const DIAGRAM_LABELS: Record<string, readonly DiagramLabel[]> = {
     ['Hard stop', 71, 17.73, 71, 17.73],
     ['Idle timer', 24.75, 62.27, 24.75, 62.27],
     ['Progress', 40.75, 87.73, 40.75, 87.73],
-    ['Idle window', 59.75, 62.27, 59.75, 62.27],
+    ['Idle window', 59.75, 62.27, 57.25, 62.27],
     ['Time', 87.5, 89.09, 87.5, 89.09],
   ],
   'mcp-tool-annotations-and-client-retries/lost-reply-retry': [
     ['Read tool', 17, 15.91, 17, 15.91],
-    ['Write tool', 17.25, 57.27, 17.25, 57.27],
+    ['Write tool', 17.25, 57.27, 17.25, 57.77],
     ['Reply lost', 38.25, 48.18, 38.25, 48.18],
     ['Retry', 57.5, 25.91, 57.5, 25.91],
     ['Repeat', 57.75, 67.73, 57.75, 67.73],
     ['No write', 82.75, 46.36, 82.75, 46.36],
     ['Duplicate risk', 82.25, 90.45, 82.25, 90.45],
-    ['Commit', 26.25, 84.09, 26.25, 84.09],
+    ['Commit', 26.25, 84.09, 27.25, 84.09],
   ],
 };
 export const rasterDiagramLabels = (slug: string, name: string) =>
   DIAGRAM_LABELS[`${slug}/${name}`] ?? [];
-export const rasterDiagramLabelStyle = ([, x, y, compactX, compactY]: DiagramLabel) => ({
+export const rasterDiagramLabelStyle = ([, x, y, compactX, compactY, compactScale, compactWidthCh]: DiagramLabel) => ({
   '--label-x': `${x}%`, '--label-y': `${y}%`,
   '--label-compact-x': `${compactX}%`, '--label-compact-y': `${compactY}%`,
+  ...(compactScale ? { '--label-compact-scale': String(compactScale) } : {}),
+  ...(compactWidthCh ? { '--label-compact-width': `${compactWidthCh}ch`, '--label-compact-space': 'normal' } : {}),
 });
 
 export interface FigureSvg {

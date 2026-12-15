@@ -131,12 +131,21 @@ it('labels workflow artwork and places each raster exactly once', () => {
     }
     expect(labels.length, name).toBeGreaterThanOrEqual(2);
     expect(new Set(labels.map(([text]) => text)).size, name).toBe(labels.length);
-    labels.forEach(([, ...positions]) => positions.forEach(n => expect(n).toBeGreaterThan(0)));
-    labels.forEach(([, ...positions]) => positions.forEach(n => expect(n).toBeLessThan(100)));
+    for (const [, x, y, compactX, compactY, compactScale, compactWidthCh] of labels) {
+      for (const position of [x, y, compactX, compactY]) {
+        expect(position, name).toBeGreaterThan(0);
+        expect(position, name).toBeLessThan(100);
+      }
+      if (compactScale !== undefined) {
+        expect(compactScale, name).toBeGreaterThanOrEqual(0.9);
+        expect(compactScale, name).toBeLessThanOrEqual(1);
+      }
+      if (compactWidthCh !== undefined) expect(compactWidthCh, name).toBeGreaterThan(0);
+    }
   }
   const copy = (slug: string, name: string) => rasterDiagramLabels(slug, name).map(([label]) => label);
   expect(copy('should-you-build-mcp-server', 'distribution-choice'))
-    .toEqual(expect.arrayContaining(['HTTP API', 'One host: direct call / plugin', 'MCP server', 'Many MCP hosts']));
+    .toEqual(expect.arrayContaining(['HTTP API', '1 host: call / plugin', 'MCP server', 'Many MCP hosts']));
   expect(copy('mcp-long-running-tools', 'task-or-job'))
     .toEqual(expect.arrayContaining(['Native Tasks', 'tasks/get', 'Tool result', 'Portable job', 'Job ID', 'Poll status']));
   expect(copy('which-mcp-tool-changes-break-clients', 'compatibility-choices'))
@@ -208,7 +217,7 @@ describe('figure rendering', () => {
       const renderedLabel = staticFigure.querySelectorAll<HTMLSpanElement>('.reading-diagram-labels span')[index];
       for (const property of ['--label-x', '--label-y', '--label-compact-x', '--label-compact-y']) {
         const coordinate = (label as HTMLSpanElement).style.getPropertyValue(property);
-        expect(coordinate).toMatch(/^\d+%$/);
+        expect(coordinate).toMatch(/^\d+(?:\.\d+)?%$/);
         expect(renderedLabel.style.getPropertyValue(property)).toBe(coordinate);
       }
     });

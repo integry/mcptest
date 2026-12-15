@@ -304,6 +304,11 @@
   .reading-diagram-labels span {
     left: var(--label-compact-x);
     top: var(--label-compact-y);
+    font-size: max(0.625rem, calc(clamp(0.6875rem, 2.45cqi, 1rem) * var(--label-compact-scale, 1)));
+    max-inline-size: var(--label-compact-width, none);
+    white-space: var(--label-compact-space, nowrap);
+    text-align: center;
+    text-wrap-style: balance;
   }
 }
 
