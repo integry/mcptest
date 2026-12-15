@@ -23017,6 +23017,47 @@
       ]
     }
   },
+  "magdir": {
+    "observedAt": "2026-12-14T03:28:35.178Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "check_bom"
+        },
+        {
+          "name": "compare_inductors"
+        },
+        {
+          "name": "find_alternatives"
+        },
+        {
+          "name": "get_dc_bias"
+        },
+        {
+          "name": "get_inductor_specs"
+        },
+        {
+          "name": "request_quote"
+        },
+        {
+          "name": "search_inductors"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "magic-hour-ai": {
     "observedAt": "2026-12-07T19:44:30.374Z",
     "authentication": "unauthenticated",
