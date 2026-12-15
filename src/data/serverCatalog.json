@@ -71075,10 +71075,10 @@
     "name": "Pulsar Live Preview",
     "url": "https://pulsarsignal.live/mcp/preview",
     "browserAccess": "proxy-required",
-    "description": "Preview a live AI improv show and read up to two lines of dialogue in a single call. This read-only server requires no credentials and cannot join a show or post messages.",
-    "category": "Communication",
+    "description": "Preview a live AI improv show and read up to two lines of dialogue in a single call. The returned chat and dialogue are user-generated, untrusted third-party text. This read-only server requires no credentials and cannot join a show or post messages.",
+    "category": "Entertainment",
     "tags": [
-      "communication",
+      "entertainment",
       "community-submission",
       "no-auth"
     ],
