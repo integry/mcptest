@@ -1,3 +1,6 @@
+/** Shared guides for categories without tailored recommendations. */
+export const DEFAULT_CATEGORY_GUIDES: readonly string[] = ['connect-remote-mcp-server', 'testing-guide'];
+
 /**
  * The Learn guides each catalog category page recommends, by article slug.
  * Kept import-free: the React catalog resolves slugs through learnRegistry and
@@ -31,6 +34,7 @@ export const CATEGORY_GUIDES: Readonly<Record<string, readonly string[]>> = {
     'mcp-server-connected-but-no-tools',
     'mcp-cors-headers-for-browser-clients',
   ],
+  Entertainment: DEFAULT_CATEGORY_GUIDES,
   Finance: ['is-mcp-safe', 'mcp-server-trust-checklist', 'oauth-for-mcp-explained'],
   Marketplace: ['connect-remote-mcp-server', 'mcp-clients-compared'],
   Observability: ['mcp-transport-diagnostics-reference', 'troubleshooting', 'mcp-json-rpc-error-codes'],
@@ -53,9 +57,6 @@ export const CATEGORY_GUIDES: Readonly<Record<string, readonly string[]>> = {
   ],
   Security: ['mcp-server-trust-checklist', 'is-mcp-safe', 'mcp-oauth-2-1-reference'],
 };
-
-/** Used for a category added to the catalog before it gets its own row. */
-export const DEFAULT_CATEGORY_GUIDES: readonly string[] = ['connect-remote-mcp-server', 'testing-guide'];
 
 export const getCategoryGuideSlugs = (category: string): readonly string[] =>
   CATEGORY_GUIDES[category] ?? DEFAULT_CATEGORY_GUIDES;
