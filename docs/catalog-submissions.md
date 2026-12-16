@@ -1548,3 +1548,30 @@ This batch also changes `scripts/first-paint.js` so its local test server gzips 
 Before the change, filtered catalog links (`?auth=oauth`, `?category=...`) took about 6.5 s to mount locally against the 7 s capture window. After it they take about 1.9–2.0 s (local measurements from commit `829d52d`). On commit `9c049d3`, which added this batch's 30 records without the change, CI failed in the filtered-catalog tests of `scripts/first-paint.test.js`: the final sample's phase was `static` instead of `react`. Each later catalog batch grows the bundle and would hit the same limit.
 
 No first-paint budgets, thresholds, capture windows or assertions changed. Only the transport encoding changed, to match production.
+
+## Batch 40 import
+
+[Issue #862](https://github.com/integry/mcptest/issues/862) adds 30 servers to the 1,513 on master at `731edf7c`. Checking directory IDs first (including Claude UUIDs without the `connector.` prefix), then normalized primary, browser and alternative URLs found no duplicates. No reserves were needed. All 30 use locally generated monograms.
+
+### Discovery on December 16, 2026
+
+All 30 exact URLs completed Streamable HTTP initialization and tool discovery without credentials. A separate `tools/list` check confirmed every observed count and retained tool name. Eleven primaries advertised OAuth. No tools were invoked, and authenticated operations remain unverified.
+
+The validator completed pagination for all 30 tool lists. The following lists exceeded the catalog’s storage limits. The sanitized snapshots record the omitted counts and mark the tool sections partial.
+
+| Server | Observed | Retained | Omitted |
+| --- | ---: | ---: | ---: |
+| Pipeworx | 8,255 | 43 | 8,212 |
+| Orla | 150 | 23 | 127 |
+| Himalayas | 78 | 57 | 21 |
+| Synergieloc CAO | 18 | 10 | 8 |
+
+Pipeworx returned 8,255 distinct names at the [documented gateway](https://pipeworx.io/faq/), including all 19 names on the Claude route. The SHA-256 of the sorted UTF-8 names, each followed by LF, was `e7f66cf15121807dfd8f2cbe84e54c631736d48b507c63bac244d4ac184a437e`. The compact JSON inventory occupies 38,908 bytes including 12 prompts. The raw gateway response is excluded.
+
+### Sources and rankings
+
+The nine Claude sources cover Monotype Fonts, TravExp, PubCrawl, Synergieloc CAO, PurpleLink LaTeX, OpenMortgage, JuriBase, Convex and Interior Company. No publisher guide was found that names the exact primary for these entries. The [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/tech.thecompound.openmortgage%2Fopenmortgage/versions/0.1.1) also confirms the OpenMortgage URL. The other 21 use the supplied publisher sources. Cyber Library’s guide returned HTTP 429 during review. Its public ChatGPT release confirms the endpoint.
+
+All 14 added ChatGPT listings match URLs in their public release records at `https://chatgpt.com/backend-anon/ps/plugins/<listing-id>`. Both ResumeNext pairs list identical tool names within each pair. The 72 Himalayas ChatGPT tools are a subset of the primary’s 78. SEO Automation and AI SEO Crew share an identity and 13 tools. The 3DJ CAD route lists 25 of the primary’s 32 tools under the same identity.
+
+Scores use the December 16 Claude ranks in the issue and `Math.round(100 * (21613 - rank) / 21613)`. Existing changes are LaunchDarkly (323 → 99), Perplexity API (351 → 98), Blockscout (655 → 97), Keywords Everywhere (1,994 → 91) and 3DJ Studio (1,657 → 92). EasyGerber stays at 91 because the new ChatGPT match supplies no fresh Claude rank.
