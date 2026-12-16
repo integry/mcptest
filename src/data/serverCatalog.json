@@ -72719,6 +72719,37 @@
     "homepageUrl": "https://liquilens.in/agents/"
   },
   {
+    "id": "phoneandcbd",
+    "name": "PHONE & CBD Storefront",
+    "url": "https://phoneandcbd.fr/api/ucp/mcp",
+    "browserAccess": "proxy-required",
+    "description": "The PHONE & CBD Shopify UCP storefront supports product catalog discovery. MCP discovery works anonymously, and the server advertises Shopify OAuth.",
+    "category": "Marketplace",
+    "tags": [
+      "marketplace",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://phoneandcbd.fr/llms.txt"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/phoneandcbd.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-14",
+    "logoLicenseNote": "Locally generated PC monogram for a community submission; it is not an official PHONE & CBD Storefront mark.",
+    "homepageUrl": "https://phoneandcbd.fr/llms.txt",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous discovery does not establish anonymous tool access. Sign-in requirements for checkout and other buyer actions are unclear. Authenticated tool calls are unverified."
+    ]
+  },
+  {
     "id": "seiche",
     "name": "Seiche",
     "url": "https://api.seiche.info/mcp",

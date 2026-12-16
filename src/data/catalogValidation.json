@@ -20506,6 +20506,21 @@
     "protocolVersion": "2026-07-28"
   },
   {
+    "serverId": "phoneandcbd",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-14T17:40:48.964Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://phoneandcbd.fr/api/ucp/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://phoneandcbd.fr/api/ucp/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://shopify.com/authentication/60322578647"
+    ]
+  },
+  {
     "serverId": "seiche",
     "status": "online",
     "transport": "streamable-http",
