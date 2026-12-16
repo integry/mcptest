@@ -20480,6 +20480,20 @@
     ]
   },
   {
+    "serverId": "notfair",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-14T05:43:47.699Z",
+    "message": "Authentication challenge at https://notfair.co/api/mcp/notfair returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://notfair.co/api/mcp/notfair",
+    "authorizationServers": [
+      "https://notfair.co"
+    ]
+  },
+  {
     "serverId": "getshellway",
     "status": "online",
     "transport": "unknown",
@@ -20504,6 +20518,18 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://api.liquilens.in/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://api.liquilens.in/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "seiche",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-14T00:27:50.226Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://api.seiche.info/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://api.seiche.info/mcp",
+    "protocolVersion": "2025-11-25"
   },
   {
     "serverId": "pulsarsignal",
