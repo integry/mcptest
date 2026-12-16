@@ -201,6 +201,7 @@ describe('catalog query params', () => {
       'Ramp Data',
       'Ratehub Mortgage',
       'Réassurez-Moi',
+      'Seiche',
       'Stock Analysis by ValuEdge',
       'Stock Market News & Data by ValuEdge',
       'Stock Screener by ValuEdge',

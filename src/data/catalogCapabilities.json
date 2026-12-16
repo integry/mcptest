@@ -171465,6 +171465,267 @@
       "items": []
     }
   },
+  "seiche": {
+    "version": 1,
+    "observedAt": "2026-12-14T00:27:49.594Z",
+    "provenance": {
+      "testedEndpoint": "https://api.seiche.info/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 8,
+      "retainedCount": 8,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "data_health",
+          "description": "Freshness, provenance, and fault status for every underlying series (FRED, NY Fed, OFR, Treasury). Call this to confirm the board is current before relying on a reading.",
+          "outputSchema": true
+        },
+        {
+          "name": "gift_city_context",
+          "description": "Read dated USD/INR funding, separate ECB and CBUAE VAT FX references, and CFTC COMEX gold positioning. Cache-only research with source clocks; no executable prices or regulatory eligibility determination.",
+          "outputSchema": true
+        },
+        {
+          "name": "gold_inventory_carry",
+          "description": "Calculate fine gold, simple financing cost and INR per fine gram from explicit decimal-string assumptions. All inputs are caller supplied, no quote is verified, and inputs are not persisted.",
+          "input": [
+            {
+              "name": "annual_rate_pct",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "day_count",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "days",
+              "type": "integer",
+              "required": true
+            },
+            {
+              "name": "fees_usd",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "fineness",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "fx_inr_per_usd",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "price_usd_per_oz",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "quantity_kg",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "market_workbench",
+          "description": "Query dated observations for a selected currency pair and optional accepted China annual series. Choose this for a time series, same-date FX cross, or observed-interval change; the cross-market summary gives a chartless overview and the funding metrics tool gives funding-desk metrics. Read cached official FX reference histories and same-date currency crosses, with native units, provenance, age and observed-interval changes. Inspect owner-accepted Palimpsest China annual economic series and revision-aware history beside the CNY reference. Daily fixings, annual context and licensed gaps remain d",
+          "input": [
+            {
+              "name": "base",
+              "type": "string",
+              "description": "Base currency: each returned value is quote-currency units per one base unit. Must differ from quote.",
+              "required": false
+            },
+            {
+              "name": "china_series",
+              "type": "string",
+              "description": "Optional exact cn.wdi.* identifier from the response's china.series catalog. Omit to select the first accepted series, if available; never invent an ID or infer withheld values.",
+              "required": false
+            },
+            {
+              "name": "days",
+              "type": "integer",
+              "description": "Calendar-day FX lookback from today, not an observation count. Only cached observations on shared dates are returned; gaps are not filled.",
+              "required": false
+            },
+            {
+              "name": "provider",
+              "type": "string",
+              "description": "Official FX reference source. Both currencies must be supported by this provider; the response lists its currencies.",
+              "required": false
+            },
+            {
+              "name": "quote",
+              "type": "string",
+              "description": "Quote currency for the selected pair's dated history; must be supported by provider and differ from base.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "money_market_context",
+          "description": "Inspect a funding desk's rates, spreads, policy corridor, liquidity buffers and source-level evidence for USD, India and supported countries. Choose this for detailed funding metrics; a cross-asset overview and FX or accepted China time series have their own tools. Start with section='summary' for USD; it also returns funding_pop, a separate research-only block with its skill, as the website shows it. Other sections cover USD desk detail, diagnostics, official rates, countries and India; the section parameter describes each. Returns exact-date alignment, native-cadence changes, empirical own-h",
+          "input": [
+            {
+              "name": "compare",
+              "type": "string",
+              "description": "curve only: comparison ISO date, same rule as date.",
+              "required": false
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "description": "Country code for section=countries only: a supported ISO alpha-2 code such as JP for dated policy, funding, liquidity and sovereign references. Omit to list supported countries; UK aliases GB. Country coverage is partial and monthly references are explicitly separate from daily curves.",
+              "required": false
+            },
+            {
+              "name": "curve",
+              "type": "string",
+              "description": "curve only: curve id, for example EA_AAA_SPOT. Omit to list curves.",
+              "required": false
+            },
+            {
+              "name": "date",
+              "type": "string",
+              "description": "curve only: ISO date; the latest curve date on or before it is used.",
+              "required": false
+            },
+            {
+              "name": "instrument",
+              "type": "string",
+              "description": "rate_series only: instrument id from section=rates_catalog.",
+              "required": false
+            },
+            {
+              "name": "markets",
+              "type": "string",
+              "description": "funding_conditions only: comma list of market ids, for example US-USD,EA-EUR.",
+              "required": false
+            },
+            {
+              "name": "metric_id",
+              "type": "string",
+              "description": "Exact ID from the India summary metric_catalog; required only for view=metric.",
+              "required": false
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "description": "Projection to return; defaults to the compact USD desk summary, which also carries the research-only funding_pop block. Granular, descriptive USD sections from the already assembled desk: policy_corridor (policy corridor and overnight spreads), secured_distributions (SOFR/TGCR/BGCR distributions and tails), repo_segments (repo-segment rates and volumes), unsecured_funding (CP-Treasury spreads), bills_cash_curve (bills and cash curve), liquidity_buffers (liquidity buffers and Fed facilities) and mmf_plumbing (MMF repo plumbing). diagnostics counts funding persistence, compares secured/unsecured",
+              "required": false
+            },
+            {
+              "name": "spread",
+              "type": "string",
+              "description": "spread only: spread id, for example EA_AAA_2S10S. Omit to list spreads.",
+              "required": false
+            },
+            {
+              "name": "view",
+              "type": "string",
+              "description": "India only: legacy full desk, compact findings/catalog, or one exact metric card. full stays the default for compatibility; prefer summary for findings, constraints and an exact metric ID catalog, then metric with metric_id for one complete evidence card. These views are independent reads, not a pinned snapshot or pagination.",
+              "required": false
+            },
+            {
+              "name": "window_days",
+              "type": "integer",
+              "description": "funding_conditions and spread only: own-history window in days for percentiles.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "research_network",
+          "description": "Discover which published datasets and sibling-product tools can answer a research question. Choose this for catalog discovery and handoff links, not for market observations, which the cross-market summary and the FX and China history workbench serve. Explore the Palimpsest dataset catalog by topic, with source clocks, rights, freshness and pagination. Includes Seiche's separately completed funding context and explicit research steps into institution filings, exit liquidity and NarcoScope's granular global data. Source metadata and funding interpretations stay distinct. May fetch the published",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximum dataset metadata entries per page; suggested research steps are separate from this page size.",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "description": "Zero-based offset within the filtered catalog. Use the returned next_offset while keeping topic and limit unchanged.",
+              "required": false
+            },
+            {
+              "name": "topic",
+              "type": "string",
+              "description": "Research topic used to filter dataset metadata and select suggested sibling-product tools. This does not query those tools or retrieve dataset values.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "source_rights_status",
+          "description": "List the research tools available in this release, the one legacy reading shown research only (Funding Pop, in the funding metrics tool), and the legacy features withheld pending source qualification. Returns policy and source-rights metadata only; does not grant redistribution rights or certify freshness.",
+          "outputSchema": true
+        },
+        {
+          "name": "world_markets_context",
+          "description": "Summarize available money-market, FX, macro-capital and China evidence when a question spans markets or its scope is unclear, starting with section='summary'. A chartless overview, not a time-series query; funding metrics, dated FX or China observations and dataset discovery have their own tools. Responses carry snapshot/as-of clocks, canonical citation URLs and explicit observed, derived, structural, restricted and unavailable boundaries. The China structural catalog is unsigned; only status=restricted represents a verified Seiche owner-attested revision; both states keep NBS values, raw evid",
+          "input": [
+            {
+              "name": "section",
+              "type": "string",
+              "description": "Projection to return; defaults to the compact cross-market summary. Sections project only completed/public state into money_markets, forex, capital_markets (macro-capital transmission), china_macro (China macro evidence), sources (official references), methodology or all. Capital coverage is limited to public positioning proxies, Treasury primary-market absorption, market stress, official liquidity and global dollar credit, not a security master, issuer-data service or consolidated tape. The sources selector is reference-only; use all when verified China context and its NBS source linkage must",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "complete",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "money_market_deep_dive",
+          "description": "A granular but bounded read of overnight rates, secured and unsecured funding, bills, official liquidity buffers, and MMF repo plumbing."
+        },
+        {
+          "name": "world_markets_briefing",
+          "description": "A broad, source-clock-aware financial-market briefing with explicit coverage boundaries."
+        }
+      ]
+    }
+  },
   "seo-operator": {
     "version": 1,
     "observedAt": "2026-12-07T19:44:20.426Z",
