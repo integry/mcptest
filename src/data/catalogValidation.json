@@ -20490,5 +20490,20 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://api.liquilens.in/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://api.liquilens.in/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "pulsarsignal",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-14T23:42:07.308Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://pulsarsignal.live/mcp/preview; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://pulsarsignal.live/mcp/preview",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://pulsarsignal.live"
+    ]
   }
 ]

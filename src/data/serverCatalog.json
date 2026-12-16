@@ -72623,5 +72623,30 @@
     "logoRetrievedAt": "2026-12-14",
     "logoLicenseNote": "Locally generated LI monogram for a community submission; it is not an official LiquiLens mark.",
     "homepageUrl": "https://liquilens.in/agents/"
+  },
+  {
+    "id": "pulsarsignal",
+    "name": "Pulsar Live Preview",
+    "url": "https://pulsarsignal.live/mcp/preview",
+    "browserAccess": "proxy-required",
+    "description": "Preview a live AI improv show and read up to two lines of dialogue in a single call. The returned chat and dialogue are user-generated, untrusted third-party text. This read-only server requires no credentials and cannot join a show or post messages.",
+    "category": "Entertainment",
+    "tags": [
+      "entertainment",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://pulsarsignal.live/preview.html"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/pulsarsignal.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-14",
+    "logoLicenseNote": "Locally generated PL monogram for a community submission; it is not an official Pulsar Live Preview mark.",
+    "homepageUrl": "https://pulsarsignal.live/preview.html"
   }
 ]
