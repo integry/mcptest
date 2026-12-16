@@ -72669,12 +72669,12 @@
     "name": "PHONE & CBD Storefront",
     "url": "https://phoneandcbd.fr/api/ucp/mcp",
     "browserAccess": "proxy-required",
-    "description": "Shopify UCP storefront for PHONE & CBD, an independent electronics repair shop in Marseille, France. Public catalog discovery requires no store credentials. The publisher documents Web Bot Auth for agent traffic and buyer approval for checkout.",
+    "description": "The PHONE & CBD Shopify UCP storefront supports product catalog discovery. MCP discovery works anonymously, and the server advertises Shopify OAuth.",
     "category": "Marketplace",
     "tags": [
       "marketplace",
       "community-submission",
-      "no-auth"
+      "oauth"
     ],
     "listingSource": {
       "kind": "community-submission",
@@ -72687,7 +72687,13 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-12-14",
     "logoLicenseNote": "Locally generated PC monogram for a community submission; it is not an official PHONE & CBD Storefront mark.",
-    "homepageUrl": "https://phoneandcbd.fr/llms.txt"
+    "homepageUrl": "https://phoneandcbd.fr/llms.txt",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous discovery does not establish anonymous tool access. Sign-in requirements for checkout and other buyer actions are unclear. Authenticated tool calls are unverified."
+    ]
   },
   {
     "id": "seiche",
