@@ -6,6 +6,9 @@ import firstPaint from './first-paint.js';
 
 const { DEFAULTS, findBrowser, formatTimeline, measureFirstPaint } = firstPaint;
 const distDir = path.join(__dirname, '..', 'dist');
+// On busy runners React can mount at or beyond the last sample of a 7 s
+// capture. Keep sampling through the swap and any resulting layout shifts.
+const durationMs = 10000;
 
 /**
  * Cold first load of the built home page in headless Chromium. Needs a fresh
@@ -17,9 +20,6 @@ describe.skipIf(!process.env.FIRST_PAINT)('first paint of the built home page', 
     expect(findBrowser(), 'Chromium is required; set CHROME_PATH').not.toBeNull();
     expect(fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')).toContain('seo-shell-fallback');
 
-    // On CI hosts the mount lands ~2.7 s after the 1 s trigger, at the edge of
-    // the default 4 s window; capture longer so a busy runner doesn't fail it.
-    const durationMs = 7000;
     const result = await measureFirstPaint({ distDir, colorScheme: 'dark', triggerMountAtMs: 1000, durationMs });
     console.log(formatTimeline(result));
 
@@ -78,7 +78,7 @@ describe.skipIf(!process.env.FIRST_PAINT)('first paint of the built catalog', ()
     const html = fs.readFileSync(path.join(distDir, 'catalog.html'), 'utf8');
     const rowCount = (html.match(/class="catalog-server-row"/g) || []).length;
     const result = await measureFirstPaint({
-      distDir, pathname, durationMs: 7000,
+      distDir, pathname, durationMs,
       // No synthetic input: filtered URLs must start React on their own.
     });
     const last = result.samples.at(-1);
@@ -97,7 +97,7 @@ describe.skipIf(!process.env.FIRST_PAINT)('first paint of the built catalog', ()
     expect(html).toContain('data-critical-css');
     const result = await measureFirstPaint({
       distDir, pathname: '/catalog', viewport, colorScheme: 'dark',
-      durationMs: 7000, triggerMountAtMs: 1800,
+      durationMs, triggerMountAtMs: 1800,
     });
     console.log(formatTimeline(result));
     const painted = result.samples.filter(sample => sample.painted);
@@ -119,7 +119,7 @@ describe.skipIf(!process.env.FIRST_PAINT)('first paint of the built catalog', ()
 
 describe.skipIf(!process.env.FIRST_PAINT)('returning visitor first paint', () => {
   it.each([{ width: 1280, height: 800 }, { width: 390, height: 844 }])('paints the restored workspace without landing frames at $width px', async (viewport) => {
-    const result = await measureFirstPaint({ distDir, viewport, durationMs: 7000,
+    const result = await measureFirstPaint({ distDir, viewport, durationMs,
       recentServers: [{ url: 'https://mcp.context7.com/mcp' }],
       savedTabs: [
         { id: 'default-tab', title: 'New Connection', serverUrl: '', connectionStatus: 'Disconnected' },
