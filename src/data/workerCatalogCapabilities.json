@@ -1151,6 +1151,94 @@
       "items": []
     }
   },
+  "ai-seo": {
+    "observedAt": "2026-12-16T12:13:32.902Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "find_content_gaps"
+        },
+        {
+          "name": "list_site_topics"
+        },
+        {
+          "name": "plan_gap_articles"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "ai-seo-crew": {
+    "observedAt": "2026-12-16T12:13:34.927Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 13,
+      "retainedCount": 13,
+      "items": [
+        {
+          "name": "add_site"
+        },
+        {
+          "name": "add_topic"
+        },
+        {
+          "name": "check_page_seo"
+        },
+        {
+          "name": "find_keyword_ideas"
+        },
+        {
+          "name": "generate_llms_txt"
+        },
+        {
+          "name": "get_article"
+        },
+        {
+          "name": "get_results"
+        },
+        {
+          "name": "get_seo_plan"
+        },
+        {
+          "name": "list_articles"
+        },
+        {
+          "name": "list_sites"
+        },
+        {
+          "name": "publish_article"
+        },
+        {
+          "name": "skip_article"
+        },
+        {
+          "name": "write_article"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "ai-trainer-jobs": {
     "observedAt": "2026-12-07T19:45:57.292Z",
     "authentication": "unauthenticated",
@@ -4020,6 +4108,51 @@
       "items": []
     }
   },
+  "atom-com": {
+    "observedAt": "2026-12-16T12:13:38.327Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "appraise_domain"
+        },
+        {
+          "name": "brainstorm_names"
+        },
+        {
+          "name": "check_domain_availability"
+        },
+        {
+          "name": "generate_domain_names"
+        },
+        {
+          "name": "get_domain_details"
+        },
+        {
+          "name": "screen_trademark_conflicts"
+        },
+        {
+          "name": "search_brandable_domains"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Atom domain results"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "atsprep": {
     "observedAt": "2026-12-07T19:45:47.133Z",
     "authentication": "unauthenticated",
@@ -6008,6 +6141,48 @@
       "items": [
         {
           "name": "CADProps 3D preview"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "canvs": {
+    "observedAt": "2026-12-16T12:13:39.407Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "add_elements"
+        },
+        {
+          "name": "add_elements_from_mermaid"
+        },
+        {
+          "name": "delete_elements"
+        },
+        {
+          "name": "get_guide"
+        },
+        {
+          "name": "query_elements"
+        },
+        {
+          "name": "update_elements"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Canvas Preview Widget"
         }
       ]
     },
@@ -8548,6 +8723,41 @@
       ]
     }
   },
+  "convex": {
+    "observedAt": "2026-12-16T12:13:39.341Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "add_convex_to_existing_project"
+        },
+        {
+          "name": "get_convex_guide"
+        },
+        {
+          "name": "get_convex_scaling_guidance"
+        },
+        {
+          "name": "get_runbook"
+        },
+        {
+          "name": "start_convex_app"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "cookierisk": {
     "observedAt": "2026-12-07T19:42:09.896Z",
     "authentication": "unauthenticated",
@@ -9657,6 +9867,44 @@
           "name": "cv-designs-card"
         }
       ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "cyber-library": {
+    "observedAt": "2026-12-16T12:13:39.257Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "get_outline"
+        },
+        {
+          "name": "get_page"
+        },
+        {
+          "name": "get_planned_subtree"
+        },
+        {
+          "name": "list_topics"
+        },
+        {
+          "name": "search_library"
+        },
+        {
+          "name": "search_planned_topics"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     },
     "prompts": {
       "observedCount": 0,
@@ -11286,6 +11534,56 @@
         },
         {
           "name": "start_scan"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "dugganusa-threat-intelligence": {
+    "observedAt": "2026-12-16T12:13:51.327Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 10,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "ai-model-price"
+        },
+        {
+          "name": "check-package"
+        },
+        {
+          "name": "check-repo"
+        },
+        {
+          "name": "check-workflow"
+        },
+        {
+          "name": "correlate"
+        },
+        {
+          "name": "enrich-ioc"
+        },
+        {
+          "name": "kev-exploitation-stickiness"
+        },
+        {
+          "name": "kev-vendor-risk"
+        },
+        {
+          "name": "search"
+        },
+        {
+          "name": "stix-feed-summary"
         }
       ]
     },
@@ -17357,6 +17655,32 @@
       "items": []
     }
   },
+  "harakah": {
+    "observedAt": "2026-12-16T12:13:36.096Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "check_arabic"
+        },
+        {
+          "name": "fix_arabic"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "have-i-been-pwned": {
     "observedAt": "2026-12-07T19:49:13.784Z",
     "authentication": "unauthenticated",
@@ -17963,6 +18287,213 @@
       "observedCount": 0,
       "retainedCount": 0,
       "items": []
+    }
+  },
+  "himalayas": {
+    "observedAt": "2026-12-16T12:13:38.612Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 78,
+      "retainedCount": 57,
+      "items": [
+        {
+          "name": "add_company_perk"
+        },
+        {
+          "name": "add_education"
+        },
+        {
+          "name": "add_experience"
+        },
+        {
+          "name": "check_job_payment_status"
+        },
+        {
+          "name": "create_company_job"
+        },
+        {
+          "name": "delete_company_job"
+        },
+        {
+          "name": "delete_conversation"
+        },
+        {
+          "name": "delete_document"
+        },
+        {
+          "name": "delete_education"
+        },
+        {
+          "name": "delete_experience"
+        },
+        {
+          "name": "delete_saved_answer"
+        },
+        {
+          "name": "generate_application_documents"
+        },
+        {
+          "name": "get_apply_link"
+        },
+        {
+          "name": "get_billing_portal_link"
+        },
+        {
+          "name": "get_coach_chat"
+        },
+        {
+          "name": "get_companies"
+        },
+        {
+          "name": "get_company_details"
+        },
+        {
+          "name": "get_company_perks"
+        },
+        {
+          "name": "get_company_profile"
+        },
+        {
+          "name": "get_conversation"
+        },
+        {
+          "name": "get_correct_country_name"
+        },
+        {
+          "name": "get_document"
+        },
+        {
+          "name": "get_headshots_link"
+        },
+        {
+          "name": "get_interview_practice_link"
+        },
+        {
+          "name": "get_interview_results"
+        },
+        {
+          "name": "get_job_details"
+        },
+        {
+          "name": "get_jobs"
+        },
+        {
+          "name": "get_my_conversation"
+        },
+        {
+          "name": "get_my_profile"
+        },
+        {
+          "name": "get_new_matches"
+        },
+        {
+          "name": "get_plus_checkout_link"
+        },
+        {
+          "name": "get_related_jobs"
+        },
+        {
+          "name": "get_remote_work_statistics"
+        },
+        {
+          "name": "get_salary_data"
+        },
+        {
+          "name": "get_saved_jobs"
+        },
+        {
+          "name": "get_talent_profile"
+        },
+        {
+          "name": "get_verification_link"
+        },
+        {
+          "name": "import_profile"
+        },
+        {
+          "name": "join_radar_waitlist"
+        },
+        {
+          "name": "list_coach_chats"
+        },
+        {
+          "name": "list_company_jobs"
+        },
+        {
+          "name": "list_conversations"
+        },
+        {
+          "name": "list_documents"
+        },
+        {
+          "name": "list_headshots"
+        },
+        {
+          "name": "list_interviews"
+        },
+        {
+          "name": "list_my_conversations"
+        },
+        {
+          "name": "list_notifications"
+        },
+        {
+          "name": "list_saved_answers"
+        },
+        {
+          "name": "mark_message_read"
+        },
+        {
+          "name": "mark_my_message_read"
+        },
+        {
+          "name": "mark_notifications_read"
+        },
+        {
+          "name": "purchase_job_extras"
+        },
+        {
+          "name": "remove_company_perk"
+        },
+        {
+          "name": "remove_saved_job"
+        },
+        {
+          "name": "reply_to_message"
+        },
+        {
+          "name": "save_job"
+        },
+        {
+          "name": "search_companies"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "company-research"
+        },
+        {
+          "name": "job-search"
+        },
+        {
+          "name": "post-job"
+        },
+        {
+          "name": "reach-out"
+        },
+        {
+          "name": "salary-comparison"
+        }
+      ]
     }
   },
   "hireseeker": {
@@ -18971,6 +19502,96 @@
       "items": [
         {
           "name": "Insight Timer Content Search"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "interior-company": {
+    "observedAt": "2026-12-16T12:13:41.870Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 21,
+      "retainedCount": 21,
+      "items": [
+        {
+          "name": "book_consultation"
+        },
+        {
+          "name": "book_consultation_send_otp"
+        },
+        {
+          "name": "book_consultation_verify"
+        },
+        {
+          "name": "book_designer_meeting"
+        },
+        {
+          "name": "book_designer_meeting_send_otp"
+        },
+        {
+          "name": "book_designer_meeting_verify"
+        },
+        {
+          "name": "calculate_interior_estimate"
+        },
+        {
+          "name": "estimate_interior_cost"
+        },
+        {
+          "name": "find_designer"
+        },
+        {
+          "name": "find_designers"
+        },
+        {
+          "name": "get_ai_design_tool"
+        },
+        {
+          "name": "get_calc_config"
+        },
+        {
+          "name": "get_calc_estimate"
+        },
+        {
+          "name": "get_calc_project"
+        },
+        {
+          "name": "get_design_ideas"
+        },
+        {
+          "name": "get_designer_slots"
+        },
+        {
+          "name": "get_products"
+        },
+        {
+          "name": "get_trends"
+        },
+        {
+          "name": "list_designers"
+        },
+        {
+          "name": "search_calc_address"
+        },
+        {
+          "name": "search_calc_projects"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "interior-gallery-widget"
+        },
+        {
+          "name": "interior-gallery-widget-mcp"
         }
       ]
     },
@@ -20133,6 +20754,32 @@
       "items": []
     }
   },
+  "juribase": {
+    "observedAt": "2026-12-16T12:13:38.021Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "buscar_jurisprudencia"
+        },
+        {
+          "name": "verificar_citacao"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "justgains": {
     "observedAt": "2026-12-07T19:44:44.922Z",
     "authentication": "unauthenticated",
@@ -20480,6 +21127,62 @@
         },
         {
           "name": "voice-picker"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "keenable-web-search": {
+    "observedAt": "2026-12-16T12:13:37.287Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "fetch_page_content"
+        },
+        {
+          "name": "get_billing"
+        },
+        {
+          "name": "search_web_pages"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "keenethics-mindmap": {
+    "observedAt": "2026-12-16T12:13:31.993Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "render_mindmap"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Mind Map"
         }
       ]
     },
@@ -22800,6 +23503,35 @@
       "items": []
     }
   },
+  "logoapi": {
+    "observedAt": "2026-12-16T12:13:38.205Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "get_favicon"
+        },
+        {
+          "name": "get_logo"
+        },
+        {
+          "name": "search_logos"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "lookunique": {
     "observedAt": "2026-12-07T19:45:36.939Z",
     "authentication": "unauthenticated",
@@ -24140,6 +24872,35 @@
       "items": []
     }
   },
+  "mcp-skills-finder": {
+    "observedAt": "2026-12-16T12:13:33.867Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "search_mcp_servers"
+        },
+        {
+          "name": "search_plugins"
+        },
+        {
+          "name": "search_skills"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "mcp-threejs-viewer": {
     "observedAt": "2026-12-07T19:42:20.839Z",
     "authentication": "unauthenticated",
@@ -24527,6 +25288,54 @@
         },
         {
           "name": "mobimatter-workspace"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "monotype-fonts": {
+    "observedAt": "2026-12-16T12:13:32.162Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "detect_font_regions"
+        },
+        {
+          "name": "predict_font"
+        },
+        {
+          "name": "recommend_fonts"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "Font Discovery"
+        },
+        {
+          "name": "Font Discovery (MCP App)"
+        },
+        {
+          "name": "Font Identifier"
+        },
+        {
+          "name": "Font Identifier (MCP App)"
+        },
+        {
+          "name": "Font Predictions"
+        },
+        {
+          "name": "Font Predictions (MCP App)"
         }
       ]
     },
@@ -25884,6 +26693,50 @@
       ]
     }
   },
+  "onmusic-songwriter": {
+    "observedAt": "2026-12-16T12:13:39.715Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 8,
+      "retainedCount": 8,
+      "items": [
+        {
+          "name": "build_song_prompt"
+        },
+        {
+          "name": "check_lyrics"
+        },
+        {
+          "name": "get_genre_guide"
+        },
+        {
+          "name": "get_music_model_guide"
+        },
+        {
+          "name": "get_song_structure"
+        },
+        {
+          "name": "list_song_options"
+        },
+        {
+          "name": "plan_singable_translation"
+        },
+        {
+          "name": "suggest_song_ideas"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "open-targets": {
     "observedAt": "2026-12-07T19:42:19.488Z",
     "authentication": "unauthenticated",
@@ -25975,6 +26828,74 @@
         },
         {
           "name": "search_jobs"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "openmortgage": {
+    "observedAt": "2026-12-16T12:13:34.242Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 16,
+      "retainedCount": 16,
+      "items": [
+        {
+          "name": "compare_lenders"
+        },
+        {
+          "name": "find_lenders_for_borrower"
+        },
+        {
+          "name": "get_area_market"
+        },
+        {
+          "name": "get_benchmark_rate"
+        },
+        {
+          "name": "get_data_sources"
+        },
+        {
+          "name": "get_lender"
+        },
+        {
+          "name": "get_lender_complaints"
+        },
+        {
+          "name": "get_lender_fha_performance"
+        },
+        {
+          "name": "get_lender_history"
+        },
+        {
+          "name": "get_lender_in_area"
+        },
+        {
+          "name": "get_lender_public_orders"
+        },
+        {
+          "name": "get_loan_limit"
+        },
+        {
+          "name": "get_method"
+        },
+        {
+          "name": "list_areas"
+        },
+        {
+          "name": "list_lenders_in_area"
+        },
+        {
+          "name": "search_lenders"
         }
       ]
     },
@@ -26327,6 +27248,95 @@
         },
         {
           "name": "search_businesses"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "orla": {
+    "observedAt": "2026-12-16T12:13:32.650Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 150,
+      "retainedCount": 23,
+      "items": [
+        {
+          "name": "orla_accountant_export"
+        },
+        {
+          "name": "orla_add_chat_file"
+        },
+        {
+          "name": "orla_add_people"
+        },
+        {
+          "name": "orla_add_shared_expense"
+        },
+        {
+          "name": "orla_amend_transaction"
+        },
+        {
+          "name": "orla_attach_document"
+        },
+        {
+          "name": "orla_bank_account_status"
+        },
+        {
+          "name": "orla_book_transaction"
+        },
+        {
+          "name": "orla_build_report"
+        },
+        {
+          "name": "orla_cash_flow"
+        },
+        {
+          "name": "orla_cash_forecast"
+        },
+        {
+          "name": "orla_client_revenue"
+        },
+        {
+          "name": "orla_compare_months"
+        },
+        {
+          "name": "orla_counterparty_check"
+        },
+        {
+          "name": "orla_create_account"
+        },
+        {
+          "name": "orla_create_bill_from_document"
+        },
+        {
+          "name": "orla_create_category_rule"
+        },
+        {
+          "name": "orla_create_contact"
+        },
+        {
+          "name": "orla_create_goal"
+        },
+        {
+          "name": "orla_create_invite_link"
+        },
+        {
+          "name": "orla_create_invoice_schedule"
+        },
+        {
+          "name": "orla_create_recurring_plan"
+        },
+        {
+          "name": "orla_create_routine"
         }
       ]
     },
@@ -27371,6 +28381,192 @@
       "items": []
     }
   },
+  "pipeworx": {
+    "observedAt": "2026-12-16T12:16:46.014Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 8255,
+      "retainedCount": 43,
+      "items": [
+        {
+          "name": "19hz_events"
+        },
+        {
+          "name": "19hz_regions"
+        },
+        {
+          "name": "aadt_by_route"
+        },
+        {
+          "name": "aadt_layers"
+        },
+        {
+          "name": "aadt_near_point"
+        },
+        {
+          "name": "aadt_top_segments"
+        },
+        {
+          "name": "abgeordnetenwatch_get_politician"
+        },
+        {
+          "name": "abn_lookup"
+        },
+        {
+          "name": "abn_search"
+        },
+        {
+          "name": "about_pipeworx"
+        },
+        {
+          "name": "abs_asset_lookup"
+        },
+        {
+          "name": "abs_au_dataflow_structure"
+        },
+        {
+          "name": "abs_au_get_data"
+        },
+        {
+          "name": "abs_au_list_dataflows"
+        },
+        {
+          "name": "abs_sector_delinquency"
+        },
+        {
+          "name": "abs_trust_performance"
+        },
+        {
+          "name": "abs_trusts"
+        },
+        {
+          "name": "abstractphone_validate"
+        },
+        {
+          "name": "abuse_contact"
+        },
+        {
+          "name": "abuseipdb_check_ip"
+        },
+        {
+          "name": "aca_federal_upper_limit"
+        },
+        {
+          "name": "account"
+        },
+        {
+          "name": "account_by_puuid"
+        },
+        {
+          "name": "account_by_riot_id"
+        },
+        {
+          "name": "achievements"
+        },
+        {
+          "name": "acled_search_events"
+        },
+        {
+          "name": "acn_lookup"
+        },
+        {
+          "name": "acra_company_get"
+        },
+        {
+          "name": "acra_company_search"
+        },
+        {
+          "name": "active_alerts"
+        },
+        {
+          "name": "active_storms"
+        },
+        {
+          "name": "activecampaign_list_contacts"
+        },
+        {
+          "name": "activities"
+        },
+        {
+          "name": "activity"
+        },
+        {
+          "name": "activity_by_participants"
+        },
+        {
+          "name": "activity_by_type"
+        },
+        {
+          "name": "actual_generation_per_type"
+        },
+        {
+          "name": "actual_load"
+        },
+        {
+          "name": "adcvd_case"
+        },
+        {
+          "name": "adcvd_orders"
+        },
+        {
+          "name": "add_duration"
+        },
+        {
+          "name": "address_txs"
+        },
+        {
+          "name": "adler32"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 12,
+      "retainedCount": 12,
+      "items": [
+        {
+          "name": "agricultural_commodity_brief"
+        },
+        {
+          "name": "drug_safety_profile"
+        },
+        {
+          "name": "environmental_risk"
+        },
+        {
+          "name": "financial_health_check"
+        },
+        {
+          "name": "housing_market_brief"
+        },
+        {
+          "name": "lobbying_activity"
+        },
+        {
+          "name": "patent_due_diligence"
+        },
+        {
+          "name": "property_research"
+        },
+        {
+          "name": "regulatory_landscape"
+        },
+        {
+          "name": "research_public_company"
+        },
+        {
+          "name": "tool_chain_for_question"
+        },
+        {
+          "name": "trade_exposure"
+        }
+      ]
+    }
+  },
   "podscribe": {
     "observedAt": "2026-12-15T00:18:36.842Z",
     "authentication": "unauthenticated",
@@ -28258,6 +29454,78 @@
       "items": []
     }
   },
+  "pubcrawl": {
+    "observedAt": "2026-12-16T12:13:31.798Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 15,
+      "retainedCount": 15,
+      "items": [
+        {
+          "name": "check_references"
+        },
+        {
+          "name": "compare_labels"
+        },
+        {
+          "name": "find_related"
+        },
+        {
+          "name": "format_citation"
+        },
+        {
+          "name": "get_abstract"
+        },
+        {
+          "name": "get_full_text"
+        },
+        {
+          "name": "get_smpc"
+        },
+        {
+          "name": "get_trial"
+        },
+        {
+          "name": "get_uspi"
+        },
+        {
+          "name": "resolve_drug_name"
+        },
+        {
+          "name": "search_by_indication"
+        },
+        {
+          "name": "search_europepmc"
+        },
+        {
+          "name": "search_pubmed"
+        },
+        {
+          "name": "search_trials"
+        },
+        {
+          "name": "trending_papers"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "check-claim-against-full-text"
+        },
+        {
+          "name": "verify-reference-list"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "pubmed": {
     "observedAt": "2026-12-07T19:42:13.174Z",
     "authentication": "unauthenticated",
@@ -28308,6 +29576,32 @@
       "items": [
         {
           "name": "preview_show"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "purplelink-latex": {
+    "observedAt": "2026-12-16T12:13:36.301Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "compile_latex"
+        },
+        {
+          "name": "explain_latex_error"
         }
       ]
     },
@@ -29302,6 +30596,58 @@
           "name": "sightglass-widget"
         }
       ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "resumenext-resume": {
+    "observedAt": "2026-12-16T12:13:32.494Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "analyze_resume"
+        },
+        {
+          "name": "prepare_resume_editor"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "resumenext-resume-examples": {
+    "observedAt": "2026-12-16T12:13:34.285Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "find_resume_examples"
+        },
+        {
+          "name": "list_resume_templates"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     },
     "prompts": {
       "observedCount": 0,
@@ -31519,6 +32865,44 @@
         },
         {
           "name": "update_my_signature"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "simply-public": {
+    "observedAt": "2026-12-16T12:13:36.424Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "check-domain-availability"
+        },
+        {
+          "name": "create-order-link"
+        },
+        {
+          "name": "get-product-catalog"
+        },
+        {
+          "name": "list-server-status-messages"
+        },
+        {
+          "name": "list-supported-tlds"
+        },
+        {
+          "name": "search-docs"
         }
       ]
     },
@@ -34277,6 +35661,56 @@
       "items": []
     }
   },
+  "synergieloc-cao": {
+    "observedAt": "2026-12-16T12:13:33.957Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 18,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "cao_4d"
+        },
+        {
+          "name": "cao_carnet"
+        },
+        {
+          "name": "cao_demo"
+        },
+        {
+          "name": "cao_devis"
+        },
+        {
+          "name": "cao_energie"
+        },
+        {
+          "name": "cao_generer_dxf"
+        },
+        {
+          "name": "cao_generer_ifc"
+        },
+        {
+          "name": "cao_metres"
+        },
+        {
+          "name": "cao_mobilier"
+        },
+        {
+          "name": "cao_nomenclatures"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "synthflow-docs": {
     "observedAt": "2026-12-07T19:46:11.271Z",
     "authentication": "unauthenticated",
@@ -34333,6 +35767,105 @@
         },
         {
           "name": "draw-cards-widget-previous-1"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "tarteel": {
+    "observedAt": "2026-12-16T12:13:40.599Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 16,
+      "retainedCount": 16,
+      "items": [
+        {
+          "name": "ayah_mutashabihat"
+        },
+        {
+          "name": "ayah_search"
+        },
+        {
+          "name": "ayah_tafsir"
+        },
+        {
+          "name": "ayah_translation"
+        },
+        {
+          "name": "get_tafsir_text"
+        },
+        {
+          "name": "get_translation_text"
+        },
+        {
+          "name": "list_reciters"
+        },
+        {
+          "name": "list_tafsirs"
+        },
+        {
+          "name": "list_translations"
+        },
+        {
+          "name": "lookup_reciters"
+        },
+        {
+          "name": "lookup_tafsirs"
+        },
+        {
+          "name": "lookup_translations"
+        },
+        {
+          "name": "phrase_mutashabihat"
+        },
+        {
+          "name": "play_ayahs"
+        },
+        {
+          "name": "prayer_times"
+        },
+        {
+          "name": "search_ayahs_text"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 20,
+      "retainedCount": 10,
+      "items": [
+        {
+          "name": "ayah_mutashabihat"
+        },
+        {
+          "name": "ayah_search"
+        },
+        {
+          "name": "ayah_tafsir"
+        },
+        {
+          "name": "ayah_translation"
+        },
+        {
+          "name": "list_reciters"
+        },
+        {
+          "name": "list_tafsirs"
+        },
+        {
+          "name": "list_translations"
+        },
+        {
+          "name": "phrase_mutashabihat"
+        },
+        {
+          "name": "play_ayahs"
+        },
+        {
+          "name": "prayer_times"
         }
       ]
     },
@@ -35949,6 +37482,50 @@
       ]
     }
   },
+  "trading-agent-data": {
+    "observedAt": "2026-12-16T12:13:39.521Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 8,
+      "retainedCount": 8,
+      "items": [
+        {
+          "name": "compare_companies"
+        },
+        {
+          "name": "get_company_status"
+        },
+        {
+          "name": "get_coverage"
+        },
+        {
+          "name": "get_data_dictionary"
+        },
+        {
+          "name": "get_fundamentals_history"
+        },
+        {
+          "name": "get_group_structure"
+        },
+        {
+          "name": "get_latest_fundamentals"
+        },
+        {
+          "name": "search_companies"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "tradingcalc": {
     "observedAt": "2026-12-12T00:26:44.556Z",
     "authentication": "unauthenticated",
@@ -36093,6 +37670,36 @@
       "items": [
         {
           "name": "editor-widget"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "travexp": {
+    "observedAt": "2026-12-16T12:13:31.829Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "generate_itinerary"
+        },
+        {
+          "name": "text_to_itinerary"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "travexp-widget"
         }
       ]
     },
@@ -37462,6 +39069,32 @@
           "name": "check-report"
         }
       ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "video-transcriber": {
+    "observedAt": "2026-12-16T12:13:35.742Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "check_video"
+        },
+        {
+          "name": "get_youtube_transcript"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     },
     "prompts": {
       "observedCount": 0,

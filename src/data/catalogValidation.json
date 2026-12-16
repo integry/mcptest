@@ -20533,6 +20533,399 @@
     ]
   },
   {
+    "serverId": "monotype-fonts",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:32.443Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://fontgpt-claude.monotype.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://fontgpt-claude.monotype.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "keenethics-mindmap",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:32.140Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mindmap-claude.keenethics-labs.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mindmap-claude.keenethics-labs.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "travexp",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:32.126Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://travexpserver-1-5480123242.us-central1.run.app/mcp-standard; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://travexpserver-1-5480123242.us-central1.run.app/mcp-standard",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "pubcrawl",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-16T12:13:32.172Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://pubcrawl-production-feb9.up.railway.app/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://pubcrawl-production-feb9.up.railway.app/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "resumenext-resume",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:32.869Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://resumenext.io/api/claude/resume/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://resumenext.io/api/claude/resume/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "pipeworx",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-16T12:16:46.334Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://gateway.pipeworx.io/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://gateway.pipeworx.io/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://gateway.pipeworx.io"
+    ]
+  },
+  {
+    "serverId": "ai-seo",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:33.006Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://www.aiseocrew.com/ai-seo/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://www.aiseocrew.com/ai-seo/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://www.aiseocrew.com"
+    ]
+  },
+  {
+    "serverId": "orla",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:32.865Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://app.orla.finance/api/mcp/personal; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://app.orla.finance/api/mcp/personal",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://app.orla.finance/api"
+    ]
+  },
+  {
+    "serverId": "mcp-skills-finder",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:33.938Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://www.claudemarket.ai/mcp-server/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://www.claudemarket.ai/mcp-server/mcp",
+    "protocolVersion": "2025-06-18"
+  },
+  {
+    "serverId": "synergieloc-cao",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:34.172Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://synergieloc.fr/mcp/cao; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://synergieloc.fr/mcp/cao",
+    "protocolVersion": "2025-06-18",
+    "authorizationServers": [
+      "https://synergieloc.fr"
+    ]
+  },
+  {
+    "serverId": "purplelink-latex",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:36.796Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://ben-ampel--purplelink-latex-mcp-web.us-east.modal.run/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://ben-ampel--purplelink-latex-mcp-web.us-east.modal.run/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "resumenext-resume-examples",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:34.651Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://resumenext.io/api/claude/resume-examples/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://resumenext.io/api/claude/resume-examples/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "openmortgage",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-16T12:13:34.953Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://openmortgage.thecompound.tech/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://openmortgage.thecompound.tech/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "ai-seo-crew",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:35.160Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://www.aiseocrew.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://www.aiseocrew.com/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://www.aiseocrew.com"
+    ]
+  },
+  {
+    "serverId": "video-transcriber",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:35.909Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.video-transcriber.app/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.video-transcriber.app/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "juribase",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:38.239Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://busca.juribase.com.br/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://busca.juribase.com.br/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://busca.juribase.com.br"
+    ]
+  },
+  {
+    "serverId": "harakah",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:36.156Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.harakah.si/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.harakah.si/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "simply-public",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:36.490Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.simply.com/public; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.simply.com/public",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://www.simply.com"
+    ]
+  },
+  {
+    "serverId": "trading-agent-data",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-16T12:13:40.022Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://www.tradingagentapp.com/api/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://www.tradingagentapp.com/api/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "keenable-web-search",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-16T12:13:37.421Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://api.keenable.ai/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://api.keenable.ai/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://caqmfcgrdovyjdhfnwzw.supabase.co/auth/v1"
+    ]
+  },
+  {
+    "serverId": "atom-com",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:38.477Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.atom.com/assistant; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.atom.com/assistant",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://www.atom.com"
+    ]
+  },
+  {
+    "serverId": "logoapi",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-16T12:13:38.347Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://logoapi.sh/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://logoapi.sh/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "convex",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:39.541Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://mcp.convex.dev/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.convex.dev/mcp",
+    "protocolVersion": "2025-06-18",
+    "authorizationServers": [
+      "https://mcp.convex.dev"
+    ]
+  },
+  {
+    "serverId": "himalayas",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-16T12:13:38.662Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.himalayas.app/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.himalayas.app/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://mcp.himalayas.app"
+    ]
+  },
+  {
+    "serverId": "cyber-library",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-16T12:13:39.310Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://www.cyberlibrary.com/api/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://www.cyberlibrary.com/api/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "tarteel",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:41.016Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.tarteel.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.tarteel.ai/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "canvs",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:39.552Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://app.canvs.io/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://app.canvs.io/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "onmusic-songwriter",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-16T12:13:39.796Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.onmusic.ai/songwriter; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.onmusic.ai/songwriter",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "interior-company",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:42.249Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.interiorcompany.com/mcp/external; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.interiorcompany.com/mcp/external",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "dugganusa-threat-intelligence",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T12:13:51.747Z",
+    "message": "Negotiated stateful MCP 2024-11-05 at https://analytics.dugganusa.com/api/v1/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://analytics.dugganusa.com/api/v1/mcp",
+    "protocolVersion": "2024-11-05"
+  },
+  {
     "serverId": "health-vietnam",
     "status": "online",
     "transport": "streamable-http",
