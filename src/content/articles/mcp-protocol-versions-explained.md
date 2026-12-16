@@ -16,6 +16,10 @@ relatedSlugs:
   - mcp-oauth-2-1-reference
   - troubleshooting
 sourceLinks:
+  - title: "Deprecated MCP features"
+    url: "https://modelcontextprotocol.io/specification/2026-07-28/deprecated"
+  - title: "MCP release cycle"
+    url: "https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/"
   - title: MCP 2026-07-28 changelog
     url: "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
   - title: MCP 2025-11-25 changelog
@@ -42,7 +46,7 @@ sourceLinks:
     url: "https://modelcontextprotocol.io/specification/versioning"
 ---
 
-An MCP version is a date string, `YYYY-MM-DD`, naming the last day backwards-incompatible changes were made. The [versioning page](https://modelcontextprotocol.io/specification/versioning) lists `2026-07-28` as current. This page covers the five revisions a remote server can meet today.
+An MCP version is a date string, `YYYY-MM-DD`, naming the last day backwards-incompatible changes were made. The [versioning page](https://modelcontextprotocol.io/specification/versioning) lists `2026-07-28` as current. The [next release target](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/) is March 30, 2027. Do not send a planned date as a protocol version. Choose a published revision both ends support.
 
 ## Comparison tables {#comparison-table}
 
@@ -67,7 +71,7 @@ An MCP version is a date string, `YYYY-MM-DD`, naming the last day backwards-inc
 | Version negotiation | In `initialize` | In `initialize` | Per request; `server/discover` advertises versions |
 | Session header | `Mcp-Session-Id` | `MCP-Session-Id` | Removed |
 | `MCP-Protocol-Version` header | Required after init | Required after init | Required on every POST |
-| `Mcp-Method` / `Mcp-Name` | No | No | Required |
+| `Mcp-Method` / `Mcp-Name` | No | No | Method on every request; name only for tool calls, resource reads and prompt gets |
 | JSON-RPC batching | Removed | No | No |
 | GET stream | Optional | Optional | Removed |
 | `Last-Event-ID` resumption | Yes | Yes (always via GET) | Removed |
@@ -118,26 +122,26 @@ From the [changelog](https://modelcontextprotocol.io/specification/2025-11-25/ch
 From the [changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog):
 
 - **Lifecycle:** the `initialize`/`notifications/initialized` handshake is removed. Every request carries `io.modelcontextprotocol/protocolVersion` and `io.modelcontextprotocol/clientCapabilities` in `params._meta`. Servers MUST implement `server/discover`.
-- **Transport:** protocol-level sessions and `Mcp-Session-Id` are removed. The GET stream and `resources/subscribe` are replaced by `subscriptions/listen`, a long-lived POST response stream. `Last-Event-ID` resumption is removed; a broken stream loses the in-flight request and the client re-issues it with a new ID.
+- **Transport:** protocol-level sessions and `Mcp-Session-Id` are removed. The GET stream and `resources/subscribe` are replaced by `subscriptions/listen`, a long-lived POST response stream. `Last-Event-ID` resumption is removed; a broken stream can leave the outcome unknown. Verify whether a write took effect before repeating it. Retry only when safe, with a new request ID.
 - **Headers:** `Mcp-Method` on every POST, `Mcp-Name` on `tools/call`, `resources/read` and `prompts/get`, and optional `Mcp-Param-*` headers declared with `x-mcp-header`.
 - **Server-to-client requests:** sampling, elicitation and roots requests are replaced by multi round-trip requests: the server returns `resultType: "input_required"` and the client retries with `inputResponses`. All results carry `resultType`.
 - **Removed methods:** `ping`, `logging/setLevel`, `notifications/roots/list_changed`. The log level is set per request with `io.modelcontextprotocol/logLevel` in `_meta`.
 - **Tasks:** experimental tasks leave the core protocol for the official `io.modelcontextprotocol/tasks` extension, which polls with `tasks/get` instead of the blocking `tasks/result`.
 - **Errors:** resource not found moves from `-32002` to `-32602`; new codes `-32020` HeaderMismatch, `-32021` MissingRequiredClientCapability, `-32022` UnsupportedProtocolVersion, in a `-32020` to `-32099` sub-range reserved for the specification. See [MCP error codes](/learn/mcp-json-rpc-error-codes).
 - **Auth:** Dynamic Client Registration deprecated in favour of Client ID Metadata Documents; clients MUST validate a present RFC 9207 `iss`; credentials are bound to the issuer. See the [OAuth 2.1 reference](/learn/mcp-oauth-2-1-reference).
-- **Deprecated:** Roots, Sampling and Logging; the HTTP+SSE transport is formally Deprecated.
-- **Caching:** list and read results carry `ttlMs` and `cacheScope`.
+- **Deprecated:** roots, sampling, logging and Dynamic Client Registration. The [deprecation register](https://modelcontextprotocol.io/specification/2026-07-28/deprecated) lists the original HTTP+SSE transport separately, dating its deprecation to 2025-03-26. SSE responses to POST are still supported.
+- **Caching:** `server/discover`, `tools/list`, `prompts/list`, `resources/list`, `resources/templates/list` and `resources/read` results must include `ttlMs` and `cacheScope`.
 
 ## Stateless in 2026
 
 The [overview](https://modelcontextprotocol.io/specification/2026-07-28/basic/index) calls MCP "a stateless protocol". In practice:
 
-- A server MUST NOT rely on earlier requests for the client's version, capabilities or identity; each request states them in `_meta`.
-- There is no session ID to store, share between replicas, or expire. Any instance can serve any request.
+- A server MUST NOT carry client context over from an earlier request. The client MUST include its protocol version and capabilities in `params._meta` and SHOULD include `io.modelcontextprotocol/clientInfo`.
+- No protocol session ties a request to one replica. If several replicas handle the same job, each still needs access to its application state.
 - State that spans calls, such as a cart or an open browser, MUST be referenced by an explicit identifier, typically a handle returned by one tool and passed as an argument to the next.
 - A missing required `_meta` field gets `-32602` with HTTP `400`.
 
-Stateless does not mean unauthenticated: the `Authorization` header still travels on every request.
+A protected HTTP endpoint still checks the bearer token on each request. The client’s self-reported name is not a credential.
 
 ```http
 POST /mcp HTTP/1.1
@@ -167,7 +171,8 @@ Defined in [versioning and compatibility](https://modelcontextprotocol.io/specif
 
 - There is no handshake. Each request names its version. A server that does not implement that version, whether unknown or deliberately unsupported, MUST return `-32022` with `data.supported` and `data.requested`; over HTTP the status is `400`.
 - The client SHOULD pick a mutually supported version from `supported` and retry.
-- Clients MAY call `server/discover` first. Its result carries `supportedVersions`, `capabilities` and server identity.
+- A server MUST implement [`server/discover`](https://modelcontextprotocol.io/specification/2026-07-28/server/discover). A client MAY skip it and send a request directly. On stdio, a client that also supports the older handshake SHOULD probe first.
+- Read `result.supportedVersions` and `result.capabilities` to choose a version and features. For display, look in `result._meta["io.modelcontextprotocol/serverInfo"]`. Servers SHOULD provide this field, but its absence is not a failed probe. Never use a self-reported name as proof of identity.
 - Era detection over HTTP: on a `400`, inspect the body. A recognized 2026 error means correct and retry; an empty or unrecognized body means fall back to `initialize`. A `400`, `404` or `405` without a recognized 2026 error body can also lead on to the HTTP+SSE probe. Clients SHOULD cache the era per origin.
 - A dual-era server serves requests with 2026 `_meta` statelessly and an `initialize` with 2025 session semantics.
 

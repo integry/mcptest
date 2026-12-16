@@ -14,6 +14,7 @@ import {
   findFigures,
   parseFigureLine,
   parseFigureSvg,
+  rasterDiagramLabels,
   validateFigureSvg,
   validateFigureUsage,
 } from './figures';
@@ -100,6 +101,57 @@ describe('figures in the repository', () => {
   });
 });
 
+it('labels workflow artwork and places each raster exactly once', () => {
+  // These assets have lettering in both WebPs; overlaying it would duplicate
+  // it. Confirm the full description remains available as article text.
+  const labelsInArtwork = new Set([
+    'mcp-explained-for-everyone/host-client-server',
+    'connect-remote-mcp-server/oauth-round-trip',
+    'mcp-vs-api-vs-function-calling/one-server-many-hosts',
+    'remote-vs-local/http-session-lifecycles',
+    'deploy-remote-mcp-server/public-request-path',
+    'mcp-error-connection-closed/disconnect-evidence',
+    'mcp-error-request-timed-out/deadline-timeline',
+    'mcp-session-not-found-after-deploy/state-placement',
+  ]);
+  const figures = loader.loadArticles()
+    .flatMap(article => findFigures(article.content))
+    .filter(figure => figure.raster);
+  expect(figures.length).toBeGreaterThanOrEqual(30);
+  const keys = figures.map(({ slug, name }) => `${slug}/${name}`);
+  expect(new Set(keys).size).toBe(keys.length);
+  for (const key of labelsInArtwork) expect(keys).toContain(key);
+  for (const { slug, name, alt, caption } of figures) {
+    const labels = rasterDiagramLabels(slug, name);
+    if (labelsInArtwork.has(`${slug}/${name}`)) {
+      expect(labels, name).toEqual([]);
+      expect(alt.length, name).toBeGreaterThan(55);
+      expect(caption?.length, name).toBeGreaterThan(35);
+      continue;
+    }
+    expect(labels.length, name).toBeGreaterThanOrEqual(2);
+    expect(new Set(labels.map(([text]) => text)).size, name).toBe(labels.length);
+    for (const [, x, y, compactX, compactY, compactScale, compactWidthCh] of labels) {
+      for (const position of [x, y, compactX, compactY]) {
+        expect(position, name).toBeGreaterThan(0);
+        expect(position, name).toBeLessThan(100);
+      }
+      if (compactScale !== undefined) {
+        expect(compactScale, name).toBeGreaterThanOrEqual(0.9);
+        expect(compactScale, name).toBeLessThanOrEqual(1);
+      }
+      if (compactWidthCh !== undefined) expect(compactWidthCh, name).toBeGreaterThan(0);
+    }
+  }
+  const copy = (slug: string, name: string) => rasterDiagramLabels(slug, name).map(([label]) => label);
+  expect(copy('should-you-build-mcp-server', 'distribution-choice'))
+    .toEqual(expect.arrayContaining(['HTTP API', '1 host: call / plugin', 'MCP server', 'Many MCP hosts']));
+  expect(copy('mcp-long-running-tools', 'task-or-job'))
+    .toEqual(expect.arrayContaining(['Native Tasks', 'tasks/get', 'Tool result', 'Portable job', 'Job ID', 'Poll status']));
+  expect(copy('which-mcp-tool-changes-break-clients', 'compatibility-choices'))
+    .toEqual(expect.arrayContaining(['Compatible', 'Breaking', 'Manual review']));
+});
+
 describe('figure rendering', () => {
   const markdown = `Intro\n\n${LINE}\n\nMore`;
 
@@ -125,6 +177,50 @@ describe('figure rendering', () => {
 
     const fallback = new DOMParser().parseFromString(generator.renderMarkdown(markdown), 'text/html');
     expect(fallback.querySelector('figure.reading-figure')!.outerHTML).toBe(figure.outerHTML);
+  });
+
+  it('renders the same raster illustration before and after hydration', async () => {
+    const raster = '![Two keys rest on the same table](../figures/example/key-choice.webp "Choose a credential mode.")';
+    await loadFiguresFor(raster);
+    const container = await mount(raster);
+    const figure = container.querySelector('figure.reading-figure--image')!;
+    const img = figure.querySelector('img')!;
+    expect(figure.closest('p')).toBeNull();
+    expect(img.getAttribute('src')).toBe('/article-images/example/key-choice.webp');
+    expect(img.getAttribute('alt')).toBe('Two keys rest on the same table');
+    expect(img.getAttribute('loading')).toBe('lazy');
+    expect(img.getAttribute('width')).toBe('1200');
+    expect(img.getAttribute('height')).toBe('700');
+    expect(figure.querySelector('source')?.getAttribute('srcset')).toBe('/article-images/example/key-choice-compact.webp');
+    expect(figure.querySelector('source')?.getAttribute('width')).toBe('640');
+    expect(figure.querySelector('svg')).toBeNull();
+    const fallback = new DOMParser().parseFromString(generator.renderMarkdown(raster), 'text/html');
+    const prerendered = fallback.querySelector('figure.reading-figure--image')!;
+    expect(prerendered.isEqualNode(figure)).toBe(true);
+  });
+
+  it('keeps annotated figures consistent in the client and static HTML', async () => {
+    const raster = '![Client reaches Fly Proxy over HTTPS, and Fly checks /healthz on the app.](../figures/deploy-remote-mcp-server-on-fly-io/fly-service-routing.webp "Flow to app Machines.")';
+    const container = await mount(raster);
+    const figure = container.querySelector('figure')!;
+    const labels = figure.querySelector('.reading-diagram-labels')!;
+    expect(labels.getAttribute('aria-hidden')).toBe('true');
+    expect([...labels.children].map(label => label.textContent)).toEqual([
+      'MCP client', 'HTTPS :443', 'Fly Proxy', '/healthz probe', 'HTTP :8080', 'App Machines',
+    ]);
+    const rendered = new DOMParser().parseFromString(generator.renderMarkdown(raster), 'text/html');
+    const staticFigure = rendered.querySelector('figure')!;
+    expect(staticFigure.querySelector('img')?.getAttribute('alt')).toBe(figure.querySelector('img')?.getAttribute('alt'));
+    expect(staticFigure.querySelector('figcaption')?.textContent).toBe(figure.querySelector('figcaption')?.textContent);
+    expect(staticFigure.querySelector('.reading-diagram-labels')?.textContent).toBe(labels.textContent);
+    [...labels.children].forEach((label, index) => {
+      const renderedLabel = staticFigure.querySelectorAll<HTMLSpanElement>('.reading-diagram-labels span')[index];
+      for (const property of ['--label-x', '--label-y', '--label-compact-x', '--label-compact-y']) {
+        const coordinate = (label as HTMLSpanElement).style.getPropertyValue(property);
+        expect(coordinate).toMatch(/^\d+(?:\.\d+)?%$/);
+        expect(renderedLabel.style.getPropertyValue(property)).toBe(coordinate);
+      }
+    });
   });
 
   it('loads a figure that was not preloaded and keeps the alt text when it cannot be loaded', async () => {

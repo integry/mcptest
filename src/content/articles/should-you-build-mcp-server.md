@@ -30,6 +30,8 @@ An MCP server is an adapter that lets AI applications (hosts) discover and call 
 
 Ask first: **who is the consumer?** If the only consumer is your own backend, direct application code or function calling is usually simpler. If users want the same integration in Claude Code, VS Code, Cursor, ChatGPT and other MCP hosts, one tested MCP server replaces a separate adapter for each client.
 
+![Use an HTTP API for software, direct function calling or a plugin for one model loop or host, and MCP to share tools across compatible hosts.](../figures/should-you-build-mcp-server/distribution-choice.webp "Start with distribution: use MCP when several compatible hosts need access to the same tools.")
+
 ## Compare the options
 
 | Option | Best when | You own | Main trade-off |

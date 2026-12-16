@@ -105,6 +105,19 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium
 
+      # Playwright's dependency install runs apt-get update, which aborts when any
+      # preinstalled third-party source is unreachable (packages.microsoft.com has
+      # returned 403 on the Ubuntu image). Chromium only needs the Ubuntu archive.
+      - name: Drop unreachable third-party apt sources
+        run: |
+          for source in /etc/apt/sources.list.d/*; do
+            [ -f "$source" ] || continue
+            if grep -q 'packages.microsoft.com' "$source"; then
+              echo "Removing $source"
+              sudo rm -f "$source"
+            fi
+          done
+
       - name: Install Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps chromium

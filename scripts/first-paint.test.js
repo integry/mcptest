@@ -95,9 +95,11 @@ describe.skipIf(!process.env.FIRST_PAINT)('first paint of the built catalog', ()
     const rowCount = (html.match(/class="catalog-server-row"/g) || []).length;
     expect(rowCount).toBeGreaterThan(0);
     expect(html).toContain('data-critical-css');
+    // React mounts ~4.7-5 s after the 1.8 s trigger on CI runners (6.6-6.9 s
+    // on master), so a 7 s window leaves almost no slack; capture longer.
     const result = await measureFirstPaint({
       distDir, pathname: '/catalog', viewport, colorScheme: 'dark',
-      durationMs: 7000, triggerMountAtMs: 1800,
+      durationMs: 10000, triggerMountAtMs: 1800,
     });
     console.log(formatTimeline(result));
     const painted = result.samples.filter(sample => sample.painted);

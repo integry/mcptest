@@ -54,6 +54,8 @@ Every `POST` needs two headers, whatever the era:
 
 Add `-i` to every `curl` command while you test. The headers are half of the answer.
 
+![Stateless requests describe themselves with version and method information. Stateful 2025 servers require initialization and may issue a session ID for later requests.](../figures/test-mcp-server-with-curl-and-postman/choose-curl-sequence.webp "Pick a curl example that matches the server’s protocol era.")
+
 ## Stateless 2026 servers with curl
 
 The examples use [Context7](/server/mcp.context7.com/mcp/mcp), a public server that needs no sign-in and served 2026-07-28 on the review date. Substitute your own URL.
@@ -146,7 +148,7 @@ curl -i "$URL" \
   -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"echo","arguments":{"text":"hello"}}}'
 ```
 
-The notification gets `202 Accepted` with an empty body. If the server issued no session ID, delete the `Mcp-Session-Id` lines entirely; do not send an empty value. [DeepWiki](/server/https://mcp.deepwiki.com/mcp/mcp) is a public 2025-11-25 server without sessions if you want to try the flow on a real endpoint.
+The notification gets `202 Accepted` with an empty body. If the server issued no session ID, delete the `Mcp-Session-Id` lines entirely; do not send an empty value. [DeepWiki](/server/mcp.deepwiki.com/mcp) is a public 2025-11-25 server without sessions if you want to try the flow on a real endpoint.
 
 To end a session, send `DELETE` with the session header. On the Python SDK's stateful server it returned `200`, and the next request with the same ID got `404`.
 
