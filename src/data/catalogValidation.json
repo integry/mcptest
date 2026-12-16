@@ -20065,5 +20065,17 @@
     "authorizationServers": [
       "https://notfair.co"
     ]
+  },
+  {
+    "serverId": "liquilens",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-14T00:27:48.535Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://api.liquilens.in/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://api.liquilens.in/mcp",
+    "protocolVersion": "2026-07-28"
   }
 ]

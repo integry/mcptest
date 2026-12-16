@@ -16,6 +16,8 @@ relatedSlugs:
   - mcp-oauth-2-1-reference
   - mcp-protocol-versions-explained
 sourceLinks:
+  - title: "VS Code MCP configuration reference"
+    url: "https://code.visualstudio.com/docs/agents/reference/mcp-configuration"
   - title: "mcptest client compatibility data (clientCompatibility.json)"
     url: "https://github.com/integry/mcptest/blob/master/src/data/clientCompatibility.json"
   - title: "mcptest: Host compatibility engine"
@@ -39,7 +41,7 @@ sourceLinks:
   - title: "MCP TypeScript SDK: Connect a client"
     url: "https://ts.sdk.modelcontextprotocol.io/v2/clients/connect"
 ---
-Every client below can connect to a remote MCP server over Streamable HTTP. Where they differ is how they register with your OAuth server, whether you can send a fixed token or API key instead, whether they reach private hosts, and which limits apply once connected. This page is generated from the same data that drives mcptest's compatibility checks, so the tables, the per-client notes and the report agree.
+Start with the **Verified** date and client version. The VS Code row predates the switch to the Copilot harness. For new configurations, use the [updated VS Code instructions](#vscode-copilot). The tables describe documented support at that point, not a live test of your setup. A check for Streamable HTTP says nothing about which extensions an individual tool call can use.
 
 ## The full matrix {#matrix}
 
@@ -85,9 +87,11 @@ Edit `mcpServers` in `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (globa
 
 ## VS Code with GitHub Copilot {#vscode-copilot}
 
-Verified 2026-10-20 against version 1.142. VS Code supports Streamable HTTP with SSE fallback, stdio, every OAuth registration mode, headers with `${input:...}` variables, and localhost servers, Unix sockets and Windows named pipes. At most 128 tools can be enabled in one chat request, and an open issue means Agent Host (Copilot SDK) chats never start OAuth sign-in for remote HTTP servers.
+The matrix records VS Code 1.142 on October 20, 2026. Its editor-managed configuration uses `servers` in `.vscode/mcp.json` or the user `mcp.json`. Do not copy that schema into the Copilot harness.
 
-Use the **MCP: Add Server** command, edit `servers` in `.vscode/mcp.json` or the user `mcp.json`, or run `code --add-mcp '<json>'`. Guide: [Connect an MCP server to VS Code](/learn/connect-mcp-server-to-vs-code).
+**For new sessions:** the [VS Code configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) uses `mcpServers` in workspace-root `.mcp.json` or `~/.copilot/mcp-config.json` by default. In **MCP: Add Server**, choose **Copilot Global** for user configuration. `code --add-mcp` still targets the editor-managed format.
+
+For OAuth, try **Authenticate** in the session’s server actions when offered. For a pre-registered app, use `oauthClientId` in the Copilot format. Guide: [Connect an MCP server to VS Code](/learn/connect-mcp-server-to-vs-code).
 
 ## Windsurf {#windsurf}
 
@@ -109,7 +113,7 @@ Connect programmatically with `new Client(...).connect(new StreamableHTTPClientT
 
 ## How we verify {#how-we-verify}
 
-Each cell in the matrix is read from the vendor's current official documentation and stored with the exact source page and the day it was read. Where a vendor does not document something, the cell says "unknown"; support is never inferred from forum posts or third-party blogs. A client's verification date is the oldest date among its cells.
+Each cell in the matrix is read from the vendor's official documentation and stored with the exact source page and the day it was read. Where a vendor does not document something, the cell says "unknown"; support is never inferred from forum posts or third-party blogs. A client's verification date is the oldest date among its cells.
 
 The freshness rule is 90 days: the compatibility check fails when any cell was verified more than 90 days ago, and the fix is to re-read the source and update the cell and its date, even when nothing changed. The process, and how the same data drives mcptest's host verdicts, is described in [the host compatibility engine documentation](https://github.com/integry/mcptest/blob/master/docs/host-compatibility-engine.md).
 

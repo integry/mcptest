@@ -56,6 +56,8 @@ Server Cards are an optional MCP extension: SEP-2127 is a Final, Extensions Trac
 
 OAuth metadata is not a discovery document in the same sense. But a client that finds your endpoint still has to find your authorization server, so if the server requires OAuth, that metadata has to be readable too.
 
+![Discovery can start from an endpoint and its Server Card, from an AI Catalog on the domain, or from the official MCP Registry.](../figures/make-mcp-server-discoverable/discovery-start-points.webp "Choose the publication surface based on what a client already knows.")
+
 ## Write a Server Card
 
 A Server Card is a static JSON document that describes one remote server: its identity, its endpoints and the protocol versions they support. It does not list tools, resources or prompts; clients get those from the server after connecting. The schema lives in the [Server Card extension repository](https://github.com/modelcontextprotocol/ext-server-card/blob/main/schema.json). Four fields are required:

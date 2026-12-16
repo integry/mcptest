@@ -17,6 +17,8 @@ relatedSlugs:
   - remote-mcp-server-with-express
   - mcp-client-support-matrix
 sourceLinks:
+  - title: "MCP authorization server discovery"
+    url: "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/authorization-server-discovery"
   - title: MCP 2026-07-28 authorization
     url: "https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization"
   - title: MCP 2026-07-28 client registration
@@ -42,6 +44,8 @@ sourceLinks:
 A remote MCP server needs to know who is calling before it runs a tool. The MCP specification standardizes one way to find out: [OAuth 2.1](/learn/mcp-glossary#oauth-21), with the MCP server acting as the resource server. In practice three patterns are in use. Which one fits depends less on security preference than on which clients have to connect. This page compares them, gives tested code for an API key gate and the core of an OAuth resource server, lists the settings each hosted identity provider needs, and shows which clients support which pattern.
 
 ## The three patterns
+
+![Use an API key for controlled automation, a static bearer token if the client can send an Authorization header, or OAuth for interactive sign-in.](../figures/mcp-server-authentication-patterns/choose-credential.webp "Choose credentials the client can actually send: a configured key or bearer token for static access, or OAuth for interactive sign-in.")
 
 | Pattern | Who issues the credential | Per-user identity | Clients that can use it |
 | --- | --- | --- | --- |
@@ -128,9 +132,9 @@ Do not confuse this with OAuth bearer tokens. A static token is opaque to the cl
 
 In this pattern the MCP server never issues tokens. It is an OAuth 2.1 resource server, and the hosted provider is the authorization server. The 2026-07-28 specification gives the server four jobs:
 
-1. **Publish [protected resource metadata](/learn/mcp-glossary#protected-resource-metadata) (RFC 9728)** at `/.well-known/oauth-protected-resource/mcp` for an endpoint at `/mcp`, naming the exact `resource` URL and the provider's issuer in `authorization_servers`.
-2. **Challenge with `401`** and `WWW-Authenticate: Bearer resource_metadata="..."`, ideally with `scope`. Clients start sign-in from a `401`.
-3. **Validate every token**: the signature against the provider's JWKS, `iss`, expiry, and an audience that is this server. The specification forbids accepting tokens issued for anything else, and forbids passing a client's token through to upstream APIs.
+1. **Publish [protected resource metadata](/learn/mcp-glossary#protected-resource-metadata)** naming the resource and authorization server. The [discovery rules](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/authorization-server-discovery) allow a URL in the challenge, a well-known path, or both.
+2. **Challenge with `401`** when a token is missing or invalid. Clients use the `resource_metadata` URL in `WWW-Authenticate` when present. For an endpoint at `/mcp`, the fallback paths are `/.well-known/oauth-protected-resource/mcp` and then `/.well-known/oauth-protected-resource`.
+3. **Validate every token** for this resource. For a signed JWT, verify the signature, issuer, expiry and audience. Reject tokens meant for other services and never forward the caller’s token to an upstream API.
 4. **Enforce scopes** per operation, answering `403` with `error="insufficient_scope"` and the scopes needed.
 
 The SDKs do most of this. Tested, complete servers: [Express](/learn/remote-mcp-server-with-express) with `requireBearerAuth` and `mcpAuthMetadataRouter`, [Hono](/learn/remote-mcp-server-with-hono) and [Cloudflare Workers](/learn/remote-mcp-server-with-cloudflare-workers-agents) with the fetch-level `requireBearerAuth`, [FastAPI](/learn/remote-mcp-server-with-fastapi) with `TokenVerifier` and `AuthSettings`, and [Next.js](/learn/remote-mcp-server-with-nextjs) with `withMcpAuth`. The core of every one is the same JWT check:
@@ -145,7 +149,7 @@ Copy `ISSUER` exactly from the provider's discovery document; `jose` compares it
 
 Before signing in, a client needs a client ID at the provider. The 2026-07-28 specification says authorization servers and clients **should** support Client ID Metadata Documents (CIMD), where the client ID is an HTTPS URL that serves the client's metadata. [Dynamic Client Registration](/learn/mcp-glossary#dynamic-client-registration) (DCR) is deprecated and kept for backward compatibility. Clients try a pre-registered ID first, then CIMD when the provider advertises `client_id_metadata_document_supported`, then DCR, and finally ask the user.
 
-Many clients in use today still rely on DCR, so enable both on the provider until your client mix proves otherwise.
+Enable DCR only if the clients you need cannot use pre-registration or CIMD and your provider permits it. The [registration rules](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration) make it an optional fallback, not a requirement.
 
 ### Provider settings
 

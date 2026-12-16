@@ -15,6 +15,8 @@ relatedSlugs:
   - remote-vs-local
   - testing-guide
 sourceLinks:
+  - title: "MCP extensions"
+    url: "https://modelcontextprotocol.io/extensions/overview"
   - title: MCP 2026-07-28 specification
     url: "https://modelcontextprotocol.io/specification/2026-07-28"
   - title: MCP 2026-07-28 release overview
@@ -41,7 +43,7 @@ Clients and servers exchange [JSON-RPC 2.0](https://www.jsonrpc.org/specificatio
 
 ## What a server exposes
 
-A server can expose three kinds of capability.
+The three main things you can browse on an MCP server are tools, resources and prompts. [Extensions](https://modelcontextprotocol.io/extensions/overview) such as Tasks add optional behavior. An app that supports the same protocol version as a server may still lack an extension the server offers.
 
 - **Tools** are functions the AI model can call: search a database, create a ticket, send a message. Each tool has a name, a description, a JSON Schema for its input and, optionally, a schema for structured output. Clients list them with `tools/list` and call them with `tools/call`.
 - **Resources** are data addressed by URIs. Clients list them with `resources/list`, list URI templates with `resources/templates/list`, and read them with `resources/read`.
@@ -51,9 +53,9 @@ In `2026-07-28`, a server that needs more input mid-request uses a multi round-t
 
 ## Two protocol eras
 
-MCP now has two lifecycle families. A production client needs both, because many deployed servers still implement a 2025 revision.
+MCP now has two lifecycle families. A client that connects to both modern-only and older servers needs both. The transport alone does not tell you which one a server speaks.
 
-| Behavior | 2026-07-28 stateless | 2025 and earlier stateful |
+| Behavior | 2026-07-28 stateless | 2025 Streamable HTTP |
 | --- | --- | --- |
 | Start | Optional client probe to required server method `server/discover` | `initialize`, then `notifications/initialized` |
 | Request context | Protocol version and client capabilities in every request's `_meta` | Negotiated once during initialization |
@@ -62,10 +64,12 @@ MCP now has two lifecycle families. A production client needs both, because many
 
 ### Stateless requests in 2026
 
-There is no `initialize` handshake in `2026-07-28`. Every request describes itself: the protocol version and client capabilities are required in `params._meta`, and clients SHOULD also send their name and version (`clientInfo`). On Streamable HTTP, headers repeat the method and name from the body, so a gateway can route a request without parsing JSON:
+There is no `initialize` handshake in `2026-07-28`. Every request describes itself: the protocol version and client capabilities are required in `params._meta`, and clients SHOULD also send their name and version (`clientInfo`). On Streamable HTTP, every request names the method in `Mcp-Method`. Only `tools/call`, `prompts/get` and `resources/read` also need `Mcp-Name`, using the tool name, prompt name or resource URI respectively:
 
 ```http
 POST /mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
 MCP-Protocol-Version: 2026-07-28
 Mcp-Method: tools/call
 Mcp-Name: search

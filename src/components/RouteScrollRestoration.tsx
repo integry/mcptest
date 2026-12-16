@@ -148,7 +148,10 @@ class RouteScroll extends Component<Props> {
           if (window.location.href === href && history.state?.key === key) setPosition(saved);
         });
       } else {
-        document.getElementById(id)?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+        const destination = document.getElementById(id);
+        destination?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
+        // Topic shortcuts should put Tab on the first guide, not back at search.
+        if (destination?.matches('.learn-track')) destination.focus({ preventScroll: true });
       }
       return true;
     };
