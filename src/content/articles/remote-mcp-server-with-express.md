@@ -199,6 +199,8 @@ Startup fetches the identity provider's metadata, so a wrong `OAUTH_ISSUER` fail
 
 The verifier must set `expiresAt`: the SDK refuses tokens without one with `Token has no expiration time`. Checking the audience is not optional either. The 2026-07-28 authorization specification requires a server to accept only tokens issued for itself, which is what `audience: PUBLIC_URL.href` in `jwtVerify` enforces. Your identity provider must put that URL in `aud`, usually because the client sent it as the RFC 8707 `resource` parameter. [Authentication patterns](/learn/mcp-server-authentication-patterns) shows the provider-side settings for WorkOS, Auth0, and Stytch, and a shorter API key gate if you do not need OAuth.
 
+![Express handles a browser’s OPTIONS preflight before checking credentials. Authenticated POSTs proceed to the MCP handler with the parsed request body.](../figures/remote-mcp-server-with-express/middleware-order.webp "Middleware order lets browsers read the preflight and handle an OAuth challenge.")
+
 ## Step 4: Verify the server
 
 Start the server with `PUBLIC_URL=http://localhost:3000/mcp` and `OAUTH_ISSUER` set, then run these requests. Each output below was captured from the server above.

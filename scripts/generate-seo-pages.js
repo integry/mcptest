@@ -19,7 +19,7 @@ const {
 } = require('../src/content/contentModel.ts');
 const { extractHeadings, splitHeadingAnchor } = require('../src/content/outline.ts');
 const { FIGURES_DIR, loadArticles } = require('./content/loadArticles.js');
-const { getFigureCanvasClass, parseFigureLine, parseFigureSvg, renderFigureSvgHtml } = require('../src/content/figures.ts');
+const { getFigureCanvasClass, parseFigureLine, parseFigureSvg, renderFigureSvgHtml, RASTER_WIDTH, RASTER_HEIGHT, RASTER_COMPACT_WIDTH, RASTER_COMPACT_HEIGHT, RASTER_COMPACT_MEDIA, rasterFigurePath, rasterDiagramLabels, rasterDiagramLabelStyle } = require('../src/content/figures.ts');
 const { SEARCH_INDEX_PATH, buildSearchIndex, serializeSearchIndex } = require('../src/content/searchIndex.ts');
 const {
   FEED_PATH,
@@ -673,6 +673,29 @@ function renderMarkdown(markdown, context = undefined) {
     }
 
     const figure = parseFigureLine(line);
+    if (figure?.raster) {
+      const labels = rasterDiagramLabels(figure.slug, figure.name);
+      html.push([
+        '<figure class="reading-figure reading-figure--image">',
+        '<div class="reading-diagram"><picture>',
+        `<source media="${RASTER_COMPACT_MEDIA}" srcset="${rasterFigurePath(figure.slug, figure.name, true)}" width="${RASTER_COMPACT_WIDTH}" height="${RASTER_COMPACT_HEIGHT}">`,
+        `<img src="${rasterFigurePath(figure.slug, figure.name)}" alt="${escapeHtml(figure.alt)}" width="${RASTER_WIDTH}" height="${RASTER_HEIGHT}" loading="lazy" decoding="async">`,
+        '</picture>',
+        ...(labels.length ? [
+          '<div class="reading-diagram-labels" aria-hidden="true">',
+          ...labels.map(label => {
+            const style = Object.entries(rasterDiagramLabelStyle(label)).map(([key, value]) => `${key}:${value}`).join(';');
+            return `<span style="${escapeHtml(style)}">${escapeHtml(label[0])}</span>`;
+          }),
+          '</div>',
+        ] : []),
+        '</div>',
+        figure.caption ? `<figcaption>${escapeHtml(figure.caption)}</figcaption>` : '',
+        '</figure>',
+      ].join(''));
+      index += 1;
+      continue;
+    }
     if (figure) {
       // Same markup as ArticleFigure, from the same parsed SVG.
       const svg = parseFigureSvg(fs.readFileSync(path.join(FIGURES_DIR, figure.slug, `${figure.name}.svg`), 'utf8'));
@@ -1083,14 +1106,14 @@ function renderHeaderFallback({ authEnabled }) {
 }
 
 /** Desktop app/hub navigation, matching SideNav before hydration. */
-function renderSideNavFallback({ view = 'playground' }) {
+function renderSideNavFallback({ view = 'playground', pathname }) {
   const idSuffix = 'desktop';
   const sidenavLink = (item, className, extra = '') => (
     `<a href="${escapeHtml(item.path)}" class="${className}"${extra}><i class="bi ${escapeHtml(item.icon)} sidenav-icon" aria-hidden="true"></i><span class="sidenav-label">${escapeHtml(item.label)}</span></a>`
   );
   // SideNav's renderLink: the description is a sibling of the link, named by aria-describedby.
   const groupLink = (item, extraItemClass = '') => {
-    const active = isNavigationItemActive(item, view);
+    const active = isNavigationItemActive(item, view, pathname);
     const descriptionId = navigationDescriptionId(item, idSuffix);
     const title = navigationTooltip(item, false);
     const className = `nav-link sidenav-link${item === PLAYGROUND_NAVIGATION ? ' sidenav-link--primary' : ''}${active ? ' active' : ''}`;
@@ -1111,7 +1134,6 @@ function renderSideNavFallback({ view = 'playground' }) {
       '    </ul>',
       '  </section>',
     ]),
-    '<section class="sidenav-group" aria-labelledby="sidenav-learn-heading-desktop"><h2 id="sidenav-learn-heading-desktop" class="sidenav-section-label">Learn</h2><a href="/guides" class="nav-link sidenav-link" title="Guides"><i class="bi bi-book sidenav-icon" aria-hidden="true"></i><span class="sidenav-label">Guides</span></a></section>',
     '</nav>',
   ].join('\n');
 }

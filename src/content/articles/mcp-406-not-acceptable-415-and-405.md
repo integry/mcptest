@@ -38,6 +38,8 @@ sourceLinks:
 
 These three statuses come from the HTTP layer, before any JSON-RPC is processed, which is why clients often report them as a generic connection failure. Each maps to one rule in the Streamable HTTP transport. The tables below record what the current SDKs actually return, measured in November 2026: TypeScript `@modelcontextprotocol/server` 2.4.0 through `createMcpHandler`, and Python `mcp` 2.3.0 through `MCPServer.streamable_http_app()`, both with default settings. mcptest reports each failure under a stable diagnostic id, shown in each section.
 
+![For 405 check the HTTP method and URL. For 406 check the Accept header. For 415 check Content-Type.](../figures/mcp-406-not-acceptable-415-and-405/request-status.webp "Check the request method and URL for 405, the Accept header for 406, and the Content-Type header for 415.")
+
 ## 406 Not Acceptable: the Accept header rule
 
 The rule is the same in the 2025 and 2026 revisions: every `POST` from the client **must** include an `Accept` header listing both `application/json` and `text/event-stream`. The server decides per request whether to answer with one JSON object or with an SSE stream that carries progress notifications before the result, so the client has to accept both.
