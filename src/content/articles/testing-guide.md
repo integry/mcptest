@@ -237,7 +237,7 @@ Do the same with the resource URI for `resources/read` and the prompt name for `
 
 ## Command-line check: stateful 2025
 
-A 2025-only server begins with initialization. The examples use [DeepWiki](/server/https://mcp.deepwiki.com/mcp/mcp), a public 2025-11-25 catalog server. Keep `-i` so the response headers reveal whether it issued a session ID:
+A 2025-only server begins with initialization. The examples use [DeepWiki](/server/mcp.deepwiki.com/mcp), a public 2025-11-25 catalog server. Keep `-i` so the response headers reveal whether it issued a session ID:
 
 ```bash
 curl -i https://mcp.deepwiki.com/mcp \

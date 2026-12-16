@@ -16,11 +16,10 @@ export interface NavigationLink {
   matchDescendants?: boolean;
 }
 
-export type NavigationGroupId = 'start' | 'checks' | 'saved';
+export type NavigationGroupId = 'start' | 'checks' | 'saved' | 'learn';
 
 /**
- * One block of the sidebar, ordered by what people come to do: test a server
- * and browse servers first, then the checks, then their saved work.
+ * One block of the sidebar, shared by the app and its prerendered shell.
  */
 export interface NavigationGroup {
   id: NavigationGroupId;
@@ -109,6 +108,14 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
   { id: 'start', label: 'Workspace', items: [PLAYGROUND_NAVIGATION, CATALOG_NAVIGATION] },
   { id: 'checks', label: 'Checks', items: CHECKS_NAVIGATION },
   { id: 'saved', label: 'Saved work', items: [REPORTS_NAVIGATION, DASHBOARDS_NAVIGATION] },
+  {
+    id: 'learn', label: 'Learn', items: [
+      { label: 'Guides', path: '/guides', icon: 'bi-book', description: 'Browse or search all MCP guides.' },
+      { label: 'Client setup', path: '/guides#track-use', icon: 'bi-plug', description: 'Connect an MCP server to your client.' },
+      { label: 'Build servers', path: '/guides#track-build', icon: 'bi-code-slash', description: 'Choose a framework and build a remote MCP server.' },
+      { label: 'Troubleshooting', path: '/guides#track-troubleshoot', icon: 'bi-wrench-adjustable', description: 'Find a fix by error message or symptom.' },
+    ],
+  },
 ];
 
 /**
@@ -125,8 +132,14 @@ export const NAVIGATION_ACTIVE_VIEWS: Readonly<Record<string, readonly string[]>
   '/space': ['dashboards'],
 };
 
-export const isNavigationItemActive = (item: NavigationLink, view: string): boolean =>
-  (NAVIGATION_ACTIVE_VIEWS[item.path] ?? []).includes(view);
+export const isNavigationItemActive = (item: NavigationLink, view: string, pathname = '', hash = ''): boolean => {
+  if (pathname === '/guides' || pathname === '/learn') {
+    const target = '/guides' + hash;
+    const shortcut = NAVIGATION_GROUPS.find(group => group.id === 'learn')?.items.find(link => link.path === target);
+    return item.path === (shortcut?.path ?? '/guides');
+  }
+  return (NAVIGATION_ACTIVE_VIEWS[item.path] ?? []).includes(view);
+};
 
 /** Every app destination in sidebar order, dashboards included. */
 export const PRIMARY_NAVIGATION: readonly NavigationLink[] = NAVIGATION_GROUPS.flatMap(group => group.items);

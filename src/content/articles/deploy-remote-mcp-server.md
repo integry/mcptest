@@ -52,6 +52,8 @@ The MCP part of a deployment is small: one endpoint that accepts `POST`, answers
 
 ## The diagnostics to design against
 
+![A client sends HTTPS through the public edge to the MCP app. The edge can answer before the handler, or forward the handler response.](../figures/deploy-remote-mcp-server/public-request-path.webp "Test the public URL and compare edge logs with handler logs when a request never reaches the app.")
+
 These are the stable diagnostic ids mcptest reports, with the platform cause behind each one in practice.
 
 | Diagnostic | What the client saw | Usual deployment cause |

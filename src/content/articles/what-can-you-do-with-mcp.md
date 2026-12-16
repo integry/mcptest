@@ -88,4 +88,4 @@ Connecting a server does not make an assistant better at judgment. It still misu
 
 ## See a server's tools before you connect it
 
-The fastest way to judge a use case is to look at the actual tools. [Open DeepWiki in the mcptest.io playground](/server/mcp.deepwiki.com/mcp/mcp), ask it about a GitHub repository you know, and compare its answer with what you expected.
+The fastest way to judge a use case is to look at the actual tools. [Open DeepWiki in the mcptest.io playground](/server/mcp.deepwiki.com/mcp), ask it about a GitHub repository you know, and compare its answer with what you expected.

@@ -161,6 +161,8 @@ A stateless HTTP handler can still run a stateful product:
 
 This is what allows ordinary load balancing, rolling deploys, and recovery when a process dies.
 
+![A client starts a job on worker A. A later call carries the job ID to worker B. Both workers use the same job store.](../figures/designing-production-mcp-server/shared-workflow-state.webp "A later request can land on a different worker because the job ID points to shared state.")
+
 The specification's [stateful tools guidance](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) adds four points about such handles:
 
 - A handle is a name, not a permission. Check the caller's authorization against it on every call.

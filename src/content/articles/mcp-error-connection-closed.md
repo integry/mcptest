@@ -56,6 +56,8 @@ On a 2026-07-28 connection there is no session to recover, so cause 2 does not a
 
 ## How to confirm the cause
 
+![For local stdio, check the last server output and whether its process exited. For remote HTTP, correlate the disconnect with response status or stream closure.](../figures/mcp-error-connection-closed/disconnect-evidence.webp "Start with the transport in use. The same client error can have different underlying evidence.")
+
 **Server exit (stdio).** Run the exact command from the client config in a terminal and send it an `initialize` line:
 
 ```bash
