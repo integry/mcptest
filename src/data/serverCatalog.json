@@ -72575,6 +72575,46 @@
     "homepageUrl": "https://magdir.com/mcp-server/"
   },
   {
+    "id": "notfair",
+    "name": "NotFair",
+    "url": "https://notfair.co/api/mcp/notfair",
+    "browserAccess": "proxy-required",
+    "description": "NotFair connects AI assistants to advertising, analytics, CRM and WordPress accounts using OAuth. It exposes campaign metrics, GA4 reports and Search Console queries, and supports changes such as updating campaign budgets within the connected account’s permissions.",
+    "category": "Analytics",
+    "tags": [
+      "analytics",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://notfair.co/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-14",
+      "evidenceUrl": "https://notfair.co/mcp"
+    },
+    "logoUrl": "/server-logos/notfair.svg",
+    "logoSourceUrl": "https://notfair.co/notfiar_logo/notfair-mark-light.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-14",
+    "logoLicenseNote": "Official NotFair mark (light-background variant) from notfair.co; trademark rights remain with NotFair.",
+    "homepageUrl": "https://notfair.co/"
+  },
+  {
     "id": "getshellway",
     "name": "Shellway",
     "url": "https://mcp.getshellway.com/mcp",
