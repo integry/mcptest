@@ -101,6 +101,8 @@ For an issuer without a path, try `/.well-known/oauth-authorization-server` and 
 
 The `issuer` in the document MUST be identical to the issuer used to build the URL (RFC 8414 section 3.3). Otherwise the client MUST NOT use the metadata.
 
+![Read the 401 challenge. The protected resource metadata identifies the issuer; authorization server metadata then supplies the OAuth endpoints.](../figures/mcp-oauth-2-1-reference/metadata-chain.webp "The protected resource and authorization server publish different metadata.")
+
 ## PKCE S256 (RFC 7636)
 
 - `code_verifier`: 43 to 128 characters from `[A-Za-z0-9-._~]`.

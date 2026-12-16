@@ -20041,6 +20041,30 @@
     "protocolVersion": "2026-07-28"
   },
   {
+    "serverId": "magdir",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-14T03:28:35.595Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://magdir.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://magdir.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "liquilens",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-14T00:27:48.535Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://api.liquilens.in/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://api.liquilens.in/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
     "serverId": "pulsarsignal",
     "status": "online",
     "transport": "streamable-http",

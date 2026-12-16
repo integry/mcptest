@@ -82,6 +82,8 @@ That standardization gives you:
 - **A defined auth model for remote servers.** Clients discover the authorization server from the MCP server's protected resource metadata and request tokens bound to that one server.
 - **Result conventions.** Tool errors the model can learn from (`isError: true`) are separated from protocol errors, and structured output can be validated against a schema.
 
+![A chat app, editor and agent host all use the same MCP interface to connect to one server.](../figures/mcp-vs-api-vs-function-calling/one-server-many-hosts.webp "The same server integration can serve different hosts that speak MCP.")
+
 Model providers have also built MCP into their APIs. The [Claude API's MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) and [OpenAI's MCP tool](https://developers.openai.com/api/docs/guides/tools-connectors-mcp) both let one API request attach a remote MCP server. The provider then calls the server's tools for you, so you do not write an MCP client yourself.
 
 ## What MCP does not replace

@@ -70,6 +70,8 @@ For backwards compatibility, a tool that returns structured content **should** a
 }
 ```
 
+![The tool result splits into structuredContent for application code and content for the model. The outputSchema describes the structured branch.](../figures/mcp-tool-output-schemas-and-structured-content/two-result-channels.webp "The output schema applies to the structured channel; the text channel keeps the result usable by clients that ignore it.")
+
 A matching result:
 
 ```json

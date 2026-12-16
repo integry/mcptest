@@ -125776,6 +125776,530 @@
       "items": []
     }
   },
+  "liquilens": {
+    "version": 1,
+    "observedAt": "2026-12-14T00:27:46.937Z",
+    "provenance": {
+      "testedEndpoint": "https://api.liquilens.in/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 28,
+      "retainedCount": 28,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "bank_asset_quality_review",
+          "description": "Cited bank/SFB/UCB NPA, PCR, capital evidence. Keep provisional updates and periods separate. No score, credit or execution authority.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "End-of-day cutoff.",
+              "required": false
+            },
+            {
+              "name": "include_history",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "slug",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bank_credit_land_stress",
+          "description": "Loan quality, NPA bridge, state NPA and housing loans vs peer block, geo context. Exact IDs; district is not measured lending exposure. full:true for cells. No score.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "End-of-day cutoff.",
+              "required": false
+            },
+            {
+              "name": "district_id",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "full",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "slug",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bank_npa_reconciliation",
+          "description": "Reconcile NPA movements; keep recoveries, write-offs, sales and upgrades distinct. Inputs are not authenticated.",
+          "input": [
+            {
+              "name": "statement",
+              "type": "object",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "banking_specialisation_coverage",
+          "description": "Bank/SFB/UCB coverage, stale/missing evidence, separate census counts. No rating.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "End-of-day cutoff.",
+              "required": false
+            },
+            {
+              "name": "sector",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "corporate_transmission_board",
+          "description": "Answers ONE question: US firm funding stress? Household credit has its own board. CP/credit lines/real economy; gaps in cannot_see. Seiche excluded from signals. Display-only, no score/tier. full:true adds methods.",
+          "input": [
+            {
+              "name": "full",
+              "type": "boolean",
+              "description": "adds method_note, thresholds, per-leg prose",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "crypto_exposure_board",
+          "description": "Cited bank/crypto amounts, stablecoin/venue links and Undertow run-risk context. REST has detail. No institution score or investment advice.",
+          "outputSchema": false
+        },
+        {
+          "name": "crypto_regime_board",
+          "description": "BTC/ETH change points, log-SR, shifts and counts; disclosed bank exposure context. REST has paths. No institution score or investment advice.",
+          "outputSchema": false
+        },
+        {
+          "name": "economy_bond_markets",
+          "description": "Bond statistics and cross-product economic readings by ISO market, each with its own source dates and state; stale or restricted stays a gap. Omit market for a summary; page with offset.",
+          "input": [
+            {
+              "name": "market",
+              "type": "string",
+              "description": "ISO 3166 alpha-2, e.g. CN",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "evidence_europe",
+          "description": "Seven cited European retrospective case files through unrecalibrated Indian lenses. Named case studies, not a cohort: no European recall percentage to quote.",
+          "input": [
+            {
+              "name": "slug",
+              "type": "string",
+              "description": "case-file slug, e.g. 'credit-suisse'; omit for all seven",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "evidence_india",
+          "description": "48-institution Indian construction-PIT crisis diagnostic, including misses and false alarms. Publication clocks where present, else a +60-day filing-lag proxy; overwritten amendments are unreconstructable. Full replays are served per case.",
+          "outputSchema": false
+        },
+        {
+          "name": "evidence_institution",
+          "description": "A sourced Indian construction-PIT quarterly replay, lens alert timing and hit/miss/false-alarm verdict. Slugs from the India diagnostic. Filing-availability proxies do not establish a validated backtest.",
+          "input": [
+            {
+              "name": "slug",
+              "type": "string",
+              "description": "kebab-case replay slug, e.g. 'dhfl'",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "evidence_markets",
+          "description": "Historical evidence: India (48-institution construction-PIT diagnostic), US (industry-wide current-amended vintage), Europe (named cases, no cohort claim). Start here; the India, US and Europe tools hold the detail.",
+          "outputSchema": false
+        },
+        {
+          "name": "evidence_us",
+          "description": "US bank current-amended-vintage diagnostics and named replays, including misses. Not a validated point-in-time backtest. Report the quarterly top-decile budgeted watchlist beside recall, uncertainty and lead times; not an individual-bank verdict.",
+          "input": [
+            {
+              "name": "include_trajectories",
+              "type": "boolean",
+              "description": "per-quarter score series for marquee replays (large)",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "failure_radar_board",
+          "description": "Vetted Indian lender PDs, PCA/SAF and funding. market_dd requires tier authority; diagnostic clocks/refusals stay in market_dd_evidence. Slugs key the institution dossiers. Research, not a rating.",
+          "outputSchema": false
+        },
+        {
+          "name": "failure_radar_institution",
+          "description": "One Indian lender dossier: quarterly PDs and drivers, PCA/SAF headroom, funding, forensic and listed-market evidence. Slugs from the Failure Radar board. Uncovered institutions remain absent, never scored from memory.",
+          "input": [
+            {
+              "name": "slug",
+              "type": "string",
+              "description": "kebab-case board slug, e.g. 'esaf-sfb'",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "forward_odds",
+          "description": "Counted Markov transitions and empirical 5/20-day reach odds, withheld until 60 observed days; counts stay visible and absence is never precision. Historical frequencies are not calibrated forecasts. Display-only, never a state driver.",
+          "outputSchema": false
+        },
+        {
+          "name": "household_credit_board",
+          "description": "Answers ONE question: US household credit stress? Firm funding has its own board. Delinquency, charge-offs, revolving credit; unscored debt service. Gaps in cannot_see. No score/tier. full:true adds history.",
+          "input": [
+            {
+              "name": "full",
+              "type": "boolean",
+              "description": "adds method_note, thresholds, labels, full sparklines",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "institution_evidence_monitor",
+          "description": "Bank/NBFC evidence, gaps and review alerts. slug: one record; slugs: watchlist; neither: all tracked. End-of-day as_of. No scoring or delivery authority.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "include_history",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "slug",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "slugs",
+              "type": "array",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "institution_research_coverage",
+          "description": "Search Indian dossiers, RBI rows or NAFSCOB co-op census. Overlapping populations; listing grants no coverage or score.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "q",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "scope",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "institution_review_packet",
+          "description": "Cited human review packet for an exact slug or unique normalized full name. No fuzzy match or new score; stale/dark gaps retained. Content hash detects alteration, not attestation or publication-time proof.",
+          "input": [
+            {
+              "name": "include_sibling_context",
+              "type": "boolean",
+              "description": "{packet, sibling_context}",
+              "required": false
+            },
+            {
+              "name": "institution",
+              "type": "string",
+              "description": "exact slug or full name",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "latest_article",
+          "description": "Today's exact full-text LiquiLens editorial: current institution-risk analysis when the evidence moved, else a labelled historical replay. Quote it with its evidence clock and passing publication receipt, without regenerating facts.",
+          "outputSchema": false
+        },
+        {
+          "name": "lending_geography",
+          "description": "Co-op operating areas and dated district environment. IDs: in-dccb-, in-stcb-, in-dist-, in-state-. No score.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "ontology_context",
+          "description": "Start here for a named bank, NBFC, series, market or place. Resolves a name or key (CIN, LEI, ISIN, CUSIP, series code) to one canonical id: identity, links, events and which LiquiLens, Seiche, Undertow and Palimpsest reads serve it, with exact arguments. Routing, not evidence.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "valid-time date, YYYY-MM-DD",
+              "required": false
+            },
+            {
+              "name": "q",
+              "type": "string",
+              "description": "name, key or canonical id",
+              "required": true
+            },
+            {
+              "name": "view",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "rbi_supervisory_tape",
+          "description": "RBI penalties, licence cancellations and directions, newest first with source URLs; missing snapshots stay explicit.",
+          "outputSchema": false
+        },
+        {
+          "name": "research_network",
+          "description": "Palimpsest sources, Seiche funding, Undertow liquidity and NarcoScope metadata. Rights retained; no identity, score or eligibility changes.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "topic",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "stablecoin_rails_board",
+          "description": "Paged peg/run evidence; partial data is never CALM. Follow pagination.next_offset. Full receipts on REST. Display-only, not investment advice.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "universe_search",
+          "description": "Search the RBI NBFC register. Supply q or a filter; a filter without q browses that slice. Registration does not establish creditworthiness.",
+          "input": [
+            {
+              "name": "classification",
+              "type": "string",
+              "description": "exact register class, e.g. 'MFI' or 'HFC'",
+              "required": false
+            },
+            {
+              "name": "layer",
+              "type": "string",
+              "description": "Scale Based Regulation layer",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "q",
+              "type": "string",
+              "description": "name or CIN substring, case-insensitive",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "verify_published_record",
+          "description": "Check ledger hash chains, enabled signatures and anchors; retain failures. Record integrity, not economic accuracy.",
+          "input": [
+            {
+              "name": "stream",
+              "type": "string",
+              "description": "ledger stream name to verify",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "complete",
+      "observedCount": 7,
+      "retainedCount": 7,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "bank_asset_quality_brief",
+          "description": "Review NPA movements and capital scope using cited bank filings.",
+          "arguments": [
+            {
+              "name": "institution",
+              "description": "Bank name or exact coverage slug",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "bank_credit_land_stress_brief",
+          "description": "Combine cited institution observations with separately scoped regional and geographic context.",
+          "arguments": [
+            {
+              "name": "district",
+              "description": "Optional exact district ID for contextual comparison",
+              "required": false
+            },
+            {
+              "name": "institution",
+              "description": "Exact covered institution slug",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "crypto_liquidity_briefing",
+          "description": "BTC/ETH regime, stablecoin rails and disclosed bank links in one display-only evidence pack."
+        },
+        {
+          "name": "entity_briefing",
+          "description": "Resolve one institution, series, market or place on the ontology, then read every product that covers it.",
+          "arguments": [
+            {
+              "name": "entity",
+              "description": "A name, CIN, LEI, ISIN, CUSIP, series code or canonical id",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "failure_radar_briefing",
+          "description": "The board-level read: which institutions sit hottest on the radar today, with transmission context from the US boards."
+        },
+        {
+          "name": "institution_health_check",
+          "description": "Failure-radar read on one bank, NBFC or microlender, with the historical-evidence boundary and the honest uncertainty attached.",
+          "arguments": [
+            {
+              "name": "institution",
+              "description": "Institution name (e.g. 'Yes Bank', 'SVB'). The Failure Radar board lists the scored Indian slugs and the US diagnostic covers the US names; the RBI NBFC register search covers that register only.",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "stress_evidence_pack",
+          "description": "The evidence layer for one region (india, us, europe, markets): what the radar sees and where each series comes from.",
+          "arguments": [
+            {
+              "name": "region",
+              "description": "One of: india, us, europe, markets.",
+              "required": true
+            }
+          ]
+        }
+      ]
+    }
+  },
   "lissa-soundscapes": {
     "version": 1,
     "observedAt": "2026-12-07T19:44:28.988Z",
@@ -130915,6 +131439,214 @@
           ]
         }
       ]
+    }
+  },
+  "magdir": {
+    "version": 1,
+    "observedAt": "2026-12-14T03:28:35.178Z",
+    "provenance": {
+      "testedEndpoint": "https://magdir.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 7,
+      "retainedCount": 7,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "check_bom",
+          "description": "Check up to 20 MPNs against engineering records. Optional manufacturer must match. Missing evidence does not imply unavailability. Submit only permitted public part data.",
+          "input": [
+            {
+              "name": "items",
+              "type": "array",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "compare_inductors",
+          "description": "Compare two different exact ordering codes. Check matching test conditions and same-temperature DCR differences. Unknown conditions fail the equality check.",
+          "input": [
+            {
+              "name": "base",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "candidate",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "find_alternatives",
+          "description": "Shortlist other confirmed ordering codes of the same nominal inductance. Review each candidate with compare_inductors. No interchangeability verdict.",
+          "input": [
+            {
+              "name": "manufacturer",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "maxDcrMohm",
+              "type": "number",
+              "description": "Maximum DCR in milliohms, never typical DCR",
+              "required": false
+            },
+            {
+              "name": "maxHeightMm",
+              "type": "number",
+              "required": false
+            },
+            {
+              "name": "minIrmsA",
+              "type": "number",
+              "description": "Published thermal current in A at each stated temperature rise",
+              "required": false
+            },
+            {
+              "name": "minIsatA",
+              "type": "number",
+              "description": "Published Isat in A at each stated inductance drop",
+              "required": false
+            },
+            {
+              "name": "mpn",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_dc_bias",
+          "description": "Estimate effective µH at a DC current by interpolation inside a sampled manufacturer curve. Respect review flags. No extrapolation or guaranteed minimum.",
+          "input": [
+            {
+              "name": "currentA",
+              "type": "number",
+              "required": true
+            },
+            {
+              "name": "mpn",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_inductor_specs",
+          "description": "Exact full-catalog lookup by complete manufacturer part number. Preserve punctuation, spaces and suffixes. Cite catalogUrl for catalog data or sourceUrl for engineering evidence.",
+          "input": [
+            {
+              "name": "mpn",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "request_quote",
+          "description": "Prepare an unsent draft only. No email, submission, order, price or reservation. The user must review and submit the selected lines separately in Magdir.",
+          "input": [
+            {
+              "name": "destination",
+              "type": "string",
+              "description": "Country or region only. No street address or contact details.",
+              "required": true
+            },
+            {
+              "name": "items",
+              "type": "array",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "search_inductors",
+          "description": "Filter a curated subset of power inductors by nominal µH, exact manufacturer, electrical ratings and dimensions. Up to 8 per page. Follow nextOffset.",
+          "input": [
+            {
+              "name": "inductanceUh",
+              "type": "number",
+              "required": false
+            },
+            {
+              "name": "manufacturer",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "maxDcrMohm",
+              "type": "number",
+              "description": "Maximum DCR in milliohms, never typical DCR",
+              "required": false
+            },
+            {
+              "name": "maxHeightMm",
+              "type": "number",
+              "required": false
+            },
+            {
+              "name": "minIrmsA",
+              "type": "number",
+              "description": "Published thermal current in A at each stated temperature rise",
+              "required": false
+            },
+            {
+              "name": "minIsatA",
+              "type": "number",
+              "description": "Published Isat in A at each stated inductance drop",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
     }
   },
   "magic-hour-ai": {

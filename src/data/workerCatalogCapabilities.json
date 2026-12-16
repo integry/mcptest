@@ -22091,6 +22091,132 @@
       "items": []
     }
   },
+  "liquilens": {
+    "observedAt": "2026-12-14T00:27:46.937Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 28,
+      "retainedCount": 28,
+      "items": [
+        {
+          "name": "bank_asset_quality_review"
+        },
+        {
+          "name": "bank_credit_land_stress"
+        },
+        {
+          "name": "bank_npa_reconciliation"
+        },
+        {
+          "name": "banking_specialisation_coverage"
+        },
+        {
+          "name": "corporate_transmission_board"
+        },
+        {
+          "name": "crypto_exposure_board"
+        },
+        {
+          "name": "crypto_regime_board"
+        },
+        {
+          "name": "economy_bond_markets"
+        },
+        {
+          "name": "evidence_europe"
+        },
+        {
+          "name": "evidence_india"
+        },
+        {
+          "name": "evidence_institution"
+        },
+        {
+          "name": "evidence_markets"
+        },
+        {
+          "name": "evidence_us"
+        },
+        {
+          "name": "failure_radar_board"
+        },
+        {
+          "name": "failure_radar_institution"
+        },
+        {
+          "name": "forward_odds"
+        },
+        {
+          "name": "household_credit_board"
+        },
+        {
+          "name": "institution_evidence_monitor"
+        },
+        {
+          "name": "institution_research_coverage"
+        },
+        {
+          "name": "institution_review_packet"
+        },
+        {
+          "name": "latest_article"
+        },
+        {
+          "name": "lending_geography"
+        },
+        {
+          "name": "ontology_context"
+        },
+        {
+          "name": "rbi_supervisory_tape"
+        },
+        {
+          "name": "research_network"
+        },
+        {
+          "name": "stablecoin_rails_board"
+        },
+        {
+          "name": "universe_search"
+        },
+        {
+          "name": "verify_published_record"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "bank_asset_quality_brief"
+        },
+        {
+          "name": "bank_credit_land_stress_brief"
+        },
+        {
+          "name": "crypto_liquidity_briefing"
+        },
+        {
+          "name": "entity_briefing"
+        },
+        {
+          "name": "failure_radar_briefing"
+        },
+        {
+          "name": "institution_health_check"
+        },
+        {
+          "name": "stress_evidence_pack"
+        }
+      ]
+    }
+  },
   "lissa-soundscapes": {
     "observedAt": "2026-12-07T19:44:28.988Z",
     "authentication": "unauthenticated",
@@ -23015,6 +23141,47 @@
           "name": "mortgage_capacity"
         }
       ]
+    }
+  },
+  "magdir": {
+    "observedAt": "2026-12-14T03:28:35.178Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "check_bom"
+        },
+        {
+          "name": "compare_inductors"
+        },
+        {
+          "name": "find_alternatives"
+        },
+        {
+          "name": "get_dc_bias"
+        },
+        {
+          "name": "get_inductor_specs"
+        },
+        {
+          "name": "request_quote"
+        },
+        {
+          "name": "search_inductors"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     }
   },
   "magic-hour-ai": {
