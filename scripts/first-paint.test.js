@@ -17,9 +17,9 @@ describe.skipIf(!process.env.FIRST_PAINT)('first paint of the built home page', 
     expect(findBrowser(), 'Chromium is required; set CHROME_PATH').not.toBeNull();
     expect(fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')).toContain('seo-shell-fallback');
 
-    // On CI hosts the mount lands ~2.7 s after the 1 s trigger, at the edge of
-    // the default 4 s window; capture longer so a busy runner doesn't fail it.
-    const durationMs = 7000;
+    // Capture starts at navigation, but the input waits for paint and DOMContentLoaded.
+    // Allow the same 10 s as the catalog for a cold mount on busy CI runners.
+    const durationMs = 10000;
     const result = await measureFirstPaint({ distDir, colorScheme: 'dark', triggerMountAtMs: 1000, durationMs });
     console.log(formatTimeline(result));
 
@@ -47,6 +47,7 @@ describe.skipIf(!process.env.FIRST_PAINT)('first paint of the built home page', 
       });
       expect(['static', 'react']).toContain(sample.phase);
     }
+    expect(result.inputTriggeredAt, 'Mount input dispatched after first paint').not.toBeNull();
     expect(result.samples.at(-1).phase, 'React mounted within the capture window').toBe('react');
     expect(result.samples.filter(sample => sample.painted && sample.t < 1000).every(sample => sample.phase === 'static')).toBe(true);
 
