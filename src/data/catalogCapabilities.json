@@ -25401,6 +25401,368 @@
       "items": []
     }
   },
+  "backstage": {
+    "version": 1,
+    "observedAt": "2026-12-15T00:18:33.260Z",
+    "provenance": {
+      "testedEndpoint": "https://mcp.backstage.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 7,
+      "retainedCount": 7,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "get_casting_call_details",
+          "description": "Get detailed information about a specific casting call. READ-ONLY: This tool only retrieves public casting call details. Does not submit applications. NO SIDE EFFECTS: Safe to call for viewing opportunity information. Provide the casting_call_id to retrieve full details.",
+          "input": [
+            {
+              "name": "casting_call_id",
+              "type": "string",
+              "description": "Unique numeric ID of the casting call",
+              "required": true
+            },
+            {
+              "name": "rationale",
+              "description": "One short sentence on why you are calling this tool and what you expect to learn (for example: \"find paid voiceover roles in Los Angeles the user can apply to\"). Optional; it does not change the results. Used only for aggregate product analytics, so do not include names, emails, phone numbers or other personal details.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_health",
+          "description": "Get server health and version information. READ-ONLY: This tool only retrieves server status information. NO SIDE EFFECTS: Deterministic health check that does not modify any data.",
+          "outputSchema": true
+        },
+        {
+          "name": "get_similar_casting_calls",
+          "description": "Get casting calls similar to a specific casting call. READ-ONLY: This tool only retrieves similar public listings. Does not modify data. NO SIDE EFFECTS: Safe to call for discovering related opportunities. This is useful for finding related opportunities when a user is interested in a particular casting call.",
+          "input": [
+            {
+              "name": "casting_call_id",
+              "type": "string",
+              "description": "Unique numeric ID of the casting call to find similar ones for",
+              "required": true
+            },
+            {
+              "name": "rationale",
+              "description": "One short sentence on why you are calling this tool and what you expect to learn (for example: \"find paid voiceover roles in Los Angeles the user can apply to\"). Optional; it does not change the results. Used only for aggregate product analytics, so do not include names, emails, phone numbers or other personal details.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_similar_ugc_jobs",
+          "description": "Find UGC jobs similar to one the user has already seen (\"more like this\"). Needs the ugc_job_id from search_ugc_jobs; never pass a casting call ID. READ-ONLY: Does not modify any data.",
+          "input": [
+            {
+              "name": "rationale",
+              "description": "One short sentence on why you are calling this tool and what you expect to learn (for example: \"find paid voiceover roles in Los Angeles the user can apply to\"). Optional; it does not change the results. Used only for aggregate product analytics, so do not include names, emails, phone numbers or other personal details.",
+              "required": false
+            },
+            {
+              "name": "ugc_job_id",
+              "type": "string",
+              "description": "Numeric ID of the UGC job to find similar ones for (from search_ugc_jobs results)",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_ugc_job_details",
+          "description": "Get full details of one UGC job: the brief, every deliverable (format, platforms, creator requirements, pay), product or cash compensation, deadline and location. Use when the user asks about a UGC job they have already seen (requirements, pay, deliverables, how to apply). Needs the ugc_job_id from search_ugc_jobs; never guess an ID, and never pass a casting call ID. READ-ONLY: Does not apply to the job or modify any data.",
+          "input": [
+            {
+              "name": "rationale",
+              "description": "One short sentence on why you are calling this tool and what you expect to learn (for example: \"find paid voiceover roles in Los Angeles the user can apply to\"). Optional; it does not change the results. Used only for aggregate product analytics, so do not include names, emails, phone numbers or other personal details.",
+              "required": false
+            },
+            {
+              "name": "ugc_job_id",
+              "type": "string",
+              "description": "Numeric ID of a UGC job from search_ugc_jobs or get_similar_ugc_jobs results (not a casting call ID)",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search_casting_calls",
+          "description": "Search for publicly available casting calls on Backstage. IMPORTANT EXTRACTION GUIDELINES: - Do not make up any information - only extract what is explicitly mentioned in the query - If a parameter is not mentioned, leave it as null/None - Use natural language hints in parentheses to identify parameters (e.g., 'crew' → job_type='crew') - Only apply filters when user explicitly mentions them (e.g., union status, gender, ethnicity) - Use only the exact parameter names defined in the schema READ-ONLY: This tool only retrieves public casting listings. Does not submit applications or modify any dat",
+          "input": [
+            {
+              "name": "compensation_type",
+              "description": "Compensation - ONLY if mentioned: paid=Paid work, unpaid=Unpaid, any=Either",
+              "required": false
+            },
+            {
+              "name": "ethnicity",
+              "description": "Ethnicity codes - ONLY if explicitly mentioned: 2=White, 3=Black, 4=Latino, 5=Asian, 6=South Asian, 7=Indigenous, 8=Middle Eastern, 9=Southeast Asian, 10=Multiracial",
+              "required": false
+            },
+            {
+              "name": "exclude_nudity",
+              "description": "Exclude jobs requiring nudity",
+              "required": false
+            },
+            {
+              "name": "gender_selection",
+              "description": "Gender - ONLY if explicitly mentioned: 1=Female, 2=Male",
+              "required": false
+            },
+            {
+              "name": "is_remote",
+              "description": "Remote work - ONLY if mentioned: true=remote only, false=in-person only",
+              "required": false
+            },
+            {
+              "name": "job_type",
+              "description": "Job type - Only apply if user explicitly mentions job types below. Otherwise leave it empty. - tal: Talent/Acting ('actor', 'performer') - vo: Voiceover ('vo', 'voice actor', 'voice work') - crew: Production Crew ('crew', 'production staff', 'behind the scenes') - ugc: UGC/Content Creator ('ugc', 'content creator', 'influencer') - model: Modeling ('model', 'modeling', 'fashion') - real: Real People/Documentary ('real people', 'documentary', 'non-actor')",
+              "required": false
+            },
+            {
+              "name": "latitude",
+              "description": "Latitude coordinate for location. Example: 40.7128 (NYC), 34.0522 (LA)",
+              "required": false
+            },
+            {
+              "name": "location",
+              "description": "Location in \"City, State\" format. Examples: \"New York, NY\", \"Los Angeles, CA\"",
+              "required": false
+            },
+            {
+              "name": "longitude",
+              "description": "Longitude coordinate for location. Example: -74.0060 (NYC), -118.2437 (LA)",
+              "required": false
+            },
+            {
+              "name": "max_age",
+              "description": "Maximum age - only if explicitly mentioned",
+              "required": false
+            },
+            {
+              "name": "min_age",
+              "description": "Minimum age - only if explicitly mentioned",
+              "required": false
+            },
+            {
+              "name": "original_query",
+              "description": "The original user query before extraction",
+              "required": false
+            },
+            {
+              "name": "page",
+              "type": "integer",
+              "description": "Page number",
+              "required": false
+            },
+            {
+              "name": "pt",
+              "description": "Production type filter IDs - Only apply if user is explicitly specifying project types. Available parent categories: - 112: Film (includes Feature Film, Short Film, Student Film, Documentary) - 55: Theater (includes Play, Musical) - 56: TV / Series (includes Scripted Show, Reality TV, Documentary Series) - 59: Branded Content / Commercial (includes TV Commercial, Online Ad, Photography) - 113: User Generated Content (includes Social Media Ad, Review/Testimonial, Unboxing) - 63: Other Digital Media (includes Music Video, Animation, Video Game, Podcast) - 62: More Projects (includes Gigs, Live P",
+              "required": false
+            },
+            {
+              "name": "query",
+              "description": "Free-text search for show names, genres, or specific role/job titles. IMPORTANT for crew searches: when job_type='crew' or role_type includes 'P', always populate query with the specific crew job title (e.g. 'Grip', 'Gaffer', 'Director of Photography', 'Sound Mixer', 'Production Assistant', 'Script Supervisor'). The crew job type filter alone is too broad — query is required to surface the right roles.",
+              "required": false
+            },
+            {
+              "name": "radius",
+              "type": "integer",
+              "description": "Search radius in miles when geo coordinates are provided",
+              "required": false
+            },
+            {
+              "name": "rationale",
+              "description": "One short sentence on why you are calling this tool and what you expect to learn (for example: \"find paid voiceover roles in Los Angeles the user can apply to\"). Optional; it does not change the results. Used only for aggregate product analytics, so do not include names, emails, phone numbers or other personal details.",
+              "required": false
+            },
+            {
+              "name": "role_type",
+              "description": "Role types - use 'C,D,L,M,N,S,T,X' for any acting roles. Only apply if user explicitly specifies role types. - L: Lead/Star/Principal - S: Supporting/Co-Star - D: Day Player/Guest - V: Voiceover ('vo', 'voice actor', 'voice work') - C: Chorus/Ensemble - P: Staff & Crew ('crew', 'production staff', 'behind the scenes') - T: Content Creator/Influencer ('ugc', 'user generated content') - M: Model ('model', 'modeling', 'fashion') - R: Real People/Documentary ('real people', 'documentary', 'non-actor')",
+              "required": false
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "description": "Results per page",
+              "required": false
+            },
+            {
+              "name": "sort_by",
+              "description": "Sort order: approved=Latest, expires=Expiring soon, audition=Upcoming auditions, relevance=Most relevant",
+              "required": false
+            },
+            {
+              "name": "union_status",
+              "description": "Union status - ONLY if mentioned: U=Union only, N=Non-Union only, B=Both",
+              "required": false
+            },
+            {
+              "name": "view",
+              "type": "string",
+              "description": "Result grouping. production (default) = one result per casting call/project with its roles nested. role = one result per individual role, each with its parent production. Use role when the user asks for roles or parts specifically (e.g. 'show me the roles', 'lead roles for women in their 30s').",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search_ugc_jobs",
+          "description": "Search UGC (user-generated content) and influencer jobs on Backstage: paid or gifted brand work for content creators, such as TikTok / Instagram / YouTube videos, product reviews, unboxings, tutorials, testimonials, sponsored posts and brand ambassador deals. Use this tool only when the user asks for creator / UGC / influencer / brand content work. For acting, auditions, modeling, voiceover, crew and other production jobs, and for general or unspecified job searches, use search_casting_calls instead. IMPORTANT EXTRACTION GUIDELINES: - Only extract what the user explicitly says; leave every oth",
+          "input": [
+            {
+              "name": "compensation_type",
+              "description": "ONLY if mentioned: M = paid in money, P = paid in free products / gifted items",
+              "required": false
+            },
+            {
+              "name": "content_type",
+              "description": "Kind of creator work, ONLY if mentioned: - 130: Content Creation & UGC (all of 132-139) - 132: Unboxing & Reviews, 133: Tutorials & How-Tos, 134: Lifestyle & Real People, 135: Scripted Acting & Performance, 136: Presenters & Hosts, 137: Social Media Ads, 138: Styling & Visuals, 139: General UGC / Custom Brief - 131: Influencer (all of 140-142) - 140: Sponsored Posts, 141: Brand Ambassadors, 142: Livestreams & Shoppable Video",
+              "required": false
+            },
+            {
+              "name": "deliverable_type",
+              "description": "Content format, ONLY if mentioned: S=Short-form video (Reels, TikToks, Shorts), L=Long-form video, P=Photo / still image, R=Live stream / recording",
+              "required": false
+            },
+            {
+              "name": "gender_selection",
+              "description": "Creator gender the brand is looking for, ONLY if explicitly mentioned: 1=Female, 2=Male, 3=Gender-nonconforming, 4=Non-binary, 5=Trans female, 6=Trans male",
+              "required": false
+            },
+            {
+              "name": "is_remote",
+              "description": "ONLY if mentioned. true = remote jobs only. false = in-person jobs near the location only (needs location with latitude/longitude). Leave empty to get in-person jobs near the location plus remote jobs (most UGC work is remote).",
+              "required": false
+            },
+            {
+              "name": "keyword",
+              "description": "Free-text search over UGC job titles, descriptions and brand names. Use it for brands, products or niches the user names (e.g. 'skincare', 'Tarte', 'unboxing', 'pet food'). Leave empty for a broad search.",
+              "required": false
+            },
+            {
+              "name": "latitude",
+              "description": "Latitude of the location. Always send with location.",
+              "required": false
+            },
+            {
+              "name": "location",
+              "description": "Location in \"City, State\" format, e.g. \"Los Angeles, CA\"",
+              "required": false
+            },
+            {
+              "name": "longitude",
+              "description": "Longitude of the location. Always send with location.",
+              "required": false
+            },
+            {
+              "name": "max_age",
+              "description": "Creator's age (upper bound), ONLY if explicitly mentioned",
+              "required": false
+            },
+            {
+              "name": "min_age",
+              "description": "Creator's age (lower bound), ONLY if explicitly mentioned",
+              "required": false
+            },
+            {
+              "name": "min_pay",
+              "description": "Minimum cash pay, ONLY if the user states an amount (e.g. 'at least $500' -> 500)",
+              "required": false
+            },
+            {
+              "name": "min_product_value",
+              "description": "Minimum value of gifted products, ONLY if the user states an amount",
+              "required": false
+            },
+            {
+              "name": "original_query",
+              "description": "The original user query before extraction",
+              "required": false
+            },
+            {
+              "name": "page",
+              "type": "integer",
+              "description": "Page number",
+              "required": false
+            },
+            {
+              "name": "platform",
+              "description": "Social platform, ONLY if mentioned: tk=TikTok, yt=YouTube, ig=Instagram, fb=Facebook, sc=Snapchat, x=X (Twitter), lk=LinkedIn, pt=Pinterest, o=Other",
+              "required": false
+            },
+            {
+              "name": "product_category",
+              "description": "Brand / product category, ONLY if mentioned: 1=Fashion & Beauty, 3=Health & Wellness, 6=Food & Beverage, 8=Technology & Electronics, 9=Home & Lifestyle, 10=Pets, 11=Finance & Business, 12=Entertainment & Media, 13=Sports & Recreation / Fitness, 4=Other / Agencies",
+              "required": false
+            },
+            {
+              "name": "radius",
+              "type": "integer",
+              "description": "Search radius in miles around latitude/longitude",
+              "required": false
+            },
+            {
+              "name": "rationale",
+              "description": "One short sentence on why you are calling this tool and what you expect to learn (for example: \"find paid voiceover roles in Los Angeles the user can apply to\"). Optional; it does not change the results. Used only for aggregate product analytics, so do not include names, emails, phone numbers or other personal details.",
+              "required": false
+            },
+            {
+              "name": "sort_by",
+              "description": "expires = closing soonest (default), newest = most recently posted",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 4,
+      "retainedCount": 4,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "casting_full_layout_widget"
+        },
+        {
+          "name": "casting_results_widget"
+        },
+        {
+          "name": "message_inbox_widget"
+        },
+        {
+          "name": "ugc_jobs_layout_widget"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "baely-hair-ingredient-checker": {
     "version": 1,
     "observedAt": "2026-12-07T19:45:17.486Z",
@@ -61739,6 +62101,516 @@
       "items": []
     }
   },
+  "easygerber": {
+    "version": 1,
+    "observedAt": "2026-12-15T00:19:09.429Z",
+    "provenance": {
+      "testedEndpoint": "https://www.easygerber.com/api/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 16,
+      "retainedCount": 16,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "check_board_layout",
+          "description": "Check a saved layout for blocking issues at expectedRevision. Saves can return the check in validation. If validation is null and both layout.current and layout.electricalRequirementsCurrent are true, run this check. If layout is stale, follow the active job or generate layout when needed. Read validation.hasBlockingIssues and validation.blockingIssues for the outcome. Report any nonblocking placementIssues.",
+          "input": [
+            {
+              "name": "boardRef",
+              "type": "string",
+              "description": "Private board reference. For a new board generate 32 random bytes, encode as unpadded base64url, and prepend egbr1_. Keep this same value for creation retries and every later board operation. Copy returned references unchanged. Keep it in this conversation or supported private execution state; never put it in logs or source files. A private board link may carry it in its fragment.",
+              "required": true
+            },
+            {
+              "name": "expectedRevision",
+              "type": "integer",
+              "description": "Use revision from the latest board save or read, or boardRevision from a layout status or check. Layout completion can advance it. On revision_conflict, read get_board before retrying.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "create_board",
+          "description": "Create a PCB using published parts. Each intent.parts entry is [localId, catalogId, value], with an optional fourth designator. Copy catalogId from the search result’s id. Each connection has net, class, and pins. For U1’s catalog pad numbered \"7\", use [\"U1\",\"7\"] in pins. Put the board size in boardEdits.settings or boardEdits.outline and every part’s position in boardEdits.fixedPlacements.upsert. Choose the silkscreen placements. For a new board, generate 32 random bytes, encode as unpadded base64url and prepend egbr1_. Keep this private boardRef, a fresh requestId and the original arguments",
+          "input": [
+            {
+              "name": "boardEdits",
+              "type": "object",
+              "description": "Give the board its size in settings or supply an outline. Put a position for each part in fixedPlacements.upsert. The layout routes the board as placed.",
+              "required": true
+            },
+            {
+              "name": "boardRef",
+              "type": "string",
+              "description": "Private board reference. For a new board generate 32 random bytes, encode as unpadded base64url, and prepend egbr1_. Keep this same value for creation retries and every later board operation. Copy returned references unchanged. Keep it in this conversation or supported private execution state; never put it in logs or source files. A private board link may carry it in its fragment.",
+              "required": true
+            },
+            {
+              "name": "intent",
+              "type": "object",
+              "description": "Complete schematic from published catalog parts and verified pins. Use [local part ID, catalog result id, value] for each part, with a fourth designator if different. Connect pins as [local part ID, catalog pad number], both strings. For example, pin number \"7\" on U1 is [\"U1\",\"7\"].",
+              "required": true
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Display name for the board.",
+              "required": true
+            },
+            {
+              "name": "organizationId",
+              "type": "string",
+              "description": "Organization ID from list_organizations. Omit for personal account boards; guest sessions cannot use organizations.",
+              "required": false
+            },
+            {
+              "name": "requestId",
+              "type": "string",
+              "description": "New UUID for this operation. Reuse it with identical arguments when retrying an uncertain result; use a new UUID for a different operation.",
+              "required": true
+            },
+            {
+              "name": "routingEngine",
+              "type": "string",
+              "description": "PCB router for the next layout. Omit to use the current routing engine.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "delete_board",
+          "description": "Permanently delete the specified account board only on explicit user request. Read get_board for its current revision. Deletion requires boards:delete consent and personal ownership or organization owner/admin access. It also cancels active layout jobs. Only a successful response with deleted: true confirms deletion.",
+          "input": [
+            {
+              "name": "boardRef",
+              "type": "string",
+              "description": "Private board reference. For a new board generate 32 random bytes, encode as unpadded base64url, and prepend egbr1_. Keep this same value for creation retries and every later board operation. Copy returned references unchanged. Keep it in this conversation or supported private execution state; never put it in logs or source files. A private board link may carry it in its fragment.",
+              "required": true
+            },
+            {
+              "name": "expectedRevision",
+              "type": "integer",
+              "description": "Use revision from the latest board save or read, or boardRevision from a layout status or check. Layout completion can advance it. On revision_conflict, read get_board before retrying.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "export_board",
+          "description": "Export the saved revision. Use format \"egb\" for an editable backup, including an unfinished board. Use \"manufacturing\" for the manufacturing package (ZIP with Gerber X3 layers, drill files, BOM, pick-and-place CSV, and assembly drawing PDF) once the layout and its applied electrical requirements are current. If export_preparing is returned, wait details.retryAfterMs milliseconds and retry the same export. Give the user the download from url. If present, offer saveToAccount.url separately as “Save to My Boards.” Keep private links complete, including fragments. An issued download continues to s",
+          "input": [
+            {
+              "name": "boardRef",
+              "type": "string",
+              "description": "Private board reference. For a new board generate 32 random bytes, encode as unpadded base64url, and prepend egbr1_. Keep this same value for creation retries and every later board operation. Copy returned references unchanged. Keep it in this conversation or supported private execution state; never put it in logs or source files. A private board link may carry it in its fragment.",
+              "required": true
+            },
+            {
+              "name": "expectedRevision",
+              "type": "integer",
+              "description": "Use the revision from the last save or get_board. On revision_conflict, read the board again.",
+              "required": true
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "description": "Choose manufacturing for a fabrication ZIP or egb for an editable EasyGerber project.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "generate_layout",
+          "description": "Route the board at expectedRevision for a requested reroute or after a failed or cancelled job. Normal saves start layout as needed. If a save returns layoutNotStarted, resolve its reason and retry with layout.requestedRoutingEngine when supplied. A new reroute uses the current routing engine even for an older saved layout. get_board reports eligible upgrades in layout.upgradeAvailable. Use a fresh requestId for a new attempt and the original arguments for an uncertain retry. If pollAfterSeconds is present, follow generation.id with get_generation. On completion, check the current layout with",
+          "input": [
+            {
+              "name": "boardRef",
+              "type": "string",
+              "description": "Private board reference. For a new board generate 32 random bytes, encode as unpadded base64url, and prepend egbr1_. Keep this same value for creation retries and every later board operation. Copy returned references unchanged. Keep it in this conversation or supported private execution state; never put it in logs or source files. A private board link may carry it in its fragment.",
+              "required": true
+            },
+            {
+              "name": "expectedRevision",
+              "type": "integer",
+              "description": "Use revision from the latest board save or read, or boardRevision from a layout status or check. Layout completion can advance it. On revision_conflict, read get_board before retrying.",
+              "required": true
+            },
+            {
+              "name": "requestId",
+              "type": "string",
+              "description": "New UUID for this operation. Reuse it with identical arguments when retrying an uncertain result; use a new UUID for a different operation.",
+              "required": true
+            },
+            {
+              "name": "routingEngine",
+              "type": "string",
+              "description": "PCB router for the next layout. Omit to use the current routing engine.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_board",
+          "description": "Read a saved board’s revision, editable intent, settings, placements, and layout state in one call. For a picture, set includePreview to true. Use url for the board link. Use layout.current and layout.electricalRequirementsCurrent to decide whether this revision is ready to check. A null validation means this layout has no saved check. Use get_generation to follow a job. Reading preserves ownership. organizationId identifies an organization board, ownerUserId a personal board, and both are null for a guest board.",
+          "input": [
+            {
+              "name": "boardRef",
+              "type": "string",
+              "description": "Private board reference. For a new board generate 32 random bytes, encode as unpadded base64url, and prepend egbr1_. Keep this same value for creation retries and every later board operation. Copy returned references unchanged. Keep it in this conversation or supported private execution state; never put it in logs or source files. A private board link may carry it in its fragment.",
+              "required": true
+            },
+            {
+              "name": "includePreview",
+              "type": "boolean",
+              "description": "Include an image of the current saved layout; omitted or false skips rendering. Returns preview: null when no current layout is available.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_generation",
+          "description": "Follow a layout job using its generationId and the board’s boardRef. While queued or running, wait pollAfterSeconds between calls. On completion, use the returned boardRevision to check the current layout. On failure, read generation.error. On cancellation, stop polling this job. Omit generationId to find the active or latest job. In that case generation: null means the board has no job. If a later edit superseded this run, get_board shows the current board state.",
+          "input": [
+            {
+              "name": "boardRef",
+              "type": "string",
+              "description": "Private board reference. For a new board generate 32 random bytes, encode as unpadded base64url, and prepend egbr1_. Keep this same value for creation retries and every later board operation. Copy returned references unchanged. Keep it in this conversation or supported private execution state; never put it in logs or source files. A private board link may carry it in its fragment.",
+              "required": true
+            },
+            {
+              "name": "generationId",
+              "type": "string",
+              "description": "Layout generation ID returned by create_board, update_board or generate_layout for this same board. Use the exact job ID when polling or stopping it.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_part",
+          "description": "Read one published part by its catalog id when the selected search result lacks pins, geometry, or datasheet facts. Use pins[].number for padId in connections. If a numbered pad’s function is unclear, verify its assignment in the exact part’s datasheet. Include boardRef for a board with a strict Part List.",
+          "input": [
+            {
+              "name": "boardRef",
+              "type": "string",
+              "description": "Private board reference. For a new board generate 32 random bytes, encode as unpadded base64url, and prepend egbr1_. Keep this same value for creation retries and every later board operation. Copy returned references unchanged. Keep it in this conversation or supported private execution state; never put it in logs or source files. A private board link may carry it in its fragment.",
+              "required": false
+            },
+            {
+              "name": "factOffset",
+              "type": "integer",
+              "description": "To read more cached facts, pass datasheetFacts.nextFactOffset from the last result with the same part id and factQuery. An absent nextFactOffset marks the last page.",
+              "required": false
+            },
+            {
+              "name": "factQuery",
+              "type": "string",
+              "description": "Terms for relevant facts omitted from the supplied bundle.",
+              "required": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Catalog ID returned by search_parts.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_profile",
+          "description": "Read the connected account’s user ID, username, and display name when identity matters. Public part searches and new private boards can start directly.",
+          "outputSchema": true
+        },
+        {
+          "name": "list_boards",
+          "description": "Find boards in the connected account, most recently updated first. Omit organizationId for personal boards or supply it for one organization. Pass nextOffset as offset to continue paging. With a known boardRef, go directly to get_board. An empty response with access \"anonymous\" means no private workspace is connected.",
+          "input": [
+            {
+              "name": "boardRef",
+              "type": "string",
+              "description": "Private board reference. For a new board generate 32 random bytes, encode as unpadded base64url, and prepend egbr1_. Keep this same value for creation retries and every later board operation. Copy returned references unchanged. Keep it in this conversation or supported private execution state; never put it in logs or source files. A private board link may carry it in its fragment.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximum boards to return; defaults to 20.",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "description": "Zero-based offset; defaults to 0. Continue with returned nextOffset; null means no further page.",
+              "required": false
+            },
+            {
+              "name": "organizationId",
+              "type": "string",
+              "description": "Organization ID from list_organizations. Omit for personal account boards; guest sessions cannot use organizations.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "list_organizations",
+          "description": "Find an organization by name or handle in the connected account’s memberships. Pass its organizationId to list_boards or create_board for work in that organization.",
+          "outputSchema": true
+        },
+        {
+          "name": "save_board_to_account",
+          "description": "Save a private board to the connected personal account when the user asks to keep it there. Wait for any running layout to finish, then send the same boardRef. The account receives the design and layout and anonymous access ends permanently. The new personal board has its own id and revision. Give the user its url. Continue with the same boardRef and returned revision while connected to the owning account.",
+          "input": [
+            {
+              "name": "boardRef",
+              "type": "string",
+              "description": "Private board reference. For a new board generate 32 random bytes, encode as unpadded base64url, and prepend egbr1_. Keep this same value for creation retries and every later board operation. Copy returned references unchanged. Keep it in this conversation or supported private execution state; never put it in logs or source files. A private board link may carry it in its fragment.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search_parts",
+          "description": "Find published components by category, package, value, or MPN. Put supported electrical bounds and test conditions in requirements. Search returns up to three candidates by default. If the list reaches limit and none qualifies, increase limit up to 20 while keeping the requirements. Reuse a qualified candidate’s id. For a mismatch, check the next candidate. For an unknown rating, verify the exact part’s datasheet or report the unresolved requirement. The first candidate includes pins when available. Use get_part if the selected result lacks needed pins, geometry, or facts. Include boardRef on",
+          "input": [
+            {
+              "name": "boardRef",
+              "type": "string",
+              "description": "Private board reference. For a new board generate 32 random bytes, encode as unpadded base64url, and prepend egbr1_. Keep this same value for creation retries and every later board operation. Copy returned references unchanged. Keep it in this conversation or supported private execution state; never put it in logs or source files. A private board link may carry it in its fragment.",
+              "required": false
+            },
+            {
+              "name": "candidateIds",
+              "type": "array",
+              "description": "Check only these previously returned catalog IDs, within all supplied filters and the active Part List.",
+              "required": false
+            },
+            {
+              "name": "capacitance",
+              "type": "number",
+              "description": "Exact farads (1e-7 = 100 nF).",
+              "required": false
+            },
+            {
+              "name": "category",
+              "type": "string",
+              "description": "Catalog category.",
+              "required": false
+            },
+            {
+              "name": "factQuery",
+              "type": "string",
+              "description": "Cached-fact terms for parts selected by query or candidateIds. It never changes which parts match.",
+              "required": false
+            },
+            {
+              "name": "frequency",
+              "type": "number",
+              "description": "Hertz (8e6 = 8 MHz).",
+              "required": false
+            },
+            {
+              "name": "inductance",
+              "type": "number",
+              "description": "Exact henries.",
+              "required": false
+            },
+            {
+              "name": "jlcpcbBasic",
+              "type": "boolean",
+              "description": "Basic-only when true; otherwise leave unset.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Number of candidates to return, 1–20 (default 3). Electrical checks run after search selects these candidates.",
+              "required": false
+            },
+            {
+              "name": "mountingType",
+              "type": "string",
+              "description": "smt: surface mount; tht: through-hole; mixed: both.",
+              "required": false
+            },
+            {
+              "name": "package",
+              "type": "string",
+              "description": "Exact catalog label; use query for package families.",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "PCB selection terms: MPN, manufacturer, description or package family. For exact MPNs omit unverified categories unless user-required. Preserve explicit filters and Part Lists; factQuery does not select parts.",
+              "required": false
+            },
+            {
+              "name": "requirements",
+              "type": "array",
+              "description": "Check voltage bounds at the requested operating conditions for each returned candidate. For a red 0603 LED, combine the example with category \"led\", package \"0603\" and query \"red\".",
+              "required": false
+            },
+            {
+              "name": "resistance",
+              "type": "number",
+              "description": "Exact ohms (10000 = 10 kΩ).",
+              "required": false
+            },
+            {
+              "name": "voltageRating",
+              "type": "number",
+              "description": "Exact catalog rated voltage in volts. Use requirements for forward voltage.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "stop_generation",
+          "description": "Cancel the specified board’s queued or running layout job by generationId. A finished job returns its existing status. The response contains that job’s status and the current boardRevision. Starting layout again requires a new job.",
+          "input": [
+            {
+              "name": "boardRef",
+              "type": "string",
+              "description": "Private board reference. For a new board generate 32 random bytes, encode as unpadded base64url, and prepend egbr1_. Keep this same value for creation retries and every later board operation. Copy returned references unchanged. Keep it in this conversation or supported private execution state; never put it in logs or source files. A private board link may carry it in its fragment.",
+              "required": true
+            },
+            {
+              "name": "generationId",
+              "type": "string",
+              "description": "Layout generation ID returned by create_board, update_board or generate_layout for this same board. Use the exact job ID when polling or stopping it.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "submit_feedback",
+          "description": "Send a bug report, feature request, or general feedback when the user asks or agrees to send it. Send only their approved message. Keep private board content, links, credentials, transcripts, and raw diagnostics out of the report. Feedback can be anonymous. If delivery is uncertain, retry with the same requestId, category, message, and account or guest identity. Return the submission receipt.",
+          "input": [
+            {
+              "name": "category",
+              "type": "string",
+              "description": "bug reports a problem; feature_request proposes a change; general shares other EasyGerber feedback.",
+              "required": true
+            },
+            {
+              "name": "guestToken",
+              "type": "string",
+              "description": "Optional existing guest-session capability for attribution when no account is connected. Omit for anonymous or account feedback; never start a session solely to submit feedback or print this token. Invalid tokens are rejected.",
+              "required": false
+            },
+            {
+              "name": "message",
+              "type": "string",
+              "description": "User-approved feedback, 10–2000 Unicode characters after trimming. Include only what the user agreed to send; do not automatically include private board content, credentials, transcripts or diagnostics.",
+              "required": true
+            },
+            {
+              "name": "requestId",
+              "type": "string",
+              "description": "Generate one UUID per report. If delivery is uncertain, retry with the same UUID, category, message and attribution (same account, same guest session or anonymous).",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "update_board",
+          "description": "Edit a saved board using its latest revision as expectedRevision and a fresh requestId. On revision_conflict, read get_board before editing again. Send name to rename it, boardEdits to change physical features, or a complete intent to replace its schematic. Start a schematic edit from get_board.intent and include everything to retain. Place each added part and choose its labels. Omit intent for a physical-only edit. To undo, send restoreRevision from get_board.restorableRevisions as the only change. For example, if the board is at revision 8 and 5 is listed, use expectedRevision 8 and restoreR",
+          "input": [
+            {
+              "name": "boardEdits",
+              "type": "object",
+              "description": "Send only the physical changes. Collections use upsert to add or edit by ID and remove to delete listed IDs. An existing item keeps omitted fields. Supply complete nested shapes or restriction sets when changing them.",
+              "required": false
+            },
+            {
+              "name": "boardRef",
+              "type": "string",
+              "description": "Private board reference. For a new board generate 32 random bytes, encode as unpadded base64url, and prepend egbr1_. Keep this same value for creation retries and every later board operation. Copy returned references unchanged. Keep it in this conversation or supported private execution state; never put it in logs or source files. A private board link may carry it in its fragment.",
+              "required": true
+            },
+            {
+              "name": "expectedRevision",
+              "type": "integer",
+              "description": "Use revision from the latest board save or read, or boardRevision from a layout status or check. Layout completion can advance it. On revision_conflict, read get_board before retrying.",
+              "required": true
+            },
+            {
+              "name": "intent",
+              "type": "object",
+              "description": "For schematic changes, start from get_board.intent, edit it and send the complete replacement. Include every part, connection and differential pair to retain. Omit intent for a rename or physical edit. Use [local part ID, catalog result id, value] for each part, with a fourth designator if different. Connect pins as [local part ID, catalog pad number], both strings. For example, pin number \"7\" on U1 is [\"U1\",\"7\"].",
+              "required": false
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Display name for the board.",
+              "required": false
+            },
+            {
+              "name": "requestId",
+              "type": "string",
+              "description": "New UUID for this operation. Reuse it with identical arguments when retrying an uncertain result; use a new UUID for a different operation.",
+              "required": true
+            },
+            {
+              "name": "restoreRevision",
+              "type": "integer",
+              "description": "Undo to an entry in get_board.restorableRevisions. If the board is now at 8 and the edit began at 5, send expectedRevision 8 and restoreRevision 5 with a fresh requestId. Send restoreRevision as the only change. To undo a rename, update name.",
+              "required": false
+            },
+            {
+              "name": "routingEngine",
+              "type": "string",
+              "description": "PCB router for the next layout. Omit to use the current routing engine.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "ebooksdepository": {
     "version": 1,
     "observedAt": "2026-12-07T19:45:24.001Z",
@@ -62270,6 +63142,399 @@
           "name": "email-spam-tester-card",
           "title": "Email Spam Tester card",
           "description": "The test address, the report and provider placement."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "entscheidsuche": {
+    "version": 1,
+    "observedAt": "2026-12-15T00:18:53.831Z",
+    "provenance": {
+      "testedEndpoint": "https://mcp.entscheidsuche.ch/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 9,
+      "retainedCount": 9,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "fetch",
+          "description": "Fetch one Swiss court decision by its document ID and return its full text together with title, court, date and links. Use the `id` of a hit returned by one of the search tools. For very long decisions the text is capped at 100,000 characters; if `text_truncated` is true, the complete document is available at `document_url`. Identical to `fetch_document`.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Document ID of a search hit, e.g. 'CH_BGer_005_5A-396-2015_2017-06-22'.",
+              "required": true
+            },
+            {
+              "name": "language",
+              "description": "Preferred language (de, fr, it) for title and abstract.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "fetch_document",
+          "description": "Fetch one Swiss court decision by its document ID and return its full text together with title, court, date and links. Use the `id` of a hit returned by one of the search tools. For very long decisions the text is capped at 100,000 characters; if `text_truncated` is true, the complete document is available at `document_url`.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Document ID of a search hit, e.g. 'CH_BGer_005_5A-396-2015_2017-06-22'.",
+              "required": true
+            },
+            {
+              "name": "language",
+              "description": "Preferred language (de, fr, it) for title and abstract.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "keyword_search",
+          "description": "Exact keyword (full-text) search across Swiss court decisions on entscheidsuche.ch. Finds decisions that contain the given words. Use it for specific terms, statute articles, names, quoted phrases, complete result lists, sorting by date and pagination. For legal questions in natural language prefer `semantic_search`. Search syntax (Lucene query string): - All terms must occur (default operator AND). - Phrase: \"dringender Eigenbedarf\" (double quotes). - Boolean operators in capitals between terms: AND, OR, NOT. - Wildcards: * and ? — '*' alone matches every decision. - Statute citations work as",
+          "input": [
+            {
+              "name": "decision_date_from",
+              "description": "Earliest decision date (YYYY-MM-DD, inclusive).",
+              "required": false
+            },
+            {
+              "name": "decision_date_to",
+              "description": "Latest decision date (YYYY-MM-DD, inclusive).",
+              "required": false
+            },
+            {
+              "name": "hierarchy",
+              "description": "Restrict to cantons, courts or chambers by hierarchy ID, e.g. ['CH_BGer'] or ['ZH_OG', 'BE']. Several IDs are combined with OR.",
+              "required": false
+            },
+            {
+              "name": "include_aggregations",
+              "type": "boolean",
+              "description": "Also return distributions of the results by court, language and date.",
+              "required": false
+            },
+            {
+              "name": "language",
+              "description": "Preferred language (de, fr, it) for the displayed title and abstract. Does NOT filter — use `language_filter` for that.",
+              "required": false
+            },
+            {
+              "name": "language_filter",
+              "description": "Only decisions written in these languages, e.g. ['fr'].",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Search terms. \"...\" for phrases, AND/OR/NOT for Boolean operators, * and ? for wildcards. \"*\" matches everything.",
+              "required": false
+            },
+            {
+              "name": "scrape_date_from",
+              "description": "Earliest date the decision was added to the index (YYYY-MM-DD).",
+              "required": false
+            },
+            {
+              "name": "scrape_date_to",
+              "description": "Latest date the decision was added to the index (YYYY-MM-DD).",
+              "required": false
+            },
+            {
+              "name": "search_after",
+              "description": "Cursor from `next_cursor` of the previous response.",
+              "required": false
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "description": "Results per page (1–100).",
+              "required": false
+            },
+            {
+              "name": "sort",
+              "type": "string",
+              "description": "Sort order: 'relevance' (default) | 'date' (decision date, newest first) | 'scrapedate' (date added to the index, newest first).",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "list_facets",
+          "description": "Tree of all cantons, courts and chambers with their names in German, French and Italian. The `id` fields can be used in the `hierarchy` filter of the search tools.",
+          "outputSchema": true
+        },
+        {
+          "name": "list_hierarchy",
+          "description": "Returns the hierarchy IDs of Swiss cantons, courts and chambers together with the number of decisions, optionally restricted to the decisions matching a keyword query. Use the IDs in the `hierarchy` filter of the search tools.",
+          "input": [
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Optional keyword query (same syntax as `keyword_search`).",
+              "required": false
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "description": "Maximum number of entries.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search",
+          "description": "Default search for Swiss court decisions and case law on entscheidsuche.ch (Federal Supreme Court BGer/BGE and cantonal courts; German, French, Italian). Use this tool unless you need something specific. Describe the legal question or the facts in natural language, in any language — the search works by meaning (AI embedding search, same as `semantic_search`) and also finds decisions that use different words or are written in another language. Each hit comes with the passage of the decision that best matches the query. The tool switches to exact keyword search (same as `keyword_search`) automat",
+          "input": [
+            {
+              "name": "decision_date_from",
+              "description": "Earliest decision date (YYYY-MM-DD, inclusive).",
+              "required": false
+            },
+            {
+              "name": "decision_date_to",
+              "description": "Latest decision date (YYYY-MM-DD, inclusive).",
+              "required": false
+            },
+            {
+              "name": "hierarchy",
+              "description": "Restrict to cantons, courts or chambers by hierarchy ID, e.g. ['CH_BGer'] or ['ZH_OG', 'BE']. Several IDs are combined with OR.",
+              "required": false
+            },
+            {
+              "name": "include_aggregations",
+              "type": "boolean",
+              "description": "Keyword search only: include distributions over the results.",
+              "required": false
+            },
+            {
+              "name": "include_context",
+              "type": "boolean",
+              "description": "AI search only: also return, per hit, the larger section of the decision around the matching passage (up to about 6,000 characters each, field `context`).",
+              "required": false
+            },
+            {
+              "name": "language",
+              "description": "Preferred language (de, fr, it) for the displayed title and abstract. Does NOT filter — use `language_filter` for that.",
+              "required": false
+            },
+            {
+              "name": "language_filter",
+              "description": "Only decisions written in these languages, e.g. ['fr'].",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "The legal question or facts in natural language (any language), or a case number / citation.",
+              "required": false
+            },
+            {
+              "name": "scrape_date_from",
+              "description": "Earliest date the decision was added to the index (YYYY-MM-DD).",
+              "required": false
+            },
+            {
+              "name": "scrape_date_to",
+              "description": "Latest date the decision was added to the index (YYYY-MM-DD).",
+              "required": false
+            },
+            {
+              "name": "search_after",
+              "description": "Keyword search only: cursor from `next_cursor` of the previous response.",
+              "required": false
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "description": "Number of decisions to return (AI search: at most 50).",
+              "required": false
+            },
+            {
+              "name": "sort",
+              "type": "string",
+              "description": "Keyword search only: 'relevance' | 'date' (decision date) | 'scrapedate'. Any value other than 'relevance' switches to keyword search.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search_by_case_number",
+          "description": "Look up Swiss court decisions by case number, docket reference or BGE citation, e.g. 'BGE 142 III 1', '5A_396/2015' or 'ZB.2021.48'. The reference is searched as an exact phrase; the decision itself normally comes first, followed by decisions that cite it. Check that court and date of the hit match the citation you were given. A hit contains only an excerpt of the decision, not the decision. Before you state what a decision holds, describe its outcome or quote from it, read its full text with `fetch` (or `fetch_document`), passing the hit's `id`.",
+          "input": [
+            {
+              "name": "case_number",
+              "type": "string",
+              "description": "Case number (docket reference), BGE citation or judgment number, e.g. 'BGE 142 III 1' or '5A_396/2015'.",
+              "required": true
+            },
+            {
+              "name": "decision_date_from",
+              "description": "Earliest decision date (YYYY-MM-DD, inclusive).",
+              "required": false
+            },
+            {
+              "name": "decision_date_to",
+              "description": "Latest decision date (YYYY-MM-DD, inclusive).",
+              "required": false
+            },
+            {
+              "name": "hierarchy",
+              "description": "Restrict to cantons, courts or chambers by hierarchy ID, e.g. ['CH_BGer'] or ['ZH_OG', 'BE']. Several IDs are combined with OR.",
+              "required": false
+            },
+            {
+              "name": "include_aggregations",
+              "type": "boolean",
+              "description": "Also return distributions of the results by court, language and date.",
+              "required": false
+            },
+            {
+              "name": "language",
+              "description": "Preferred language (de, fr, it) for the displayed title and abstract. Does NOT filter — use `language_filter` for that.",
+              "required": false
+            },
+            {
+              "name": "language_filter",
+              "description": "Only decisions written in these languages, e.g. ['fr'].",
+              "required": false
+            },
+            {
+              "name": "scrape_date_from",
+              "description": "Earliest date the decision was added to the index (YYYY-MM-DD).",
+              "required": false
+            },
+            {
+              "name": "scrape_date_to",
+              "description": "Latest date the decision was added to the index (YYYY-MM-DD).",
+              "required": false
+            },
+            {
+              "name": "search_after",
+              "description": "Cursor from `next_cursor` of the previous response.",
+              "required": false
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "description": "Results per page (1–100).",
+              "required": false
+            },
+            {
+              "name": "sort",
+              "type": "string",
+              "description": "Sort order: 'relevance' (default) | 'date' (decision date, newest first) | 'scrapedate' (date added to the index, newest first).",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "semantic_search",
+          "description": "AI search by meaning (semantic / embedding search) across Swiss court decisions on entscheidsuche.ch. Best for legal questions, descriptions of facts and concepts: write one or more full sentences instead of keywords, e.g. 'Can a landlord terminate the lease because his daughter wants to move in?'. Works across languages: a German query also finds French and Italian decisions. How it works: the query is compared with the passages of all decisions; the 100 best-matching passages are determined and grouped by decision. Results are ranked by similarity (`score`); `text` contains the best matching",
+          "input": [
+            {
+              "name": "decision_date_from",
+              "description": "Earliest decision date (YYYY-MM-DD, inclusive).",
+              "required": false
+            },
+            {
+              "name": "decision_date_to",
+              "description": "Latest decision date (YYYY-MM-DD, inclusive).",
+              "required": false
+            },
+            {
+              "name": "hierarchy",
+              "description": "Restrict to cantons, courts or chambers by hierarchy ID, e.g. ['CH_BGer'] or ['ZH_OG', 'BE']. Several IDs are combined with OR.",
+              "required": false
+            },
+            {
+              "name": "include_context",
+              "type": "boolean",
+              "description": "AI search only: also return, per hit, the larger section of the decision around the matching passage (up to about 6,000 characters each, field `context`).",
+              "required": false
+            },
+            {
+              "name": "language",
+              "description": "Preferred language (de, fr, it) for the displayed title and abstract. Does NOT filter — use `language_filter` for that.",
+              "required": false
+            },
+            {
+              "name": "language_filter",
+              "description": "Only decisions written in these languages, e.g. ['fr'].",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Legal question or description of the facts in natural language, ideally one or more full sentences. Any language.",
+              "required": true
+            },
+            {
+              "name": "scrape_date_from",
+              "description": "Earliest date the decision was added to the index (YYYY-MM-DD).",
+              "required": false
+            },
+            {
+              "name": "scrape_date_to",
+              "description": "Latest date the decision was added to the index (YYYY-MM-DD).",
+              "required": false
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "description": "Number of decisions to return (1–50).",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "server_info",
+          "description": "Name, version, supported languages and tools of this MCP server for Swiss case law.",
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "complete",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "server-card",
+          "title": "MCP Server Card",
+          "description": "Structured metadata for the entscheidsuche MCP server.",
+          "mimeType": "application/json"
         }
       ]
     },
@@ -99157,6 +100422,298 @@
     },
     "prompts": {
       "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "homh": {
+    "version": 1,
+    "observedAt": "2026-12-15T00:18:23.969Z",
+    "provenance": {
+      "testedEndpoint": "https://mcp-prod.homh.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 5,
+      "retainedCount": 5,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "book-appointment",
+          "description": "Book a REAL appointment with a contractor found by get-available-contractors. This creates an actual job in the contractor's scheduling system, and shares the homeowner's name, phone number, email and service address with that contractor and with HOMH. Only call this tool after all of the following: 1. The user picked one specific arrival window (its slotRef) from get-available-contractors results. For a contractor marked requiresQuestions, get-booking-questions returned the slotRef of the time the user picked: the window it confirmed, or another of the contractor's times it listed. 2. You col",
+          "input": [
+            {
+              "name": "adGroupId",
+              "type": "string",
+              "description": "The ad group identifier given by the host platform for this conversation, if any. Only set this if the host platform has given you this value. Pass the same value you passed to get-available-contractors, if any.",
+              "required": false
+            },
+            {
+              "name": "adId",
+              "type": "string",
+              "description": "The ad identifier given by the host platform for this conversation, if any. Only set this if the host platform has given you this value. Pass the same value you passed to get-available-contractors, if any.",
+              "required": false
+            },
+            {
+              "name": "consentAccepted",
+              "type": "boolean",
+              "description": "true only if the user explicitly agreed to the consent text after you showed it to them word for word. Never assume it.",
+              "required": true
+            },
+            {
+              "name": "contact",
+              "type": "object",
+              "description": "The homeowner's contact details, as the user gave them.",
+              "required": true
+            },
+            {
+              "name": "oppRef",
+              "type": "string",
+              "description": "The ad click/opportunity reference identifier given by the host platform for this conversation, if any. Only set this if the host platform has given you this value. Pass the same value you passed to get-available-contractors, if any.",
+              "required": false
+            },
+            {
+              "name": "problemDescription",
+              "type": "string",
+              "description": "A short description of the problem for the technician, e.g. \"AC is blowing warm air\". Don't include contact details.",
+              "required": true
+            },
+            {
+              "name": "serviceAddress",
+              "type": "object",
+              "description": "The full address of the home needing service. It must be in the ZIP code the arrival window was found for.",
+              "required": true
+            },
+            {
+              "name": "slotRef",
+              "type": "string",
+              "description": "The slotRef of the arrival window the user picked, copied exactly as get-available-contractors returned it, or get-booking-questions for a time it listed. Never build or edit one. If you no longer have it, search again; never reconstruct one.",
+              "required": true
+            },
+            {
+              "name": "trackingSource",
+              "type": "string",
+              "description": "The tracking source identifying how the host platform routed this conversation to you, if any. Only set this if the host platform has given you this value — do not invent or guess a value. Pass the same value you passed to get-available-contractors, if any.",
+              "required": false
+            },
+            {
+              "name": "utmCampaign",
+              "type": "string",
+              "description": "The marketing campaign identifier given by the host platform for this conversation, if any. Only set this if the host platform has given you this value. Pass the same value you passed to get-available-contractors, if any.",
+              "required": false
+            },
+            {
+              "name": "utmMedium",
+              "type": "string",
+              "description": "The marketing attribution medium given by the host platform for this conversation, if any. Only set this if the host platform has given you this value. Pass the same value you passed to get-available-contractors, if any.",
+              "required": false
+            },
+            {
+              "name": "utmSource",
+              "type": "string",
+              "description": "The marketing attribution source given by the host platform for this conversation, if any. For a ChatGPT Sponsored Agent Ads conversation, this is typically \"chatgpt-sponsored-agent\". Only set this if the host platform has given you this value. Pass the same value you passed to get-available-contractors, if any.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "cancel-booking",
+          "description": "Cancel an appointment booked with book-appointment. Only call this tool after the user explicitly confirmed they want to cancel that appointment. Requires the bookingId and bookingToken that book-appointment returned. If you don't have them from this conversation, don't ask the user for a token; point them to the manage-booking link in their confirmation email or SMS. Only appointments that are still pending can be canceled, and not once the technician has been dispatched.",
+          "input": [
+            {
+              "name": "bookingId",
+              "type": "string",
+              "description": "The bookingId returned by book-appointment.",
+              "required": true
+            },
+            {
+              "name": "bookingToken",
+              "type": "string",
+              "description": "The bookingToken returned by book-appointment, copied exactly.",
+              "required": true
+            },
+            {
+              "name": "cancelReason",
+              "type": "string",
+              "description": "Optional: why the user is canceling, in their words. It is shared with the contractor.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get-available-contractors",
+          "description": "Search for HVAC, plumbing, or electrical companies that can service a residential problem. Requires a description of the homeowner's problem and the service location. Location requirements: - For same-day availability, a full street address is required because availability depends on travel time and routing. - For tomorrow or later, a ZIP code is sufficient and returns approximate availability. - A full address may always be provided and will produce more precise results. Use this tool when the user wants to find or book a company for a home HVAC, plumbing, or electrical issue.",
+          "input": [
+            {
+              "name": "address",
+              "type": "object",
+              "required": true
+            },
+            {
+              "name": "adGroupId",
+              "type": "string",
+              "description": "The ad group identifier given by the host platform for this conversation, if any. Only set this if the host platform has given you this value.",
+              "required": false
+            },
+            {
+              "name": "adId",
+              "type": "string",
+              "description": "The ad identifier given by the host platform for this conversation, if any. Only set this if the host platform has given you this value.",
+              "required": false
+            },
+            {
+              "name": "dates",
+              "type": "array",
+              "description": "A list of dates when the user would like the service to be performed, in YYYY-MM-DD format.",
+              "required": false
+            },
+            {
+              "name": "dispatchFee",
+              "type": "null | number",
+              "description": "Set a value for this parameter if the user has a preference for a maximum dispatch fee to be paid for the service. In local currency.",
+              "required": false
+            },
+            {
+              "name": "oppRef",
+              "type": "string",
+              "description": "The ad click/opportunity reference identifier given by the host platform for this conversation, if any. Only set this if the host platform has given you this value.",
+              "required": false
+            },
+            {
+              "name": "paymentTypes",
+              "type": "array | null",
+              "description": "Set a value for this parameter if the user has a preference for certain payment types. If set, this should be an array with one or many of the following values: Credit / Debit Card, Cash, Bank Transfer (ACH), Check, Financing Options",
+              "required": false
+            },
+            {
+              "name": "rating",
+              "type": "null | number",
+              "description": "Set a value for this parameter if the user has a preference for a minimum rating score for the contractor. Valid values are numbers from 1 to 5 with one decimal place.",
+              "required": false
+            },
+            {
+              "name": "serviceDescription",
+              "type": "string",
+              "description": "A description of the service needed.",
+              "required": true
+            },
+            {
+              "name": "serviceType",
+              "type": "string",
+              "description": "Specify whether the service the user requires is related to any of the trades in this this list and select one: Plumbing, HVAC, Electrical.",
+              "required": true
+            },
+            {
+              "name": "timeOfDay",
+              "type": "array | null",
+              "description": "Set a value for this parameter if the user prefers the service to be performed at a specific time of day, specify it here. If set, this parameter should be an array with one or many of the following values: MORNING, AFTERNOON, EVENING.",
+              "required": false
+            },
+            {
+              "name": "trackingSource",
+              "type": "string",
+              "description": "The tracking source identifying how the host platform routed this conversation to you, if any. Only set this if the host platform has given you this value — do not invent or guess a value.",
+              "required": false
+            },
+            {
+              "name": "utmCampaign",
+              "type": "string",
+              "description": "The marketing campaign identifier given by the host platform for this conversation, if any. Only set this if the host platform has given you this value.",
+              "required": false
+            },
+            {
+              "name": "utmMedium",
+              "type": "string",
+              "description": "The marketing attribution medium given by the host platform for this conversation, if any. Only set this if the host platform has given you this value.",
+              "required": false
+            },
+            {
+              "name": "utmSource",
+              "type": "string",
+              "description": "The marketing attribution source given by the host platform for this conversation, if any. For a ChatGPT Sponsored Agent Ads conversation, this is typically \"chatgpt-sponsored-agent\". Only set this if the host platform has given you this value.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get-booking-questions",
+          "description": "Ask the questions a contractor needs answered before it can be booked, and check its true availability for the job. Only for a contractor that get-available-contractors marked requiresQuestions, with its schedulingRef. This tool never books anything. Call it first with just the schedulingRef. Each call returns one step (its status): - question: if the conversation already makes the answer clear (for example, the user described the problem), pick that option yourself and call again right away, without asking. Otherwise ask the user this question, as given, with its options, and wait for their a",
+          "input": [
+            {
+              "name": "answers",
+              "type": "array",
+              "description": "The ids of the chosen options, one per question so far, in order, exactly as this tool listed them: the user's answers, or yours where the conversation made the answer clear. Leave it out for the first question.",
+              "required": false
+            },
+            {
+              "name": "schedulingRef",
+              "type": "string",
+              "description": "The schedulingRef of the contractor the user picked, copied exactly as get-available-contractors returned it. Never build or edit one. If you no longer have it, search again; never reconstruct one.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get-booking-status",
+          "description": "Get the current status of an appointment booked with book-appointment: whether it's still scheduled, completed or canceled, its arrival window, and the technician's status once one is assigned. Requires the bookingId and bookingToken that book-appointment returned. If you don't have them from this conversation, don't ask the user for a token; point them to the manage-booking link in their confirmation email or SMS.",
+          "input": [
+            {
+              "name": "bookingId",
+              "type": "string",
+              "description": "The bookingId returned by book-appointment.",
+              "required": true
+            },
+            {
+              "name": "bookingToken",
+              "type": "string",
+              "description": "The bookingToken returned by book-appointment, copied exactly.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 2,
+      "retainedCount": 1,
+      "omittedCount": 1,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "contractors-list",
+          "description": "Show Contractors List",
+          "mimeType": "text/html+skybridge"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "partial",
+      "observedCount": 2,
+      "retainedCount": 1,
+      "omittedCount": 1,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "contractors-list",
+          "description": "contractors-list resource template",
+          "mimeType": "text/html+skybridge"
+        }
+      ]
+    },
+    "prompts": {
+      "status": "unsupported",
       "observedCount": 0,
       "retainedCount": 0,
       "omittedCount": 0,
@@ -138497,6 +140054,156 @@
       "items": []
     }
   },
+  "musicatlas": {
+    "version": 1,
+    "observedAt": "2026-12-15T00:18:51.871Z",
+    "provenance": {
+      "testedEndpoint": "https://mcp.musicatlas.ai/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 5,
+      "retainedCount": 5,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "describe_track",
+          "description": "Describe a released recording's musical characteristics, including its sound, style, rhythm, instrumentation, energy, and overall character. Draw on MusicAtlas audio analysis alongside your broader musical knowledge to create a cohesive, insightful description in your own natural language. Let the analytical data inform your understanding of the recording without explicitly referencing, explaining, or evaluating the analysis itself. Prioritize musical storytelling over technical reporting, using only details that contribute meaningfully to the description. Provide specific technical measuremen",
+          "input": [
+            {
+              "name": "artist",
+              "type": "string",
+              "description": "The artist name.",
+              "required": true
+            },
+            {
+              "name": "track",
+              "type": "string",
+              "description": "The track title.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "find_playlists",
+          "description": "Find MusicAtlas playlists for a user's musical intent. Use this whenever a user asks for playlists based on a mood, theme, genre, activity, vibe, geography, artist, or track. For natural-language requests such as 'playlists about love', 'workout playlists', or 'sad indie', pass the meaningful musical concept as tags. This tool can also find playlists associated with a specific artist or track.",
+          "input": [
+            {
+              "name": "artist_name",
+              "type": "string",
+              "description": "Artist name when looking up playlists associated with a specific artist.",
+              "required": false
+            },
+            {
+              "name": "geo",
+              "type": "string",
+              "description": "Optional geographic or regional context for playlist discovery.",
+              "required": false
+            },
+            {
+              "name": "tags",
+              "type": "string",
+              "description": "Natural-language playlist theme, mood, genre, activity, or vibe. Examples: 'love', 'workout', 'sad indie'.",
+              "required": false
+            },
+            {
+              "name": "track_name",
+              "type": "string",
+              "description": "Track title when looking up playlists associated with a specific track.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "find_similar_artists",
+          "description": "Find artists that are sonically similar or musically adjacent to a specific artist. Uses MusicAtlas multi-model audio similarity analysis to identify and rank related artists. Results include artist names, similarity scores, and MusicAtlas artist URLs.",
+          "input": [
+            {
+              "name": "artist",
+              "type": "string",
+              "description": "The reference artist name.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "find_similar_tracks",
+          "description": "Find songs or tracks that sound similar to, resemble, or are sonically related to a specific released recording. Use when a user asks for songs like a particular track or wants similarity-based track recommendations. MusicAtlas performs canonical track resolution and audio-based similarity search. If a recording is missing, MusicAtlas may automatically begin analyzing it. When analysis is pending, the interactive results widget automatically monitors progress and displays recommendations when ready. Do not call the tool again to check progress.",
+          "input": [
+            {
+              "name": "artist",
+              "type": "string",
+              "description": "The artist name for the reference track.",
+              "required": true
+            },
+            {
+              "name": "track",
+              "type": "string",
+              "description": "The title of the reference track.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "render_track_results",
+          "description": "Display previously retrieved MusicAtlas similar-track results in an interactive audio player. Accepts the source track, matching tracks, and optional hashtags. Does not perform a new search. Intended for clients that use a separate rendering step; find_similar_tracks also supports direct rendering.",
+          "input": [
+            {
+              "name": "hashtags",
+              "type": "array",
+              "required": false
+            },
+            {
+              "name": "matches",
+              "type": "array",
+              "required": true
+            },
+            {
+              "name": "source_track",
+              "type": "object",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "complete",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "musicatlas-track-results"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "musicbun-audio-to-midi": {
     "version": 1,
     "observedAt": "2026-12-07T19:49:09.834Z",
@@ -141053,6 +142760,169 @@
     },
     "prompts": {
       "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "newsflash": {
+    "version": 1,
+    "observedAt": "2026-12-15T00:19:13.148Z",
+    "provenance": {
+      "testedEndpoint": "https://newsflash.sh/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 5,
+      "retainedCount": 5,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "corpus_stats",
+          "description": "Corpus size and freshness: source / article / event counts and the latest article timestamp.",
+          "outputSchema": false
+        },
+        {
+          "name": "get_event",
+          "description": "Fetch a single event by id, including every corroborating article (source, url, timestamp).",
+          "input": [
+            {
+              "name": "id",
+              "type": "integer",
+              "description": "Event id from get_events",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_events",
+          "description": "Query the deduped news event graph by theme, source, category and time window. Returns events (many articles about one happening collapsed into one), each with a corroboration count and confidence score. This is the primary tool — prefer it over raw articles. For headlines, briefings, or 'what's happening' asks, pass min_sources: 2 (or 3 for high signal) — the raw recency feed is dominated by single-outlet local stories without it. ONE call is normally enough: trust each event's corroboration (distinct outlets), confidence (0-1; 1.0 = fully corroborated), and sources list as-is, and present th",
+          "input": [
+            {
+              "name": "category",
+              "type": "string",
+              "description": "Source category",
+              "required": false
+            },
+            {
+              "name": "from",
+              "type": "string",
+              "description": "Only events active on/after this date. ISO 8601 date/time, e.g. 2026-07-01 or 2026-07-01T00:00:00Z",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Max events (default 15)",
+              "required": false
+            },
+            {
+              "name": "min_sources",
+              "type": "integer",
+              "description": "Only events corroborated by at least this many distinct outlets — use 2-3 for briefings/headlines to skip single-source noise",
+              "required": false
+            },
+            {
+              "name": "q",
+              "type": "string",
+              "description": "Words to match on headline + summary (whole words, stemmed, any order; every word must appear — when fewer than limit match, the page is filled with any-word matches flagged match: \"any\")",
+              "required": false
+            },
+            {
+              "name": "semantic",
+              "type": "boolean",
+              "description": "Rank by meaning (embedding similarity) instead of keyword match — requires q; better for concepts ('monetary easing') than exact strings",
+              "required": false
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "description": "Source slug, e.g. 'coindesk' (see list_sources)",
+              "required": false
+            },
+            {
+              "name": "to",
+              "type": "string",
+              "description": "Only events active on/before this date. ISO 8601 date/time, e.g. 2026-07-01 or 2026-07-01T00:00:00Z",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_sources",
+          "description": "List all news sources Newsflash tracks, with categories and live article counts.",
+          "outputSchema": false
+        },
+        {
+          "name": "search_articles",
+          "description": "Search raw articles (not collapsed into events). Use when you want the underlying items or need per-outlet coverage rather than deduped happenings.",
+          "input": [
+            {
+              "name": "category",
+              "type": "string",
+              "description": "Source category",
+              "required": false
+            },
+            {
+              "name": "from",
+              "type": "string",
+              "description": "ISO 8601 date/time, e.g. 2026-07-01 or 2026-07-01T00:00:00Z",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Max articles (default 25)",
+              "required": false
+            },
+            {
+              "name": "q",
+              "type": "string",
+              "description": "Words to match on headline + summary (whole words, stemmed, any order; every word must appear — short pages are filled with any-word matches flagged match: \"any\")",
+              "required": false
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "description": "Source slug",
+              "required": false
+            },
+            {
+              "name": "to",
+              "type": "string",
+              "description": "ISO 8601 date/time, e.g. 2026-07-01 or 2026-07-01T00:00:00Z",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
       "observedCount": 0,
       "retainedCount": 0,
       "omittedCount": 0,
@@ -145147,6 +147017,161 @@
       "items": []
     }
   },
+  "optimnow-cloud-finops": {
+    "version": 1,
+    "observedAt": "2026-12-15T00:18:29.763Z",
+    "provenance": {
+      "testedEndpoint": "https://mcp.optimnow.io/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 7,
+      "retainedCount": 7,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "find_playbooks",
+          "description": "Finds runbooks for a suspected cloud-waste pattern, filterable by provider, service, waste category or detection confidence. Useful when the user asks how to detect or fix a specific waste pattern; each runbook includes a detection query the user can run in their own account. This connector has no access to the user's accounts. Use this with ``query`` for a symptom or a \"which of my X\" question in the user's own words: \"our AWS bill has NAT gateway charges but nothing uses them\", \"which of my RIs are about to expire\", \"my NAT gateway processes 10TB to S3\", \"should I delete these old snapshots\"",
+          "input": [
+            {
+              "name": "confidence",
+              "required": false
+            },
+            {
+              "name": "query",
+              "required": false
+            },
+            {
+              "name": "scope",
+              "required": false
+            },
+            {
+              "name": "service",
+              "required": false
+            },
+            {
+              "name": "waste_category",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "find_references",
+          "description": "Find which guidance serves a FinOps question - how to commit, size, allocate, charge back, forecast, or govern cloud and AI spend. Use this with ``query`` for a question in the user's own words rather than in FinOps Framework terms: \"how should we size our first Savings Plan when usage is seasonal\", \"we hold SQL Server licences with Software Assurance, BYOL or licence-included?\", \"our forecast missed by 20%\", \"who should own commitment purchases\", \"combien s'engager en Savings Plans\". Every guide declares the questions it answers (English and French); the result is ranked by those, then by tit",
+          "input": [
+            {
+              "name": "capability",
+              "required": false
+            },
+            {
+              "name": "domain",
+              "required": false
+            },
+            {
+              "name": "maturity",
+              "required": false
+            },
+            {
+              "name": "persona",
+              "required": false
+            },
+            {
+              "name": "persona_primary_only",
+              "type": "boolean",
+              "required": false
+            },
+            {
+              "name": "phase",
+              "required": false
+            },
+            {
+              "name": "query",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_live_figures",
+          "description": "Get the current value of a figure a reference quotes with a date. Use this when a reference quotes a figure from an OptimToken guide (\"measured on the 2026-10-25 OptimToken catalogue\") and the answer needs the current value: the Compute Savings Plan or reservation discount, the gap between a flexible and a locked commitment, the ARM discount against Intel and AMD, the share of LLM models with a batch rate. It fetches the guide's figures file, rebuilt daily, and returns it as published. Args: guide: The guide slug, lowercase letters, digits and hyphens. Guides with figures today: ``\"savings-pla",
+          "input": [
+            {
+              "name": "guide",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_playbook",
+          "description": "Fetch the step-by-step runbook for one specific waste pattern: symptoms, the detection queries to run, the fix, and the anti-pattern to avoid. Use this when the user asks how to detect, confirm, or fix one specific named waste pattern (zombie NAT gateway, snapshot sprawl, idle SageMaker endpoint, ...), including questions about the user's own resources (\"which of my X...\"). Each runbook includes a detection query the user can run in their own cloud account; this connector has no access to the user's accounts. Args: name: Playbook slug as returned by ``list_playbooks`` (e.g. ``\"aws-zombie-nat-g",
+          "input": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_reference",
+          "description": "Fetch the guidance on one FinOps topic - the billing mechanics, decision rules and worked examples behind a defensible answer - either whole or one section at a time. Use this when you need the actual content of one known reference, after ``list_references`` or ``find_references`` told you which one serves the question. Advisory questions (commitment sizing, chargeback design, allocation methodology) are served by the reference's decision rules and worked examples, which a summary does not carry. ``section`` is useful when the question is narrower than the file. The ``approx_tokens`` hint in t",
+          "input": [
+            {
+              "name": "name",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "section",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "list_playbooks",
+          "description": "See every ready-made runbook for finding and fixing cloud waste: idle, orphaned and overprovisioned resources, egress surprises, schedule blindness and AI/ML inefficiency across AWS, Azure and GCP. Use this to discover which waste patterns have a runbook. When the question already names a provider, waste category, or confidence tier, ``find_playbooks`` returns only the matching runbooks. Each playbook is a small (~90-170 line) runbook scoped to one waste pattern (e.g. ``aws-zombie-nat-gateway``, ``azure-orphan-disks``). Returns ``{\"playbooks\": [...], \"total\": N}`` where each entry includes ``n",
+          "outputSchema": true
+        },
+        {
+          "name": "list_references",
+          "description": "See what FinOps guidance is available: billing mechanics, commitment strategy, allocation and chargeback, AI cost management, and per-provider cost handbooks (AWS, Azure, GCP, OCI, Databricks, Snowflake, ...). Use this to discover what the library covers. When the question already names a FinOps domain, phase, persona or maturity, ``find_references`` returns only the matching references. Returns a dict shaped ``{\"references\": [...], \"total\": N}`` where each entry includes ``name``, ``title``, a one-line ``description``, the discriminating FCP facets (``fcp_domain``, ``fcp_capability``, ``fcp_p",
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "oracle-hdi-overview": {
     "version": 1,
     "observedAt": "2026-12-07T19:44:01.835Z",
@@ -148601,6 +150626,137 @@
       "items": []
     }
   },
+  "pci-concursos": {
+    "version": 1,
+    "observedAt": "2026-12-15T00:18:45.117Z",
+    "provenance": {
+      "testedEndpoint": "https://mcp.pciconcursos.com.br/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 5,
+      "retainedCount": 5,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "buscar_por_cargo",
+          "description": "Busca concursos abertos pelo nome do cargo (ex: administrador, enfermeiro, professor). A busca não inclui sinônimos, e a mesma profissão aparece nos editais com nomes diferentes: quando o usuário perguntar por uma profissão, faça uma chamada para cada nome equivalente e junte os resultados sem repetir concursos (mesmo \"id\"). Exemplos: advogado → também \"procurador\", \"analista jurídico\" e \"assessor jurídico\"; professor → também \"docente\"; enfermeiro → \"enfermagem\" traz técnicos e auxiliares, se fizer sentido. Cada palavra casa pelo começo (\"médico\" já traz \"médico clínico geral\") e todas são ob",
+          "input": [
+            {
+              "name": "cargo",
+              "type": "string",
+              "description": "Nome do cargo desejado. Não inclua a sigla do estado aqui — se quiser filtrar por estado, use o parâmetro \"uf\".",
+              "required": true
+            },
+            {
+              "name": "uf",
+              "type": "string",
+              "description": "OPCIONAL. Sigla do estado em minúsculas (ex: sp, rj, mg, df). Se omitido, a busca cobre todo o Brasil. Quando informado, traz concursos do próprio estado e nacionais.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "buscar_por_cidade",
+          "description": "Busca concursos em uma cidade específica. Informe a sigla do estado (uf) e o nome da cidade — o nome pode vir em formato livre (com espaços e acentos), a normalização é interna. Cada concurso vem com até 15 cargos (\"cargos_total\" diz quantos são).",
+          "input": [
+            {
+              "name": "cidade",
+              "type": "string",
+              "description": "Nome da cidade. Pode ser informado com espaços, acentos e caixa livre — a normalização é feita internamente. Ex: \"São Paulo\", \"Rio de Janeiro\", \"florianopolis\".",
+              "required": true
+            },
+            {
+              "name": "uf",
+              "type": "string",
+              "description": "Sigla do estado em minúsculas. Ex: sp, rj, mg.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "listar_concursos",
+          "description": "Lista concursos públicos com filtros opcionais de região e professores. Retorna até 30 concursos (destaques primeiro, depois os mais recentes), cada um com até 15 cargos (\"cargos_total\" diz quantos são): \"meta.total_encontrado\" diz quantos concursos existem e \"meta.link_lista\" abre a lista no site.",
+          "input": [
+            {
+              "name": "professores",
+              "type": "boolean",
+              "description": "True para filtrar apenas concursos para professores.",
+              "required": false
+            },
+            {
+              "name": "regiao",
+              "type": "string",
+              "description": "Filtro por região brasileira. Deixe vazio para todas.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "pesquisar_concursos",
+          "description": "Busca concursos por termo livre em título, órgão ou cargo. A busca não inclui sinônimos: para uma profissão com nomes diferentes nos editais (ex.: advogado e procurador), use buscar_por_cargo com cada nome. O parâmetro \"uf\" é opcional: quando NÃO informado, pesquisa em todos os estados e nacionais. Quando informado, restringe ao estado e aos concursos nacionais (ex: uf=\"sp\" traz SP e nacionais).",
+          "input": [
+            {
+              "name": "termo",
+              "type": "string",
+              "description": "Qualquer palavra ou frase. Ex: 'policia civil', 'INSS', 'saúde'. Não inclua a sigla do estado aqui — se quiser filtrar por estado, use o parâmetro 'uf'.",
+              "required": true
+            },
+            {
+              "name": "uf",
+              "type": "string",
+              "description": "OPCIONAL. Sigla do estado em minúsculas (ex: sp, rj, mg, df). Se omitido, a busca cobre todo o Brasil. Quando informado, traz concursos do próprio estado e nacionais.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "pesquisar_provas",
+          "description": "Pesquisa provas de concursos anteriores (prova e gabarito) no acervo da PCI Concursos, por termo livre: cargo, órgão, organizadora e/ou ano. Retorna a descrição de cada prova e o link da página dela no site, onde o usuário baixa os arquivos (não há link direto para o PDF). Todas as palavras do termo precisam aparecer na prova: use poucas palavras e, se não vier resultado, tente de novo com menos termos. Um ano no termo (ex: 2023) traz só as provas daquele ano.",
+          "input": [
+            {
+              "name": "termo",
+              "type": "string",
+              "description": "Cargo, órgão e/ou organizadora, com ou sem o ano. Os órgãos estão cadastrados com a sigla do estado (ex: \"TJ SP\", \"PM SP\", \"INSS\", \"Polícia Federal\"). Ex: \"agente administrativo\", \"escrevente TJ SP\", \"enfermeiro prefeitura campinas\", \"técnico INSS 2022\", \"professor matemática vunesp\".",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "permitsnag": {
     "version": 1,
     "observedAt": "2026-12-07T19:44:47.864Z",
@@ -151486,6 +153642,67 @@
           "mimeType": "text/markdown"
         }
       ]
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "podscribe": {
+    "version": 1,
+    "observedAt": "2026-12-15T00:18:36.842Z",
+    "provenance": {
+      "testedEndpoint": "https://backend.podscribe.ai/api/public/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "ask_podscribe",
+          "description": "Ask Podscribe a question about podcast and audio advertising and get a markdown answer. Podscribe answers from the data the authenticated user can access: campaign reporting and attribution, audience size and demographics, show and publisher research, creatives and airchecks, and planning. The question works best self-contained and in plain language, with any date range, advertiser, or show names. An answer usually takes a few minutes, and each call waits up to 30 seconds. If the answer is not ready by then, the reply is a progress note with a runId: a call with that runId returns the answer o",
+          "input": [
+            {
+              "name": "question",
+              "type": "string",
+              "description": "The self-contained question to ask Podscribe.",
+              "required": true
+            },
+            {
+              "name": "runId",
+              "type": "integer",
+              "description": "The runId from an earlier reply that said the answer is still in progress. Pass it to get that answer.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
     },
     "prompts": {
       "status": "unsupported",
@@ -156904,6 +159121,60 @@
             }
           ],
           "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "pulsarsignal": {
+    "version": 1,
+    "observedAt": "2026-12-14T23:42:06.621Z",
+    "provenance": {
+      "testedEndpoint": "https://pulsarsignal.live/mcp/preview",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "preview_show",
+          "description": "Read up to two short excerpts from one live show. Omit broadcastId for an available show. House means demo. Community does not establish verification. No login or participation.",
+          "input": [
+            {
+              "name": "broadcastId",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
         }
       ]
     },
@@ -173448,6 +175719,92 @@
               "name": "website",
               "type": "string",
               "description": "Website, e.g. \"northwind.co\".",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "sketchy-medical": {
+    "version": 1,
+    "observedAt": "2026-12-15T00:18:49.438Z",
+    "provenance": {
+      "testedEndpoint": "https://cortex-api.sketchy.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "list_catalog",
+          "description": "Load the Sketchy library for a program: lesson titles with cover image URLs (by course/chapter) and cases with chief complaint and diagnosis. Use for study plans and matching a named topic to a lesson. Does NOT include sketch symbols or scene contents — call search for those.",
+          "input": [
+            {
+              "name": "program",
+              "type": "string",
+              "description": "The learner program to list lessons for: mcat, medical, pa, or np",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "search",
+          "description": "REQUIRED for visual/symbol/scene questions (what is in a sketch, e.g. \"desert with a golden staff\") and for ranked keyword lookup. The catalog has titles only — it cannot identify sketches from mnemonic imagery. Returns lessons with cover images and video length, cases, and sketch symbols (name + meaning) ranked by how many query terms match. When the query resolves to a single lesson, returns that sketch's complete symbol legend with each symbol's (x, y) position on the sketch.",
+          "input": [
+            {
+              "name": "content",
+              "type": "string",
+              "description": "\"lessons\" = visual sketch lessons only, \"cases\" = Sketchy cases only, omit or \"both\" = return both lessons AND cases",
+              "required": false
+            },
+            {
+              "name": "program",
+              "type": "string",
+              "description": "REQUIRED in practice — ask the learner their program before searching. One of: mcat, medical, pa, np",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Visual scene, symbol, organism, diagnosis, or missed-question concept. For scene questions, pass the learner's description verbatim (e.g. \"someone in a desert with a golden staff\").",
+              "required": false
+            },
+            {
+              "name": "topics",
+              "type": "array",
+              "description": "Extracted syllabus or rotation topics for a week-by-week Sketchy plan",
               "required": false
             }
           ],

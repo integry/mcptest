@@ -4717,6 +4717,60 @@
       "items": []
     }
   },
+  "backstage": {
+    "observedAt": "2026-12-15T00:18:33.260Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "get_casting_call_details"
+        },
+        {
+          "name": "get_health"
+        },
+        {
+          "name": "get_similar_casting_calls"
+        },
+        {
+          "name": "get_similar_ugc_jobs"
+        },
+        {
+          "name": "get_ugc_job_details"
+        },
+        {
+          "name": "search_casting_calls"
+        },
+        {
+          "name": "search_ugc_jobs"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "casting_full_layout_widget"
+        },
+        {
+          "name": "casting_results_widget"
+        },
+        {
+          "name": "message_inbox_widget"
+        },
+        {
+          "name": "ugc_jobs_layout_widget"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "baely-hair-ingredient-checker": {
     "observedAt": "2026-12-07T19:45:17.486Z",
     "authentication": "unauthenticated",
@@ -11396,6 +11450,74 @@
       "items": []
     }
   },
+  "easygerber": {
+    "observedAt": "2026-12-15T00:19:09.429Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 16,
+      "retainedCount": 16,
+      "items": [
+        {
+          "name": "check_board_layout"
+        },
+        {
+          "name": "create_board"
+        },
+        {
+          "name": "delete_board"
+        },
+        {
+          "name": "export_board"
+        },
+        {
+          "name": "generate_layout"
+        },
+        {
+          "name": "get_board"
+        },
+        {
+          "name": "get_generation"
+        },
+        {
+          "name": "get_part"
+        },
+        {
+          "name": "get_profile"
+        },
+        {
+          "name": "list_boards"
+        },
+        {
+          "name": "list_organizations"
+        },
+        {
+          "name": "save_board_to_account"
+        },
+        {
+          "name": "search_parts"
+        },
+        {
+          "name": "stop_generation"
+        },
+        {
+          "name": "submit_feedback"
+        },
+        {
+          "name": "update_board"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "ebooksdepository": {
     "observedAt": "2026-12-07T19:45:24.001Z",
     "authentication": "unauthenticated",
@@ -11531,6 +11653,57 @@
       "items": [
         {
           "name": "email-spam-tester-card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "entscheidsuche": {
+    "observedAt": "2026-12-15T00:18:53.831Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 9,
+      "retainedCount": 9,
+      "items": [
+        {
+          "name": "fetch"
+        },
+        {
+          "name": "fetch_document"
+        },
+        {
+          "name": "keyword_search"
+        },
+        {
+          "name": "list_facets"
+        },
+        {
+          "name": "list_hierarchy"
+        },
+        {
+          "name": "search"
+        },
+        {
+          "name": "search_by_case_number"
+        },
+        {
+          "name": "semantic_search"
+        },
+        {
+          "name": "server_info"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "server-card"
         }
       ]
     },
@@ -17769,6 +17942,45 @@
       "observedCount": 0,
       "retainedCount": 0,
       "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "homh": {
+    "observedAt": "2026-12-15T00:18:23.969Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "book-appointment"
+        },
+        {
+          "name": "cancel-booking"
+        },
+        {
+          "name": "get-available-contractors"
+        },
+        {
+          "name": "get-booking-questions"
+        },
+        {
+          "name": "get-booking-status"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 2,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "contractors-list"
+        }
+      ]
     },
     "prompts": {
       "observedCount": 0,
@@ -24567,6 +24779,45 @@
       "items": []
     }
   },
+  "musicatlas": {
+    "observedAt": "2026-12-15T00:18:51.871Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "describe_track"
+        },
+        {
+          "name": "find_playlists"
+        },
+        {
+          "name": "find_similar_artists"
+        },
+        {
+          "name": "find_similar_tracks"
+        },
+        {
+          "name": "render_track_results"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "musicatlas-track-results"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "musicbun-audio-to-midi": {
     "observedAt": "2026-12-07T19:49:09.834Z",
     "authentication": "unauthenticated",
@@ -25144,6 +25395,41 @@
         },
         {
           "name": "transaction_lookup"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "newsflash": {
+    "observedAt": "2026-12-15T00:19:13.148Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "corpus_stats"
+        },
+        {
+          "name": "get_event"
+        },
+        {
+          "name": "get_events"
+        },
+        {
+          "name": "list_sources"
+        },
+        {
+          "name": "search_articles"
         }
       ]
     },
@@ -25886,6 +26172,47 @@
       "items": []
     }
   },
+  "optimnow-cloud-finops": {
+    "observedAt": "2026-12-15T00:18:29.763Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "find_playbooks"
+        },
+        {
+          "name": "find_references"
+        },
+        {
+          "name": "get_live_figures"
+        },
+        {
+          "name": "get_playbook"
+        },
+        {
+          "name": "get_reference"
+        },
+        {
+          "name": "list_playbooks"
+        },
+        {
+          "name": "list_references"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "oracle-hdi-overview": {
     "observedAt": "2026-12-07T19:44:01.835Z",
     "authentication": "unauthenticated",
@@ -26534,6 +26861,41 @@
       "items": []
     }
   },
+  "pci-concursos": {
+    "observedAt": "2026-12-15T00:18:45.117Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 5,
+      "retainedCount": 5,
+      "items": [
+        {
+          "name": "buscar_por_cargo"
+        },
+        {
+          "name": "buscar_por_cidade"
+        },
+        {
+          "name": "listar_concursos"
+        },
+        {
+          "name": "pesquisar_concursos"
+        },
+        {
+          "name": "pesquisar_provas"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "permitsnag": {
     "observedAt": "2026-12-07T19:44:47.864Z",
     "authentication": "unauthenticated",
@@ -26951,6 +27313,29 @@
           "name": "services"
         }
       ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "podscribe": {
+    "observedAt": "2026-12-15T00:18:36.842Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "ask_podscribe"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     },
     "prompts": {
       "observedCount": 0,
@@ -27849,6 +28234,29 @@
         },
         {
           "name": "search_articles"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "pulsarsignal": {
+    "observedAt": "2026-12-14T23:42:06.621Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "preview_show"
         }
       ]
     },
@@ -31060,6 +31468,32 @@
         },
         {
           "name": "update_my_signature"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "sketchy-medical": {
+    "observedAt": "2026-12-15T00:18:49.438Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "list_catalog"
+        },
+        {
+          "name": "search"
         }
       ]
     },
