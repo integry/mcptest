@@ -72625,6 +72625,32 @@
     "homepageUrl": "https://liquilens.in/agents/"
   },
   {
+    "id": "seiche",
+    "name": "Seiche",
+    "url": "https://api.seiche.info/mcp",
+    "browserAccess": "direct",
+    "description": "Free dollar funding and money market research: SOFR, repo, funding conditions and ECB reference FX, each observation with its source and date. No authentication: the public endpoint answers without a key.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://seiche.info"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/seiche.svg",
+    "logoSourceUrl": "https://seiche.info/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-14",
+    "logoLicenseNote": "Official Seiche site icon, the publisher’s own mark; trademark rights remain with Seiche.",
+    "homepageUrl": "https://seiche.info"
+  },
+  {
     "id": "pulsarsignal",
     "name": "Pulsar Live Preview",
     "url": "https://pulsarsignal.live/mcp/preview",
