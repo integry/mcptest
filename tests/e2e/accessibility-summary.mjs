@@ -1,8 +1,15 @@
-import { readFileSync, appendFileSync } from 'node:fs';
+import { readFileSync, appendFileSync, existsSync } from 'node:fs';
 
 // Playwright's JSON reporter includes annotations from every worker, including
 // failed tests. CI runs this with always() so moderate findings remain visible.
-const report = JSON.parse(readFileSync('test-results/accessibility.json', 'utf8'));
+const reportPath = 'test-results/accessibility.json';
+if (!existsSync(reportPath)) {
+  // An earlier step (e.g. browser install) failed before the suite ran; that
+  // step's error is the real failure, so do not add a second one here.
+  console.log(`${reportPath} not found; the accessibility suite did not run.`);
+  process.exit(0);
+}
+const report = JSON.parse(readFileSync(reportPath, 'utf8'));
 const rows = [];
 function visit(suite, parents = []) {
   for (const spec of suite.specs ?? []) {

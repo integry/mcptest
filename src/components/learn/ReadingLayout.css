@@ -263,10 +263,53 @@
   font-weight: 600;
 }
 
-/* Figures: inlined SVG diagrams, styled only through these classes (docs/article-figures.md) */
+/* Article figures: editorial images and theme-aware inline diagrams. */
 
 .reading-figure {
   margin: 1.75rem 0;
+}
+
+.reading-figure--image picture,
+.reading-figure--image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius-sm);
+}
+
+.reading-diagram {
+  position: relative;
+  container-type: inline-size;
+}
+
+.reading-diagram-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.reading-diagram-labels span {
+  position: absolute;
+  left: var(--label-x);
+  top: var(--label-y);
+  transform: translate(-50%, -50%);
+  color: #172941; /* Contrast is against the fixed, light artwork, not the page theme. */
+  font-size: clamp(0.6875rem, 2.45cqi, 1rem);
+  line-height: 1;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+@media (max-width: 767.98px) {
+  .reading-diagram-labels span {
+    left: var(--label-compact-x);
+    top: var(--label-compact-y);
+    font-size: max(0.625rem, calc(clamp(0.6875rem, 2.45cqi, 1rem) * var(--label-compact-scale, 1)));
+    max-inline-size: var(--label-compact-width, none);
+    white-space: var(--label-compact-space, nowrap);
+    text-align: center;
+    text-wrap-style: balance;
+  }
 }
 
 .reading-figure-canvas {
@@ -297,6 +340,16 @@
 
 @media (max-width: 767.98px) {
   .reading-figure-canvas { padding: .5rem; }
+}
+
+/* Use the shell's 1rem gutters for compact diagrams on small phones.
+   Keep captions aligned to the prose and wide diagrams locally scrollable. */
+@media (max-width: 380px) {
+  .reading-figure-canvas--compact {
+    margin-inline: -1rem;
+    padding-inline: 0;
+    border-inline: 0;
+  }
 }
 
 .reading-figure figcaption,
@@ -848,193 +901,7 @@
   }
 }
 
-/* Guide library */
-.reading-shell-index {
-  display: block;
-  max-width: 68rem;
-}
-
-.learn-index .reading-header {
-  padding: 0;
-  border: none;
-  background: transparent;
-}
-
-.learn-library-label,
-.learn-track-item-meta {
-  color: var(--text-muted);
-  font: .8125rem/1.5 var(--font-family-mono);
-}
-
-.learn-library-label {
-  display: inline-block;
-  margin-bottom: .75rem;
-  padding: .25rem .625rem;
-  border-radius: var(--border-radius-sm);
-  background: var(--accent-wash);
-  color: var(--accent-text);
-  font-weight: 600;
-}
-
-.learn-library-label span {
-  margin-inline: .5em;
-}
-
-.learn-start {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: .75rem;
-  margin: 0 0 2.5rem;
-}
-
-.learn-start a,
-.learn-track-jumps a,
-.learn-track-item-link {
-  display: block;
-  color: var(--text-color);
-  text-decoration: none;
-  border-radius: var(--border-radius);
-}
-
-.learn-start a {
-  display: flex;
-  gap: .75rem;
-  align-items: center;
-  padding: 1rem;
-  background: var(--card-bg);
-  border: 1px solid var(--reading-rule);
-  font-size: .975rem;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.learn-start i:first-child {
-  color: var(--accent-text);
-  font-size: 1.25rem;
-}
-
-.learn-start i:last-child {
-  margin-left: auto;
-  color: var(--text-muted);
-  font-size: .875rem;
-}
-
-.learn-track-jumps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem;
-  margin-bottom: 1rem;
-}
-
-.learn-track-jumps a {
-  padding: .55rem .75rem;
-  font-size: .9375rem;
-  font-weight: 600;
-}
-
-.learn-track {
-  scroll-margin-top: 1rem;
-  margin-bottom: 3rem;
-}
-
-.learn-track h2 {
-  margin: 0 0 .375rem;
-  font-size: 1.625rem;
-  font-weight: 700;
-  letter-spacing: -.025em;
-}
-
-.learn-track-description {
-  margin: 0 0 1rem;
-  color: var(--text-muted);
-  font-size: 1rem;
-}
-
-.learn-track-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  background: var(--card-bg);
-  border: 1px solid var(--reading-rule);
-  border-radius: var(--border-radius);
-}
-
-.learn-track-item + .learn-track-item {
-  border-top: 1px solid var(--reading-rule);
-}
-
-.learn-track-item-link {
-  padding: 1.25rem 1.125rem;
-  line-height: 1.5;
-}
-
-.learn-track-item-title {
-  font-size: 1.125rem;
-  font-weight: 650;
-  letter-spacing: -.015em;
-}
-
-.learn-track-item-title span {
-  color: var(--accent-text);
-}
-
-.learn-track-item-summary {
-  max-width: 74ch;
-  margin: .375rem 0 .625rem;
-  font-size: .975rem;
-  color: var(--text-accent);
-}
-
-.learn-track-item-meta {
-  display: flex;
-  gap: .5rem;
-  flex-wrap: wrap;
-  margin: 0;
-}
-
-.learn-start a:is(:hover, :focus-visible),
-.learn-track-jumps a:is(:hover, :focus-visible),
-.learn-track-item-link:is(:hover, :focus-visible) {
-  background: var(--accent-wash);
-  color: var(--accent-text);
-}
-
-.learn-index a:focus-visible {
-  outline: 2px solid var(--primary-color);
-  outline-offset: 2px;
-}
-
-@media (min-width: 992px) {
-  .learn-directory {
-    display: grid;
-    grid-template-columns: 11rem minmax(0, 1fr);
-    gap: 2rem;
-  }
-
-  .learn-track-jumps {
-    display: block;
-    position: sticky;
-    align-self: start;
-    top: 1rem;
-    border-left: 1px solid var(--reading-rule);
-    padding-left: .5rem;
-  }
-}
-
 @media (max-width: 767.98px) {
-  .learn-start {
-    gap: .5rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .learn-start a {
-    padding: .75rem;
-  }
-
-  .learn-track-item-link {
-    padding-inline: .875rem;
-  }
-
   .reading-meta > :nth-last-child(2) {
     display: none;
   }

@@ -162,6 +162,8 @@ Some input-schema keywords have no reliable compatibility rule, for example `pat
 
 Comparisons against a published report have further limits. Stored report snapshots redact parts of input schemas, such as enum values and defaults, and keep no output schemas or annotations. The result lists what could not be compared.
 
+![Adding an optional input preserves old calls, renaming a tool breaks clients with a cached name, and rewriting a schema rule calls for manual review.](../figures/which-mcp-tool-changes-break-clients/compatibility-choices.webp "Review both definite breaks and changes the schema comparison cannot classify.")
+
 ## Versioning strategies
 
 Pick one approach and use it consistently:

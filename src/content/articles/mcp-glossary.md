@@ -16,6 +16,8 @@ relatedSlugs:
   - remote-vs-local
   - troubleshooting
 sourceLinks:
+  - title: "MCP server discovery"
+    url: "https://modelcontextprotocol.io/specification/2026-07-28/server/discover"
   - title: "MCP specification 2026-07-28"
     url: "https://modelcontextprotocol.io/specification/2026-07-28"
   - title: "MCP specification 2026-07-28: Key changes"
@@ -60,7 +62,7 @@ Stopping a request that is still running. Over Streamable HTTP, closing the requ
 
 ### Capabilities
 
-The optional features each side declares it supports, such as `tools`, `resources` or `prompts` on a server. In the current revision a client sends its capabilities with every request, and a server advertises its own through `server/discover`.
+The features each side says it supports. In 2026-07-28 the client sends its capabilities on every request. Servers must answer [`server/discover`](https://modelcontextprotocol.io/specification/2026-07-28/server/discover), but clients need not call it before other methods. Look for optional extensions under `capabilities.extensions`, not in the protocol version.
 
 ### Catalog
 
@@ -114,7 +116,7 @@ The HTTP header that states which protocol revision a request uses, for example 
 
 ### Mcp-Session-Id
 
-The HTTP header a server used to assign a session in Streamable HTTP revisions 2025-03-26 to 2025-11-25. The 2026-07-28 revision removes protocol-level sessions, so current servers do not issue it.
+The HTTP header a server used to assign a session in Streamable HTTP revisions 2025-03-26 to 2025-11-25. A server that supports both eras can still issue it during an older handshake, but never for a 2026-07-28 request.
 
 ### Notifications
 
@@ -190,7 +192,7 @@ Server-Sent Events, a web standard for streaming messages from server to client 
 
 ### Stateless
 
-Describes a protocol in which each request carries everything needed to process it. Since revision 2026-07-28, MCP requests include their protocol version and client capabilities, so any server instance can answer any request.
+Describes a protocol in which each request carries everything needed to process it. Since revision 2026-07-28, MCP requests include their protocol version and client capabilities, so a request need not reach the same server instance. Application state, such as the contents of a shopping cart, must still be accessible to whichever instance handles the next call.
 
 ### Stdio
 

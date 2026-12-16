@@ -59,7 +59,7 @@ const SideNav: React.FC<SideNavProps> = ({
   const dashboardListRef = useRef<(HTMLAnchorElement | null)[]>([]);
   const navRef = useRef<HTMLElement>(null);
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const { currentUser, loginWithGoogle, logout } = useAuth();
   const authEnabled = import.meta.env.VITE_FIREBASE_AUTH_ENABLED === 'true';
   useMobileDrawer(isMobile, navRef);
@@ -425,19 +425,11 @@ const SideNav: React.FC<SideNavProps> = ({
             {group.items.map(item => (
               item === DASHBOARDS_NAVIGATION
                 ? renderDashboards()
-                : renderLink(item, isNavigationItemActive(item, activeView))
+                : renderLink(item, isNavigationItemActive(item, activeView, pathname, hash))
             ))}
           </ul>
         </section>
       ))}
-
-      {/* Keep article trees and search in the Guides hub. */}
-        <section className="sidenav-group" aria-labelledby={`sidenav-learn-heading-${idSuffix}`}>
-          <h2 id={`sidenav-learn-heading-${idSuffix}`} className="sidenav-section-label">Learn</h2>
-          <Link to="/guides" className="nav-link sidenav-link" title="Guides" onClick={closeMobileDrawer} aria-current={pathname === '/guides' ? 'page' : undefined}>
-            <i className="bi bi-book sidenav-icon" aria-hidden="true" /><span className="sidenav-label">Guides</span>
-          </Link>
-        </section>
 
       {/* Theme and Auth Controls - Only show on mobile */}
       {isMobile && (

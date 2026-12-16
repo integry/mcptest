@@ -193,6 +193,7 @@ describe('catalog query params', () => {
       'Gemini',
       'Hookr',
       'Kuotia',
+      'LiquiLens',
       'LiquiLens Undertow',
       'Portfolio Tracker by ValuEdge',
       'Quant Stock Research by ValuEdge',
