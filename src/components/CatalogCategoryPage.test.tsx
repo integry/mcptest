@@ -10,7 +10,7 @@ import {
   getCatalogCategoryNeighbors,
   summarizeCatalogCategory,
 } from '../utils/catalogCategories';
-import { CATEGORY_GUIDES } from '../content/categoryGuides';
+import { CATEGORY_GUIDES, DEFAULT_CATEGORY_GUIDES, getCategoryGuideSlugs } from '../content/categoryGuides';
 import { getLearnArticle } from '../content/learnRegistry';
 
 vi.mock('../utils/analytics', () => ({ trackEvent: vi.fn() }));
@@ -140,8 +140,9 @@ describe('catalog category pages', { timeout: 30_000 }, () => {
 
   it('maps every catalog category to guides that exist', () => {
     for (const category of categories) {
-      const slugs = CATEGORY_GUIDES[category];
-      expect(slugs, `${category} has no row in categoryGuides.ts`).toBeDefined();
+      const slugs = getCategoryGuideSlugs(category);
+      const expected = category === 'Entertainment' ? DEFAULT_CATEGORY_GUIDES : CATEGORY_GUIDES[category];
+      expect(slugs, category).toEqual(expected);
       for (const slug of slugs) expect(getLearnArticle(slug), `${category}: ${slug}`).toBeDefined();
     }
   });

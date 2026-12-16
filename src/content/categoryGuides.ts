@@ -20,7 +20,6 @@ export const CATEGORY_GUIDES: Readonly<Record<string, readonly string[]>> = {
     'oauth-for-mcp-explained',
     'mcp-server-trust-checklist',
   ],
-  Entertainment: ['is-mcp-safe', 'mcp-server-trust-checklist', 'connect-remote-mcp-server'],
   Design: ['connect-mcp-server-to-cursor', 'connect-mcp-server-to-vs-code', 'oauth-for-mcp-explained'],
   'Developer Tools': [
     'connect-mcp-server-to-cursor',
