@@ -20041,6 +20041,419 @@
     "protocolVersion": "2026-07-28"
   },
   {
+    "serverId": "homh",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-15T00:18:25.766Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp-prod.homh.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp-prod.homh.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "r3",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:18:27.572Z",
+    "message": "Authentication challenge at https://mcp.r3js.org/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.r3js.org/mcp",
+    "authorizationServers": [
+      "https://mcp.r3js.org"
+    ]
+  },
+  {
+    "serverId": "optimnow-cloud-finops",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-15T00:18:30.013Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.optimnow.io/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.optimnow.io/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "backstage",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-15T00:18:33.740Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.backstage.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.backstage.com/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://mcp.backstage.com"
+    ]
+  },
+  {
+    "serverId": "podscribe",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-15T00:18:37.247Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://backend.podscribe.ai/api/public/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://backend.podscribe.ai/api/public/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://cognito-idp.us-east-1.amazonaws.com/us-east-1_8D2CmA9sp"
+    ]
+  },
+  {
+    "serverId": "gondola-ai",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-15T00:18:42.339Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.gondola.ai/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.gondola.ai/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://www.gondola.ai"
+    ]
+  },
+  {
+    "serverId": "pci-concursos",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-15T00:18:45.476Z",
+    "message": "Negotiated stateful MCP 2025-06-18 at https://mcp.pciconcursos.com.br/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.pciconcursos.com.br/mcp",
+    "protocolVersion": "2025-06-18"
+  },
+  {
+    "serverId": "sketchy-medical",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-15T00:18:50.215Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://cortex-api.sketchy.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://cortex-api.sketchy.com/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "musicatlas",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-15T00:18:52.002Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.musicatlas.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.musicatlas.ai/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "entscheidsuche",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-15T00:19:06.113Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.entscheidsuche.ch/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.entscheidsuche.ch/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "easygerber",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-15T00:19:09.793Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://www.easygerber.com/api/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://www.easygerber.com/api/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://www.easygerber.com/api/auth"
+    ]
+  },
+  {
+    "serverId": "newsflash",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-15T00:19:13.533Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://newsflash.sh/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://newsflash.sh/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://newsflash.sh"
+    ]
+  },
+  {
+    "serverId": "epidemic-sound",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:15.960Z",
+    "message": "Authentication challenge at https://mcp.epidemicsound.com/mcp-service/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.epidemicsound.com/mcp-service/mcp",
+    "authorizationServers": [
+      "https://login.epidemicsound.com/auth/realms/accounts"
+    ]
+  },
+  {
+    "serverId": "swifteq-zendesk",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:18.415Z",
+    "message": "Authentication challenge at https://mcp.swifteq.com/api/mcp/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.swifteq.com/api/mcp/mcp",
+    "authorizationServers": [
+      "https://mcp.swifteq.com"
+    ]
+  },
+  {
+    "serverId": "perk",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:20.968Z",
+    "message": "Authentication challenge at https://mcp.perk.com/api/mcp/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.perk.com/api/mcp/mcp",
+    "authorizationServers": [
+      "https://mcp.perk.com/api/mcp"
+    ]
+  },
+  {
+    "serverId": "jumpcloud",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:23.788Z",
+    "message": "Authentication challenge at https://mcp.jumpcloud.com/v1 returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.jumpcloud.com/v1",
+    "authorizationServers": [
+      "https://mcp.jumpcloud.com/"
+    ]
+  },
+  {
+    "serverId": "ryze-ai",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:25.814Z",
+    "message": "Authentication challenge at https://connector.get-ryze.ai/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://connector.get-ryze.ai/mcp",
+    "authorizationServers": [
+      "https://connector.get-ryze.ai"
+    ]
+  },
+  {
+    "serverId": "moengage",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:28.230Z",
+    "message": "Authentication challenge at https://mcp.moengage.com/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.moengage.com/",
+    "authorizationServers": [
+      "https://moeauth.moengage.com"
+    ]
+  },
+  {
+    "serverId": "numeric",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:32.372Z",
+    "message": "Authentication challenge at https://api.numeric.io/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.numeric.io/mcp",
+    "authorizationServers": [
+      "https://auth.numeric.io"
+    ]
+  },
+  {
+    "serverId": "vitally",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:36.470Z",
+    "message": "Authentication challenge at https://mcp.vitally.io/mcp/v0 returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.vitally.io/mcp/v0",
+    "authorizationServers": [
+      "https://mcp.vitally.io/mcp/v0"
+    ]
+  },
+  {
+    "serverId": "mercadolibre-devsite",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:40.191Z",
+    "message": "Authentication challenge at https://mcp.mercadolibre.com/devsite/v1/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.mercadolibre.com/devsite/v1/mcp",
+    "authorizationServers": [
+      "https://mcp.mercadolibre.com/devsite/v1/mcp"
+    ]
+  },
+  {
+    "serverId": "jamie",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:42.248Z",
+    "message": "Authentication challenge at https://mcp.meetjamie.ai/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.meetjamie.ai/mcp",
+    "authorizationServers": [
+      "https://mcp.meetjamie.ai"
+    ]
+  },
+  {
+    "serverId": "autods",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:45.697Z",
+    "message": "Authentication challenge at https://mcp.autods.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.autods.com/mcp",
+    "authorizationServers": [
+      "https://mcp.autods.com"
+    ]
+  },
+  {
+    "serverId": "torii",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:50.372Z",
+    "message": "Authentication challenge at https://api.toriihq.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.toriihq.com/mcp",
+    "authorizationServers": [
+      "https://api.toriihq.com"
+    ]
+  },
+  {
+    "serverId": "luma",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:54.446Z",
+    "message": "Authentication challenge at https://mcp.luma.com/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.luma.com/",
+    "authorizationServers": [
+      "https://api.luma.com"
+    ]
+  },
+  {
+    "serverId": "atlan",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:19:58.298Z",
+    "message": "Authentication challenge at https://mcp.atlan.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.atlan.com/mcp",
+    "authorizationServers": [
+      "https://mcp.atlan.com"
+    ]
+  },
+  {
+    "serverId": "avoma",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:20:01.701Z",
+    "message": "Authentication challenge at https://mcp.avoma.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.avoma.com/mcp",
+    "authorizationServers": [
+      "https://prod-api.avoma.com"
+    ]
+  },
+  {
+    "serverId": "uxkin",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:20:05.426Z",
+    "message": "Authentication challenge at https://uxkin.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://uxkin.com/mcp",
+    "authorizationServers": [
+      "https://uxkin.com"
+    ]
+  },
+  {
+    "serverId": "octus",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:20:08.776Z",
+    "message": "Authentication challenge at https://mcp.octus.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.octus.com/mcp",
+    "authorizationServers": [
+      "https://oauth.octus.com"
+    ]
+  },
+  {
+    "serverId": "scalable-capital",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T00:20:11.451Z",
+    "message": "Authentication challenge at https://mcp.scalable.capital/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.scalable.capital/mcp",
+    "authorizationServers": [
+      "https://mcp.scalable.capital/"
+    ]
+  },
+  {
     "serverId": "magdir",
     "status": "online",
     "transport": "streamable-http",
@@ -20051,6 +20464,20 @@
     "message": "Negotiated stateful MCP 2025-11-25 at https://magdir.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://magdir.com/mcp",
     "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "getshellway",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T18:25:31.158Z",
+    "message": "Authentication challenge at https://mcp.getshellway.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.getshellway.com/mcp",
+    "authorizationServers": [
+      "https://mcp.getshellway.com"
+    ]
   },
   {
     "serverId": "liquilens",
@@ -20075,5 +20502,20 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://api.seiche.info/undertow/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://api.seiche.info/undertow/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "pulsarsignal",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-14T23:42:07.308Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://pulsarsignal.live/mcp/preview; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://pulsarsignal.live/mcp/preview",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://pulsarsignal.live"
+    ]
   }
 ]
