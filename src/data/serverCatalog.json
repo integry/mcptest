@@ -72714,5 +72714,33 @@
     "logoRetrievedAt": "2026-12-14",
     "logoLicenseNote": "Locally generated PL monogram for a community submission; it is not an official Pulsar Live Preview mark.",
     "homepageUrl": "https://pulsarsignal.live/preview.html"
+  },
+  {
+    "id": "health-vietnam",
+    "name": "Health Vietnam",
+    "url": "https://healthvietnam.com/mcp",
+    "browserAccess": "direct",
+    "description": "Read-only multilingual medical knowledge search across 8 languages, 2-level medical knowledge graph, and 37 stateless clinical calculators (WHO Asia-Pacific BMI/TDEE, CKD-EPI 2021 eGFR, FIB-4, ADAG HbA1c, lipids, blood pressure; informational, non-diagnostic). No authentication required.",
+    "category": "Reference",
+    "tags": [
+      "health",
+      "medical",
+      "knowledge-graph",
+      "clinical-calculators",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://github.com/healthvietnam/healthvietnam.com/tree/main/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/health-vietnam.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-16",
+    "logoLicenseNote": "Locally generated HV monogram for Health Vietnam; this monogram is not an official mark.",
+    "homepageUrl": "https://healthvietnam.com/en/ai-agent",
+    "sourceUrl": "https://github.com/healthvietnam/healthvietnam.com"
   }
 ]

@@ -20531,5 +20531,17 @@
     "authorizationServers": [
       "https://pulsarsignal.live"
     ]
+  },
+  {
+    "serverId": "health-vietnam",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-16T13:11:37.196Z",
+    "message": "Negotiated stateful MCP 2025-03-26 at https://healthvietnam.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://healthvietnam.com/mcp",
+    "protocolVersion": "2025-03-26"
   }
 ]
