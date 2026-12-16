@@ -20466,6 +20466,20 @@
     "protocolVersion": "2025-11-25"
   },
   {
+    "serverId": "getshellway",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-15T18:25:31.158Z",
+    "message": "Authentication challenge at https://mcp.getshellway.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.getshellway.com/mcp",
+    "authorizationServers": [
+      "https://mcp.getshellway.com"
+    ]
+  },
+  {
     "serverId": "liquilens",
     "status": "online",
     "transport": "streamable-http",
