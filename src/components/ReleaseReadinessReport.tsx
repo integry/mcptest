@@ -32,6 +32,7 @@ import { createReportDownload, saveReportDownload } from '../utils/reportDownloa
 import { getAuthorizationGuidanceForEndpoint } from '../utils/authorizationGuidanceLookup';
 import AuthorizationSetup from './AuthorizationSetup';
 import CapabilitiesProvided from './CapabilitiesProvided';
+import ProtocolCoverageNote from './ProtocolCoverageNote';
 import FindingReferenceLink from './FindingReferenceLink';
 import ConnectorDirectoryPreflight from './ConnectorDirectoryPreflight';
 import { createConnectorDirectoryPreflight } from '../utils/connectorDirectoryPreflight';
@@ -198,7 +199,8 @@ const ReleaseReadinessReport: React.FC<ReleaseReadinessReportProps> = ({
   const toolSurface = report.toolSurfaceAnalysis;
   const authorizationSchemes = facts.authorization.schemes.value;
   const oauthApplies = authorizationSchemes !== 'unknown' && authorizationSchemes.includes('oauth');
-  const reportIsScored = resolveEvaluationOutcome(report) === 'scored';
+  const outcome = resolveEvaluationOutcome(report);
+  const reportIsScored = outcome === 'scored';
   const reportMaximum = reportIsScored ? getEvaluationMaxScore(report) : 0;
   const reportPercentage = reportIsScored ? getEvaluationPercentage(report) : 0;
   const prioritizedToolFindings = toolSurface
@@ -250,6 +252,14 @@ const ReleaseReadinessReport: React.FC<ReleaseReadinessReportProps> = ({
           </div>
         </div>
       </section>
+
+      <ProtocolCoverageNote
+        outcome={outcome}
+        protocol={report.sections.protocol}
+        transport={facts.transport.kind.value}
+        inventory={report.capabilityInventory}
+        inventoryTitleId="release-capabilities-title"
+      />
 
       <TransportDiagnosticsPanel diagnostics={transportDiagnosticsFromSections(report.sections).filter(item => item.id.startsWith('session.'))} />
 
@@ -492,7 +502,10 @@ const ReleaseReadinessReport: React.FC<ReleaseReadinessReportProps> = ({
           {Object.entries(report.sections).filter(([key]) => key !== 'auth').map(([key, section]) => (
             <section className="protocol-section" key={key}>
               <div className="protocol-section-heading">
-                <div><h4>{section.name}</h4><p>{section.description}</p></div>
+                <div>
+                  <h4>{key === 'protocol' ? 'Protocol negotiation' : section.name}</h4>
+                  <p>{key === 'protocol' ? 'Checks the connection lifecycle and negotiation responses.' : section.description}</p>
+                </div>
                 <span>{section.status === 'skipped'
                   || section.status === 'failed'
                   || (!section.status && isLegacySkippedEvaluationSection(section))
