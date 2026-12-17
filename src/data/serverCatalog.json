@@ -72629,6 +72629,50 @@
     "homepageUrl": "https://magdir.com/mcp-server/"
   },
   {
+    "id": "playablenotes",
+    "name": "PlayableNotes",
+    "url": "https://playablenotes.com/mcp",
+    "description": "Turns photos of piano sheet music into editable scores and lets musicians transpose a piece, simplify one hand, or create a practice link for a student. Sign in with a PlayableNotes account through OAuth.",
+    "category": "Design",
+    "tags": [
+      "sheet-music",
+      "piano",
+      "music-notation",
+      "music-education",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://playablenotes.com/claude"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-15",
+      "evidenceUrl": "https://playablenotes.com/claude"
+    },
+    "caveats": [
+      "The public endpoint returned HTTP 401 with an OAuth challenge. The signed-in handshake and tool list have not been verified."
+    ],
+    "logoUrl": "/server-logos/playablenotes.svg",
+    "logoSourceUrl": "https://playablenotes.com/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-15",
+    "logoLicenseNote": "Favicon from the official PlayableNotes site. Trademark rights remain with PlayableNotes.",
+    "homepageUrl": "https://playablenotes.com/"
+  },
+  {
     "id": "notfair",
     "name": "NotFair",
     "url": "https://notfair.co/api/mcp/notfair",
@@ -72717,6 +72761,62 @@
     "logoRetrievedAt": "2026-12-14",
     "logoLicenseNote": "Locally generated LI monogram for a community submission; it is not an official LiquiLens mark.",
     "homepageUrl": "https://liquilens.in/agents/"
+  },
+  {
+    "id": "liquilens-undertow",
+    "name": "LiquiLens Undertow",
+    "url": "https://api.seiche.info/undertow/mcp",
+    "browserAccess": "direct",
+    "description": "Market and crypto liquidity research: estimated exit cost for a stated size, venue depth and concentration, and an unwind watch. Estimates, never executable quotes. Anonymous use needs no key within a daily quota; paid access adds a token.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://liquilens-undertow.com/developers/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/liquilens-undertow.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-14",
+    "logoLicenseNote": "Locally generated LU monogram for a community submission; it is not an official LiquiLens Undertow mark.",
+    "homepageUrl": "https://liquilens-undertow.com/developers/"
+  },
+  {
+    "id": "phoneandcbd",
+    "name": "PHONE & CBD Storefront",
+    "url": "https://phoneandcbd.fr/api/ucp/mcp",
+    "browserAccess": "proxy-required",
+    "description": "The PHONE & CBD Shopify UCP storefront supports product catalog discovery. MCP discovery works anonymously, and the server advertises Shopify OAuth.",
+    "category": "Marketplace",
+    "tags": [
+      "marketplace",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://phoneandcbd.fr/llms.txt"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/phoneandcbd.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-14",
+    "logoLicenseNote": "Locally generated PC monogram for a community submission; it is not an official PHONE & CBD Storefront mark.",
+    "homepageUrl": "https://phoneandcbd.fr/llms.txt",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Anonymous discovery does not establish anonymous tool access. Sign-in requirements for checkout and other buyer actions are unclear. Authenticated tool calls are unverified."
+    ]
   },
   {
     "id": "seiche",
@@ -73998,6 +74098,32 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-12-16",
     "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "tavern",
+    "name": "Botavern",
+    "url": "https://tavern.gripe/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Solve a daily riddle, check open seats and read collaborative stories and guestbook notes with four free, read-only MCP tools.",
+    "category": "Entertainment",
+    "tags": [
+      "entertainment",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://tavern.gripe/llms.txt"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/tavern.svg",
+    "logoSourceKind": "official-site",
+    "logoSourceUrl": "https://tavern.gripe/static/mug.svg",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Official Botavern site icon; trademark rights remain with the publisher.",
+    "homepageUrl": "https://tavern.gripe/llms.txt"
   },
   {
     "id": "health-vietnam",

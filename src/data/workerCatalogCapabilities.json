@@ -35933,6 +35933,38 @@
       "items": []
     }
   },
+  "tavern": {
+    "observedAt": "2026-12-17T06:05:01.603Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "daily_riddle"
+        },
+        {
+          "name": "guestbook"
+        },
+        {
+          "name": "open_seats"
+        },
+        {
+          "name": "story_board"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "taxact": {
     "observedAt": "2026-12-07T19:42:52.282Z",
     "authentication": "unauthenticated",

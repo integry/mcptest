@@ -128,6 +128,93 @@ const TOOLS = () => [
   { name: 'fetch_record', description: 'Fetch one record by id', inputSchema: { type: 'object', properties: { id: { type: 'string' } } } },
 ];
 
+describe('stateless Weekly Watch request metadata', () => {
+  const modernVersion = '2026-07-28';
+  const metadata = {
+    'io.modelcontextprotocol/protocolVersion': modernVersion,
+    'io.modelcontextprotocol/clientInfo': { name: 'mcptest-weekly-watch', version: '1.0.0' },
+    'io.modelcontextprotocol/clientCapabilities': {},
+  };
+  const jsonRpc = (id, result, headers = {}) => Response.json({
+    jsonrpc: '2.0',
+    id,
+    result: {
+      resultType: 'complete',
+      ttlMs: 0,
+      cacheScope: 'private',
+      _meta: { 'io.modelcontextprotocol/serverInfo': { name: 'watch-fixture', version: '1.0.0' } },
+      ...result,
+    },
+  }, { headers });
+
+  it('lists all pages from a strict stateless server with the metadata on every request', async () => {
+    const tools = TOOLS();
+    const requests = [];
+    const fetchImpl = async (url, init) => {
+      const headers = new Headers(init.headers);
+      const message = JSON.parse(init.body);
+      requests.push({ url, httpMethod: init.method, headers, redirect: init.redirect, ...message });
+      const meta = message.params?._meta;
+      if (!meta?.['io.modelcontextprotocol/protocolVersion'] || !meta?.['io.modelcontextprotocol/clientCapabilities']) {
+        return Response.json({
+          jsonrpc: '2.0', id: message.id, error: { code: -32602, message: 'Missing modern request metadata' },
+        }, { status: 400 });
+      }
+      if (headers.get('mcp-protocol-version') !== modernVersion
+        || headers.get('mcp-protocol-version') !== meta['io.modelcontextprotocol/protocolVersion']
+        || headers.get('mcp-method') !== message.method) {
+        return Response.json({
+          jsonrpc: '2.0', id: message.id, error: { code: -32020, message: 'Mismatched protocol headers' },
+        }, { status: 400 });
+      }
+      if (message.method === 'server/discover') return jsonRpc(message.id, {
+        supportedVersions: [modernVersion], capabilities: { tools: {} },
+      });
+      if (message.method === 'tools/list') return jsonRpc(message.id,
+        message.params.cursor === 'next-page' ? { tools: [tools[1]] } : { tools: [tools[0]], nextCursor: 'next-page' });
+      throw new Error('Unexpected request to stateless fixture');
+    };
+
+    await expect(listToolsForWatch(ENDPOINT, { fetchImpl })).resolves.toEqual({
+      outcome: 'ok', tools, protocolVersion: modernVersion,
+    });
+    expect(requests.map(({ method, params }) => [method, params])).toEqual([
+      ['server/discover', { _meta: metadata }],
+      ['tools/list', { _meta: metadata }],
+      ['tools/list', { cursor: 'next-page', _meta: metadata }],
+    ]);
+    for (const request of requests) {
+      expect(request.url).toBe(ENDPOINT);
+      expect(request.httpMethod).toBe('POST');
+      expect(request.redirect).toBe('manual');
+      expect(request.headers.get('authorization')).toBeNull();
+      expect(request.headers.get('mcp-session-id')).toBeNull();
+      expect(request.headers.get('accept')).toBe('application/json, text/event-stream');
+    }
+  });
+
+  it('does not adopt a session id on a modern discovery reply', async () => {
+    const requests = [];
+    const fetchImpl = async (_url, init) => {
+      const headers = new Headers(init.headers);
+      requests.push({ httpMethod: init.method, session: headers.get('mcp-session-id') });
+      const message = JSON.parse(init.body);
+      if (message.method === 'server/discover') return jsonRpc(message.id, {
+        supportedVersions: [modernVersion], capabilities: { tools: {} },
+      }, { 'Mcp-Session-Id': 'legacy-session-by-mistake' });
+      return jsonRpc(message.id, { tools: [] });
+    };
+
+    await expect(listToolsForWatch(ENDPOINT, { fetchImpl })).resolves.toEqual({
+      outcome: 'ok', tools: [], protocolVersion: modernVersion,
+    });
+    expect(requests).toEqual([
+      { httpMethod: 'POST', session: null },
+      { httpMethod: 'POST', session: null },
+    ]);
+  });
+});
+
 beforeEach(() => {
   env = {
     FIREBASE_PROJECT_ID: 'test-project',
@@ -154,11 +241,36 @@ describe('listToolsForWatch against the e2e mock server', () => {
   });
 
   it('falls back to the 2025 initialize handshake and closes the session', async () => {
-    const listed = await listToolsForWatch(`${origin}/2025/mcp`);
+    const legacyRequests = [];
+    const listed = await listToolsForWatch(`${origin}/2025/mcp`, {
+      fetchImpl: (url, init) => {
+        const headers = new Headers(init.headers);
+        if (headers.get('mcp-protocol-version') === '2025-11-25') {
+          const message = init.body === undefined ? undefined : JSON.parse(init.body);
+          legacyRequests.push({
+            method: message?.method ?? init.method,
+            params: message?.params,
+            rpcHeader: headers.get('mcp-method'),
+            sessionId: headers.get('mcp-session-id'),
+          });
+        }
+        return fetch(url, init);
+      },
+    });
     expect(listed.outcome).toBe('ok');
     expect(listed.tools).toHaveLength(2);
     const methods = mock.requests.filter((entry) => entry.mode === '2025').map((entry) => entry.rpcMethod || entry.method);
     expect(methods).toEqual(['server/discover', 'initialize', 'notifications/initialized', 'tools/list', 'DELETE']);
+    const sessionId = legacyRequests[1].sessionId;
+    expect(sessionId).toBeTruthy();
+    expect(legacyRequests).toEqual([
+      { method: 'initialize', params: {
+        protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'mcptest-weekly-watch', version: '1.0.0' },
+      }, rpcHeader: null, sessionId: null },
+      { method: 'notifications/initialized', params: undefined, rpcHeader: null, sessionId },
+      { method: 'tools/list', params: {}, rpcHeader: null, sessionId },
+      { method: 'DELETE', params: undefined, rpcHeader: null, sessionId },
+    ]);
   });
 
   it('reports a rate-limited or broken server as an error, never throwing', async () => {

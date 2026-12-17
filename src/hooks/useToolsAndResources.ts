@@ -61,8 +61,10 @@ export const useToolsAndResources = (
   }, [connectionStatus]);
 
 
+  // Explicit refresh bypasses a fresh MCP list cache and replaces it with the
+  // new paginated result. Initial discovery keeps the SDK's default behavior.
   // Refactored handleListTools using SDK Client
-  const handleListTools = useCallback(async () => {
+  const handleListTools = useCallback(async (cacheMode?: 'refresh') => {
     if (!client || connectionStatus !== 'Connected') {
        addLogEntry({ type: 'warning', data: 'Cannot list tools: Not connected.' });
        return;
@@ -71,20 +73,20 @@ export const useToolsAndResources = (
     addLogEntry({ type: 'info', data: 'Listing tools...' });
     const settle = beginDiscovery('tools');
     try {
-      const toolsList = await client.listTools();
+      const toolsList = await client.listTools(undefined, cacheMode ? { cacheMode } : undefined);
       console.log("[DEBUG] SDK Client: Fetched tools:", toolsList);
       // Extract the array from the result object
       const toolsArray = toolsList?.tools || [];
       if (!settle(toolsList?.nextCursor ? 'partial' : 'complete')) return;
       setTools(toolsArray);
-      addLogEntry({ type: 'info', data: `Fetched ${toolsArray.length} tools.` });
+      addLogEntry({ type: 'info', method: 'tools/list', data: `Fetched ${toolsArray.length} tools.` });
     } catch (error: any) {
       console.error("[DEBUG] Error listing tools via SDK:", error);
       const errorDetails = formatErrorForDisplay(error, {
         serverUrl,
         operation: 'list tools'
       });
-      addLogEntry({ type: 'error', data: `Failed to list tools: ${errorDetails}` });
+      addLogEntry({ type: 'error', method: 'tools/list', data: `Failed to list tools: ${errorDetails}` });
       if (!settle('failed')) return;
       setTools([]); // Clear tools on error
     }
@@ -92,7 +94,7 @@ export const useToolsAndResources = (
 
 
   // List resource templates using SDK Client
-  const handleListResourceTemplates = useCallback(async () => {
+  const handleListResourceTemplates = useCallback(async (cacheMode?: 'refresh') => {
      if (!client || connectionStatus !== 'Connected') {
        addLogEntry({ type: 'warning', data: 'Cannot list resource templates: Not connected.' });
        return;
@@ -101,27 +103,27 @@ export const useToolsAndResources = (
     addLogEntry({ type: 'info', data: 'Listing resource templates...' });
     const settle = beginDiscovery('resourceTemplates');
     try {
-      const resourcesList = await client.listResourceTemplates();
+      const resourcesList = await client.listResourceTemplates(undefined, cacheMode ? { cacheMode } : undefined);
       console.log("[DEBUG] SDK Client: Fetched resource templates:", resourcesList);
       // Extract the array from the result object
       const templatesArray = resourcesList?.resourceTemplates || [];
       if (!settle(resourcesList?.nextCursor ? 'partial' : 'complete')) return;
       setResourceTemplates(templatesArray);
-      addLogEntry({ type: 'info', data: `Fetched ${templatesArray.length} resource templates.` });
+      addLogEntry({ type: 'info', method: 'resources/templates/list', data: `Fetched ${templatesArray.length} resource templates.` });
     } catch (error: any) {
       console.warn("[DEBUG] Server did not return usable resource templates:", error);
       const errorDetails = formatErrorForDisplay(error, {
         serverUrl,
         operation: 'list resource templates'
       });
-      addLogEntry({ type: 'error', data: `Failed to list resource templates: ${errorDetails}` });
+      addLogEntry({ type: 'error', method: 'resources/templates/list', data: `Failed to list resource templates: ${errorDetails}` });
       if (!settle('failed')) return;
       setResourceTemplates([]); // Clear resource templates on error
     }
   }, [client, connectionStatus, addLogEntry, setResourceTemplates, beginDiscovery]); // Use client
 
   // List actual resources using SDK Client
-  const handleListResources = useCallback(async () => {
+  const handleListResources = useCallback(async (cacheMode?: 'refresh') => {
      if (!client || connectionStatus !== 'Connected') {
        addLogEntry({ type: 'warning', data: 'Cannot list resources: Not connected.' });
        return;
@@ -130,20 +132,20 @@ export const useToolsAndResources = (
     addLogEntry({ type: 'info', data: 'Listing resources...' });
     const settle = beginDiscovery('resources');
     try {
-      const resourcesList = await client.listResources();
+      const resourcesList = await client.listResources(undefined, cacheMode ? { cacheMode } : undefined);
       console.log("[DEBUG] SDK Client: Fetched resources:", resourcesList);
       // Extract the array from the result object
       const resourcesArray = resourcesList?.resources || [];
       if (!settle(resourcesList?.nextCursor ? 'partial' : 'complete')) return;
       setResources(resourcesArray);
-      addLogEntry({ type: 'info', data: `Fetched ${resourcesArray.length} resources.` });
+      addLogEntry({ type: 'info', method: 'resources/list', data: `Fetched ${resourcesArray.length} resources.` });
     } catch (error: any) {
       console.error("[DEBUG] Error listing resources via SDK:", error);
       const errorDetails = formatErrorForDisplay(error, {
         serverUrl,
         operation: 'list resources'
       });
-      addLogEntry({ type: 'error', data: `Failed to list resources: ${errorDetails}` });
+      addLogEntry({ type: 'error', method: 'resources/list', data: `Failed to list resources: ${errorDetails}` });
       if (!settle('failed')) return;
       setResources([]); // Clear resources on error
     }
@@ -170,6 +172,8 @@ export const useToolsAndResources = (
       const message = error instanceof Error ? error.message : String(error);
       const errorLogEntry: LogEntry = {
         type: 'error',
+        method: 'tools/call',
+        params: { name: selectedTool.name },
         data: `Cannot run ${selectedTool.name}: ${message}`,
         timestamp: new Date().toLocaleTimeString(),
       };
@@ -214,7 +218,7 @@ export const useToolsAndResources = (
         serverUrl,
         operation: `execute tool ${selectedTool.name}`
       });
-      const errorLogEntry: LogEntry = { type: 'error', data: `Failed to execute tool ${selectedTool.name}: ${errorDetails}`, timestamp: new Date().toLocaleTimeString() };
+      const errorLogEntry: LogEntry = { type: 'error', method: 'tools/call', params: { name: selectedTool.name }, data: `Failed to execute tool ${selectedTool.name}: ${errorDetails}`, timestamp: new Date().toLocaleTimeString() };
       addLogEntry(errorLogEntry);
       return errorLogEntry;
     }
@@ -225,7 +229,7 @@ export const useToolsAndResources = (
   // --- Prompt Handling ---
 
   // List Prompts using SDK Client
-  const handleListPrompts = useCallback(async () => {
+  const handleListPrompts = useCallback(async (cacheMode?: 'refresh') => {
     if (!client || connectionStatus !== 'Connected') {
       addLogEntry({ type: 'warning', data: 'Cannot list prompts: Not connected.' });
       return;
@@ -235,19 +239,19 @@ export const useToolsAndResources = (
     const settle = beginDiscovery('prompts');
     try {
       // Use the specific schema for validation if needed, or cast
-      const promptsResult = await client.listPrompts();
+      const promptsResult = await client.listPrompts(undefined, cacheMode ? { cacheMode } : undefined);
       console.log("[DEBUG] SDK Client: Fetched prompts:", promptsResult);
       const promptsArray = promptsResult?.prompts || [];
       if (!settle(promptsResult?.nextCursor ? 'partial' : 'complete')) return;
       setPrompts(promptsArray);
-      addLogEntry({ type: 'info', data: `Fetched ${promptsArray.length} prompts.` });
+      addLogEntry({ type: 'info', method: 'prompts/list', data: `Fetched ${promptsArray.length} prompts.` });
     } catch (error: any) {
       console.error("[DEBUG] Error listing prompts via SDK:", error);
       const errorDetails = formatErrorForDisplay(error, {
         serverUrl,
         operation: 'list prompts'
       });
-      addLogEntry({ type: 'error', data: `Failed to list prompts: ${errorDetails}` });
+      addLogEntry({ type: 'error', method: 'prompts/list', data: `Failed to list prompts: ${errorDetails}` });
       if (!settle('failed')) return;
       setPrompts([]); // Clear prompts on error
     }
@@ -277,6 +281,7 @@ export const useToolsAndResources = (
       if (result?.messages && Array.isArray(result.messages)) {
         const resultLogEntry: LogEntry = {
             type: 'tool_result',
+            method: 'prompts/get',
             data: result.messages,
             timestamp: new Date().toLocaleTimeString(),
             callContext: {
@@ -302,7 +307,7 @@ export const useToolsAndResources = (
         serverUrl,
         operation: `execute prompt ${selectedPrompt.name}`
       });
-      const errorLogEntry: LogEntry = { type: 'error', data: `Failed to execute prompt ${selectedPrompt.name}: ${errorDetails}`, timestamp: new Date().toLocaleTimeString() };
+      const errorLogEntry: LogEntry = { type: 'error', method: 'prompts/get', params: { name: selectedPrompt.name }, data: `Failed to execute prompt ${selectedPrompt.name}: ${errorDetails}`, timestamp: new Date().toLocaleTimeString() };
       addLogEntry(errorLogEntry);
       return errorLogEntry;
     }

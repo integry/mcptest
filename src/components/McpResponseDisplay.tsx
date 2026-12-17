@@ -18,6 +18,7 @@ interface McpResponseDisplayProps {
   onRunAgain?: () => void; // Optional callback for "Run again" button
   hideControls?: boolean; // Hide expand/fullscreen controls in spaces mode
   forceExpanded?: boolean; // Force expanded state from parent
+  isFault?: boolean; // Logs can classify structured errors independently of the entry type.
 }
 
 export const getPrimaryResultData = (itemType: string, data: unknown): unknown => {
@@ -45,6 +46,7 @@ const McpResponseDisplay: React.FC<McpResponseDisplayProps> = ({
   onRunAgain,
   hideControls = false,
   forceExpanded = false,
+  isFault = false,
 }) => {
   // Function to create excerpt from content (first 100 chars + last 100 chars)
   const createExcerpt = (content: string): string => {
@@ -158,7 +160,7 @@ const McpResponseDisplay: React.FC<McpResponseDisplayProps> = ({
 
   // Determine badge class based on type
   let badgeClass = 'bg-secondary';
-  if (itemType === 'error') badgeClass = 'bg-danger';
+  if (isFault || itemType === 'error') badgeClass = 'bg-danger';
   else if (isResultType || itemType === 'response') badgeClass = 'bg-success';
   else if (itemType === 'warning') badgeClass = 'bg-warning text-dark';
   else if (itemType === 'info' || itemType.startsWith('notification')) badgeClass = 'bg-info text-dark';
@@ -209,7 +211,7 @@ const McpResponseDisplay: React.FC<McpResponseDisplayProps> = ({
           {showTimestamp && logEntry.timestamp && <span className="event-timestamp me-2">{logEntry.timestamp}</span>}
           {logEntry.type && (
             <div className="d-flex align-items-center">
-              <span className={`badge rounded-pill ${badgeClass} small me-2`}>{logEntry.type}</span>
+              <span className={`badge rounded-pill ${badgeClass} small me-2`}>{logEntry.type}{isFault && itemType !== 'error' ? ' · error' : ''}</span>
               {isResultType && (
                 <>
                   <span className="text-muted small me-2">{toolName}</span>

@@ -194,6 +194,7 @@ describe('catalog query params', () => {
       'Hookr',
       'Kuotia',
       'LiquiLens',
+      'LiquiLens Undertow',
       'OpenMortgage',
       'Orla',
       'Portfolio Tracker by ValuEdge',
