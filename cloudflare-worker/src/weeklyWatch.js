@@ -150,15 +150,25 @@ const createRpc = (endpoint, fetchImpl) => {
       'User-Agent': `${CLIENT_INFO.name}/${CLIENT_INFO.version} (+${SITE_URL}${'/tools/breaking-changes'})`,
     };
     const negotiated = version ?? protocolVersion;
+    const stateless = negotiated === STATELESS_VERSION;
     if (negotiated) headers['MCP-Protocol-Version'] = negotiated;
-    if (negotiated === STATELESS_VERSION) headers['Mcp-Method'] = method;
-    if (sessionId) headers['Mcp-Session-Id'] = sessionId;
+    if (stateless) headers['Mcp-Method'] = method;
+    if (!stateless && sessionId) headers['Mcp-Session-Id'] = sessionId;
+    // Modern requests are self-describing, including discovery and pagination.
+    const requestParams = stateless ? {
+      ...params,
+      _meta: {
+        'io.modelcontextprotocol/protocolVersion': negotiated,
+        'io.modelcontextprotocol/clientInfo': CLIENT_INFO,
+        'io.modelcontextprotocol/clientCapabilities': {},
+      },
+    } : params;
     let response;
     try {
       response = await fetchImpl(endpoint, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ jsonrpc: '2.0', ...(notification ? {} : { id }), method, ...(params ? { params } : {}) }),
+        body: JSON.stringify({ jsonrpc: '2.0', ...(notification ? {} : { id }), method, ...(requestParams ? { params: requestParams } : {}) }),
         redirect: 'manual',
         signal: AbortSignal.timeout(WATCH_REQUEST_TIMEOUT_MS),
       });
@@ -173,7 +183,7 @@ const createRpc = (endpoint, fetchImpl) => {
       return { status: response.status };
     }
     const issuedSession = response.headers.get('Mcp-Session-Id');
-    if (issuedSession) sessionId = issuedSession;
+    if (!stateless && issuedSession) sessionId = issuedSession;
     const text = await readLimited(response);
     const message = parseRpcBody(text, response.headers.get('Content-Type') || '', id);
     return { status: response.status, message };
