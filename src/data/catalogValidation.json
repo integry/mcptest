@@ -20953,5 +20953,17 @@
     "message": "Negotiated stateful MCP 2024-11-05 at https://analytics.dugganusa.com/api/v1/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://analytics.dugganusa.com/api/v1/mcp",
     "protocolVersion": "2024-11-05"
+  },
+  {
+    "serverId": "tavern",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-17T06:05:01.781Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://tavern.gripe/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://tavern.gripe/mcp",
+    "protocolVersion": "2026-07-28"
   }
 ]
