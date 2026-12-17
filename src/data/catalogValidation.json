@@ -20947,7 +20947,7 @@
     "authType": "none",
     "requiresOAuth": false,
     "protocolEra": "stateless",
-    "checkedAt": "2026-12-17T02:57:28.668Z",
+    "checkedAt": "2026-12-17T06:05:01.781Z",
     "message": "Negotiated stateless MCP 2026-07-28 at https://tavern.gripe/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://tavern.gripe/mcp",
     "protocolVersion": "2026-07-28"

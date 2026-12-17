@@ -199802,7 +199802,7 @@
   },
   "tavern": {
     "version": 1,
-    "observedAt": "2026-12-17T02:57:28.561Z",
+    "observedAt": "2026-12-17T06:05:01.603Z",
     "provenance": {
       "testedEndpoint": "https://tavern.gripe/mcp",
       "route": "direct"

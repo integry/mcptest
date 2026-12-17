@@ -74044,15 +74044,16 @@
     ],
     "listingSource": {
       "kind": "community-submission",
-      "url": "https://tavern.gripe/"
+      "url": "https://tavern.gripe/llms.txt"
     },
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
     "logoUrl": "/server-logos/tavern.svg",
-    "logoSourceKind": "generated-fallback",
+    "logoSourceKind": "official-site",
+    "logoSourceUrl": "https://tavern.gripe/static/mug.svg",
     "logoRetrievedAt": "2026-12-17",
-    "logoLicenseNote": "Locally generated BO monogram for a community submission; it is not an official Botavern mark.",
-    "homepageUrl": "https://tavern.gripe/"
+    "logoLicenseNote": "Official Botavern site icon; trademark rights remain with the publisher.",
+    "homepageUrl": "https://tavern.gripe/llms.txt"
   }
 ]
