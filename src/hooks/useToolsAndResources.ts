@@ -61,8 +61,10 @@ export const useToolsAndResources = (
   }, [connectionStatus]);
 
 
+  // Explicit refresh bypasses a fresh MCP list cache and replaces it with the
+  // new paginated result. Initial discovery keeps the SDK's default behavior.
   // Refactored handleListTools using SDK Client
-  const handleListTools = useCallback(async () => {
+  const handleListTools = useCallback(async (cacheMode?: 'refresh') => {
     if (!client || connectionStatus !== 'Connected') {
        addLogEntry({ type: 'warning', data: 'Cannot list tools: Not connected.' });
        return;
@@ -71,7 +73,7 @@ export const useToolsAndResources = (
     addLogEntry({ type: 'info', data: 'Listing tools...' });
     const settle = beginDiscovery('tools');
     try {
-      const toolsList = await client.listTools();
+      const toolsList = await client.listTools(undefined, cacheMode ? { cacheMode } : undefined);
       console.log("[DEBUG] SDK Client: Fetched tools:", toolsList);
       // Extract the array from the result object
       const toolsArray = toolsList?.tools || [];
@@ -92,7 +94,7 @@ export const useToolsAndResources = (
 
 
   // List resource templates using SDK Client
-  const handleListResourceTemplates = useCallback(async () => {
+  const handleListResourceTemplates = useCallback(async (cacheMode?: 'refresh') => {
      if (!client || connectionStatus !== 'Connected') {
        addLogEntry({ type: 'warning', data: 'Cannot list resource templates: Not connected.' });
        return;
@@ -101,7 +103,7 @@ export const useToolsAndResources = (
     addLogEntry({ type: 'info', data: 'Listing resource templates...' });
     const settle = beginDiscovery('resourceTemplates');
     try {
-      const resourcesList = await client.listResourceTemplates();
+      const resourcesList = await client.listResourceTemplates(undefined, cacheMode ? { cacheMode } : undefined);
       console.log("[DEBUG] SDK Client: Fetched resource templates:", resourcesList);
       // Extract the array from the result object
       const templatesArray = resourcesList?.resourceTemplates || [];
@@ -121,7 +123,7 @@ export const useToolsAndResources = (
   }, [client, connectionStatus, addLogEntry, setResourceTemplates, beginDiscovery]); // Use client
 
   // List actual resources using SDK Client
-  const handleListResources = useCallback(async () => {
+  const handleListResources = useCallback(async (cacheMode?: 'refresh') => {
      if (!client || connectionStatus !== 'Connected') {
        addLogEntry({ type: 'warning', data: 'Cannot list resources: Not connected.' });
        return;
@@ -130,7 +132,7 @@ export const useToolsAndResources = (
     addLogEntry({ type: 'info', data: 'Listing resources...' });
     const settle = beginDiscovery('resources');
     try {
-      const resourcesList = await client.listResources();
+      const resourcesList = await client.listResources(undefined, cacheMode ? { cacheMode } : undefined);
       console.log("[DEBUG] SDK Client: Fetched resources:", resourcesList);
       // Extract the array from the result object
       const resourcesArray = resourcesList?.resources || [];
@@ -225,7 +227,7 @@ export const useToolsAndResources = (
   // --- Prompt Handling ---
 
   // List Prompts using SDK Client
-  const handleListPrompts = useCallback(async () => {
+  const handleListPrompts = useCallback(async (cacheMode?: 'refresh') => {
     if (!client || connectionStatus !== 'Connected') {
       addLogEntry({ type: 'warning', data: 'Cannot list prompts: Not connected.' });
       return;
@@ -235,7 +237,7 @@ export const useToolsAndResources = (
     const settle = beginDiscovery('prompts');
     try {
       // Use the specific schema for validation if needed, or cast
-      const promptsResult = await client.listPrompts();
+      const promptsResult = await client.listPrompts(undefined, cacheMode ? { cacheMode } : undefined);
       console.log("[DEBUG] SDK Client: Fetched prompts:", promptsResult);
       const promptsArray = promptsResult?.prompts || [];
       if (!settle(promptsResult?.nextCursor ? 'partial' : 'complete')) return;

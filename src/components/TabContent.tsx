@@ -1099,10 +1099,10 @@ const TabContent: React.FC<TabContentProps> = ({ tab, isActive, onUpdateTab, spa
     if (!isConnected) return;
     trackEvent('refresh_capabilities');
     addLogEntry({ type: 'info', data: 'Refreshing all lists...' });
-    handleListTools();
-    handleListResources();
-    handleListResourceTemplates();
-    handleListPrompts();
+    handleListTools('refresh');
+    handleListResources('refresh');
+    handleListResourceTemplates('refresh');
+    handleListPrompts('refresh');
   };
 
   // Rendered on its own for tabs with a server, and inside the landing's

@@ -88,6 +88,42 @@ test.describe('playground against the mock MCP server', () => {
   });
 });
 
+test('Refresh capabilities shows a changed cacheable modern tool list in the browser', async ({ page, externalRequests }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  let toolName = 'first_forecast';
+  let toolsListRequests = 0;
+  await page.route(mockUrl('2026'), async (route) => {
+    const request = route.request();
+    const rpc = request.method() === 'POST' ? request.postDataJSON() : undefined;
+    if (rpc?.method !== 'tools/list') return route.fallback();
+    toolsListRequests++;
+    await route.fulfill({
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      json: {
+        jsonrpc: '2.0',
+        id: rpc.id,
+        result: {
+          resultType: 'complete',
+          ttlMs: 60_000,
+          cacheScope: 'private',
+          tools: [{ name: toolName, inputSchema: { type: 'object' } }],
+        },
+      },
+    });
+  });
+  await connectAndWait(page, '2026');
+  const capabilities = page.getByRole('navigation', { name: 'Playground tool lists' });
+  await expect(capabilities.getByRole('option', { name: /first_forecast/ })).toBeVisible();
+  expect(toolsListRequests).toBe(1);
+
+  toolName = 'updated_forecast';
+  await page.getByRole('button', { name: 'Refresh capabilities' }).click();
+  await expect(capabilities.getByRole('option', { name: /updated_forecast/ })).toBeVisible();
+  await expect(capabilities.getByRole('option', { name: /first_forecast/ })).toHaveCount(0);
+  expect(toolsListRequests).toBe(2);
+  expect(externalRequests).toEqual([]);
+});
+
 test('connection address can be copied and reload reconnects immediately', async ({ page }) => {
   await connectAndWait(page, '2026');
   const endpoint = new URL(mockUrl('2026'));
