@@ -3673,6 +3673,8 @@ pre.bg-light code {
 
 .release-protocol-coverage p { margin: 0; }
 
+.release-protocol-coverage a { text-decoration: underline; }
+
 /* Keep the status visible in the icon and a subtle surface tint. */
 .release-decision-ready { background: color-mix(in srgb, var(--success-color) 6%, var(--card-bg)); }
 .release-decision-blocked { background: color-mix(in srgb, var(--danger-color) 6%, var(--card-bg)); }

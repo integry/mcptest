@@ -22,19 +22,23 @@ function recordRpcMethods(page: Page, endpoint: string) {
   return methods;
 }
 
-for (const width of [1440, 320]) {
-  test('report distinguishes observed scope from untested modern behavior at ' + width + 'px', async ({ page, externalRequests }) => {
+for (const [width, theme] of [[1440, 'light'], [320, 'light'], [320, 'dark']] as const) {
+  test(`report distinguishes observed scope from untested modern behavior at ${width}px (${theme})`, async ({ page, externalRequests }) => {
     await page.setViewportSize({ width, height: 900 });
+    await page.addInitScript(value => localStorage.setItem('theme', value), theme);
     const endpoint = mockUrl('2026');
     const methods = recordRpcMethods(page, endpoint);
     const coverage = await runReport(page, endpoint);
     await expect(coverage).toContainText('Verified: MCP 2026-07-28 over Streamable HTTP.');
     await expect(coverage).toContainText('List checks completed.');
     await expect(coverage).toContainText('Not verified here: change notifications, multi-step server forms, and schema-defined tool argument headers.');
-    await expect(coverage.getByRole('link', { name: 'View list results' })).toHaveAttribute('href', '#release-capabilities-title');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    const inventoryLink = coverage.getByRole('link', { name: 'View list results' });
+    await expect(inventoryLink).toHaveAttribute('href', '#release-capabilities-title');
+    await expect(inventoryLink).toHaveCSS('text-decoration-line', 'underline');
     expect(await hasHorizontalScroll(page)).toBe(false);
 
-    await coverage.getByRole('link', { name: 'View list results' }).click();
+    await inventoryLink.click();
     await expect(page.getByRole('heading', { name: 'Capabilities provided' })).toBeInViewport();
     const raw = page.getByText('View protocol checks and raw evidence', { exact: true });
     await raw.click();
