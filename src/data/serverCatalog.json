@@ -72732,7 +72732,7 @@
     ],
     "listingSource": {
       "kind": "community-submission",
-      "url": "https://liquilens-undertow.com/research"
+      "url": "https://liquilens-undertow.com/developers/"
     },
     "transport": "streamable-http",
     "requiresOAuth": false,
@@ -72741,7 +72741,7 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-12-14",
     "logoLicenseNote": "Locally generated LU monogram for a community submission; it is not an official LiquiLens Undertow mark.",
-    "homepageUrl": "https://liquilens-undertow.com/research"
+    "homepageUrl": "https://liquilens-undertow.com/developers/"
   },
   {
     "id": "phoneandcbd",
