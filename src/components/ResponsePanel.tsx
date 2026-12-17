@@ -1,6 +1,8 @@
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useMemo, useState } from 'react';
 import { Space, SpaceCard, SelectedTool, ResourceTemplate, LogEntry } from '../types'; // Import necessary types including LogEntry
-import McpResponseDisplay from './McpResponseDisplay'; // Import the new component
+import McpResponseDisplay from './McpResponseDisplay';
+import { filterLogRows, indexLogRows } from '../utils/logFilters';
+import './ResponsePanel.css';
 
 interface ResponsePanelProps {
   responses: LogEntry[];
@@ -38,12 +40,28 @@ const ResponsePanel: React.FC<ResponsePanelProps> = ({
   useProxy,
 }) => {
   const responseAreaRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const [search, setSearch] = useState('');
+  const [errorsOnly, setErrorsOnly] = useState(false);
+  const filtersActive = Boolean(search.trim() || errorsOnly);
+  const logRows = useMemo(() => indexLogRows(responses), [responses]);
+  const shownRows = useMemo(() => filterLogRows(logRows, search, errorsOnly), [logRows, search, errorsOnly]);
+  const emptyMessage = responses.length === 0
+    ? 'Logs and events will appear here.'
+    : logRows.length === 0
+      ? 'No log entries to display.'
+      : 'No logs match these filters.';
+  const resetFilters = () => {
+    setSearch('');
+    setErrorsOnly(false);
+    searchInputRef.current?.focus();
+  };
 
   useEffect(() => {
     if (autoScroll && responseAreaRef.current) {
       responseAreaRef.current.scrollTop = responseAreaRef.current.scrollHeight;
     }
-  }, [responses, autoScroll]);
+  }, [shownRows, autoScroll]);
 
   // --- Add to Dashboard Button/Dropdown Component ---
   const AddToSpaceControl: React.FC<{ logEntry: LogEntry }> = ({ logEntry }) => {
@@ -117,53 +135,65 @@ const ResponsePanel: React.FC<ResponsePanelProps> = ({
 
   // --- Main Render ---
   return (
-    <div className={`h-100 d-flex flex-column ${!isConnected ? 'panel-deactivated' : ''}`}>
-      <div className="flex-grow-1 p-0">
+    <div className="h-100 d-flex flex-column">
+      <div className="log-filter-controls p-2 border-bottom" role="group" aria-label="Filter logs">
+        <label className="log-filter-search">
+          <span className="visually-hidden">Search logs by method or name</span>
+          <input
+            ref={searchInputRef}
+            type="search"
+            className="form-control form-control-sm"
+            placeholder="Search method or tool"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+        </label>
+        <label className="log-filter-errors small">
+          <input
+            className="form-check-input"
+            type="checkbox"
+            checked={errorsOnly}
+            onChange={(event) => setErrorsOnly(event.target.checked)}
+          />
+          Errors only
+        </label>
+        {filtersActive && (
+          <button type="button" className="btn btn-sm btn-outline-secondary" onClick={resetFilters}>
+            Reset filters
+          </button>
+        )}
+      </div>
+      <p className="visually-hidden" role="status">
+        {shownRows.length === 0 ? emptyMessage : `Showing ${shownRows.length} of ${logRows.length} log entries.`}
+      </p>
+      <div className="log-panel-scroll flex-grow-1 p-0">
         <div
           id="responseArea"
           ref={responseAreaRef}
           className="response-area p-2 h-100"
           style={{ overflowY: 'auto', fontFamily: 'monospace', fontSize: '0.85rem' }}
         >
-          {responses.length === 0 ? (
-            <p className="text-muted p-2">Logs and events will appear here...</p>
-          ) : (
-            responses
-              .filter((item, index) => {
-                // Filter out info messages that are directly before or after tool_result/resource_result
-                const isInfo = item.type.toLowerCase() === 'info';
-                if (!isInfo) return true;
-                
-                // Check if this info message is related to tool execution
-                const infoText = typeof item.data === 'string' ? item.data : JSON.stringify(item.data);
-                const isToolInfo = infoText.includes('Executing tool:') || 
-                                   infoText.includes('Tool "') || 
-                                   infoText.includes('--- End Tool');
-                
-                if (!isToolInfo) return true;
-                
-                // Filter out tool-related info messages
-                return false;
-              })
-              .map((item, index) => {
-                const isResultType = item.type.toLowerCase() === 'tool_result' || item.type.toLowerCase() === 'resource_result';
-                return (
-                  <div key={`${item.timestamp}-${index}`} className="mb-2">
-                     <McpResponseDisplay 
-                       logEntry={item} 
-                       showTimestamp={true} 
-                       className="" 
-                       addToSpaceButton={isResultType ? <AddToSpaceControl logEntry={item} /> : undefined}
-                       showExcerpt={true}
-                       onRunAgain={isResultType && onRunAgain && item.callContext ? () => onRunAgain(item.callContext) : undefined}
-                     />
-                  </div>
-                );
-              })
-          )}
+          {shownRows.length === 0 ? (
+            <p className="text-muted p-2">{emptyMessage}</p>
+          ) : shownRows.map(({ entry: item, index, isFault }) => {
+            const type = item.type.toLowerCase();
+            const canUseResultActions = isConnected && (type === 'tool_result' || type === 'resource_result');
+            return (
+              <div key={`${item.timestamp}-${index}`} className="mb-2">
+                <McpResponseDisplay
+                  logEntry={item}
+                  showTimestamp={true}
+                  isFault={isFault}
+                  addToSpaceButton={canUseResultActions ? <AddToSpaceControl logEntry={item} /> : undefined}
+                  showExcerpt={true}
+                  onRunAgain={canUseResultActions && onRunAgain && item.callContext ? () => onRunAgain(item.callContext) : undefined}
+                />
+              </div>
+            );
+          })}
         </div>
       </div>
-      <div className="p-2 border-top">
+      <div className="p-2 border-top flex-shrink-0">
         <button
           id="clearResponseBtn"
           className="btn btn-sm btn-outline-secondary"

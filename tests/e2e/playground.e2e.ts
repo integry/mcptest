@@ -71,6 +71,59 @@ test.describe('playground against the mock MCP server', () => {
     expect(externalRequests).toEqual([]);
   });
 
+  test('filter real playground logs by method, tool and error on desktop and mobile', async ({ page, externalRequests }) => {
+    await connectAndWait(page, '2026');
+    const lists = page.getByRole('navigation', { name: 'Playground tool lists' });
+    await lists.getByRole('option', { name: /get_forecast/ }).click();
+    await page.getByLabel(/^city/).fill('Oslo');
+    await page.locator('#executeBtn').click();
+    await expect(resultView(page)).toContainText('Light rain');
+    await lists.getByRole('option', { name: /always_fails/ }).click();
+    await page.locator('#executeBtn').click();
+    await expect(page.getByRole('alert').filter({ hasText: 'The tool reported an error (isError: true).' })).toBeVisible();
+
+    await page.getByRole('tab', { name: 'Logs & Events' }).click();
+    const logs = page.getByRole('tabpanel', { name: 'Logs & Events' });
+    const search = logs.getByRole('searchbox', { name: 'Search logs by method or name' });
+    const errors = logs.getByRole('checkbox', { name: 'Errors only' });
+    const rows = logs.locator('.response-entry');
+
+    await search.fill('  TOOLS/LIST  ');
+    await expect(rows).toHaveCount(1);
+    await expect(rows.first()).toContainText(/Fetched \d+ tools/);
+    await search.fill(' ALWAYS_FAILS ');
+    await search.press('Tab');
+    await expect(errors).toBeFocused();
+    await errors.press('Space');
+    await expect(errors).toBeChecked();
+    await expect(rows).toHaveCount(1);
+    await expect(rows.first()).toContainText('tool_result · error');
+    await expect(rows.first()).toContainText('always_fails');
+
+    await search.fill('no such tool');
+    await expect(logs.locator('.response-area').getByText('No logs match these filters.', { exact: true })).toBeVisible();
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      const toolbar = logs.getByRole('group', { name: 'Filter logs' });
+      // The mobile layout stacks the workbench panes; bring Output into view.
+      await toolbar.scrollIntoViewIfNeeded();
+      expect(await toolbar.evaluate(node => node.scrollWidth <= node.clientWidth)).toBe(true);
+      for (const control of [search, errors, logs.getByRole('button', { name: 'Reset filters' })]) {
+        await expect(control).toBeInViewport({ ratio: 1 });
+        expect(await control.evaluate(node => {
+          const { left, top, width, height } = node.getBoundingClientRect();
+          return node.contains(document.elementFromPoint(left + width / 2, top + height / 2));
+        })).toBe(true);
+      }
+    }
+    await logs.getByRole('button', { name: 'Reset filters' }).click();
+    await expect(search).toBeFocused();
+    await expect(search).toHaveValue('');
+    await expect(errors).not.toBeChecked();
+    await expect(rows.filter({ hasText: 'get_forecast' }).first()).toBeVisible();
+    expect(externalRequests).toEqual([]);
+  });
+
   test('2025-11-25 stateful: falls back to initialize and keeps the session', async ({ page }) => {
     await connectAndWait(page, '2025');
 
