@@ -3,6 +3,8 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Client } from '@modelcontextprotocol/client';
 import { useToolsAndResources } from './useToolsAndResources';
+import { createNegotiatingMcpClient } from '../utils/mcpClient';
+import { CorsAwareStreamableHTTPTransport } from '../utils/corsAwareTransport';
 import { createCallHistoryEntry, toJsonRpcRequest } from '../utils/callHistory';
 
 beforeAll(() => {
@@ -61,6 +63,67 @@ describe('useToolsAndResources discovery status', () => {
 
     await act(async () => { tools.resolve({ tools: [] }); });
     expect(view.hook.discovery.tools).toBe('complete');
+  });
+
+  it('fetches all pages again on explicit refresh even when the SDK list is fresh', async () => {
+    const endpoint = new URL('https://mcp.example.com/mcp');
+    const pages: Array<string | undefined> = [];
+    let generation = 'first';
+    const fetch = async (_input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+      const request = JSON.parse(String(init?.body));
+      const cursor = request.params?.cursor;
+      if (request.method === 'tools/list') pages.push(cursor);
+      const result = request.method === 'server/discover'
+        ? { supportedVersions: ['2026-07-28'], capabilities: { tools: {} } }
+        : {
+          resultType: 'complete',
+          ttlMs: 60_000,
+          cacheScope: 'private',
+          tools: [{ name: generation + (cursor ? '_two' : '_one'), inputSchema: { type: 'object' } }],
+          ...(cursor ? {} : { nextCursor: 'second-page' }),
+        };
+      return Response.json({ jsonrpc: '2.0', id: request.id, result });
+    };
+    const client = createNegotiatingMcpClient('playground-refresh-test');
+    try {
+      await client.connect(new CorsAwareStreamableHTTPTransport(endpoint, { fetch }));
+      const view = renderHook(client);
+      await act(async () => { await view.hook.handleListTools(); });
+      expect(view.hook.tools.map((tool) => tool.name)).toEqual(['first_one', 'first_two']);
+      generation = 'fresh';
+
+      await act(async () => { await view.hook.handleListTools(); });
+      expect(pages).toEqual([undefined, 'second-page']);
+      expect(view.hook.tools.map((tool) => tool.name)).toEqual(['first_one', 'first_two']);
+
+      await act(async () => { await view.hook.handleListTools('refresh'); });
+      expect(pages).toEqual([undefined, 'second-page', undefined, 'second-page']);
+      expect(view.hook.tools.map((tool) => tool.name)).toEqual(['fresh_one', 'fresh_two']);
+      expect(view.hook.discovery.tools).toBe('complete');
+    } finally {
+      await client.close();
+    }
+  });
+
+  it('requests refresh mode for tools, resources, resource templates and prompts', async () => {
+    const client = {
+      listTools: vi.fn(async () => ({ tools: [] })),
+      listResources: vi.fn(async () => ({ resources: [] })),
+      listResourceTemplates: vi.fn(async () => ({ resourceTemplates: [] })),
+      listPrompts: vi.fn(async () => ({ prompts: [] })),
+    };
+    const view = renderHook(client);
+    await act(async () => {
+      await Promise.all([
+        view.hook.handleListTools('refresh'),
+        view.hook.handleListResources('refresh'),
+        view.hook.handleListResourceTemplates('refresh'),
+        view.hook.handleListPrompts('refresh'),
+      ]);
+    });
+    for (const list of Object.values(client)) {
+      expect(list).toHaveBeenCalledExactlyOnceWith(undefined, { cacheMode: 'refresh' });
+    }
   });
 
   it('ignores a list response from before a disconnect', async () => {
