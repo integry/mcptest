@@ -1575,3 +1575,41 @@ The nine Claude sources cover Monotype Fonts, TravExp, PubCrawl, Synergieloc CAO
 All 14 added ChatGPT listings match URLs in their public release records at `https://chatgpt.com/backend-anon/ps/plugins/<listing-id>`. Both ResumeNext pairs list identical tool names within each pair. The 72 Himalayas ChatGPT tools are a subset of the primary’s 78. SEO Automation and AI SEO Crew share an identity and 13 tools. The 3DJ CAD route lists 25 of the primary’s 32 tools under the same identity.
 
 Scores use the December 16 Claude ranks in the issue and `Math.round(100 * (21613 - rank) / 21613)`. Existing changes are LaunchDarkly (323 → 99), Perplexity API (351 → 98), Blockscout (655 → 97), Keywords Everywhere (1,994 → 91) and 3DJ Studio (1,657 → 92). EasyGerber stays at 91 because the new ChatGPT match supplies no fresh Claude rank.
+
+## Batch 41 import
+
+[Issue #875](https://github.com/integry/mcptest/issues/875) adds 30 servers to the 1,547 records on master at `b64e40af`, for 1,577 in total. All 30 are internal additions. Checking Claude directory IDs first, then normalized primary and alternative URLs, found no duplicates. Each record has a Claude listing `{ directory: "claude", id: "connector.<UUID>", url: "https://claude.ai/directory/<UUID>" }` and a locally generated monogram. The UUIDs for RIA Sign, Dealpuffin, Overstappen.nl and Brightcove were not in the issue. They were read from the [Claude connector index](https://claude.com/marketplace/connectors-plugins) on December 17, 2026 by matching the endpoint URL. Overstappen.nl was matched on its Claude route, `/claude/mcp`.
+
+### Substitution
+
+On December 17, 2026, Melio (`https://mcp.melio.com/mcp`) returned an HTML HTTP 403. The validator classified it as bot protection (`unknown`, `bot_protection`). Melio was dropped and replaced by reserve 1, Brightcove (rank 1,064 → 95, Claude directory source). No other reserve was needed.
+
+### Endpoint validation
+
+`npm run validate-catalog -- --only <id>` reported all 30 primaries online on December 17, 2026:
+
+| Records | Observation |
+| --- | --- |
+| `overstappen` | Completed an anonymous handshake and tool listing, with no authentication advertised. The neutral `/mcp` route lists 3 tools. The Claude route `/claude/mcp`, recorded as an alternative, lists only `compare-energy`. |
+| `ria-sign` | Completed an anonymous handshake and listed 20 tools, with OAuth authorization servers advertised. Stored as `none`, with `oauth` as an alternative. |
+| `dealpuffin` | An MCP `2025-06-18` initialize without credentials succeeded and listed 15 tools. The validator's probe received HTTP 401 with OAuth protected-resource metadata. Following the `r3` precedent from batch 39, the record is stored as `oauth` and a caveat explains the difference. |
+| `zomato`, `thumbtack` | HTTP 401 with a Bearer challenge that names no `resource_metadata` URL. The validator found OAuth metadata at the well-known path. |
+| `verisk-underwriting-intelligence` | HTTP 401 with `Bearer realm="sso.verisk.com"` and no OAuth protected-resource metadata. |
+| The other 25 OAuth servers | HTTP 401 with OAuth protected-resource metadata. Signed-in handshakes and tool lists are unverified. |
+
+Every alternative endpoint returned HTTP 401 with OAuth protected-resource metadata:
+
+- Runway Dev `/mcp/claude`, which uses a separate issuer.
+- Helena `/api/mcp/directory` and `/api/mcp/chatgpt`.
+- Opus Growth `/mcp/claude`.
+- Didit `/mcp/claude`.
+- The eight Sumo Logic regional hosts (kr, us2, au, ca, fed, eu, de, jp).
+- The six Vani data-center hosts (eu, in, com.au, ca, sa, ae).
+
+### Sources and listings
+
+Fourteen records use a publisher source: Zomato, Runway Dev, Beautiful.ai, Justworks, Sumo Logic, Bitsight, Opus Growth, Belvo, Didit, Subframe, Rhizome AI, Vani, Zoom Whiteboard and Windmill HR. The Beautiful.ai and Justworks articles were read through the Zendesk Help Center API because their pages returned a challenge page. The other 16 use a `client-directory` source.
+
+ChatGPT listings were added for Runway Dev, Beautiful.ai, Helena, Copilot Money, Opus Growth, Jetpost, SuperMe, Subframe, Rhizome AI and Zoom Whiteboard. Each URL was checked against the public release record at `https://chatgpt.com/backend-anon/ps/plugins/<listing-id>`. Helena's release declares `/api/mcp/chatgpt`, which is recorded as an alternative. The Melio listing was not added because Melio was dropped.
+
+Scores use the Claude ranking snapshot of December 17, 2026 (22,392 rows) and `Math.round(100 * (22392 - rank) / 22392)`. No existing score changed. The Zoho CRM and Zoho Books shared routes are left for a separate follow-up.

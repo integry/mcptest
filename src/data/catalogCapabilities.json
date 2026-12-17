@@ -153872,6 +153872,174 @@
       "items": []
     }
   },
+  "overstappen": {
+    "version": 1,
+    "observedAt": "2026-12-17T12:22:35.979Z",
+    "provenance": {
+      "testedEndpoint": "https://mcp.overstappen.nl/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 3,
+      "retainedCount": 3,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "compare-energy",
+          "description": "Genereert een interactieve energiecontract-vergelijkingswidget voor Nederland. Verplicht: `postcode` (formaat: 1234AB, zonder spaties) en `housenumber`. Elektriciteitslogica: - Bij een enkele meter: vul het totale verbruik in bij `electricityusagehigh` en laat `electricityusagelow` op 0 staan. - Bij een dubbele meter: verdeel het verbruik over `electricityusagehigh` (piek) en `electricityusagelow` (dal). - Gebruik dezelfde logica voor zonneopwekking bij `electricitysupplyhigh` en `electricitysupplylow`. Standaardwaarden: als het verbruik niet is opgegeven, gaat het systeem uit van 2500 kWh (pi",
+          "input": [
+            {
+              "name": "electricitysupplyhigh",
+              "type": "number",
+              "description": "Zonneopwekking piek of totale teruglevering",
+              "required": false
+            },
+            {
+              "name": "electricitysupplylow",
+              "type": "number",
+              "description": "Zonneopwekking dal",
+              "required": false
+            },
+            {
+              "name": "electricityusagehigh",
+              "type": "number",
+              "description": "Piekverbruik of totaalverbruik bij een enkele meter",
+              "required": false
+            },
+            {
+              "name": "electricityusagelow",
+              "type": "number",
+              "description": "Dalverbruik (alleen bij een dubbele meter)",
+              "required": false
+            },
+            {
+              "name": "gasusage",
+              "type": "number",
+              "description": "Gasverbruik in m3",
+              "required": false
+            },
+            {
+              "name": "housenumber",
+              "type": "string",
+              "description": "Huisnummer",
+              "required": true
+            },
+            {
+              "name": "housenumberaddition",
+              "type": "string",
+              "description": "Huisnummertoevoeging",
+              "required": false
+            },
+            {
+              "name": "postcode",
+              "type": "string",
+              "description": "Postcode (formaat: 1234AB)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "compare-health-insurance-policies",
+          "description": "Genereert een interactieve zorgverzekering-vergelijkingswidget voor Nederland. Alle parameters zijn optioneel, net als bij de energievergelijking: als de gebruiker ze niet opgeeft, gebruikt de tool standaardwaarden zodat er direct een resultaat getoond kan worden. `postcode` (formaat: 1234AB, standaard 1234AB), `birthdate` (formaat: YYYY-MM-DD, standaard 1990-01-01), `gender` (man of vrouw, standaard man), `deductible` (eigen risico, een van 400/500/600/700/800/900, standaard 400). De widget toont zorgverzekeraars met hun maandpremie, polisscore, dekkingsdetails en promotionele badges.",
+          "input": [
+            {
+              "name": "birthdate",
+              "type": "string",
+              "description": "Geboortedatum (YYYY-MM-DD). Standaard 1990-01-01 als niet opgegeven.",
+              "required": false
+            },
+            {
+              "name": "deductible",
+              "type": "string",
+              "description": "Eigen risico in euro's",
+              "required": false
+            },
+            {
+              "name": "gender",
+              "type": "string",
+              "description": "Geslacht van de verzekerde. Standaard 'man' als niet opgegeven.",
+              "required": false
+            },
+            {
+              "name": "postcode",
+              "type": "string",
+              "description": "Postcode (formaat: 1234AB). Standaard 1234AB als niet opgegeven.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "refresh-health-insurance-premiums",
+          "description": "Haalt bijgewerkte zorgverzekering premies op voor een ander eigen risico. Alleen bedoeld om vanuit de health-insurance-comparison widget aangeroepen te worden; produceert geen widget.",
+          "input": [
+            {
+              "name": "birthdate",
+              "type": "string",
+              "description": "Geboortedatum (YYYY-MM-DD). Standaard 1990-01-01 als niet opgegeven.",
+              "required": false
+            },
+            {
+              "name": "deductible",
+              "type": "string",
+              "description": "Eigen risico in euro's",
+              "required": false
+            },
+            {
+              "name": "gender",
+              "type": "string",
+              "description": "Geslacht van de verzekerde. Standaard 'man' als niet opgegeven.",
+              "required": false
+            },
+            {
+              "name": "postcode",
+              "type": "string",
+              "description": "Postcode (formaat: 1234AB). Standaard 1234AB als niet opgegeven.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "Energy Comparison Widget",
+          "description": "Interactive energy comparison widget"
+        },
+        {
+          "name": "Health Insurance Comparison Widget",
+          "description": "Interactive health insurance comparison widget"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "packindex": {
     "version": 1,
     "observedAt": "2026-12-07T19:45:13.722Z",
@@ -173735,6 +173903,635 @@
           "mimeType": "text/html+skybridge"
         }
       ]
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "ria-sign": {
+    "version": 1,
+    "observedAt": "2026-12-17T12:24:15.459Z",
+    "provenance": {
+      "testedEndpoint": "https://sign.riasistemas.com.br/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 20,
+      "retainedCount": 20,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "analyze_contract",
+          "description": "Analisa um texto de contrato com IA e extrai placeholders, roles e signatarios sugeridos. Util para pre-visualizar campos antes de enviar.",
+          "input": [
+            {
+              "name": "text",
+              "type": "string",
+              "description": "Texto completo do contrato (min 50 caracteres)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "cancel_envelope",
+          "description": "Cancela um envelope (documento para assinatura). Nao e possivel cancelar envelopes ja concluidos.",
+          "input": [
+            {
+              "name": "envelope_id",
+              "type": "string",
+              "description": "ID do envelope a cancelar",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "download_signed_pdf",
+          "description": "Retorna a URL para download do PDF assinado (so quando o envelope esta completo, todos assinaram). Se o usuario pedir \"o PDF assinado\" SEM dizer qual documento, chame SEM envelope_id: retorna a lista de documentos assinados, cada um marcado como \"liberado\" (download_url pronto) ou \"pagamento_pendente\" (payment_url para liberar). PERGUNTE ao usuario qual documento ele quer antes de entregar. Para liberados, entregue o download_url; para pendentes, envie o payment_url explicando que o pagamento libera o download.",
+          "input": [
+            {
+              "name": "envelope_id",
+              "type": "string",
+              "description": "ID do envelope. Omita para listar os documentos assinados disponiveis e perguntar ao usuario qual deseja.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximo de resultados por pagina (default 20, max 50).",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "description": "Offset para paginacao (default 0).",
+              "required": false
+            },
+            {
+              "name": "search",
+              "type": "string",
+              "description": "Opcional (so sem envelope_id): filtra por assunto do documento, nome do signatario ou telefone/WhatsApp do signatario (com ou sem DDI 55, aceita formatacao).",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "edit_template",
+          "description": "Edita um template existente usando IA. Descreva a alteracao desejada em linguagem natural.",
+          "input": [
+            {
+              "name": "edit",
+              "type": "string",
+              "description": "Descricao da alteracao (ex: \"Adicionar clausula de multa de 10%\")",
+              "required": true
+            },
+            {
+              "name": "template_id",
+              "type": "string",
+              "description": "ID do template a editar",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "generate_contract",
+          "description": "Gera um contrato/documento juridico completo usando IA. Retorna o texto com placeholders para revisao antes de enviar. Tipos: procuracao_simples, contrato_servicos, contrato_aluguel, contrato_compra_venda, declaracao, autorizacao, nda, recibo, contrato_emprestimo, personalizado.",
+          "input": [
+            {
+              "name": "description",
+              "type": "string",
+              "description": "Descricao adicional do documento (obrigatorio para tipo \"personalizado\")",
+              "required": false
+            },
+            {
+              "name": "type",
+              "type": "string",
+              "description": "Tipo do documento",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_envelope",
+          "description": "Obtem detalhes completos de um envelope: status, signatarios, documento, URLs de assinatura.",
+          "input": [
+            {
+              "name": "envelope_id",
+              "type": "string",
+              "description": "ID do envelope (ex: env_abc123)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_template",
+          "description": "Obtem detalhes de um modelo de contrato: texto, placeholders, roles dos signatarios.",
+          "input": [
+            {
+              "name": "template_id",
+              "type": "string",
+              "description": "ID do template",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_usage",
+          "description": "Consulta o uso atual do plano: documentos enviados, limite, plano ativo.",
+          "outputSchema": false
+        },
+        {
+          "name": "list_contacts",
+          "description": "Lista os contatos salvos do usuario (CRM). Utile para sugerir signatarios.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_envelopes",
+          "description": "Lista os envelopes (documentos enviados para assinatura) do usuario. Filtra por status e paginacao.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximo de resultados (default 20)",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "description": "Offset para paginacao",
+              "required": false
+            },
+            {
+              "name": "status",
+              "type": "string",
+              "description": "Filtrar por status: draft, sent, completed, cancelled",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_templates",
+          "description": "Lista os modelos de contrato salvos do usuario.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "request_upload_url",
+          "description": "Returns a pre-signed upload_url and a file_id. PUT the raw file bytes to upload_url (no Authorization header, session token is in the URL, one-shot, 10-min TTL, max 25MB). After PUT succeeds, pass file_id to send_document. If the PUT cannot be performed from the current environment, alternatives are: pass file_url to send_document/upload_file with an HTTPS URL you control (e.g. a pre-signed or temporary link), or the user can send the document directly from the dashboard at [REDACTED URI]",
+          "input": [
+            {
+              "name": "filename",
+              "type": "string",
+              "description": "Original filename (used for DOCX detection and audit). Optional.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "save_template",
+          "description": "Salva um novo modelo de contrato para reutilizacao futura.",
+          "input": [
+            {
+              "name": "category",
+              "type": "string",
+              "description": "Categoria (ex: aluguel, servicos)",
+              "required": false
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Nome do modelo",
+              "required": true
+            },
+            {
+              "name": "placeholders",
+              "type": "object",
+              "description": "Definicoes dos placeholders",
+              "required": false
+            },
+            {
+              "name": "suggested_signers",
+              "type": "array",
+              "description": "Signatarios sugeridos com roles",
+              "required": false
+            },
+            {
+              "name": "template_text",
+              "type": "string",
+              "description": "Texto do contrato com [PLACEHOLDERS]",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "send_contract_text",
+          "description": "Sends contract text for signature; the server uses AI to analyze it and extract placeholders and signer roles. Use when the text comes from an external source (e.g. pasted by the user) without a defined structure. When the document text was drafted in the conversation, prefer send_structured_contract: the template arrives ready, avoids the server-side AI round-trip and the result is deterministic. Sending is immediate and irreversible: each signer receives a real WhatsApp message as soon as the tool is called; there is no draft state. Requires explicit user approval: before calling, show the u",
+          "input": [
+            {
+              "name": "icp",
+              "type": "boolean",
+              "description": "Solicitar assinatura qualificada ICP-Brasil (sem certificado, assina normal). PADRAO DO PRODUTO: true",
+              "required": false
+            },
+            {
+              "name": "idPhoto",
+              "type": "boolean",
+              "description": "Exigir foto do documento de identidade (frente e verso). PADRAO DO PRODUTO: false — passe true só se o escritório exigir; com selfie eleva para assinatura avançada",
+              "required": false
+            },
+            {
+              "name": "otp",
+              "type": "boolean",
+              "description": "Exigir codigo OTP do signatario",
+              "required": false
+            },
+            {
+              "name": "reminders",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "selfie",
+              "type": "boolean",
+              "description": "PADRAO DO PRODUTO: true",
+              "required": false
+            },
+            {
+              "name": "signers",
+              "type": "array",
+              "required": true
+            },
+            {
+              "name": "subject",
+              "type": "string",
+              "description": "Titulo (opcional, IA infere do texto)",
+              "required": false
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "description": "Texto completo do contrato (min 50 caracteres)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "send_document",
+          "description": "Sends one OR MULTIPLE existing PDFs (up to 10) for electronic signature in a SINGLE envelope — the signer reviews ALL the documents and signs them in ONE act. Use this when the PDF(s) already exist. If the document text is being drafted in the conversation, use send_structured_contract instead. Sending is immediate and irreversible: each signer receives a real WhatsApp message as soon as the tool is called; there is no draft state. Requires explicit user approval: before calling, show the user the subject, the document file name(s) and every signer (name and phone) and wait for them to confirm",
+          "input": [
+            {
+              "name": "expires",
+              "type": "string",
+              "description": "Expiracao: \"30d\", \"7d\", ou ISO 8601",
+              "required": false
+            },
+            {
+              "name": "file_base64",
+              "type": "string",
+              "description": "Documento UNICO (legacy): PDF em base64 (< 100KB). Para multiplos docs use files[].",
+              "required": false
+            },
+            {
+              "name": "file_id",
+              "type": "string",
+              "description": "Documento UNICO (legacy): ID de upload_file (ex: upl_xxx). Para multiplos docs use files[].",
+              "required": false
+            },
+            {
+              "name": "file_url",
+              "type": "string",
+              "description": "Documento UNICO (legacy): URL publica HTTPS do PDF/DOCX. Para multiplos docs use files[].",
+              "required": false
+            },
+            {
+              "name": "filename",
+              "type": "string",
+              "description": "Nome do arquivo do documento unico. Obrigatorio com file_base64.",
+              "required": false
+            },
+            {
+              "name": "files",
+              "type": "array",
+              "description": "MULTIPLOS documentos no MESMO envelope (1-10), 1 ato de assinatura. Cada item: exatamente UMA fonte (file_id|file_url|file_base64) + filename. NAO misture com os campos file_id/file_url/file_base64 do topo.",
+              "required": false
+            },
+            {
+              "name": "icp",
+              "type": "boolean",
+              "description": "Solicitar assinatura qualificada ICP-Brasil (certificado digital). Signatarios sem certificado continuam com assinatura normal. PADRAO DO PRODUTO: true",
+              "required": false
+            },
+            {
+              "name": "idPhoto",
+              "type": "boolean",
+              "description": "Exigir foto do documento de identidade (frente e verso). PADRAO DO PRODUTO: false — passe true só se o escritório exigir; com selfie eleva para assinatura avançada",
+              "required": false
+            },
+            {
+              "name": "otp",
+              "type": "boolean",
+              "description": "Exigir codigo OTP (fator de posse) do signatario",
+              "required": false
+            },
+            {
+              "name": "reminders",
+              "type": "integer",
+              "description": "Lembretes automaticos via WhatsApp",
+              "required": false
+            },
+            {
+              "name": "selfie",
+              "type": "boolean",
+              "description": "Exigir selfie do signatario. PADRAO DO PRODUTO: true — passe false só se o escritório dispensar",
+              "required": false
+            },
+            {
+              "name": "signers",
+              "type": "array",
+              "description": "Signatarios (min. 1)",
+              "required": true
+            },
+            {
+              "name": "subject",
+              "type": "string",
+              "description": "Titulo do documento",
+              "required": true
+            },
+            {
+              "name": "webhookUrl",
+              "type": "string",
+              "description": "URL para notificacoes de eventos",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "send_reminder",
+          "description": "Sends a WhatsApp reminder to every signer of the envelope who has not signed yet. The reminder is sent immediately and cannot be recalled. Requires explicit user approval: before calling, show the user which signers will be reminded (get_envelope lists them) and wait for them to confirm.",
+          "input": [
+            {
+              "name": "envelope_id",
+              "type": "string",
+              "description": "ID do envelope",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "send_structured_contract",
+          "description": "Renders contract/document text (already drafted in the conversation) as a branded PDF and sends it for signature via WhatsApp. The server uses the provided template_text and placeholder configuration as-is, without running its own AI analysis. Preferred over send_contract_text when the document text is already written. Sending is immediate and irreversible: each signer receives a real WhatsApp message as soon as the tool is called; there is no draft state. Requires explicit user approval: before calling, show the user the final template_text, the signer list and the role/placeholder mapping an",
+          "input": [
+            {
+              "name": "documents",
+              "type": "array",
+              "description": "MULTI-DOC (até 10 documentos no MESMO envelope, 1 ato de assinatura). Use quando UM pedido deve gerar VÁRIOS documentos (ex: contrato + procuração + anexo). Cada item tem seu próprio template_text. NÃO misture com o template_text do topo. Os valores devem vir preenchidos (inline no texto, no `fields` do envelope, ou em `fields` do item) — a coleta de campos por-documento no Flow é evolução futura.",
+              "required": false
+            },
+            {
+              "name": "expires",
+              "type": "string",
+              "description": "Expiration: \"30d\", \"7d\", or ISO 8601",
+              "required": false
+            },
+            {
+              "name": "fields",
+              "type": "object",
+              "description": "Pre-filled placeholder values. Key = placeholder name, value = string. Useful for shared placeholders (VALOR, etc.) and any value already known. Only applied when suggested_signers is also provided; without it, pre-filled values are ignored.",
+              "required": false
+            },
+            {
+              "name": "icp",
+              "type": "boolean",
+              "description": "Request ICP-Brasil qualified signature (no cert → normal signature). PRODUCT DEFAULT: true",
+              "required": false
+            },
+            {
+              "name": "idPhoto",
+              "type": "boolean",
+              "description": "Require ID photo of signer (front and back). PRODUCT DEFAULT: false — pass true only if the firm requires it; with selfie raises to advanced signature",
+              "required": false
+            },
+            {
+              "name": "otp",
+              "type": "boolean",
+              "description": "Require OTP code from signer (possession factor)",
+              "required": false
+            },
+            {
+              "name": "placeholders",
+              "type": "object",
+              "description": "Placeholder configuration. Key = placeholder name (no brackets, UPPER_SNAKE_CASE). Value = { label, auto?, type?, input_type?, shared? }. Every [TOKEN] used in template_text must have an entry here — tokens without one render as \"___\" in the final PDF. Use ONE placeholder per datum: the same placeholder may appear multiple times in the text and every occurrence is replaced (e.g. a single [VALOR] formatted \"R$ X.XXX,XX (valor por extenso)\" instead of separate numeric/written placeholders). Witnesses may have placeholders but are not listed in suggested_signers.",
+              "required": false
+            },
+            {
+              "name": "reminders",
+              "type": "integer",
+              "description": "Automatic WhatsApp reminders",
+              "required": false
+            },
+            {
+              "name": "selfie",
+              "type": "boolean",
+              "description": "Require selfie of signer. PRODUCT DEFAULT: true — pass false only if the firm waives it",
+              "required": false
+            },
+            {
+              "name": "signers",
+              "type": "array",
+              "description": "Actual signers with contacts. Match each to a suggested_signers role via `role` field, or rely on order. Validate the count matches the document type before sending (see tool description).",
+              "required": true
+            },
+            {
+              "name": "subject",
+              "type": "string",
+              "description": "Document title",
+              "required": true
+            },
+            {
+              "name": "suggested_signers",
+              "type": "array",
+              "description": "Parties that sign, with their assigned placeholders. Order = signing order. Each placeholder name appears in exactly one role.",
+              "required": false
+            },
+            {
+              "name": "template_text",
+              "type": "string",
+              "description": "Full contract text with [PLACEHOLDERS] inline. Use \\n for line breaks. Min 50 chars, max 50000 chars.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "send_template",
+          "description": "Sends a document for signature from a saved template: fills the variable fields and sends it to the signers. Sending is immediate and irreversible: each signer receives a real WhatsApp message as soon as the tool is called; there is no draft state. Requires explicit user approval: before calling, show the user the template name, the field values and every signer (name and phone) and wait for them to confirm. An envelope that has not been signed yet can be cancelled with cancel_envelope.",
+          "input": [
+            {
+              "name": "fields",
+              "type": "object",
+              "description": "Valores pre-preenchidos para placeholders (chave: valor)",
+              "required": false
+            },
+            {
+              "name": "icp",
+              "type": "boolean",
+              "description": "Solicitar assinatura qualificada ICP-Brasil (sem certificado, assina normal). PADRAO DO PRODUTO: true",
+              "required": false
+            },
+            {
+              "name": "idPhoto",
+              "type": "boolean",
+              "description": "Exigir foto do documento de identidade (frente e verso). PADRAO DO PRODUTO: false — passe true só se o escritório exigir; com selfie eleva para assinatura avançada",
+              "required": false
+            },
+            {
+              "name": "otp",
+              "type": "boolean",
+              "description": "Exigir codigo OTP do signatario",
+              "required": false
+            },
+            {
+              "name": "reminders",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "selfie",
+              "type": "boolean",
+              "description": "PADRAO DO PRODUTO: true",
+              "required": false
+            },
+            {
+              "name": "signers",
+              "type": "array",
+              "required": true
+            },
+            {
+              "name": "subject",
+              "type": "string",
+              "description": "Titulo do documento (opcional, inferido do template)",
+              "required": false
+            },
+            {
+              "name": "template_id",
+              "type": "string",
+              "description": "ID do template salvo (ex: tpl_abc123)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "upgrade_plan",
+          "description": "Gera o link de pagamento (Stripe) para assinar ou fazer upgrade de plano do RIA Sign. Use quando: o plano esta acabando ou esgotou (plan_alert nas respostas de envio e no get_usage: quase_esgotado, creditos_quase_esgotados, esgotado ou creditos_esgotados), o usuario pedir upgrade, ou get_usage mostrar payment_required. Envie o checkout_url retornado ao usuario. Quem ja tem plano pago recebe um link que troca o plano dentro da mesma assinatura (mode plan_change): a pagina do Stripe mostra o valor, cobra so a diferenca proporcional aos dias restantes e mantem a data de renovacao. Quem nao tem pl",
+          "input": [
+            {
+              "name": "plan",
+              "type": "string",
+              "description": "Slug do plano desejado. Omita para sugestao automatica com base no uso do mes.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "upload_file",
+          "description": "Uploads a PDF or DOCX and returns a file_id reusable for 24h. Pass file_url for an HTTPS URL the server can fetch (recommended — use a URL you control, e.g. a pre-signed or temporary link), or file_base64 for small files (< 100KB only; larger base64 may truncate via tool args). For local files, prefer request_upload_url. The file_id can be reused across multiple envelopes via send_document.",
+          "input": [
+            {
+              "name": "file_base64",
+              "type": "string",
+              "description": "PDF em base64 (use file_url para arquivos > 100KB).",
+              "required": false
+            },
+            {
+              "name": "file_url",
+              "type": "string",
+              "description": "URL publica HTTPS do PDF/DOCX. Servidor faz o download.",
+              "required": false
+            },
+            {
+              "name": "filename",
+              "type": "string",
+              "description": "Nome do arquivo. Obrigatorio com file_base64.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 3,
+      "retainedCount": 3,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "Envelope Dashboard",
+          "description": "Painel interativo de envelopes com filtros, busca e detalhes"
+        },
+        {
+          "name": "Envelope Detail",
+          "description": "Detalhes do envelope com timeline de signatarios e acoes"
+        },
+        {
+          "name": "Usage Dashboard",
+          "description": "Visualizacao do uso do plano com grafico circular"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
     },
     "prompts": {
       "status": "unsupported",
