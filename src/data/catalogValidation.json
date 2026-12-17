@@ -20520,6 +20520,18 @@
     "protocolVersion": "2026-07-28"
   },
   {
+    "serverId": "liquilens-undertow",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-17T06:04:43.053Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://api.seiche.info/undertow/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://api.seiche.info/undertow/mcp",
+    "protocolVersion": "2026-07-28"
+  },
+  {
     "serverId": "phoneandcbd",
     "status": "online",
     "transport": "streamable-http",

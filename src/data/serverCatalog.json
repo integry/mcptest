@@ -72763,6 +72763,31 @@
     "homepageUrl": "https://liquilens.in/agents/"
   },
   {
+    "id": "liquilens-undertow",
+    "name": "LiquiLens Undertow",
+    "url": "https://api.seiche.info/undertow/mcp",
+    "browserAccess": "direct",
+    "description": "Market and crypto liquidity research: estimated exit cost for a stated size, venue depth and concentration, and an unwind watch. Estimates, never executable quotes. Anonymous use needs no key within a daily quota; paid access adds a token.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://liquilens-undertow.com/developers/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/liquilens-undertow.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-14",
+    "logoLicenseNote": "Locally generated LU monogram for a community submission; it is not an official LiquiLens Undertow mark.",
+    "homepageUrl": "https://liquilens-undertow.com/developers/"
+  },
+  {
     "id": "phoneandcbd",
     "name": "PHONE & CBD Storefront",
     "url": "https://phoneandcbd.fr/api/ucp/mcp",
