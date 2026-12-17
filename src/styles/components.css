@@ -3657,6 +3657,22 @@ pre.bg-light code {
   padding: var(--space-4) var(--space-5);
 }
 
+.release-protocol-coverage {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-1);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.release-protocol-coverage h3 {
+  margin: 0;
+  color: var(--text-color);
+  font-size: 1.0625rem;
+}
+
+.release-protocol-coverage p { margin: 0; }
+
 /* Keep the status visible in the icon and a subtle surface tint. */
 .release-decision-ready { background: color-mix(in srgb, var(--success-color) 6%, var(--card-bg)); }
 .release-decision-blocked { background: color-mix(in srgb, var(--danger-color) 6%, var(--card-bg)); }
