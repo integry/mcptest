@@ -62,7 +62,7 @@ export const useResourceAccess = (
          serverUrl,
          operation: `access resource ${finalUri}`
        });
-       const errorLogEntry: LogEntry = { type: 'error', data: `Failed to access resource ${finalUri}: ${errorDetails}`, timestamp: new Date().toLocaleTimeString() };
+       const errorLogEntry: LogEntry = { type: 'error', method: 'resources/read', data: `Failed to access resource ${finalUri}: ${errorDetails}`, timestamp: new Date().toLocaleTimeString() };
        addLogEntry(errorLogEntry);
        return errorLogEntry;
     }

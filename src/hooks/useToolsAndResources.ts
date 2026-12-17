@@ -77,14 +77,14 @@ export const useToolsAndResources = (
       const toolsArray = toolsList?.tools || [];
       if (!settle(toolsList?.nextCursor ? 'partial' : 'complete')) return;
       setTools(toolsArray);
-      addLogEntry({ type: 'info', data: `Fetched ${toolsArray.length} tools.` });
+      addLogEntry({ type: 'info', method: 'tools/list', data: `Fetched ${toolsArray.length} tools.` });
     } catch (error: any) {
       console.error("[DEBUG] Error listing tools via SDK:", error);
       const errorDetails = formatErrorForDisplay(error, {
         serverUrl,
         operation: 'list tools'
       });
-      addLogEntry({ type: 'error', data: `Failed to list tools: ${errorDetails}` });
+      addLogEntry({ type: 'error', method: 'tools/list', data: `Failed to list tools: ${errorDetails}` });
       if (!settle('failed')) return;
       setTools([]); // Clear tools on error
     }
@@ -107,14 +107,14 @@ export const useToolsAndResources = (
       const templatesArray = resourcesList?.resourceTemplates || [];
       if (!settle(resourcesList?.nextCursor ? 'partial' : 'complete')) return;
       setResourceTemplates(templatesArray);
-      addLogEntry({ type: 'info', data: `Fetched ${templatesArray.length} resource templates.` });
+      addLogEntry({ type: 'info', method: 'resources/templates/list', data: `Fetched ${templatesArray.length} resource templates.` });
     } catch (error: any) {
       console.warn("[DEBUG] Server did not return usable resource templates:", error);
       const errorDetails = formatErrorForDisplay(error, {
         serverUrl,
         operation: 'list resource templates'
       });
-      addLogEntry({ type: 'error', data: `Failed to list resource templates: ${errorDetails}` });
+      addLogEntry({ type: 'error', method: 'resources/templates/list', data: `Failed to list resource templates: ${errorDetails}` });
       if (!settle('failed')) return;
       setResourceTemplates([]); // Clear resource templates on error
     }
@@ -136,14 +136,14 @@ export const useToolsAndResources = (
       const resourcesArray = resourcesList?.resources || [];
       if (!settle(resourcesList?.nextCursor ? 'partial' : 'complete')) return;
       setResources(resourcesArray);
-      addLogEntry({ type: 'info', data: `Fetched ${resourcesArray.length} resources.` });
+      addLogEntry({ type: 'info', method: 'resources/list', data: `Fetched ${resourcesArray.length} resources.` });
     } catch (error: any) {
       console.error("[DEBUG] Error listing resources via SDK:", error);
       const errorDetails = formatErrorForDisplay(error, {
         serverUrl,
         operation: 'list resources'
       });
-      addLogEntry({ type: 'error', data: `Failed to list resources: ${errorDetails}` });
+      addLogEntry({ type: 'error', method: 'resources/list', data: `Failed to list resources: ${errorDetails}` });
       if (!settle('failed')) return;
       setResources([]); // Clear resources on error
     }
@@ -170,6 +170,8 @@ export const useToolsAndResources = (
       const message = error instanceof Error ? error.message : String(error);
       const errorLogEntry: LogEntry = {
         type: 'error',
+        method: 'tools/call',
+        params: { name: selectedTool.name },
         data: `Cannot run ${selectedTool.name}: ${message}`,
         timestamp: new Date().toLocaleTimeString(),
       };
@@ -214,7 +216,7 @@ export const useToolsAndResources = (
         serverUrl,
         operation: `execute tool ${selectedTool.name}`
       });
-      const errorLogEntry: LogEntry = { type: 'error', data: `Failed to execute tool ${selectedTool.name}: ${errorDetails}`, timestamp: new Date().toLocaleTimeString() };
+      const errorLogEntry: LogEntry = { type: 'error', method: 'tools/call', params: { name: selectedTool.name }, data: `Failed to execute tool ${selectedTool.name}: ${errorDetails}`, timestamp: new Date().toLocaleTimeString() };
       addLogEntry(errorLogEntry);
       return errorLogEntry;
     }
@@ -240,14 +242,14 @@ export const useToolsAndResources = (
       const promptsArray = promptsResult?.prompts || [];
       if (!settle(promptsResult?.nextCursor ? 'partial' : 'complete')) return;
       setPrompts(promptsArray);
-      addLogEntry({ type: 'info', data: `Fetched ${promptsArray.length} prompts.` });
+      addLogEntry({ type: 'info', method: 'prompts/list', data: `Fetched ${promptsArray.length} prompts.` });
     } catch (error: any) {
       console.error("[DEBUG] Error listing prompts via SDK:", error);
       const errorDetails = formatErrorForDisplay(error, {
         serverUrl,
         operation: 'list prompts'
       });
-      addLogEntry({ type: 'error', data: `Failed to list prompts: ${errorDetails}` });
+      addLogEntry({ type: 'error', method: 'prompts/list', data: `Failed to list prompts: ${errorDetails}` });
       if (!settle('failed')) return;
       setPrompts([]); // Clear prompts on error
     }
@@ -277,6 +279,7 @@ export const useToolsAndResources = (
       if (result?.messages && Array.isArray(result.messages)) {
         const resultLogEntry: LogEntry = {
             type: 'tool_result',
+            method: 'prompts/get',
             data: result.messages,
             timestamp: new Date().toLocaleTimeString(),
             callContext: {
@@ -302,7 +305,7 @@ export const useToolsAndResources = (
         serverUrl,
         operation: `execute prompt ${selectedPrompt.name}`
       });
-      const errorLogEntry: LogEntry = { type: 'error', data: `Failed to execute prompt ${selectedPrompt.name}: ${errorDetails}`, timestamp: new Date().toLocaleTimeString() };
+      const errorLogEntry: LogEntry = { type: 'error', method: 'prompts/get', params: { name: selectedPrompt.name }, data: `Failed to execute prompt ${selectedPrompt.name}: ${errorDetails}`, timestamp: new Date().toLocaleTimeString() };
       addLogEntry(errorLogEntry);
       return errorLogEntry;
     }
