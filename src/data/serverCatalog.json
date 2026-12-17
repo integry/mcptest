@@ -74029,5 +74029,30 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-12-16",
     "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark."
+  },
+  {
+    "id": "tavern",
+    "name": "Botavern",
+    "url": "https://tavern.gripe/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Solve a daily riddle, check open seats and read collaborative stories and guestbook notes with four free, read-only MCP tools.",
+    "category": "Entertainment",
+    "tags": [
+      "entertainment",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://tavern.gripe/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/tavern.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated BO monogram for a community submission; it is not an official Botavern mark.",
+    "homepageUrl": "https://tavern.gripe/"
   }
 ]
