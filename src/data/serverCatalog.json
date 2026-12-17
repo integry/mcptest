@@ -74004,7 +74004,7 @@
     "name": "Health Vietnam",
     "url": "https://healthvietnam.com/mcp",
     "browserAccess": "direct",
-    "description": "Read-only multilingual medical knowledge search across 8 languages, 2-level medical knowledge graph, and 37 stateless clinical calculators (WHO Asia-Pacific BMI/TDEE, CKD-EPI 2021 eGFR, FIB-4, ADAG HbA1c, lipids, blood pressure; informational, non-diagnostic). No authentication required.",
+    "description": "Read-only multilingual medical knowledge search across 8 languages, 2-level medical knowledge graph, and stateless clinical calculators (WHO Asia-Pacific BMI/TDEE, CKD-EPI 2021 eGFR, FIB-4, ADAG HbA1c, lipids, blood pressure; informational, non-diagnostic). No authentication required.",
     "category": "Reference",
     "tags": [
       "health",
