@@ -1613,3 +1613,51 @@ Fourteen records use a publisher source: Zomato, Runway Dev, Beautiful.ai, Justw
 ChatGPT listings were added for Runway Dev, Beautiful.ai, Helena, Copilot Money, Opus Growth, Jetpost, SuperMe, Subframe, Rhizome AI and Zoom Whiteboard. Each URL was checked against the public release record at `https://chatgpt.com/backend-anon/ps/plugins/<listing-id>`. Helena's release declares `/api/mcp/chatgpt`, which is recorded as an alternative. The Melio listing was not added because Melio was dropped.
 
 Scores use the Claude ranking snapshot of December 17, 2026 (22,392 rows) and `Math.round(100 * (22392 - rank) / 22392)`. No existing score changed. The Zoho CRM and Zoho Books shared routes are left for a separate follow-up.
+
+## Logo backfill batch 2
+
+GitHub issue [#878](https://github.com/integry/mcptest/issues/878) tracks this backfill. Batch 1 ([#834](https://github.com/integry/mcptest/pull/834)) replaced the `mercury`, `valyu`, `logrocket` and `qrcodekit` monograms. This batch replaces 27 more `generated-fallback` monograms with official marks retrieved on December 18, 2026. Only logo files, the logo fields of these records and a few descriptions changed; endpoints and auth fields are unchanged.
+
+Every SVG has a `viewBox` and contains no scripts, event handlers, external references or embedded rasters. PNG transparency was checked pixel by pixel, not only by color type: each accepted PNG has fully transparent corners.
+
+| Catalog entry | File | `logoSourceKind` | Source | Changes to the asset |
+|---|---|---|---|---|
+| `dashthis` | SVG | `official-site` | `https://dashthis.com/safari-pinned-tab.svg` | XML prolog, DOCTYPE and potrace metadata removed; fill set to `#17ccb0`, the `mask-icon` color on dashthis.com |
+| `keywordseverywhere` | SVG | `official-site` | `https://keywordseverywhere.com/safari-pinned-tab.svg` | XML prolog, DOCTYPE and potrace metadata removed |
+| `bob-tools` | PNG 192 px | `official-site` | `https://bob.tools/icon.png` | None |
+| `sololemonx` | PNG 512 px | `official-site` | `https://sololemonx.com/favicon/android-chrome-512x512.png` | None |
+| `sololemonx-wall` | PNG 512 px | `official-site` | `https://wall.sololemonx.com/favicon/android-chrome-512x512.png` | None |
+| 16 `govbot-*` records | SVG | `official-site` | `https://<subdomain>.govbot.ai/favicon.svg`; `https://govbot.ai/assets/favicon.svg` for `disasters`, `water`, `counties` and `legislation`, whose `/favicon.svg` returns 404 | None. All 13 files served were byte-identical (the same star mark) |
+| `grep` | SVG | `simple-icons` | `https://github.com/simple-icons/simple-icons/blob/16.38.0/icons/vercel.svg` | None. Grep is a Vercel product ([Vercel acquires Grep](https://vercel.com/blog/vercel-acquires-grep)), and the catalog lists it as "Grep by Vercel" |
+| `pandavideo` | PNG 512 px | `official-site` | `https://framerusercontent.com/images/QSlQutGeKdyiHN1gTBi5ShezLg.png` (the icon `pandavideo.com` declares) | Downscaled from 1080 px to 512 px |
+| `higgsfield` | PNG 512 px | `official-site` | `https://higgsfield.ai/pwa/icon-512.png` | None |
+| `windsor-ai` | PNG 310 px | `official-site` | `https://windsor.ai/wp-content/uploads/2020/02/favicon-310.png` | None |
+| `hyperframes` | SVG | `official-site` | `https://hyperframes.heygen.com/favicon.svg` | None |
+| `tally` | SVG | `official-site` | `https://tally.so/favicon.svg` | None |
+
+The `sololemonx` `apple-touch-icon.png` files suggested in the issue are opaque. The 512 px web-app icons in the sites' manifests are used instead.
+
+### Descriptions
+
+Descriptions were checked against the publisher pages. Each govbot description now ends with "No account or sign-in is required.", as each govbot site states. These descriptions now name the auth method:
+
+- `dashthis`: OAuth sign-in with a DashThis login ([dashthis.com/mcp](https://dashthis.com/mcp/)).
+- `keywordseverywhere`: read-only tools behind OAuth sign-in with an e-mail one-time code ([setup guide](https://mcp.keywordseverywhere.com/docs/claude)).
+- `pandavideo`: OAuth, or a Panda Video API key in the `Authorization` header ([MCP reference](https://docs.pandavideo.com/reference/mcp)). The reference shows the header value as `panda-<key>`, while the record's optional `requiredHeaders` template is `Bearer <PANDAVIDEO_API_KEY>`. Auth fields are out of scope here, so the template is left for a follow-up.
+- `bob-tools`: the tool list is anonymous, and the publisher documents OAuth 2.0 sign-in for account data ([bob.tools/mcp](https://bob.tools/mcp/)).
+
+### Skipped candidates
+
+| Candidate | Reason |
+|---|---|
+| `versium` | `versium.com` returned HTTP 429. The only icon on `reach-help.versium.com` besides `favicon.ico` is a 180 px `apple-touch-icon.png` with no alpha channel. |
+| `vestd` | The only site icon is a 100 px PNG with no alpha channel, and `/favicon.svg` returns 404. |
+| `wispr-flow` | The 256 px touch icon is opaque, and the transparent favicon is 48 px, under the 128 px minimum. No SVG. |
+| `mobbin` | `favicon.svg` embeds a base64 JPEG, and `apple-touch-icon.png` is opaque. |
+| `metricool` | The 512 px web-app icon fills the canvas: only its anti-aliased edge pixels are not fully opaque. No SVG. |
+| `typeform` | `favicon.ico` and an opaque 256 px touch icon. |
+| `ticktick` | `favicon.ico` and opaque touch icons. No SVG or manifest. |
+| `zoho-crm`, `zoho-desk`, `zoho-books` | The product pages serve only `favicon.ico`. The only SVG is a 139×44 product wordmark, unreadable in the 40 px square logo slot. |
+| `tableau-cloud` | `tableau.com` returned HTTP 403. Simple Icons has no `tableau.svg` at 16.38.0 or 15.0.0, and Tableau is a Salesforce brand. |
+| `healthvietnam` | Not on master (still in open PR #864). |
+| Earlier rejects (`axiom`, `greptile`, `beehiiv`, `motherduck`, `alpha-vantage`, `descope`, `feedhive`, `octolens`, `octoparse`, `zeroheight`, `telerivet`, `jitsu`, `unstoppabledomains`, `elfsight`, `gitmcp`, `unlayer`, `salesforce`) | Not retried. No new official asset was found. |

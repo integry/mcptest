@@ -7164,6 +7164,96 @@
       "items": []
     }
   },
+  "ai-verify": {
+    "version": 1,
+    "observedAt": "2026-12-17T18:04:35.721Z",
+    "provenance": {
+      "testedEndpoint": "https://ai-verify-web-beta.pointypivot1024.chatgpt.site/api/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "verify_draft_quotes",
+          "description": "Supply one public/fictional source passage and a draft. Select up to 12 explicitly double-quoted spans and check literal agreement. Returns draft offsets and checked/unchecked scope. Failed quotes may include an advisory unmodified source passage candidate; it does not upgrade FAIL. Quotes in titles, examples and code are candidates too. No quotes, unbalanced delimiters or excess spans return UNKNOWN and zero checks. Does not fetch sources, check attribution or unquoted claims, or judge truth/meaning. Source text is processed on this server; never send secrets.",
+          "input": [
+            {
+              "name": "draft",
+              "type": "string",
+              "description": "Draft prose containing up to 12 explicitly double-quoted spans. Unquoted claims and single quotes are not checked. No code/Markdown parsing: quoted titles, examples and code strings are also candidates.",
+              "required": true
+            },
+            {
+              "name": "public_or_synthetic",
+              "type": "boolean",
+              "description": "Only public or synthetic text. Never send secrets or customer documents.",
+              "required": true
+            },
+            {
+              "name": "source_text",
+              "type": "string",
+              "description": "One source passage already obtained by the caller. No URL fetching.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "verify_source_text",
+          "description": "Compare selected quotations and full numeric/date fields against one supplied public/fictional source passage. Include currency/units in the expected value and unique before/after anchors for numbers/dates. Ambiguous or unsupported fields remain UNKNOWN. Failed quotes may include an advisory unmodified source passage candidate; similarity is not verification. Literal/anchored agreement only: not truth, meaning or authenticity. No source fetching or unit conversion. Input is processed on this server. Never send secrets.",
+          "input": [
+            {
+              "name": "checks",
+              "type": "array",
+              "required": true
+            },
+            {
+              "name": "public_or_synthetic",
+              "type": "boolean",
+              "description": "Public or fictional input only; never send personal, confidential or credential data.",
+              "required": true
+            },
+            {
+              "name": "text",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "aiapply": {
     "version": 1,
     "observedAt": "2026-12-07T19:44:50.192Z",
@@ -83556,6 +83646,150 @@
           "mimeType": "text/html+skybridge"
         }
       ]
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
+  "globalreferenceframework": {
+    "version": 1,
+    "observedAt": "2026-12-18T10:16:00.384Z",
+    "provenance": {
+      "testedEndpoint": "https://globalreferenceframework.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 6,
+      "retainedCount": 6,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "fetch",
+          "description": "Read the complete article as plain text, including FAQ, source links and attribution. Pass the exact document ID from search, including /language.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "An id from search, e.g. policy-rate/ja.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_article",
+          "description": "Get one GRF article, including sections, lists, tables, FAQ, sources, dates and revision.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Topic slug without /language, e.g. policy-rate.",
+              "required": true
+            },
+            {
+              "name": "lang",
+              "type": "string",
+              "description": "Required edition language. No implicit fallback.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_definition",
+          "description": "Get the definition of one GRF topic with its numbered sources and verification date.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Topic slug without /language, e.g. policy-rate.",
+              "required": true
+            },
+            {
+              "name": "lang",
+              "type": "string",
+              "description": "Required edition language. No implicit fallback.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_faq",
+          "description": "Retrieve questions and answers with their referenced sources for a single GRF edition.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Topic slug without /language, e.g. policy-rate.",
+              "required": true
+            },
+            {
+              "name": "lang",
+              "type": "string",
+              "description": "Required edition language. No implicit fallback.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_sources",
+          "description": "Get the numbered bibliography and source URLs for one GRF edition. Use source_id within the same revision only.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Topic slug without /language, e.g. policy-rate.",
+              "required": true
+            },
+            {
+              "name": "lang",
+              "type": "string",
+              "description": "Required edition language. No implicit fallback.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "search",
+          "description": "Find up to 30 published editions by title, title fragment, or topic slug. Use a concise term such as 政策金利, policy rate, or tipo de interés oficial. Each id includes its language, e.g. policy-rate/ja.",
+          "input": [
+            {
+              "name": "query",
+              "type": "string",
+              "description": "A title, part of a title or topic ID.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
     },
     "resourceTemplates": {
       "status": "unsupported",

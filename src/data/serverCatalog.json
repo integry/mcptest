@@ -2775,9 +2775,10 @@
     "requiresOAuth": false,
     "authType": "none",
     "logoUrl": "/server-logos/grep.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-10-20",
-    "logoLicenseNote": "Locally generated GR monogram because no reusable publisher asset with clear third-party usage terms was identified; it is not an official Grep mark.",
+    "logoSourceUrl": "https://github.com/simple-icons/simple-icons/blob/16.38.0/icons/vercel.svg",
+    "logoSourceKind": "simple-icons",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Vercel mark from Simple Icons version 16.38.0, used because Grep is a Vercel product (vercel.com/blog/vercel-acquires-grep); trademark rights remain with Vercel.",
     "homepageUrl": "https://grep.app"
   },
   {
@@ -12915,7 +12916,7 @@
     "id": "dashthis",
     "name": "DashThis",
     "url": "https://mcp.dashthis.com",
-    "description": "Read marketing dashboards and reporting data from DashThis.",
+    "description": "Reads marketing dashboards and reporting data from a DashThis account. Requires OAuth sign-in with a DashThis login.",
     "category": "Analytics",
     "tags": [
       "marketing",
@@ -12931,9 +12932,10 @@
     "authType": "oauth",
     "exactEndpointOnly": true,
     "logoUrl": "/server-logos/dashthis.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-10-25",
-    "logoLicenseNote": "Locally generated monogram; not an official DashThis mark.",
+    "logoSourceUrl": "https://dashthis.com/safari-pinned-tab.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official DashThis pinned-tab icon from dashthis.com, with the XML prolog, DOCTYPE and tracing metadata removed and the fill set to the #17ccb0 mask-icon color the site declares; trademark rights remain with DashThis.",
     "homepageUrl": "https://dashthis.com/mcp/",
     "registryName": "com.dashthis/mcp",
     "registryVersion": "1.0.0",
@@ -13321,7 +13323,7 @@
     "id": "keywordseverywhere",
     "name": "Keywords Everywhere",
     "url": "https://mcp.keywordseverywhere.com/mcp",
-    "description": "Retrieve keyword search volume, advertising metrics, ranking keywords and backlink data.",
+    "description": "Retrieves keyword search volume, advertising metrics, ranking keywords and backlink data. Every tool is read-only. Requires OAuth sign-in with a Keywords Everywhere account (e-mail one-time code).",
     "category": "Analytics",
     "tags": [
       "seo",
@@ -13337,9 +13339,10 @@
     "authType": "oauth",
     "exactEndpointOnly": true,
     "logoUrl": "/server-logos/keywordseverywhere.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-10-25",
-    "logoLicenseNote": "Locally generated monogram; not an official Keywords Everywhere mark.",
+    "logoSourceUrl": "https://keywordseverywhere.com/safari-pinned-tab.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official Keywords Everywhere pinned-tab icon from keywordseverywhere.com, with the XML prolog, DOCTYPE and tracing metadata removed; trademark rights remain with Keywords Everywhere.",
     "homepageUrl": "https://mcp.keywordseverywhere.com/docs/claude",
     "registryName": "com.keywordseverywhere/keywords-everywhere",
     "registryVersion": "2.0.0",
@@ -13729,7 +13732,7 @@
     "id": "pandavideo",
     "name": "Panda Video",
     "url": "https://mcp.pandavideo.com/mcp",
-    "description": "Manage Panda Video uploads, video settings, subtitles and hosting analytics.",
+    "description": "Manages Panda Video videos, folders, playlists, live streams, subtitles, AI features and analytics. Requires OAuth sign-in, or a Panda Video API key in the Authorization header.",
     "category": "Cloud",
     "tags": [
       "video",
@@ -13744,10 +13747,11 @@
     "requiresOAuth": true,
     "authType": "oauth",
     "exactEndpointOnly": true,
-    "logoUrl": "/server-logos/pandavideo.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-10-25",
-    "logoLicenseNote": "Locally generated monogram; not an official Panda Video mark.",
+    "logoUrl": "/server-logos/pandavideo.png",
+    "logoSourceUrl": "https://framerusercontent.com/images/QSlQutGeKdyiHN1gTBi5ShezLg.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official Panda Video site icon referenced by pandavideo.com, downscaled from 1080 px to 512 px; trademark rights remain with Panda Video.",
     "homepageUrl": "https://www.pandavideo.com",
     "registryName": "com.pandavideo/mcp",
     "registryVersion": "2.1.0",
@@ -22277,10 +22281,11 @@
       "Data sources must first be connected in the user's Windsor.ai account. Actions that start or raise ad spend need an explicit confirmation.",
       "Use the origin root for the main Windsor.ai server. The Facebook Ads and social media variants use their own paths."
     ],
-    "logoUrl": "/server-logos/windsor-ai.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-20",
-    "logoLicenseNote": "Locally generated WA monogram; it is not an official Windsor.ai mark.",
+    "logoUrl": "/server-logos/windsor-ai.png",
+    "logoSourceUrl": "https://windsor.ai/wp-content/uploads/2020/02/favicon-310.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official Windsor.ai site icon from windsor.ai; trademark rights remain with Windsor.ai.",
     "homepageUrl": "https://windsor.ai"
   },
   {
@@ -22399,9 +22404,10 @@
       "HeyGen's general avatar and video server (mcp.heygen.com/mcp, listed in ChatGPT) is a different server."
     ],
     "logoUrl": "/server-logos/hyperframes.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-20",
-    "logoLicenseNote": "Locally generated HF monogram; it is not an official HeyGen mark.",
+    "logoSourceUrl": "https://hyperframes.heygen.com/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official HyperFrames site icon from hyperframes.heygen.com; trademark rights remain with HeyGen.",
     "homepageUrl": "https://hyperframes.heygen.com"
   },
   {
@@ -25204,9 +25210,10 @@
       "A Tally API key (tly-...) also works as a bearer token on the same URL."
     ],
     "logoUrl": "/server-logos/tally.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-20",
-    "logoLicenseNote": "Locally generated TA monogram; it is not an official Tally mark.",
+    "logoSourceUrl": "https://tally.so/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official Tally site icon from tally.so; trademark rights remain with Tally.",
     "homepageUrl": "https://tally.so"
   },
   {
@@ -57468,10 +57475,11 @@
       "reviewedAt": "2026-11-27",
       "evidenceUrl": "https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-connect-higgsfield-to-ai-agent"
     },
-    "logoUrl": "/server-logos/higgsfield.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-27",
-    "logoLicenseNote": "Locally generated monogram for Higgsfield. This monogram is not an official mark."
+    "logoUrl": "/server-logos/higgsfield.png",
+    "logoSourceUrl": "https://higgsfield.ai/pwa/icon-512.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official Higgsfield web-app icon from higgsfield.ai; trademark rights remain with Higgsfield."
   },
   {
     "id": "remote-desktop-commander",
@@ -63194,7 +63202,7 @@
     "id": "bob-tools",
     "name": "Bob Tools",
     "url": "https://api.bob.tools/mcp",
-    "description": "Browse files, work with tables and records, and build apps in BoB Tools. The tool list is available without signing in.",
+    "description": "Browse files, work with tables and records, and build apps in BoB Tools. The tool list is available without signing in; the publisher documents OAuth 2.0 sign-in with a BoB Tools account for account data.",
     "category": "Productivity",
     "tags": [
       "records",
@@ -63229,10 +63237,11 @@
     "caveats": [
       "Each endpoint listed 13 tools. The primary lists bob_records and the alternative lists query_records."
     ],
-    "logoUrl": "/server-logos/bob-tools.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoUrl": "/server-logos/bob-tools.png",
+    "logoSourceUrl": "https://bob.tools/icon.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official BoB Tools site icon from bob.tools; trademark rights remain with BoB Tools.",
     "homepageUrl": "https://bob.tools/mcp/"
   },
   {
@@ -63283,7 +63292,7 @@
     "id": "govbot-disaster-history",
     "name": "GovBot Disaster History",
     "url": "https://disasters.govbot.ai/mcp",
-    "description": "Search flood events, disaster declarations, public assistance projects, and flood insurance claims.",
+    "description": "Search flood events, disaster declarations, public assistance projects, and flood insurance claims. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63318,16 +63327,17 @@
       }
     ],
     "logoUrl": "/server-logos/govbot-disaster-history.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://govbot.ai/assets/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from govbot.ai (disasters.govbot.ai serves no icon of its own); trademark rights remain with GovBot.",
     "homepageUrl": "https://disasters.govbot.ai/"
   },
   {
     "id": "govbot-weather-water-floods",
     "name": "GovBot Weather, Water, and Floods",
     "url": "https://water.govbot.ai/mcp",
-    "description": "Look up weather forecasts, active alerts, rainfall estimates, river gauges, and county flood studies.",
+    "description": "Look up weather forecasts, active alerts, rainfall estimates, river gauges, and county flood studies. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63363,16 +63373,17 @@
       }
     ],
     "logoUrl": "/server-logos/govbot-weather-water-floods.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://govbot.ai/assets/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from govbot.ai (water.govbot.ai serves no icon of its own); trademark rights remain with GovBot.",
     "homepageUrl": "https://water.govbot.ai/"
   },
   {
     "id": "govbot-county-hazards",
     "name": "GovBot County Hazards",
     "url": "https://counties.govbot.ai/mcp",
-    "description": "Find county hazard and resilience profiles, flood studies, and flood insurance program status.",
+    "description": "Find county hazard and resilience profiles, flood studies, and flood insurance program status. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63407,16 +63418,17 @@
       }
     ],
     "logoUrl": "/server-logos/govbot-county-hazards.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://govbot.ai/assets/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from govbot.ai (counties.govbot.ai serves no icon of its own); trademark rights remain with GovBot.",
     "homepageUrl": "https://counties.govbot.ai/"
   },
   {
     "id": "govbot-earthquakes-landslides",
     "name": "GovBot Earthquakes and Landslides",
     "url": "https://earthquakes.govbot.ai/mcp",
-    "description": "Search earthquake and landslide records near a point and summarize earthquake activity for an area.",
+    "description": "Search earthquake and landslide records near a point and summarize earthquake activity for an area. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63452,16 +63464,17 @@
       }
     ],
     "logoUrl": "/server-logos/govbot-earthquakes-landslides.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://earthquakes.govbot.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from earthquakes.govbot.ai, identical to the govbot.ai icon; trademark rights remain with GovBot.",
     "homepageUrl": "https://earthquakes.govbot.ai/"
   },
   {
     "id": "govbot-structure-inventory",
     "name": "GovBot Structure Inventory",
     "url": "https://structures.govbot.ai/mcp",
-    "description": "Summarize structure records by location or census geography and retrieve sample records.",
+    "description": "Summarize structure records by location or census geography and retrieve sample records. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63496,16 +63509,17 @@
       }
     ],
     "logoUrl": "/server-logos/govbot-structure-inventory.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://structures.govbot.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from structures.govbot.ai, identical to the govbot.ai icon; trademark rights remain with GovBot.",
     "homepageUrl": "https://structures.govbot.ai/"
   },
   {
     "id": "govbot-data-catalogs-stats",
     "name": "GovBot Data Catalogs and Statistics",
     "url": "https://stats.govbot.ai/mcp",
-    "description": "Search Data.gov and query public datasets from FEMA, the Census Bureau, and the Bureau of Labor Statistics.",
+    "description": "Search Data.gov and query public datasets from FEMA, the Census Bureau, and the Bureau of Labor Statistics. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63540,16 +63554,17 @@
       }
     ],
     "logoUrl": "/server-logos/govbot-data-catalogs-stats.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://stats.govbot.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from stats.govbot.ai, identical to the govbot.ai icon; trademark rights remain with GovBot.",
     "homepageUrl": "https://stats.govbot.ai/"
   },
   {
     "id": "govbot-product-recalls",
     "name": "GovBot Product Recalls",
     "url": "https://recalls.govbot.ai/mcp",
-    "description": "Search food, drug, device, and vehicle recalls, and look up vehicle information by VIN.",
+    "description": "Search food, drug, device, and vehicle recalls, and look up vehicle information by VIN. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63584,16 +63599,17 @@
       }
     ],
     "logoUrl": "/server-logos/govbot-product-recalls.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://recalls.govbot.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from recalls.govbot.ai, identical to the govbot.ai icon; trademark rights remain with GovBot.",
     "homepageUrl": "https://recalls.govbot.ai/"
   },
   {
     "id": "govbot-organization-records",
     "name": "GovBot Organization Records",
     "url": "https://records.govbot.ai/mcp",
-    "description": "Look up organizations, SEC filings, federal awards, and enforcement records.",
+    "description": "Look up organizations, SEC filings, federal awards, and enforcement records. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63631,16 +63647,17 @@
       "The primary reports govbot-records and the alternative reports govbot-records-openai. Both list the same 5 tool names."
     ],
     "logoUrl": "/server-logos/govbot-organization-records.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://records.govbot.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from records.govbot.ai, identical to the govbot.ai icon; trademark rights remain with GovBot.",
     "homepageUrl": "https://records.govbot.ai/"
   },
   {
     "id": "govbot-bills-regulations",
     "name": "GovBot Bills and Regulations",
     "url": "https://legislation.govbot.ai/mcp",
-    "description": "Find congressional bills, federal regulations, Federal Register notices, and rulemaking documents.",
+    "description": "Find congressional bills, federal regulations, Federal Register notices, and rulemaking documents. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63675,16 +63692,17 @@
       }
     ],
     "logoUrl": "/server-logos/govbot-bills-regulations.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://govbot.ai/assets/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from govbot.ai (legislation.govbot.ai serves no icon of its own); trademark rights remain with GovBot.",
     "homepageUrl": "https://legislation.govbot.ai/"
   },
   {
     "id": "govbot-tides-terrain",
     "name": "GovBot Tides and Terrain",
     "url": "https://tides.govbot.ai/mcp",
-    "description": "Find tide stations, observed and predicted water levels, ground elevations, and watersheds.",
+    "description": "Find tide stations, observed and predicted water levels, ground elevations, and watersheds. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63722,16 +63740,17 @@
       "The primary reports govbot-tides-elevation-watersheds and the alternative reports govbot-tides-terrain. Both list the same 6 tool names."
     ],
     "logoUrl": "/server-logos/govbot-tides-terrain.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://tides.govbot.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from tides.govbot.ai, identical to the govbot.ai icon; trademark rights remain with GovBot.",
     "homepageUrl": "https://tides.govbot.ai/"
   },
   {
     "id": "govbot-community-designations",
     "name": "GovBot Community Designations",
     "url": "https://designations.govbot.ai/mcp",
-    "description": "Look up public community designations by point, address, or census tract.",
+    "description": "Look up public community designations by point, address, or census tract. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63766,16 +63785,17 @@
       }
     ],
     "logoUrl": "/server-logos/govbot-community-designations.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://designations.govbot.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from designations.govbot.ai, identical to the govbot.ai icon; trademark rights remain with GovBot.",
     "homepageUrl": "https://designations.govbot.ai/"
   },
   {
     "id": "govbot-soils",
     "name": "GovBot Soils",
     "url": "https://soils.govbot.ai/mcp",
-    "description": "Look up soil map units, survey areas, soil properties, and farmland classifications.",
+    "description": "Look up soil map units, survey areas, soil properties, and farmland classifications. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63810,16 +63830,17 @@
       }
     ],
     "logoUrl": "/server-logos/govbot-soils.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://soils.govbot.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from soils.govbot.ai, identical to the govbot.ai icon; trademark rights remain with GovBot.",
     "homepageUrl": "https://soils.govbot.ai/"
   },
   {
     "id": "govbot-energy-infrastructure",
     "name": "GovBot Energy Infrastructure",
     "url": "https://energy.govbot.ai/mcp",
-    "description": "Find power plants, fuel facilities, and pipelines, and summarize generating capacity.",
+    "description": "Find power plants, fuel facilities, and pipelines, and summarize generating capacity. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63857,16 +63878,17 @@
       "The primary listed five tools. The alternative also lists find_transmission_lines_in_area."
     ],
     "logoUrl": "/server-logos/govbot-energy-infrastructure.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://energy.govbot.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from energy.govbot.ai, identical to the govbot.ai icon; trademark rights remain with GovBot.",
     "homepageUrl": "https://energy.govbot.ai/"
   },
   {
     "id": "govbot-environmental-context",
     "name": "GovBot Environmental Context",
     "url": "https://environment.govbot.ai/mcp",
-    "description": "Find wetlands, critical habitat, and nearby EPA-regulated facilities and compliance records.",
+    "description": "Find wetlands, critical habitat, and nearby EPA-regulated facilities and compliance records. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63904,16 +63926,17 @@
       "The primary reports govbot-environmental-site-context and the alternative reports govbot-environmental-context. Both list the same 6 tool names."
     ],
     "logoUrl": "/server-logos/govbot-environmental-context.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://environment.govbot.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from environment.govbot.ai, identical to the govbot.ai icon; trademark rights remain with GovBot.",
     "homepageUrl": "https://environment.govbot.ai/"
   },
   {
     "id": "govbot-mitigation-plans",
     "name": "GovBot Mitigation Plans",
     "url": "https://plans.govbot.ai/mcp",
-    "description": "Find hazard mitigation plans and search their actions, profiles, and source data.",
+    "description": "Find hazard mitigation plans and search their actions, profiles, and source data. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63948,16 +63971,17 @@
       }
     ],
     "logoUrl": "/server-logos/govbot-mitigation-plans.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://plans.govbot.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from plans.govbot.ai, identical to the govbot.ai icon; trademark rights remain with GovBot.",
     "homepageUrl": "https://plans.govbot.ai/"
   },
   {
     "id": "govbot-public-lands-wildfire",
     "name": "GovBot Public Lands and Wildfire",
     "url": "https://lands.govbot.ai/mcp",
-    "description": "Find land managers, protected areas, and active wildfire perimeters.",
+    "description": "Find land managers, protected areas, and active wildfire perimeters. No account or sign-in is required.",
     "category": "Reference",
     "tags": [
       "govbot",
@@ -63992,9 +64016,10 @@
       }
     ],
     "logoUrl": "/server-logos/govbot-public-lands-wildfire.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-11-29",
-    "logoLicenseNote": "Locally generated monogram. This monogram is not an official mark.",
+    "logoSourceUrl": "https://lands.govbot.ai/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official GovBot site icon from lands.govbot.ai, identical to the govbot.ai icon; trademark rights remain with GovBot.",
     "homepageUrl": "https://lands.govbot.ai/"
   },
   {
@@ -67826,10 +67851,11 @@
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
-    "logoUrl": "/server-logos/sololemonx.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-12-06",
-    "logoLicenseNote": "Locally generated SL monogram for a community submission; it is not an official Solo Lemon MCP for Ukrainian Founder News mark.",
+    "logoUrl": "/server-logos/sololemonx.png",
+    "logoSourceUrl": "https://sololemonx.com/favicon/android-chrome-512x512.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official solo lemon. web-app icon from sololemonx.com; trademark rights remain with solo lemon..",
     "homepageUrl": "https://sololemonx.com/en/mcp-guide"
   },
   {
@@ -67902,10 +67928,11 @@
     "transport": "streamable-http",
     "requiresOAuth": false,
     "authType": "none",
-    "logoUrl": "/server-logos/sololemonx-wall.svg",
-    "logoSourceKind": "generated-fallback",
-    "logoRetrievedAt": "2026-12-06",
-    "logoLicenseNote": "Locally generated WM monogram for a community submission; it is not an official Wall MCP for Independent Products mark.",
+    "logoUrl": "/server-logos/sololemonx-wall.png",
+    "logoSourceUrl": "https://wall.sololemonx.com/favicon/android-chrome-512x512.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official solo lemon. web-app icon from wall.sololemonx.com; trademark rights remain with solo lemon..",
     "homepageUrl": "https://wall.sololemonx.com/en/mcp-guide"
   },
   {
@@ -74124,6 +74151,31 @@
     "logoRetrievedAt": "2026-12-17",
     "logoLicenseNote": "Official Botavern site icon; trademark rights remain with the publisher.",
     "homepageUrl": "https://tavern.gripe/llms.txt"
+  },
+  {
+    "id": "ai-verify",
+    "name": "AI VERIFY",
+    "url": "https://ai-verify-web-beta.pointypivot1024.chatgpt.site/api/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Checks quoted passages, numbers and dates in a draft against one source text you supply. Literal matching only; it does not fetch sources or judge truth. Two read-only tools, no authentication.",
+    "category": "Productivity",
+    "tags": [
+      "productivity",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://ai-verify-web-beta.pointypivot1024.chatgpt.site/connect.html"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/ai-verify.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated AV monogram for a community submission; it is not an official AI VERIFY mark.",
+    "homepageUrl": "https://ai-verify-web-beta.pointypivot1024.chatgpt.site/connect.html"
   },
   {
     "id": "ria-sign",

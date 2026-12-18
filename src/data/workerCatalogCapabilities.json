@@ -1271,6 +1271,32 @@
       "items": []
     }
   },
+  "ai-verify": {
+    "observedAt": "2026-12-17T18:04:35.721Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "verify_draft_quotes"
+        },
+        {
+          "name": "verify_source_text"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "aiapply": {
     "observedAt": "2026-12-07T19:44:50.192Z",
     "authentication": "unauthenticated",
@@ -15175,6 +15201,44 @@
           "name": "Workspace Summary Widget"
         }
       ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "globalreferenceframework": {
+    "observedAt": "2026-12-18T10:16:00.384Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "fetch"
+        },
+        {
+          "name": "get_article"
+        },
+        {
+          "name": "get_definition"
+        },
+        {
+          "name": "get_faq"
+        },
+        {
+          "name": "get_sources"
+        },
+        {
+          "name": "search"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
     },
     "prompts": {
       "observedCount": 0,
