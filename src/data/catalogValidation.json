@@ -20989,5 +20989,421 @@
     "message": "Negotiated stateful MCP 2025-03-26 at https://healthvietnam.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://healthvietnam.com/mcp",
     "protocolVersion": "2025-03-26"
+  },
+  {
+    "serverId": "ria-sign",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-17T12:24:15.622Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://sign.riasistemas.com.br/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://sign.riasistemas.com.br/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://sign.riasistemas.com.br"
+    ]
+  },
+  {
+    "serverId": "dealpuffin",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:24:13.571Z",
+    "message": "Authentication challenge at https://mcp.dealpuffin.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.dealpuffin.com/mcp",
+    "authorizationServers": [
+      "https://mcp.dealpuffin.com"
+    ]
+  },
+  {
+    "serverId": "overstappen",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-17T12:22:36.167Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://mcp.overstappen.nl/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.overstappen.nl/mcp",
+    "protocolVersion": "2025-11-25"
+  },
+  {
+    "serverId": "zomato",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:22:39.513Z",
+    "message": "Authentication challenge at https://mcp-server.zomato.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp-server.zomato.com/mcp",
+    "authorizationServers": [
+      "https://mcp-server.zomato.com/"
+    ]
+  },
+  {
+    "serverId": "runway-dev",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:22:41.927Z",
+    "message": "Authentication challenge at https://dev.runwayml.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://dev.runwayml.com/mcp",
+    "authorizationServers": [
+      "https://login.runwayml.com"
+    ]
+  },
+  {
+    "serverId": "beautiful-ai",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:22:44.115Z",
+    "message": "Authentication challenge at https://agent-mcp-696419881849.us-central1.run.app/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://agent-mcp-696419881849.us-central1.run.app/mcp",
+    "authorizationServers": [
+      "https://www.beautiful.ai/provisioning/oauth2"
+    ]
+  },
+  {
+    "serverId": "justworks",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:22:45.840Z",
+    "message": "Authentication challenge at https://mcp.justworks.com/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.justworks.com/",
+    "authorizationServers": [
+      "https://public-api.justworks.com"
+    ]
+  },
+  {
+    "serverId": "files-com",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:22:48.237Z",
+    "message": "Authentication challenge at https://app.files.com/api/ai/mcp/v1 returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://app.files.com/api/ai/mcp/v1",
+    "authorizationServers": [
+      "https://app.files.com"
+    ]
+  },
+  {
+    "serverId": "verisk-underwriting-intelligence",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:22:50.264Z",
+    "message": "Authentication challenge at https://gatewaymcp.verisk.com/underwriting/intelligencemcp/v1 returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://gatewaymcp.verisk.com/underwriting/intelligencemcp/v1"
+  },
+  {
+    "serverId": "sumo-logic",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:22:52.937Z",
+    "message": "Authentication challenge at https://mcp.sumologic.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.sumologic.com/mcp",
+    "authorizationServers": [
+      "https://service.sumologic.com"
+    ]
+  },
+  {
+    "serverId": "bitsight",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:22:55.691Z",
+    "message": "Authentication challenge at https://mcp.bitsighttech.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.bitsighttech.com/mcp",
+    "authorizationServers": [
+      "https://mcp.bitsighttech.com/mcp-auth"
+    ]
+  },
+  {
+    "serverId": "helena-enrich-labs",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:22:59.634Z",
+    "message": "Authentication challenge at https://agent.enrichlabs.ai/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://agent.enrichlabs.ai/api/mcp",
+    "authorizationServers": [
+      "https://agent.enrichlabs.ai"
+    ]
+  },
+  {
+    "serverId": "jitter",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:01.218Z",
+    "message": "Authentication challenge at https://mcp.jitter.video/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.jitter.video/",
+    "authorizationServers": [
+      "https://jitter.video/api/core"
+    ]
+  },
+  {
+    "serverId": "copilot-money",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:03.154Z",
+    "message": "Authentication challenge at https://mcp.copilot.money/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.copilot.money/mcp",
+    "authorizationServers": [
+      "https://mcp.copilot.money"
+    ]
+  },
+  {
+    "serverId": "opus-growth",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:05.207Z",
+    "message": "Authentication challenge at https://mcp.opus-growth.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.opus-growth.com/mcp",
+    "authorizationServers": [
+      "https://googleads.opus-growth.com/"
+    ]
+  },
+  {
+    "serverId": "jetpost",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:07.239Z",
+    "message": "Authentication challenge at https://www.jetpost.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://www.jetpost.com/mcp",
+    "authorizationServers": [
+      "https://www.jetpost.com/api/auth"
+    ]
+  },
+  {
+    "serverId": "superme",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:09.077Z",
+    "message": "Authentication challenge at https://mcp.superme.ai/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.superme.ai/",
+    "authorizationServers": [
+      "https://mcp.superme.ai/"
+    ]
+  },
+  {
+    "serverId": "belvo",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:10.990Z",
+    "message": "Authentication challenge at https://panorama-mcp.belvo.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://panorama-mcp.belvo.com/mcp",
+    "authorizationServers": [
+      "https://auth.panorama.belvo.com"
+    ]
+  },
+  {
+    "serverId": "thumbtack",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:13.928Z",
+    "message": "Authentication challenge at https://mcp.thumbtack.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.thumbtack.com/mcp",
+    "authorizationServers": [
+      "https://auth.thumbtack.com"
+    ]
+  },
+  {
+    "serverId": "didit",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:15.859Z",
+    "message": "Authentication challenge at https://mcp.didit.me/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.didit.me/mcp",
+    "authorizationServers": [
+      "https://business.didit.me"
+    ]
+  },
+  {
+    "serverId": "subframe",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:18.321Z",
+    "message": "Authentication challenge at https://mcp.subframe.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.subframe.com/mcp",
+    "authorizationServers": [
+      "https://auth.subframe.com"
+    ]
+  },
+  {
+    "serverId": "intralinks-dealcentre",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:20.337Z",
+    "message": "Authentication challenge at https://deals.intralinks.com/mcp/dealcentre returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://deals.intralinks.com/mcp/dealcentre",
+    "authorizationServers": [
+      "https://iam.intralinks.com"
+    ]
+  },
+  {
+    "serverId": "rhizome-ai",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:22.477Z",
+    "message": "Authentication challenge at https://rhizomeai.com/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://rhizomeai.com/api/mcp",
+    "authorizationServers": [
+      "https://clerk.rhizomeai.com"
+    ]
+  },
+  {
+    "serverId": "vani",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:26.446Z",
+    "message": "Authentication challenge at https://app.vanihq.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://app.vanihq.com/mcp",
+    "authorizationServers": [
+      "https://app.vanihq.com"
+    ]
+  },
+  {
+    "serverId": "zoom-whiteboard",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:28.218Z",
+    "message": "Authentication challenge at https://mcp.zoom.us/mcp/whiteboard/streamable returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.zoom.us/mcp/whiteboard/streamable",
+    "authorizationServers": [
+      "https://zoom.us"
+    ]
+  },
+  {
+    "serverId": "chariot",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:30.751Z",
+    "message": "Authentication challenge at https://api.givechariot.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.givechariot.com/mcp",
+    "authorizationServers": [
+      "https://api.givechariot.com"
+    ]
+  },
+  {
+    "serverId": "windmill-hr",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:33.645Z",
+    "message": "Authentication challenge at https://mcp.gowindmill.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.gowindmill.com/mcp",
+    "authorizationServers": [
+      "https://api.gowindmill.com"
+    ]
+  },
+  {
+    "serverId": "phished",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:36.540Z",
+    "message": "Authentication challenge at https://mcp.phished.io/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.phished.io/mcp",
+    "authorizationServers": [
+      "https://app.phished.io"
+    ]
+  },
+  {
+    "serverId": "zoho-workdrive",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:39.439Z",
+    "message": "Authentication challenge at https://workdrive.zohomcp.com/mcp/message returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://workdrive.zohomcp.com/mcp/message",
+    "authorizationServers": [
+      "https://workdrive.zohomcp.com"
+    ]
+  },
+  {
+    "serverId": "brightcove",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-17T12:23:42.189Z",
+    "message": "Authentication challenge at https://mcp.brightcove.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.brightcove.com/mcp",
+    "authorizationServers": [
+      "https://oauth.brightcove.com"
+    ]
   }
 ]

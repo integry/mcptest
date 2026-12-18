@@ -197,6 +197,7 @@ describe('catalog query params', () => {
       'LiquiLens Undertow',
       'OpenMortgage',
       'Orla',
+      'Overstappen.nl',
       'Portfolio Tracker by ValuEdge',
       'Quant Stock Research by ValuEdge',
       'QuarterWise 1099 Tax Planner',
