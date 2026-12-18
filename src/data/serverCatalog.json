@@ -74124,5 +74124,1687 @@
     "logoRetrievedAt": "2026-12-17",
     "logoLicenseNote": "Official Botavern site icon; trademark rights remain with the publisher.",
     "homepageUrl": "https://tavern.gripe/llms.txt"
+  },
+  {
+    "id": "ria-sign",
+    "name": "RIA Sign",
+    "url": "https://sign.riasistemas.com.br/mcp",
+    "description": "Sends PDFs and AI-drafted contracts for electronic signature with WhatsApp delivery, and tracks envelopes, templates and contacts in RIA Sign. Tool discovery needs no credentials; tool calls act on a RIA Sign account.",
+    "category": "Productivity",
+    "tags": [
+      "e-signature",
+      "contracts",
+      "whatsapp",
+      "brazil"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/3175670a-b68f-408d-a43a-9a3f3739cbb2"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.3175670a-b68f-408d-a43a-9a3f3739cbb2",
+        "url": "https://claude.ai/directory/3175670a-b68f-408d-a43a-9a3f3739cbb2"
+      }
+    ],
+    "relevance": 78,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeAuthTypes": [
+      "oauth"
+    ],
+    "caveats": [
+      "Discovery succeeded without credentials. The server advertises OAuth, and signed-in tool calls were not tested. Several tool descriptions are in Portuguese.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://riasistemas.com.br/",
+    "logoUrl": "/server-logos/ria-sign.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for RIA Sign. This monogram is not an official mark."
+  },
+  {
+    "id": "dealpuffin",
+    "name": "Dealpuffin",
+    "url": "https://mcp.dealpuffin.com/mcp",
+    "description": "Searches SaaS coupons and free trials on the Dealpuffin marketplace, reveals promotion codes and lets founders manage product listings, offers and reviews. Sign in with Dealpuffin through OAuth.",
+    "category": "Marketplace",
+    "tags": [
+      "coupons",
+      "saas",
+      "deals",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/e03ba79a-1fdc-4830-a7a2-4421a907dad7"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.e03ba79a-1fdc-4830-a7a2-4421a907dad7",
+        "url": "https://claude.ai/directory/e03ba79a-1fdc-4830-a7a2-4421a907dad7"
+      }
+    ],
+    "relevance": 72,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/e03ba79a-1fdc-4830-a7a2-4421a907dad7"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "The directory import recorded an anonymous handshake for this endpoint. On December 17, 2026 an MCP 2025-06-18 initialize without credentials succeeded and listed 15 tools, but the validator's probe received an OAuth challenge, so the entry is stored as OAuth.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://dealpuffin.com/",
+    "logoUrl": "/server-logos/dealpuffin.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Dealpuffin. This monogram is not an official mark."
+  },
+  {
+    "id": "overstappen",
+    "name": "Overstappen.nl",
+    "url": "https://mcp.overstappen.nl/mcp",
+    "description": "Compares Dutch energy contracts and health insurance policies as interactive widgets, with premiums refreshed for a chosen deductible. No authentication is required.",
+    "category": "Finance",
+    "tags": [
+      "energy",
+      "health-insurance",
+      "comparison",
+      "netherlands"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/f3e314ae-0298-4eff-b2de-192555308abe"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.f3e314ae-0298-4eff-b2de-192555308abe",
+        "url": "https://claude.ai/directory/f3e314ae-0298-4eff-b2de-192555308abe"
+      }
+    ],
+    "relevance": 70,
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "alternativeEndpoints": [
+      {
+        "url": "https://mcp.overstappen.nl/claude/mcp",
+        "authType": "none",
+        "description": "Claude directory route of the same server. It lists only the compare-energy tool."
+      }
+    ],
+    "caveats": [
+      "The neutral /mcp route identifies itself as \"Overstappen.nl MCP server\" and listed 3 tools on December 17, 2026. The Claude route listed only compare-energy.",
+      "Discovery succeeded without credentials. Tool calls were not tested. Tool descriptions are in Dutch.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://overstappen.nl/",
+    "logoUrl": "/server-logos/overstappen.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Overstappen.nl. This monogram is not an official mark."
+  },
+  {
+    "id": "zomato",
+    "name": "Zomato",
+    "url": "https://mcp-server.zomato.com/mcp",
+    "description": "Orders food for delivery through a Zomato account. Sign in with Zomato through OAuth.",
+    "category": "Marketplace",
+    "tags": [
+      "food-delivery",
+      "restaurants",
+      "ordering",
+      "india",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://github.com/Zomato/mcp-server-manifest"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.d5d64175-5675-4b7f-a583-549d88b84b64",
+        "url": "https://claude.ai/directory/d5d64175-5675-4b7f-a583-549d88b84b64"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://github.com/Zomato/mcp-server-manifest"
+    },
+    "caveats": [
+      "Returned HTTP 401 on December 17, 2026 with a Bearer challenge that names no resource_metadata URL; the validator found OAuth protected-resource metadata at the well-known path. The signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.zomato.com/",
+    "logoUrl": "/server-logos/zomato.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Zomato. This monogram is not an official mark."
+  },
+  {
+    "id": "runway-dev",
+    "name": "Runway Dev",
+    "url": "https://dev.runwayml.com/mcp",
+    "description": "Helps developers integrate Runway API video, image and audio generation into their apps. Sign in with a Runway developer account through OAuth.",
+    "category": "Developer Tools",
+    "tags": [
+      "video-generation",
+      "image-generation",
+      "api",
+      "runway",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://docs.dev.runwayml.com/guides/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.d2dfdc4f-2e12-49b5-b7d5-b798506aea3b",
+        "url": "https://claude.ai/directory/d2dfdc4f-2e12-49b5-b7d5-b798506aea3b"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ad36f4026088191ac7238d242beecad",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ad36f4026088191ac7238d242beecad"
+      }
+    ],
+    "relevance": 98,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://docs.dev.runwayml.com/guides/mcp"
+    },
+    "alternativeEndpoints": [
+      {
+        "url": "https://dev.runwayml.com/mcp/claude",
+        "authType": "oauth",
+        "description": "Claude route listed in the Claude directory. It uses a separate OAuth issuer (/oauth/claude) and returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      }
+    ],
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "This is the Runway developer platform server, separate from the runway-generation and runway-export records at mcp.runwayml.com."
+    ],
+    "homepageUrl": "https://dev.runwayml.com/",
+    "logoUrl": "/server-logos/runway-dev.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Runway Dev. This monogram is not an official mark."
+  },
+  {
+    "id": "beautiful-ai",
+    "name": "Beautiful.ai",
+    "url": "https://agent-mcp-696419881849.us-central1.run.app/mcp",
+    "description": "Builds and edits Beautiful.ai presentations. Sign in with Beautiful.ai through OAuth; the client registers itself with dynamic client registration.",
+    "category": "Design",
+    "tags": [
+      "presentations",
+      "slides",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://support.beautiful.ai/hc/en-us/articles/44246954338829"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.7719b602-ef14-4ce4-b0c5-ac0f432858c1",
+        "url": "https://claude.ai/directory/7719b602-ef14-4ce4-b0c5-ac0f432858c1"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae37b6071b08191ab4882c252520118",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae37b6071b08191ab4882c252520118"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://support.beautiful.ai/hc/en-us/articles/44246954338829"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "Beautiful.ai publishes only this Google Cloud Run URL; no branded hostname is documented."
+    ],
+    "homepageUrl": "https://www.beautiful.ai/",
+    "logoUrl": "/server-logos/beautiful-ai.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Beautiful.ai. This monogram is not an official mark."
+  },
+  {
+    "id": "justworks",
+    "name": "Justworks",
+    "url": "https://mcp.justworks.com",
+    "description": "Gives Justworks PEO and Payroll admins read-only access to member rosters, payroll history, paystubs, deductions, benefits and time off. Sign in with Justworks through OAuth.",
+    "category": "Finance",
+    "tags": [
+      "payroll",
+      "hr",
+      "peo",
+      "time-off",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://help.justworks.com/hc/en-us/articles/52048072257819"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.bd86ead1-826c-40aa-8e00-0fd47927760d",
+        "url": "https://claude.ai/directory/bd86ead1-826c-40aa-8e00-0fd47927760d"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "exactEndpointOnly": true,
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://help.justworks.com/hc/en-us/articles/52048072257819"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.justworks.com/",
+    "logoUrl": "/server-logos/justworks.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Justworks. This monogram is not an official mark."
+  },
+  {
+    "id": "files-com",
+    "name": "Files.com",
+    "url": "https://app.files.com/api/ai/mcp/v1",
+    "description": "Works with files, folders and automations in a Files.com site. Sign in with Files.com through OAuth; the endpoint also accepts a Files.com API key.",
+    "category": "Productivity",
+    "tags": [
+      "files",
+      "storage",
+      "file-transfer",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/07ca4be9-1ada-48ff-a591-49737b152f45"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.07ca4be9-1ada-48ff-a591-49737b152f45",
+        "url": "https://claude.ai/directory/07ca4be9-1ada-48ff-a591-49737b152f45"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "exactEndpointOnly": true,
+    "alternativeAuthTypes": [
+      "api-key"
+    ],
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/07ca4be9-1ada-48ff-a591-49737b152f45"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "Files.com also serves per-site <site>.files.com/api/ai/mcp/v1/ URLs; this entry uses the shared app.files.com endpoint from the Claude directory.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://www.files.com/",
+    "logoUrl": "/server-logos/files-com.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Files.com. This monogram is not an official mark."
+  },
+  {
+    "id": "verisk-underwriting-intelligence",
+    "name": "Verisk Underwriting Intelligence",
+    "url": "https://gatewaymcp.verisk.com/underwriting/intelligencemcp/v1",
+    "description": "Answers insurance underwriting questions with Verisk data. Requires a Verisk account and a bearer token issued through Verisk sign-on.",
+    "category": "Analytics",
+    "tags": [
+      "insurance",
+      "underwriting",
+      "risk",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/5268a4af-f0f3-4b6c-a3ad-2833920399aa"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.5268a4af-f0f3-4b6c-a3ad-2833920399aa",
+        "url": "https://claude.ai/directory/5268a4af-f0f3-4b6c-a3ad-2833920399aa"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "exactEndpointOnly": true,
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/5268a4af-f0f3-4b6c-a3ad-2833920399aa"
+    },
+    "caveats": [
+      "Returned HTTP 401 with a Bearer challenge but no OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://www.verisk.com/",
+    "logoUrl": "/server-logos/verisk-underwriting-intelligence.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Verisk Underwriting Intelligence. This monogram is not an official mark."
+  },
+  {
+    "id": "sumo-logic",
+    "name": "Sumo Logic",
+    "url": "https://mcp.sumologic.com/mcp",
+    "description": "Queries logs, investigates security insights, searches alerts and manages dashboards in a Sumo Logic environment. Sign in with Sumo Logic through OAuth.",
+    "category": "Observability",
+    "tags": [
+      "logs",
+      "siem",
+      "alerts",
+      "dashboards",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.sumologic.com/help/docs/dojo-ai/mcp-server/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.11062319-9e92-4c64-8776-c34c01593fc1",
+        "url": "https://claude.ai/directory/11062319-9e92-4c64-8776-c34c01593fc1"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://www.sumologic.com/help/docs/dojo-ai/mcp-server/"
+    },
+    "alternativeEndpoints": [
+      {
+        "url": "https://mcp.kr.sumologic.com/mcp",
+        "authType": "oauth",
+        "description": "Korea deployment endpoint listed in the Claude directory. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      },
+      {
+        "url": "https://mcp.us2.sumologic.com/mcp",
+        "authType": "oauth",
+        "description": "US2 deployment endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      },
+      {
+        "url": "https://mcp.au.sumologic.com/mcp",
+        "authType": "oauth",
+        "description": "Australia deployment endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      },
+      {
+        "url": "https://mcp.ca.sumologic.com/mcp",
+        "authType": "oauth",
+        "description": "Canada deployment endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      },
+      {
+        "url": "https://mcp.fed.sumologic.com/mcp",
+        "authType": "oauth",
+        "description": "FedRAMP deployment endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      },
+      {
+        "url": "https://mcp.eu.sumologic.com/mcp",
+        "authType": "oauth",
+        "description": "EU deployment endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      },
+      {
+        "url": "https://mcp.de.sumologic.com/mcp",
+        "authType": "oauth",
+        "description": "Germany deployment endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      },
+      {
+        "url": "https://mcp.jp.sumologic.com/mcp",
+        "authType": "oauth",
+        "description": "Japan deployment endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      }
+    ],
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "Use the endpoint for the deployment that hosts your Sumo Logic account. The Claude directory lists the Korea (kr) endpoint."
+    ],
+    "homepageUrl": "https://www.sumologic.com/",
+    "logoUrl": "/server-logos/sumo-logic.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Sumo Logic. This monogram is not an official mark."
+  },
+  {
+    "id": "bitsight",
+    "name": "Bitsight",
+    "url": "https://mcp.bitsighttech.com/mcp",
+    "description": "Answers questions about security ratings, vendor risk, findings, alerts and threat intelligence using an existing Bitsight account. Sign in with Bitsight through OAuth.",
+    "category": "Security",
+    "tags": [
+      "security-ratings",
+      "vendor-risk",
+      "threat-intelligence",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://www.bitsight.com/guides/how-to-set-up-mcp-server-vendor-risk-monitoring"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.870e597f-781f-418c-b2cd-aa299284f9f1",
+        "url": "https://claude.ai/directory/870e597f-781f-418c-b2cd-aa299284f9f1"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://www.bitsight.com/guides/how-to-set-up-mcp-server-vendor-risk-monitoring"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://www.bitsight.com/",
+    "logoUrl": "/server-logos/bitsight.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Bitsight. This monogram is not an official mark."
+  },
+  {
+    "id": "helena-enrich-labs",
+    "name": "Helena by Enrich Labs",
+    "url": "https://agent.enrichlabs.ai/api/mcp",
+    "description": "Runs Helena, an AI marketing agent for paid ads, SEO, email, social and analytics. Sign in with Enrich Labs through OAuth.",
+    "category": "Analytics",
+    "tags": [
+      "marketing",
+      "advertising",
+      "seo",
+      "social-media",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/0da6abdc-62c3-4272-940b-898189371a48"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.0da6abdc-62c3-4272-940b-898189371a48",
+        "url": "https://claude.ai/directory/0da6abdc-62c3-4272-940b-898189371a48"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ac1aa8656808191989e7e131dc71519",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac1aa8656808191989e7e131dc71519"
+      }
+    ],
+    "relevance": 97,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/0da6abdc-62c3-4272-940b-898189371a48"
+    },
+    "alternativeEndpoints": [
+      {
+        "url": "https://agent.enrichlabs.ai/api/mcp/directory",
+        "authType": "oauth",
+        "description": "Directory route documented by the publisher. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      },
+      {
+        "url": "https://agent.enrichlabs.ai/api/mcp/chatgpt",
+        "authType": "oauth",
+        "description": "Route declared by the ChatGPT listing. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      }
+    ],
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://www.enrichlabs.ai/",
+    "logoUrl": "/server-logos/helena-enrich-labs.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Helena by Enrich Labs. This monogram is not an official mark."
+  },
+  {
+    "id": "jitter",
+    "name": "Jitter",
+    "url": "https://mcp.jitter.video/",
+    "description": "Turns ideas and brand context into motion videos that stay editable in Jitter, with access to files and team libraries. Sign in with Jitter through OAuth.",
+    "category": "Design",
+    "tags": [
+      "motion-design",
+      "video",
+      "animation",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/6933be99-1f50-4bd9-9a01-59e339d5e1a7"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.6933be99-1f50-4bd9-9a01-59e339d5e1a7",
+        "url": "https://claude.ai/directory/6933be99-1f50-4bd9-9a01-59e339d5e1a7"
+      }
+    ],
+    "relevance": 96,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "exactEndpointOnly": true,
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/6933be99-1f50-4bd9-9a01-59e339d5e1a7"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://jitter.video/",
+    "logoUrl": "/server-logos/jitter.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Jitter. This monogram is not an official mark."
+  },
+  {
+    "id": "copilot-money",
+    "name": "Copilot Money",
+    "url": "https://mcp.copilot.money/mcp",
+    "description": "Reads accounts, transactions and budgets from a Copilot Money personal finance account. Sign in with Copilot Money through OAuth.",
+    "category": "Finance",
+    "tags": [
+      "personal-finance",
+      "budgeting",
+      "transactions",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/2ca9355d-2c93-4c63-b30c-6f6dd9bfb7a7"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.2ca9355d-2c93-4c63-b30c-6f6dd9bfb7a7",
+        "url": "https://claude.ai/directory/2ca9355d-2c93-4c63-b30c-6f6dd9bfb7a7"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6aff366c3a7881918fcf20a2740f6b12",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aff366c3a7881918fcf20a2740f6b12"
+      }
+    ],
+    "relevance": 96,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/2ca9355d-2c93-4c63-b30c-6f6dd9bfb7a7"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://copilot.money/",
+    "logoUrl": "/server-logos/copilot-money.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Copilot Money. This monogram is not an official mark."
+  },
+  {
+    "id": "opus-growth",
+    "name": "Opus Growth",
+    "url": "https://mcp.opus-growth.com/mcp",
+    "description": "Manages campaigns on Google Ads, Meta Ads, Microsoft Advertising, TikTok Ads, LinkedIn Ads, Apple Ads, Snapchat Ads, Reddit Ads and ChatGPT Ads. Sign in through OAuth.",
+    "category": "Analytics",
+    "tags": [
+      "advertising",
+      "ppc",
+      "campaigns",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://opus-growth.com/llms.txt"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.2a6b29c4-fe38-4ec0-80fd-701ad6aebb35",
+        "url": "https://claude.ai/directory/2a6b29c4-fe38-4ec0-80fd-701ad6aebb35"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ac905faf95c81919457910ac9ebd99a",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ac905faf95c81919457910ac9ebd99a"
+      }
+    ],
+    "relevance": 96,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://opus-growth.com/llms.txt"
+    },
+    "alternativeEndpoints": [
+      {
+        "url": "https://mcp.opus-growth.com/mcp/claude",
+        "authType": "oauth",
+        "description": "Claude directory route with the same authorization server. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      }
+    ],
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://opus-growth.com/",
+    "logoUrl": "/server-logos/opus-growth.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Opus Growth. This monogram is not an official mark."
+  },
+  {
+    "id": "jetpost",
+    "name": "Jetpost",
+    "url": "https://www.jetpost.com/mcp",
+    "description": "Passes notes between AI agents, shares memory and context, and sends email from chat through Jetpost. Sign in with Jetpost through OAuth.",
+    "category": "Communication",
+    "tags": [
+      "notes",
+      "agents",
+      "email",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/fd2da497-ea0d-4050-a887-6528e4149cc1"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.fd2da497-ea0d-4050-a887-6528e4149cc1",
+        "url": "https://claude.ai/directory/fd2da497-ea0d-4050-a887-6528e4149cc1"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6aca3b8b134c81919545822872efb524",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aca3b8b134c81919545822872efb524"
+      }
+    ],
+    "relevance": 96,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/fd2da497-ea0d-4050-a887-6528e4149cc1"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://www.jetpost.com/",
+    "logoUrl": "/server-logos/jetpost.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Jetpost. This monogram is not an official mark."
+  },
+  {
+    "id": "superme",
+    "name": "SuperMe",
+    "url": "https://mcp.superme.ai/",
+    "description": "Asks people with relevant experience for perspectives on work decisions through SuperMe. Sign in with SuperMe through OAuth.",
+    "category": "Communication",
+    "tags": [
+      "advice",
+      "experts",
+      "decisions",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/3ccb4b2e-78b1-438b-bc3e-417e1642b49c"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.3ccb4b2e-78b1-438b-bc3e-417e1642b49c",
+        "url": "https://claude.ai/directory/3ccb4b2e-78b1-438b-bc3e-417e1642b49c"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a7e52504e0c8191b8bcba6b30cf8f92",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a7e52504e0c8191b8bcba6b30cf8f92"
+      }
+    ],
+    "relevance": 96,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "exactEndpointOnly": true,
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/3ccb4b2e-78b1-438b-bc3e-417e1642b49c"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://www.superme.ai/",
+    "logoUrl": "/server-logos/superme.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for SuperMe. This monogram is not an official mark."
+  },
+  {
+    "id": "belvo",
+    "name": "Belvo Panorama",
+    "url": "https://panorama-mcp.belvo.com/mcp",
+    "description": "Analyzes personal finances from bank accounts connected through Belvo Panorama. Sign in with Belvo through OAuth.",
+    "category": "Finance",
+    "tags": [
+      "personal-finance",
+      "open-finance",
+      "latin-america",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://panorama.belvo.com/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.37b45397-dbef-41bd-ae7f-ec850557cd45",
+        "url": "https://claude.ai/directory/37b45397-dbef-41bd-ae7f-ec850557cd45"
+      }
+    ],
+    "relevance": 96,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://panorama.belvo.com/"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://belvo.com/",
+    "logoUrl": "/server-logos/belvo.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Belvo Panorama. This monogram is not an official mark."
+  },
+  {
+    "id": "thumbtack",
+    "name": "Thumbtack",
+    "url": "https://mcp.thumbtack.com/mcp",
+    "description": "Finds and hires local service professionals on Thumbtack. Sign in with Thumbtack through OAuth.",
+    "category": "Marketplace",
+    "tags": [
+      "local-services",
+      "home-services",
+      "hiring",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/e04f289f-19d6-413c-a3d2-7ff79a4dcb04"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.e04f289f-19d6-413c-a3d2-7ff79a4dcb04",
+        "url": "https://claude.ai/directory/e04f289f-19d6-413c-a3d2-7ff79a4dcb04"
+      }
+    ],
+    "relevance": 96,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/e04f289f-19d6-413c-a3d2-7ff79a4dcb04"
+    },
+    "caveats": [
+      "Returned HTTP 401 on December 17, 2026 with a Bearer challenge that names no resource_metadata URL; the validator found OAuth protected-resource metadata at the well-known path. The signed-in handshake and tool list are unverified.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://www.thumbtack.com/",
+    "logoUrl": "/server-logos/thumbtack.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Thumbtack. This monogram is not an official mark."
+  },
+  {
+    "id": "didit",
+    "name": "Didit",
+    "url": "https://mcp.didit.me/mcp",
+    "description": "Runs identity verification, fraud screening and transaction monitoring in a Didit account using natural language. Sign in with Didit through OAuth.",
+    "category": "Security",
+    "tags": [
+      "identity-verification",
+      "kyc",
+      "fraud",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://docs.didit.me/integration/mcp/overview"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.6fc7e89c-ec08-450a-8f39-29914899447b",
+        "url": "https://claude.ai/directory/6fc7e89c-ec08-450a-8f39-29914899447b"
+      }
+    ],
+    "relevance": 96,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://docs.didit.me/integration/mcp/overview"
+    },
+    "alternativeEndpoints": [
+      {
+        "url": "https://mcp.didit.me/mcp/claude",
+        "authType": "oauth",
+        "description": "Claude directory route with the same authorization server and scopes. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      }
+    ],
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://didit.me/",
+    "logoUrl": "/server-logos/didit.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Didit. This monogram is not an official mark."
+  },
+  {
+    "id": "subframe",
+    "name": "Subframe",
+    "url": "https://mcp.subframe.com/mcp",
+    "description": "Designs and edits web and mobile UI screens in Subframe with the design canvas in chat. Sign in with Subframe through OAuth.",
+    "category": "Design",
+    "tags": [
+      "ui-design",
+      "prototyping",
+      "components",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://docs.subframe.com/agent/mcp-server.md"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.d80989d1-855c-4081-8dc2-a91bf55dbb3f",
+        "url": "https://claude.ai/directory/d80989d1-855c-4081-8dc2-a91bf55dbb3f"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6ae8397e42e48191b87c62b97f0c613d",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6ae8397e42e48191b87c62b97f0c613d"
+      }
+    ],
+    "relevance": 96,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://docs.subframe.com/agent/mcp-server.md"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "Subframe documents a separate motion server at /motion/mcp; it is not part of this entry."
+    ],
+    "homepageUrl": "https://subframe.com/",
+    "logoUrl": "/server-logos/subframe.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Subframe. This monogram is not an official mark."
+  },
+  {
+    "id": "intralinks-dealcentre",
+    "name": "Intralinks DealCentre AI",
+    "url": "https://deals.intralinks.com/mcp/dealcentre",
+    "description": "Accesses deal rooms and documents in Intralinks DealCentre with AI assistance. Requires an Intralinks account and OAuth sign-in.",
+    "category": "Finance",
+    "tags": [
+      "virtual-data-room",
+      "m-and-a",
+      "documents",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/89d62304-d4c0-43d2-8c2f-2fb57229dc60"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.89d62304-d4c0-43d2-8c2f-2fb57229dc60",
+        "url": "https://claude.ai/directory/89d62304-d4c0-43d2-8c2f-2fb57229dc60"
+      }
+    ],
+    "relevance": 96,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "exactEndpointOnly": true,
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/89d62304-d4c0-43d2-8c2f-2fb57229dc60"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://www.intralinks.com/",
+    "logoUrl": "/server-logos/intralinks-dealcentre.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Intralinks DealCentre AI. This monogram is not an official mark."
+  },
+  {
+    "id": "rhizome-ai",
+    "name": "Rhizome AI",
+    "url": "https://rhizomeai.com/api/mcp",
+    "description": "Answers FDA, EMA and other health authority regulatory questions with page-level citations. Sign in with Rhizome AI through OAuth.",
+    "category": "Reference",
+    "tags": [
+      "regulatory",
+      "fda",
+      "life-sciences",
+      "citations",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://rhizomeai.com/llms.txt"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.c3720a09-94ac-42b6-a733-62258d70fc65",
+        "url": "https://claude.ai/directory/c3720a09-94ac-42b6-a733-62258d70fc65"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6a63bad25528819187bf1eeabd8a9af3",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6a63bad25528819187bf1eeabd8a9af3"
+      }
+    ],
+    "relevance": 95,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://rhizomeai.com/llms.txt"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://rhizomeai.com/",
+    "logoUrl": "/server-logos/rhizome-ai.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Rhizome AI. This monogram is not an official mark."
+  },
+  {
+    "id": "vani",
+    "name": "Vani by Zoho",
+    "url": "https://app.vanihq.com/mcp",
+    "description": "Checks messages, links and other content for scams with Vani by Zoho. Sign in with Vani through OAuth.",
+    "category": "Security",
+    "tags": [
+      "scam-detection",
+      "phishing",
+      "zoho",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://help.vanihq.com/portal/en/kb/articles/set-up-vani-mcp-in-claude"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.9411aa63-2ca4-40be-8cb4-26b3f9f41aab",
+        "url": "https://claude.ai/directory/9411aa63-2ca4-40be-8cb4-26b3f9f41aab"
+      }
+    ],
+    "relevance": 95,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://help.vanihq.com/portal/en/kb/articles/set-up-vani-mcp-in-claude"
+    },
+    "alternativeEndpoints": [
+      {
+        "url": "https://app.vanihq.eu/mcp",
+        "authType": "oauth",
+        "description": "EU data center endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      },
+      {
+        "url": "https://app.vanihq.in/mcp",
+        "authType": "oauth",
+        "description": "India data center endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      },
+      {
+        "url": "https://app.vanihq.com.au/mcp",
+        "authType": "oauth",
+        "description": "Australia data center endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      },
+      {
+        "url": "https://app.vanihq.ca/mcp",
+        "authType": "oauth",
+        "description": "Canada data center endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      },
+      {
+        "url": "https://app.vanihq.sa/mcp",
+        "authType": "oauth",
+        "description": "Saudi Arabia data center endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      },
+      {
+        "url": "https://app.vanihq.ae/mcp",
+        "authType": "oauth",
+        "description": "United Arab Emirates data center endpoint. It returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026."
+      }
+    ],
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "Use the endpoint for the data center that hosts your Vani account."
+    ],
+    "homepageUrl": "https://www.vanihq.com/",
+    "logoUrl": "/server-logos/vani.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Vani by Zoho. This monogram is not an official mark."
+  },
+  {
+    "id": "zoom-whiteboard",
+    "name": "Zoom Whiteboard",
+    "url": "https://mcp.zoom.us/mcp/whiteboard/streamable",
+    "description": "Creates and manages Zoom whiteboards. Sign in with Zoom through OAuth.",
+    "category": "Productivity",
+    "tags": [
+      "zoom",
+      "whiteboards",
+      "collaboration",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://developers.zoom.us/docs/mcp/zoom-whiteboard-mcp-server/"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.bc8734a4-eb77-4116-aa02-2c6684141819",
+        "url": "https://claude.ai/directory/bc8734a4-eb77-4116-aa02-2c6684141819"
+      },
+      {
+        "directory": "chatgpt",
+        "id": "plugin_asdk_app_6aecdb223bac8191bd34e45a8b507274",
+        "url": "https://chatgpt.com/plugins/plugin_asdk_app_6aecdb223bac8191bd34e45a8b507274"
+      }
+    ],
+    "relevance": 95,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "exactEndpointOnly": true,
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://developers.zoom.us/docs/mcp/zoom-whiteboard-mcp-server/"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "This per-product server is separate from the cross-product zoom record."
+    ],
+    "homepageUrl": "https://www.zoom.com/",
+    "logoUrl": "/server-logos/zoom-whiteboard.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Zoom Whiteboard. This monogram is not an official mark."
+  },
+  {
+    "id": "chariot",
+    "name": "Chariot",
+    "url": "https://api.givechariot.com/mcp",
+    "description": "Manages a nonprofit's donor-advised fund (DAF) donations and deposits in Chariot. Sign in with Chariot through OAuth.",
+    "category": "Finance",
+    "tags": [
+      "nonprofit",
+      "donations",
+      "daf",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/ea93389e-9fac-4639-b2e2-77ebf2dc0b3b"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.ea93389e-9fac-4639-b2e2-77ebf2dc0b3b",
+        "url": "https://claude.ai/directory/ea93389e-9fac-4639-b2e2-77ebf2dc0b3b"
+      }
+    ],
+    "relevance": 95,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/ea93389e-9fac-4639-b2e2-77ebf2dc0b3b"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "Chariot's documentation names only the sandbox endpoint (sandboxapi.givechariot.com); this production URL comes from the Claude directory.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://www.givechariot.com/",
+    "logoUrl": "/server-logos/chariot.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Chariot. This monogram is not an official mark."
+  },
+  {
+    "id": "windmill-hr",
+    "name": "Windmill HR",
+    "url": "https://mcp.gowindmill.com/mcp",
+    "description": "Drafts performance reviews, manages 1:1s, sends pulse surveys and collects feedback in Windmill. Sign in with Windmill through OAuth.",
+    "category": "Productivity",
+    "tags": [
+      "hr",
+      "performance-reviews",
+      "feedback",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://help.gowindmill.com/features/mcp"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.9af5c0c8-b270-4457-851e-196b591e43b1",
+        "url": "https://claude.ai/directory/9af5c0c8-b270-4457-851e-196b591e43b1"
+      }
+    ],
+    "relevance": 95,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://help.gowindmill.com/features/mcp"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified."
+    ],
+    "homepageUrl": "https://gowindmill.com/",
+    "logoUrl": "/server-logos/windmill-hr.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Windmill HR. This monogram is not an official mark."
+  },
+  {
+    "id": "phished",
+    "name": "Phished",
+    "url": "https://mcp.phished.io/mcp",
+    "description": "Works with a Phished security awareness and phishing simulation account. Sign in with Phished through OAuth.",
+    "category": "Security",
+    "tags": [
+      "security-awareness",
+      "phishing-simulation",
+      "training",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/dca5e54b-c05e-4c7f-8a00-bf01c9e74b71"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.dca5e54b-c05e-4c7f-8a00-bf01c9e74b71",
+        "url": "https://claude.ai/directory/dca5e54b-c05e-4c7f-8a00-bf01c9e74b71"
+      }
+    ],
+    "relevance": 95,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/dca5e54b-c05e-4c7f-8a00-bf01c9e74b71"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://phished.io/",
+    "logoUrl": "/server-logos/phished.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Phished. This monogram is not an official mark."
+  },
+  {
+    "id": "zoho-workdrive",
+    "name": "Zoho WorkDrive",
+    "url": "https://workdrive.zohomcp.com/mcp/message",
+    "description": "Manages files and folders in Zoho WorkDrive using natural language. Sign in with Zoho through OAuth.",
+    "category": "Productivity",
+    "tags": [
+      "zoho",
+      "files",
+      "storage",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/8271fada-e5d3-461f-9d50-3d85562fc6a3"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.8271fada-e5d3-461f-9d50-3d85562fc6a3",
+        "url": "https://claude.ai/directory/8271fada-e5d3-461f-9d50-3d85562fc6a3"
+      }
+    ],
+    "relevance": 95,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "exactEndpointOnly": true,
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/8271fada-e5d3-461f-9d50-3d85562fc6a3"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "Zoho documents per-user generated MCP URLs. This shared route comes from the Claude directory, following the zoho-projects and zoho-desk records. It uses the zohomcp.com (US) data center.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://www.zoho.com/workdrive/",
+    "logoUrl": "/server-logos/zoho-workdrive.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Zoho WorkDrive. This monogram is not an official mark."
+  },
+  {
+    "id": "brightcove",
+    "name": "Brightcove",
+    "url": "https://mcp.brightcove.com/mcp",
+    "description": "Manages Brightcove videos, players, live streams and analytics. Sign in with Brightcove through OAuth.",
+    "category": "Developer Tools",
+    "tags": [
+      "video",
+      "streaming",
+      "video-hosting",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "client-directory",
+      "url": "https://claude.ai/directory/c9923985-e608-4da3-8579-292d7a2732ab"
+    },
+    "directoryListings": [
+      {
+        "directory": "claude",
+        "id": "connector.c9923985-e608-4da3-8579-292d7a2732ab",
+        "url": "https://claude.ai/directory/c9923985-e608-4da3-8579-292d7a2732ab"
+      }
+    ],
+    "relevance": 95,
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false
+      },
+      "reviewedAt": "2026-12-17",
+      "evidenceUrl": "https://claude.ai/directory/c9923985-e608-4da3-8579-292d7a2732ab"
+    },
+    "caveats": [
+      "Returned HTTP 401 with OAuth protected-resource metadata on December 17, 2026; the signed-in handshake and tool list are unverified.",
+      "No publisher documentation of this endpoint was found; the listing source is the Claude directory entry."
+    ],
+    "homepageUrl": "https://www.brightcove.com/",
+    "logoUrl": "/server-logos/brightcove.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated monogram for Brightcove. This monogram is not an official mark."
   }
 ]

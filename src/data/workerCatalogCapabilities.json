@@ -27381,6 +27381,42 @@
       "items": []
     }
   },
+  "overstappen": {
+    "observedAt": "2026-12-17T12:22:35.979Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "compare-energy"
+        },
+        {
+          "name": "compare-health-insurance-policies"
+        },
+        {
+          "name": "refresh-health-insurance-premiums"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "Energy Comparison Widget"
+        },
+        {
+          "name": "Health Insurance Comparison Widget"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "packindex": {
     "observedAt": "2026-12-07T19:45:13.722Z",
     "authentication": "unauthenticated",
@@ -30806,6 +30842,96 @@
         },
         {
           "name": "reversiwise_reversi_board_compat"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
+  "ria-sign": {
+    "observedAt": "2026-12-17T12:24:15.459Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 20,
+      "retainedCount": 20,
+      "items": [
+        {
+          "name": "analyze_contract"
+        },
+        {
+          "name": "cancel_envelope"
+        },
+        {
+          "name": "download_signed_pdf"
+        },
+        {
+          "name": "edit_template"
+        },
+        {
+          "name": "generate_contract"
+        },
+        {
+          "name": "get_envelope"
+        },
+        {
+          "name": "get_template"
+        },
+        {
+          "name": "get_usage"
+        },
+        {
+          "name": "list_contacts"
+        },
+        {
+          "name": "list_envelopes"
+        },
+        {
+          "name": "list_templates"
+        },
+        {
+          "name": "request_upload_url"
+        },
+        {
+          "name": "save_template"
+        },
+        {
+          "name": "send_contract_text"
+        },
+        {
+          "name": "send_document"
+        },
+        {
+          "name": "send_reminder"
+        },
+        {
+          "name": "send_structured_contract"
+        },
+        {
+          "name": "send_template"
+        },
+        {
+          "name": "upgrade_plan"
+        },
+        {
+          "name": "upload_file"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "Envelope Dashboard"
+        },
+        {
+          "name": "Envelope Detail"
+        },
+        {
+          "name": "Usage Dashboard"
         }
       ]
     },
