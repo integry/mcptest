@@ -74129,8 +74129,8 @@
     "id": "health-vietnam",
     "name": "Health Vietnam",
     "url": "https://healthvietnam.com/mcp",
-    "browserAccess": "direct",
-    "description": "Read-only multilingual medical knowledge search across 8 languages, 2-level medical knowledge graph, and stateless clinical calculators (WHO Asia-Pacific BMI/TDEE, CKD-EPI 2021 eGFR, FIB-4, ADAG HbA1c, lipids, blood pressure; informational, non-diagnostic). No authentication required.",
+    "browserAccess": "unknown",
+    "description": "Read-only multilingual medical knowledge search across 8 languages, 2-level medical knowledge graph, and stateless clinical calculators (WHO Asia-Pacific BMI/TDEE, CKD-EPI 2021 eGFR, FIB-4, ADAG HbA1c, lipids, blood pressure; informational, non-diagnostic). No credentials are needed, but the endpoint filters clients by User-Agent and blocks browser and proxied requests, so the mcptest.io browser tester cannot reach it.",
     "category": "Reference",
     "tags": [
       "health",
@@ -74151,7 +74151,11 @@
     "logoRetrievedAt": "2026-12-16",
     "logoLicenseNote": "Locally generated HV monogram for Health Vietnam; this monogram is not an official mark.",
     "homepageUrl": "https://healthvietnam.com/en/ai-agent",
-    "sourceUrl": "https://github.com/healthvietnam/healthvietnam.com"
+    "sourceUrl": "https://github.com/healthvietnam/healthvietnam.com",
+    "caveats": [
+      "On 2026-12-18 an anonymous initialize request to https://healthvietnam.com/mcp succeeded with Node.js-style User-Agents (node, undici, mcp-remote). It returned HTTP 403 for curl and python-httpx User-Agents and for an empty one (blocked_scraper_ua, empty_user_agent), for a desktop Chrome User-Agent (suspicious_client_blocked), and for unverified ClaudeBot and Claude-User User-Agents (spoofed_bot).",
+      "The mcptest.io browser tester and its CORS proxy received HTTP 403 blocked_scraper_ua, even with a browser User-Agent. Use a server-side MCP client until the publisher exempts /mcp from its scraper filter."
+    ]
   },
   {
     "id": "ria-sign",
