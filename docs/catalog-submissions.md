@@ -1661,3 +1661,47 @@ Descriptions were checked against the publisher pages. Each govbot description n
 | `tableau-cloud` | `tableau.com` returned HTTP 403. Simple Icons has no `tableau.svg` at 16.38.0 or 15.0.0, and Tableau is a Salesforce brand. |
 | `healthvietnam` | Not on master (still in open PR #864). |
 | Earlier rejects (`axiom`, `greptile`, `beehiiv`, `motherduck`, `alpha-vantage`, `descope`, `feedhive`, `octolens`, `octoparse`, `zeroheight`, `telerivet`, `jitsu`, `unstoppabledomains`, `elfsight`, `gitmcp`, `unlayer`, `salesforce`) | Not retried. No new official asset was found. |
+
+## Logo backfill batch 3
+
+GitHub issue [#884](https://github.com/integry/mcptest/issues/884) tracks this backfill, which continues [batch 2](#logo-backfill-batch-2) ([#879](https://github.com/integry/mcptest/pull/879)). It replaces 18 more `generated-fallback` monograms with official marks retrieved on December 18, 2026. Only logo files and the logo fields of these records changed. Endpoints, auth fields and descriptions are unchanged.
+
+Every SVG has a `viewBox` and contains no scripts, event handlers, external references or embedded rasters. Each accepted PNG was checked pixel by pixel and has fully transparent corners.
+
+| Catalog entry | File | `logoSourceKind` | Source | Changes to the asset |
+|---|---|---|---|---|
+| `wispr-flow` | PNG 400 px | `official-brand` | `logo-symbol-dark.png` in the Wispr Flow Logo Kit linked from [wisprflow.ai/media-kit](https://wisprflow.ai/media-kit) | None |
+| `expedia` | SVG | `simple-icons` | `https://github.com/simple-icons/simple-icons/blob/16.41.0/icons/expedia.svg` | None |
+| `affinity` | SVG | `official-brand` | The "Jaguar" logo on [affinity.co/brand-assets](https://www.affinity.co/brand-assets) | Wordmark paths removed and the viewBox cropped to the 92×92 symbol |
+| `sp-global-kensho`, `sp-global-adaptive-retrieval` | PNG 300 px | `official-site` | The icon `kensho.com` declares (Squarespace CDN, `?format=original`) | None |
+| `beehiiv` | PNG 512 px | `official-site` | `https://beehiiv-marketing-images.s3.amazonaws.com/Redesign2023/favicon.png` (the icon `beehiiv.com` declares) | Downscaled from 999 px to 512 px |
+| `gitmcp` | PNG 512 px | `official-site` | `https://gitmcp.io/img/icon_black_cropped.png` | Padded from 694×690 to a square transparent canvas and downscaled to 512 px |
+| `elfsight` | SVG | `official-site` | `https://elfsight.com/_site/favicon.svg` | None |
+| `unstoppabledomains` | SVG | `official-site` | `https://storage.googleapis.com/unstoppable-client-assets/images/favicon/icon.svg` (the icon `unstoppabledomains.com` declares) | The `<style>` block removed. It recolored the main path near-white under a dark OS theme, which made it invisible on the light catalog card. The `fill` attributes keep the published light-mode colors |
+| `feedhive` | PNG 256 px | `official-site` | `https://www.feedhive.com/favicon.ico` | The 256 px PNG image extracted from the ICO, unchanged |
+| `octoparse` | PNG 256 px | `official-site` | `https://www.octoparse.com/favicon.ico` | The 256 px PNG image extracted from the ICO, unchanged |
+| `motherduck` | PNG 256 px | `official-site` | `https://motherduck.com/docs/img/favicon.ico` | The 256 px PNG image extracted from the ICO, unchanged. It is the same footprints mark as the opaque `motherduck.com/apple-touch-icon.png` |
+| `greptile` | SVG | `official-site` | `https://www.greptile.com/logo.svg` | None |
+| `descope` | SVG | `official-site` | `https://www.descope.com/logo.svg` | XML prolog and generator comment removed |
+| `axiom` | SVG | `official-site` | `https://axiom.co/logo.svg` | The viewBox cropped from the 124×24 lockup to the symbol (`0 -0.6 24.2 24.2`). The symbol and letters share one path, so the letters remain in the file outside the viewBox |
+| `neverapply` | PNG 320 px | `official-brand` | `https://neverapply.co/logo/neverapply-mark.png`, from [neverapply.co/brand](https://neverapply.co/brand) | None |
+| `jitsu` | SVG | `publisher-repository` | [`jitsucom/jitsu` at `16d34a5`](https://github.com/jitsucom/jitsu/blob/16d34a5cee201667e743f7b8cc365a672a2d4bcc/webapps/console/public/logo.svg) | None |
+| `zeroheight` | SVG | `publisher-repository` | [`zeroheight/ai-plugins` at `29727d1`](https://github.com/zeroheight/ai-plugins/blob/29727d1221234a014e9e622c445178fd8839802f/assets/logo.svg) | White 400×400 background rectangle removed |
+
+### Skipped candidates
+
+| Candidate | Reason |
+|---|---|
+| `metricool` | No new asset since batch 2. The web-app icon fills the canvas, and no SVG or press kit was found on the site or the newsroom. |
+| `mobbin` | `favicon.svg` still embeds a base64 raster, and `apple-touch-icon.png` is opaque. |
+| `adobe-for-creativity` and the other `adobe-*` records | `www.adobe.com` returned HTTP 403, `developer.adobe.com` serves no icon, and Simple Icons has no Adobe icons at 16.41.0. |
+| `kiwi-com` | The site serves a bot challenge for HTML and the manifest. `favicon.ico` holds only 16–48 px images. |
+| `lastminute` | The homepage returned HTTP 403. `favicon.ico` holds only a 48 px image. |
+| `pitchbook-premium` | The homepage returned HTTP 403. `favicon.ico` holds only 16 and 32 px images. |
+| `interactive-brokers` | The 128 and 192 px home-screen icons are opaque. No SVG or press-kit logo file. |
+| `alpha-vantage` | `favicon.ico` holds only 16–48 px images. No SVG. |
+| `salesforce`, `salesforce-headless-360` | The site serves a 16 and 32 px `favicon.ico` only, and Simple Icons has no Salesforce icon at 16.41.0. |
+| `webeyez` | The only site icon is a 96 px PNG, under the 128 px minimum. |
+| `telerivet` | The only site icon is a 16 px `favicon.ico`. |
+| `unlayer` | `favicon.svg` uses an embedded base64 PNG as a mask. No logo file in the public `unlayer` repositories. |
+| `zylalabs` | `zylalabs.com` returned HTTP 403 for the page and its icon. `mcp.zylalabs.com` declares only that blocked WebP icon. |
