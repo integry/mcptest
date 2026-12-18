@@ -21393,5 +21393,19 @@
     "authorizationServers": [
       "https://oauth.brightcove.com"
     ]
+  },
+  {
+    "serverId": "dryvn",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T08:47:21.941Z",
+    "message": "Authentication challenge at https://api.dryvn.ca/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.dryvn.ca/mcp",
+    "authorizationServers": [
+      "https://api.dryvn.ca/"
+    ]
   }
 ]

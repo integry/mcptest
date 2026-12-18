@@ -75833,5 +75833,30 @@
     "logoSourceKind": "generated-fallback",
     "logoRetrievedAt": "2026-12-17",
     "logoLicenseNote": "Locally generated monogram for Brightcove. This monogram is not an official mark."
+  },
+  {
+    "id": "dryvn",
+    "name": "Dryvn Pro",
+    "url": "https://api.dryvn.ca/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Contractors can check jobs, estimates, tasks and invoices in a Dryvn Pro workspace. The hosted server uses OAuth and workspace permissions for access, including authorized updates to tasks and quotes.",
+    "category": "Productivity",
+    "tags": [
+      "productivity",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://github.com/brentmelsom1005-max/dryvn-pro-mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/dryvn.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Locally generated DP monogram for a community submission; it is not an official Dryvn Pro mark.",
+    "homepageUrl": "https://github.com/brentmelsom1005-max/dryvn-pro-mcp"
   }
 ]
