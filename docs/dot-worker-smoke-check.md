@@ -1,3 +1,3 @@
 # Dot worker smoke check
 
-Initial issue-to-PR step passed.
+Issue-to-PR and follow-up steps passed.
