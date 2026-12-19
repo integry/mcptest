@@ -21149,6 +21149,32 @@
       "items": []
     }
   },
+  "kampanyabak": {
+    "observedAt": "2026-12-19T22:15:16.684Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "list_banks"
+        },
+        {
+          "name": "search_campaigns"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "keenable-web-search": {
     "observedAt": "2026-12-16T12:13:37.287Z",
     "authentication": "unauthenticated",
