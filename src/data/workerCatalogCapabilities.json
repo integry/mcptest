@@ -15208,6 +15208,44 @@
       "items": []
     }
   },
+  "globalreferenceframework": {
+    "observedAt": "2026-12-18T10:16:00.384Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "fetch"
+        },
+        {
+          "name": "get_article"
+        },
+        {
+          "name": "get_definition"
+        },
+        {
+          "name": "get_faq"
+        },
+        {
+          "name": "get_sources"
+        },
+        {
+          "name": "search"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "globestudio": {
     "observedAt": "2026-12-07T19:45:27.131Z",
     "authentication": "unauthenticated",
