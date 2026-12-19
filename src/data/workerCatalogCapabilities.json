@@ -18127,6 +18127,57 @@
       ]
     }
   },
+  "health-vietnam": {
+    "observedAt": "2026-12-16T13:11:35.920Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "calculate_health_metric"
+        },
+        {
+          "name": "get_clinical_methodology"
+        },
+        {
+          "name": "get_medical_knowledge_graph"
+        },
+        {
+          "name": "list_health_topics"
+        },
+        {
+          "name": "recommend_clinical_tools"
+        },
+        {
+          "name": "search_medical_guides"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "AI Agent Guide & Citation Rules"
+        },
+        {
+          "name": "Full Curated Medical Pillar Digest"
+        },
+        {
+          "name": "LLM Context Directory"
+        },
+        {
+          "name": "OpenAPI 3.1 Specification"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "heistclips": {
     "observedAt": "2026-12-07T19:49:28.752Z",
     "authentication": "unauthenticated",
