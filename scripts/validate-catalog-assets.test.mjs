@@ -150,9 +150,32 @@ describe('catalog logo asset validation', () => {
   });
 
   it('accepts self-contained vectors and fragment-only references', () => {
-    const svg = '<svg viewBox="0 0 1 1"><defs><path id="mark" d="M0 0h1v1z" /></defs>'
+    const svg = '<svg viewBox="0 0 1 1"><defs><path id="mark" d="M0 0h1v1z" />'
+      + '<linearGradient id="gradient"><stop offset="0" stop-color="#000" /></linearGradient></defs>'
       + '<use href="#mark" fill="url(#gradient)" /></svg>';
 
+    expect(validateSvg(svg)).toEqual([]);
+  });
+
+  it('rejects internal references to element ids that do not exist', () => {
+    const danglingMask = '<svg viewBox="0 0 1 1"><mask id="present"><rect width="1" height="1" fill="white" /></mask>'
+      + '<g mask="url(#missing)"><path d="M0 0h1v1z" /></g></svg>';
+    const danglingStyle = '<svg viewBox="0 0 1 1"><path style="fill:url(\'#gone\')" d="M0 0h1v1z" /></svg>';
+    const danglingHref = '<svg viewBox="0 0 1 1"><use href="#absent" /></svg>';
+
+    expect(validateSvg(danglingMask)).toEqual(['references missing internal element id(s): #missing']);
+    expect(validateSvg(danglingStyle)).toEqual(['references missing internal element id(s): #gone']);
+    expect(validateSvg(danglingHref)).toEqual(['references missing internal element id(s): #absent']);
+    expect(validateSvg(danglingMask.replace('url(#missing)', 'url(#present)'))).toEqual([]);
+  });
+
+  it('keeps the PopHIVE mark mask pointed at its defined mask', () => {
+    const svg = fs.readFileSync(path.join(process.cwd(), 'public', 'server-logos', 'pophive.svg'), 'utf8');
+    const document = new JSDOM(svg, { contentType: 'image/svg+xml' }).window.document;
+    const maskedGroup = document.querySelector('g[mask]');
+
+    expect(maskedGroup.getAttribute('mask')).toBe('url(#SvgjsMask1001)');
+    expect(document.getElementById('SvgjsMask1001')?.localName).toBe('mask');
     expect(validateSvg(svg)).toEqual([]);
   });
 

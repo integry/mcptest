@@ -197,7 +197,7 @@ Pull requests created with the workflow's `GITHUB_TOKEN` do not trigger the `CI`
 
 Each entry needs a local logo file, a provenance record, and a license note. `npm run validate-catalog-assets` enforces the following:
 
-- The file lives in `public/server-logos/`, is named `<id>.svg` or `<id>.png`, and is under 256 KB. SVGs must have a `viewBox` and must not contain scripts, event handlers, external references, or embedded data URLs. PNGs must be square, 128–512 px, and transparent.
+- The file lives in `public/server-logos/`, is named `<id>.svg` or `<id>.png`, and is under 256 KB. SVGs must have a `viewBox` and must not contain scripts, event handlers, external references, or embedded data URLs. Internal references such as `mask="url(#id)"`, `fill="url(#id)"` or `href="#id"` must point to an element that exists in the file. PNGs must be square, 128–512 px, and transparent.
 - `logoSourceKind` is one of:
   - `official-brand`: from the publisher's brand or press-kit page.
   - `official-site`: an icon served from the publisher's own site.
@@ -1666,7 +1666,7 @@ Descriptions were checked against the publisher pages. Each govbot description n
 
 GitHub issue [#887](https://github.com/integry/mcptest/issues/887) tracks this backfill, using the conventions of batch 2 ([#879](https://github.com/integry/mcptest/pull/879)). Candidates were taken in order of the oldest `logoRetrievedAt` date: the 2026-10-20 group, then the 2026-10-25 group, then later entries where an earlier one could not be sourced. This batch replaces 20 `generated-fallback` monograms with official marks retrieved on December 19, 2026. Only logo files, the logo fields of these records and six descriptions changed; endpoints and auth fields are unchanged.
 
-Every SVG has a `viewBox` and contains no scripts, event handlers, external references or embedded rasters. PNG transparency was checked pixel by pixel: each accepted PNG has fully transparent corners. Each asset was also rendered and checked by eye.
+Every SVG has a `viewBox` and contains no scripts, event handlers, external references or embedded rasters. PNG transparency was checked pixel by pixel: each accepted PNG has fully transparent corners. Each asset was also rendered and checked by eye. Because Chromium ignores a dangling mask reference, the PopHIVE file passed a check by eye in Chromium while its `<g>` still pointed at a missing mask id. It now points at its own `SvgjsMask1001` mask and renders the same in Firefox and Chromium, and `validate-catalog-assets` now rejects any internal `url(#…)` or `href="#…"` reference to a missing id.
 
 | Catalog entry | File | `logoSourceKind` | Source | Changes to the asset |
 |---|---|---|---|---|

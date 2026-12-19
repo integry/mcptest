@@ -55,10 +55,17 @@ function validateSvg(contents) {
       let hasExternalResource = false;
       let hasEmbeddedDataResource = false;
       let hasExternalCssResource = false;
+      const elementIds = new Set();
+      const localReferences = new Set();
 
       for (const element of document.querySelectorAll('*')) {
+        const id = element.getAttribute('id');
+        if (id) elementIds.add(id);
         for (const attribute of element.attributes) {
           const value = attribute.value.trim();
+          for (const reference of localAttributeReferences(attribute.localName, value)) {
+            localReferences.add(reference);
+          }
           if (containsDataUrl(value)) hasEmbeddedDataResource = true;
 
           if (['href', 'src'].includes(attribute.localName.toLowerCase())) {
@@ -82,6 +89,10 @@ function validateSvg(contents) {
       }
 
       if (hasExternalResource) errors.push('references an external or executable resource');
+      const danglingReferences = [...localReferences].filter(reference => !elementIds.has(reference));
+      if (danglingReferences.length) {
+        errors.push(`references missing internal element id(s): ${danglingReferences.map(reference => `#${reference}`).join(', ')}`);
+      }
       if (hasExternalCssResource) errors.push('loads an external resource from CSS');
       if (hasEmbeddedDataResource) errors.push('contains an embedded data resource');
     } catch {
@@ -92,6 +103,32 @@ function validateSvg(contents) {
     errors.push('must contain an SVG root with a viewBox');
   }
   return errors;
+}
+
+// Collects `#id` targets referenced from an attribute, either as a local
+// href (e.g. <use href="#a">) or a CSS url() (e.g. mask="url(#a)" or
+// style="fill:url(#a)"). A dangling reference renders differently per browser,
+// for example a missing mask hides its content in Firefox but not in Chromium.
+function localAttributeReferences(attributeName, value) {
+  const references = [];
+  if (attributeName.toLowerCase() === 'href' && value.startsWith('#') && value.length > 1) {
+    references.push(decodeFragment(value.slice(1)));
+  }
+  for (const match of value.matchAll(/\burl\(\s*(?:(["'])(.*?)\1|([^)]*))\s*\)/gi)) {
+    const reference = (match[2] ?? match[3] ?? '').trim();
+    if (reference.startsWith('#') && reference.length > 1) {
+      references.push(decodeFragment(reference.slice(1)));
+    }
+  }
+  return references;
+}
+
+function decodeFragment(fragment) {
+  try {
+    return decodeURIComponent(fragment);
+  } catch {
+    return fragment;
+  }
 }
 
 function containsDataUrl(value) {
