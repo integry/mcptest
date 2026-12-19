@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "findata",
+    "name": "FinData",
+    "url": "https://mcp.findata.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Search companies, compare SEC-reported financial metrics and retrieve filings and structured facts through a read-only MCP server. Sign in with OAuth using a compatible client.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://findata.com/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/findata.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-19",
+    "logoLicenseNote": "Locally generated FI monogram for a community submission; it is not an official FinData mark.",
+    "homepageUrl": "https://findata.com/mcp"
   }
 ]
