@@ -74153,6 +74153,31 @@
     "homepageUrl": "https://tavern.gripe/llms.txt"
   },
   {
+    "id": "ai-verify",
+    "name": "AI VERIFY",
+    "url": "https://ai-verify-web-beta.pointypivot1024.chatgpt.site/api/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Checks quoted passages, numbers and dates in a draft against one source text you supply. Literal matching only; it does not fetch sources or judge truth. Two read-only tools, no authentication.",
+    "category": "Productivity",
+    "tags": [
+      "productivity",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://ai-verify-web-beta.pointypivot1024.chatgpt.site/connect.html"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/ai-verify.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-17",
+    "logoLicenseNote": "Locally generated AV monogram for a community submission; it is not an official AI VERIFY mark.",
+    "homepageUrl": "https://ai-verify-web-beta.pointypivot1024.chatgpt.site/connect.html"
+  },
+  {
     "id": "ria-sign",
     "name": "RIA Sign",
     "url": "https://sign.riasistemas.com.br/mcp",
@@ -75879,5 +75904,30 @@
     "registryName": "io.github.brentmelsom1005-max/dryvn-pro",
     "registryVersion": "1.0.1",
     "registryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.brentmelsom1005-max%2Fdryvn-pro/versions/1.0.1"
+  },
+  {
+    "id": "globalreferenceframework",
+    "name": "Global Reference Framework",
+    "url": "https://globalreferenceframework.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Search public reference articles in English, Japanese and Spanish. Retrieve definitions, FAQs and original sources with numbered references and verification dates. Read-only, no API key.",
+    "category": "Reference",
+    "tags": [
+      "reference",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://globalreferenceframework.com/developers/#mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/globalreferenceframework.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
+    "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
   }
 ]
