@@ -75860,6 +75860,52 @@
     "logoLicenseNote": "Locally generated monogram for Brightcove. This monogram is not an official mark."
   },
   {
+    "id": "dryvn",
+    "name": "Dryvn Pro",
+    "url": "https://api.dryvn.ca/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Contractors can check jobs, estimates, tasks and invoices in a Dryvn Pro workspace. The hosted server uses OAuth and workspace permissions for access, including authorized updates to tasks and quotes.",
+    "category": "Productivity",
+    "tags": [
+      "productivity",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "mcp-registry",
+      "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.brentmelsom1005-max%2Fdryvn-pro/versions/1.0.1"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "unknown",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false,
+        "redirectUrls": {}
+      },
+      "setupSteps": [],
+      "settings": [],
+      "reviewedAt": "2026-12-18",
+      "evidenceUrl": "https://api.dryvn.ca/.well-known/oauth-authorization-server"
+    },
+    "logoUrl": "/server-logos/dryvn.png",
+    "logoSourceUrl": "https://dryvn.ca/__l5e/assets-v1/c7732d89-bce6-4e5e-a9c9-be9cd0c37198/dryvn-icon-transparent.png",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-18",
+    "logoLicenseNote": "Official Dryvn transparent icon served by dryvn.ca, padded to a square transparent canvas; trademark rights remain with Dryvn AI Inc.",
+    "homepageUrl": "https://github.com/brentmelsom1005-max/dryvn-pro-mcp",
+    "registryName": "io.github.brentmelsom1005-max/dryvn-pro",
+    "registryVersion": "1.0.1",
+    "registryUrl": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.brentmelsom1005-max%2Fdryvn-pro/versions/1.0.1"
+  },
+  {
     "id": "globalreferenceframework",
     "name": "Global Reference Framework",
     "url": "https://globalreferenceframework.com/mcp",
