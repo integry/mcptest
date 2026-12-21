@@ -21431,5 +21431,17 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://globalreferenceframework.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://globalreferenceframework.com/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "sifting-x402",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-21T15:10:49.572Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://x402.sifting.io/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://x402.sifting.io/mcp",
+    "protocolVersion": "2025-11-25"
   }
 ]
