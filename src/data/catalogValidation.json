@@ -21431,5 +21431,17 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://globalreferenceframework.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://globalreferenceframework.com/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "btcmox",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-21T11:59:58.594Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://www.btcmox.com/api/v1/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://www.btcmox.com/api/v1/mcp",
+    "protocolVersion": "2025-11-25"
   }
 ]
