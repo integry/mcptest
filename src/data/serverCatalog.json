@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "mint",
+    "name": "Mint",
+    "url": "https://mcp.mint.gg/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Generates, revises and retrieves textured GLB 3D models, worlds, PBR materials and asset packs from text or images; the full endpoint also covers images, audio and video. Requires Mint sign-in via OAuth; generation spends paid Mint Credits.",
+    "category": "Design",
+    "tags": [
+      "design",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://docs.mint.gg/integrations/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/mint.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-21",
+    "logoLicenseNote": "Locally generated MI monogram for a community submission; it is not an official Mint mark.",
+    "homepageUrl": "https://docs.mint.gg/integrations/mcp"
   }
 ]
