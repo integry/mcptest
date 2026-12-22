@@ -21431,5 +21431,17 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://globalreferenceframework.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://globalreferenceframework.com/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "openvfx",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-22T13:06:36.969Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://openvfx.ai/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://openvfx.ai/mcp",
+    "protocolVersion": "2025-11-25"
   }
 ]

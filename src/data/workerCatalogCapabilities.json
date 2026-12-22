@@ -27088,6 +27088,32 @@
       "items": []
     }
   },
+  "openvfx": {
+    "observedAt": "2026-12-22T13:06:36.804Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "find_effects"
+        },
+        {
+          "name": "get_effect"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "openzeppelin-solidity": {
     "observedAt": "2026-12-07T19:41:28.584Z",
     "authentication": "unauthenticated",
