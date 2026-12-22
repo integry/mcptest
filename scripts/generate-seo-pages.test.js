@@ -830,7 +830,7 @@ describe('generated page metadata', () => {
     expect(html).toContain('rel="canonical" href="https://mcptest.io/docs/testing-guide"');
     expect(html).toContain('name="description" content="How to test MCP servers: unit tests,');
     expect(html).toContain('<blockquote><p><strong>Browser clients need CORS.</strong>');
-    expect(html).toContain('<pre tabindex="0"><code class="hljs language-bash">curl -i https://mcp.context7.com/mcp');
+    expect(html).toContain('<pre tabindex="0"><code class="hljs language-bash">curl <span class="hljs-attr">-i</span> https://mcp.context7.com/mcp');
     expect(html).toContain('<h3 id="capabilities">Capabilities</h3>');
   });
 
