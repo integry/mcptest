@@ -197,7 +197,7 @@ Pull requests created with the workflow's `GITHUB_TOKEN` do not trigger the `CI`
 
 Each entry needs a local logo file, a provenance record, and a license note. `npm run validate-catalog-assets` enforces the following:
 
-- The file lives in `public/server-logos/`, is named `<id>.svg` or `<id>.png`, and is under 256 KB. SVGs must have a `viewBox` and must not contain scripts, event handlers, external references, or embedded data URLs. PNGs must be square, 128–512 px, and transparent.
+- The file lives in `public/server-logos/`, is named `<id>.svg` or `<id>.png`, and is under 256 KB. SVGs must have a `viewBox` and must not contain scripts, event handlers, external references, or embedded data URLs. Internal references such as `mask="url(#id)"`, `fill="url(#id)"` or `href="#id"` must point to an element that exists in the file. PNGs must be square, 128–512 px, and transparent.
 - `logoSourceKind` is one of:
   - `official-brand`: from the publisher's brand or press-kit page.
   - `official-site`: an icon served from the publisher's own site.
@@ -1661,3 +1661,61 @@ Descriptions were checked against the publisher pages. Each govbot description n
 | `tableau-cloud` | `tableau.com` returned HTTP 403. Simple Icons has no `tableau.svg` at 16.38.0 or 15.0.0, and Tableau is a Salesforce brand. |
 | `healthvietnam` | Not on master (still in open PR #864). |
 | Earlier rejects (`axiom`, `greptile`, `beehiiv`, `motherduck`, `alpha-vantage`, `descope`, `feedhive`, `octolens`, `octoparse`, `zeroheight`, `telerivet`, `jitsu`, `unstoppabledomains`, `elfsight`, `gitmcp`, `unlayer`, `salesforce`) | Not retried. No new official asset was found. |
+
+## Logo backfill batch 3
+
+GitHub issue [#887](https://github.com/integry/mcptest/issues/887) tracks this backfill, using the conventions of batch 2 ([#879](https://github.com/integry/mcptest/pull/879)). Candidates were taken in order of the oldest `logoRetrievedAt` date: the 2026-10-20 group, then the 2026-10-25 group, then later entries where an earlier one could not be sourced. This batch replaces 20 `generated-fallback` monograms with official marks retrieved on December 19, 2026. Only logo files, the logo fields of these records and six descriptions changed; endpoints and auth fields are unchanged.
+
+Every SVG has a `viewBox` and contains no scripts, event handlers, external references or embedded rasters. PNG transparency was checked pixel by pixel: each accepted PNG has fully transparent corners. Each asset was also rendered and checked by eye. Because Chromium ignores a dangling mask reference, the PopHIVE file passed a check by eye in Chromium while its `<g>` still pointed at a missing mask id. It now points at its own `SvgjsMask1001` mask and renders the same in Firefox and Chromium, and `validate-catalog-assets` now rejects any internal `url(#…)` or `href="#…"` reference to a missing id.
+
+| Catalog entry | File | `logoSourceKind` | Source | Changes to the asset |
+|---|---|---|---|---|
+| `gitmcp` | PNG 512 px | `official-site` | `https://gitmcp.io/img/icon_black_cropped.png` | Padded from 694×690 px to a square with transparent pixels, then downscaled to 512 px |
+| `greptile` | SVG | `official-site` | `https://www.greptile.com/logo.svg` | None |
+| `descope` | SVG | `official-site` | `https://www.descope.com/logo.svg` | XML prolog and Illustrator comment removed |
+| `alpha-vantage` | PNG 256 px | `publisher-repository` | `https://avatars.githubusercontent.com/u/50210747?s=256&v=4` (avatar of the `alphavantage` organization that publishes `alpha_vantage_mcp`, linked from `mcp.alphavantage.co`) | None |
+| `salesforce` | SVG | `official-brand` | `https://cdn.prod.website-files.com/691f4b0505409df23e191b87/69416b267de7ae6888996981_logo.svg` (the logo on `brand.salesforce.com`) | None |
+| `beehiiv` | PNG 512 px | `official-site` | `https://beehiiv-marketing-images.s3.amazonaws.com/Redesign2023/favicon.png` (the icon `beehiiv.com` declares) | Downscaled from 999 px to 512 px |
+| `elfsight` | SVG | `official-site` | `https://elfchatbot.com/icon.svg` (the Elfsight AI Chatbot product site) | Editor comment removed |
+| `jitsu` | SVG | `publisher-repository` | `https://github.com/jitsucom/jitsu/blob/be7d8e21a38ebfdb6cd442536606d1baf549d2aa/webapps/console/public/logo.svg` | None |
+| `octolens` | SVG | `official-site` | `https://octolens.com/assets/landing/logo.svg` | None |
+| `octoparse` | PNG 256 px | `official-site` | `https://www.octoparse.com/favicon.ico?v1` | The 256 px PNG inside the ICO, extracted unchanged |
+| `unstoppabledomains` | SVG | `official-site` | `https://storage.googleapis.com/unstoppable-client-assets/images/favicon/icon.svg` (the icon `unstoppabledomains.com` declares) | `prefers-color-scheme: dark` rule removed; it turns one path near-white, which disappears on the white logo tile |
+| `versium` | PNG 512 px | `official-site` | `https://versium.com/wp-content/uploads/2025/08/cropped-cropped-cropped-cropped-Versium_Logo_256.png` | None |
+| `wachete` | SVG | `official-site` | `https://www.wachete.com/img/favicon/favicon.svg` | Favicon generator's outer `<svg>` wrapper and its no-op filter `<style>` removed |
+| `feedhive` | PNG 256 px | `official-site` | `https://www.feedhive.com/favicon.ico?favicon.71ae01f0.ico` | The 256 px PNG inside the ICO, extracted unchanged |
+| `zip-codes` | SVG | `official-site` | `https://www.zip-codes.com/favicon.svg` | None |
+| `repostit` | PNG 512 px | `official-site` | `https://repostit.io/icon.png` | None |
+| `mcp-pdf-viewer`, `mcp-sheet-music` | SVG | `simple-icons` | `https://github.com/simple-icons/simple-icons/blob/16.38.0/icons/modelcontextprotocol.svg` | None. Both are example servers published by the Model Context Protocol project |
+| `granted` | PNG 256 px | `official-site` | `https://grantedai.com/favicon.ico?favicon.2695e57e.ico` | The 256 px PNG inside the ICO, extracted unchanged |
+| `pophive` | SVG | `official-site` | `https://www.pophive.org/img/meta/favicon.svg` | Favicon generator's outer `<svg>` wrapper and its no-op filter `<style>` removed |
+
+### Descriptions
+
+Descriptions were checked against the publisher pages. These now name the auth method or were corrected:
+
+- `jitsu`: the tools mirror the Management API (configuration, connector syncs, live events, testing and usage statistics); OAuth 2.1, or an API key as `Authorization: Bearer <api-key>` ([jitsu.com/docs/mcp](https://jitsu.com/docs/mcp)).
+- `octolens`: OAuth sign-in, no API key ([octolens.com/mcp](https://octolens.com/mcp)).
+- `feedhive`: OAuth, or an API key as `Authorization: Bearer` ([docs.feedhive.com/mcp](https://docs.feedhive.com/mcp)).
+- `zip-codes`: works without a key in demo mode with some fields withheld; a key in the `x-api-key` header gives complete answers ([zip-codes.com/api/mcp](https://www.zip-codes.com/api/mcp)).
+- `wachete`: assistants can create and read monitors ([wachete.com/faq](https://www.wachete.com/faq)); OAuth as already recorded.
+- `versium`: OAuth with dynamic client registration ([MCP overview](https://reach-help.versium.com/docs/mcp-overview)).
+
+### Skipped candidates
+
+| Candidate | Reason |
+|---|---|
+| `axiom` | The site serves an 8-bit 48 px `favicon.ico` and a white-only wordmark SVG. The GitHub avatar is a placeholder. |
+| `motherduck` | `favicon.ico` is 48 px, `apple-touch-icon.png` is opaque, and the media-kit image is a wide wordmark. |
+| `telerivet` | `favicon.ico` is 16 px. The `Telerivet` GitHub organization is not verified or linked from the API docs. |
+| `unlayer` | `favicon.svg` embeds a raster image. The GitHub avatar is a placeholder. |
+| `vestd` | The site icon is a 100 px opaque PNG; the only SVG is a white-only wordmark. |
+| `zeroheight` | `favicon.ico` is a single 75 px image, and the GitHub avatar is an opaque JPEG. |
+| `zylalabs` | `zylalabs.com` returned HTTP 403. |
+| `webeyez`, `xranks` | The sites returned HTTP 520 and 429. |
+| `zabihah`, `borghq-odin` | Only 48 px `favicon.ico` files. |
+| `leadboxer`, `neverapply`, `lianxiaozhi`, `menloinsurance`, `datacircle` | Only opaque icons or icons under 128 px. |
+| `ecommercedataapi` | `favicon.svg` embeds a data URL. |
+| `the-old-ways` | `favicon.svg` draws a rune with a `<text>` element, so it depends on the viewer's fonts. |
+| `macalculatriceenligne` | The undeclared `/favicon.svg` and the declared touch icon and 512 px icons show different marks. The 512 px icons are opaque. |
+| `alfie-everyday`, `excessionlabs` | No site icon, or only a 5×5 px pixel favicon. |
