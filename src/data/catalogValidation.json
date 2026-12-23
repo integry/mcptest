@@ -21431,5 +21431,17 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://globalreferenceframework.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://globalreferenceframework.com/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "kampanyabak",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-19T22:15:16.852Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://kampanyabak.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://kampanyabak.com/mcp",
+    "protocolVersion": "2026-07-28"
   }
 ]

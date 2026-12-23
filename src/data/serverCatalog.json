@@ -75929,5 +75929,31 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "kampanyabak",
+    "name": "KampanyaBak",
+    "url": "https://kampanyabak.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Search Turkish bank, credit card and mobile operator offers in Turkish. Filter by provider and compare campaign dates, conditions and official source links.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://kampanyabak.com/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/kampanyabak.svg",
+    "logoSourceUrl": "https://kampanyabak.com/favicon.svg",
+    "logoSourceKind": "official-brand",
+    "logoRetrievedAt": "2026-12-19",
+    "logoLicenseNote": "KampanyaBak mark from the publisher's brand asset page on kampanyabak.com, as stated by the submitter; trademark rights remain with the publisher.",
+    "homepageUrl": "https://kampanyabak.com/"
   }
 ]
