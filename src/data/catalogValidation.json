@@ -21421,6 +21421,427 @@
     ]
   },
   {
+    "serverId": "getty-images",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:00.363Z",
+    "message": "Authentication challenge at https://mcp.gettyimages.com/v1 returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.gettyimages.com/v1",
+    "authorizationServers": [
+      "https://authentication.gettyimages.com"
+    ]
+  },
+  {
+    "serverId": "taskaid",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:02.499Z",
+    "message": "Authentication challenge at https://taskaid.ai/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://taskaid.ai/mcp",
+    "authorizationServers": [
+      "https://taskaid.ai"
+    ]
+  },
+  {
+    "serverId": "zoho-people",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:05.574Z",
+    "message": "Authentication challenge at https://people.zohomcp.com/mcp/message returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://people.zohomcp.com/mcp/message",
+    "authorizationServers": [
+      "https://people.zohomcp.com"
+    ]
+  },
+  {
+    "serverId": "leandata",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:07.832Z",
+    "message": "Authentication challenge at https://mcp.leandata.com/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.leandata.com/",
+    "authorizationServers": [
+      "https://auth.leandata.com"
+    ]
+  },
+  {
+    "serverId": "catalyst-by-zoho",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:10.955Z",
+    "message": "Authentication challenge at https://catalystbyzoho.zohomcp.com/mcp/message returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://catalystbyzoho.zohomcp.com/mcp/message",
+    "authorizationServers": [
+      "https://catalystbyzoho.zohomcp.com"
+    ]
+  },
+  {
+    "serverId": "rampify",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:13.078Z",
+    "message": "Authentication challenge at https://www.rampify.dev/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://www.rampify.dev/api/mcp",
+    "authorizationServers": [
+      "https://www.rampify.dev"
+    ]
+  },
+  {
+    "serverId": "shiphero",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:15.535Z",
+    "message": "Authentication challenge at https://mcp.shiphero.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.shiphero.com/mcp",
+    "authorizationServers": [
+      "https://login.shiphero.com/"
+    ]
+  },
+  {
+    "serverId": "zoho-analytics",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:18.889Z",
+    "message": "Authentication challenge at https://analytics.zohomcp.com/mcp/message returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://analytics.zohomcp.com/mcp/message",
+    "authorizationServers": [
+      "https://analytics.zohomcp.com"
+    ]
+  },
+  {
+    "serverId": "zoom-canvas",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:20.780Z",
+    "message": "Authentication challenge at https://mcp.zoom.us/mcp/canvas/streamable returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.zoom.us/mcp/canvas/streamable",
+    "authorizationServers": [
+      "https://zoom.us"
+    ]
+  },
+  {
+    "serverId": "questrade",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:23.481Z",
+    "message": "Authentication challenge at https://mcp.questrade.com/v1/brokerage/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.questrade.com/v1/brokerage/mcp",
+    "authorizationServers": [
+      "https://login.questrade.com"
+    ]
+  },
+  {
+    "serverId": "tiller",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:25.718Z",
+    "message": "Authentication challenge at https://ai-tools.tillermoney.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://ai-tools.tillermoney.com/mcp",
+    "authorizationServers": [
+      "https://ai-tools.tillermoney.com"
+    ]
+  },
+  {
+    "serverId": "embat",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:27.650Z",
+    "message": "Authentication challenge at https://tellme.embat.io/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://tellme.embat.io/mcp",
+    "authorizationServers": [
+      "https://complete-book-76.authkit.app/"
+    ]
+  },
+  {
+    "serverId": "paperoffice",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-18T12:18:30.089Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.paperoffice.ai/dms; detected transport streamable-http; authentication oauth",
+    "validatedUrl": "https://mcp.paperoffice.ai/dms",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://mcp.paperoffice.ai"
+    ]
+  },
+  {
+    "serverId": "restream",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:31.945Z",
+    "message": "Authentication challenge at https://mcp.restream.io/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.restream.io/mcp",
+    "authorizationServers": [
+      "https://mcp.restream.io"
+    ]
+  },
+  {
+    "serverId": "onfire",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:34.380Z",
+    "message": "Authentication challenge at https://mcp.onfire.ai/v1/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.onfire.ai/v1/mcp",
+    "authorizationServers": [
+      "https://mcp.onfire.ai"
+    ]
+  },
+  {
+    "serverId": "verisk-xactrestore",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:37.760Z",
+    "message": "Authentication challenge at https://xactrestore-xactremodelserver-usw2-prod.propsol.io/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://xactrestore-xactremodelserver-usw2-prod.propsol.io/mcp",
+    "authorizationServers": [
+      "https://sso.verisk.com/oauth2/aus11tarxu3A8PyJL2p8"
+    ]
+  },
+  {
+    "serverId": "allo",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:40.072Z",
+    "message": "Authentication challenge at https://mcp.withallo.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.withallo.com/mcp",
+    "authorizationServers": [
+      "https://api.withallo.com"
+    ]
+  },
+  {
+    "serverId": "trainual",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:41.950Z",
+    "message": "Authentication challenge at https://mcp.trainual.com/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.trainual.com/",
+    "authorizationServers": [
+      "https://app.trainual.com"
+    ]
+  },
+  {
+    "serverId": "subtotal-shoppers",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:45.056Z",
+    "message": "Authentication challenge at https://consumer-api.subtotal.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://consumer-api.subtotal.com/mcp",
+    "authorizationServers": [
+      "https://oauth.subtotal.com"
+    ]
+  },
+  {
+    "serverId": "zoho-invoice",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:48.018Z",
+    "message": "Authentication challenge at https://invoice.zohomcp.com/mcp/message returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://invoice.zohomcp.com/mcp/message",
+    "authorizationServers": [
+      "https://invoice.zohomcp.com"
+    ]
+  },
+  {
+    "serverId": "clear-street",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:50.489Z",
+    "message": "Authentication challenge at https://api.clearstreet.com/v1/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.clearstreet.com/v1/mcp",
+    "authorizationServers": [
+      "https://api.clearstreet.com/oauth/mcp"
+    ]
+  },
+  {
+    "serverId": "aftership-post-purchase",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:52.458Z",
+    "message": "Authentication challenge at https://mcp.aftership.com/post-purchase returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.aftership.com/post-purchase",
+    "authorizationServers": [
+      "https://accounts.aftership.com/auth/realms/business"
+    ]
+  },
+  {
+    "serverId": "titan-email",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:54.807Z",
+    "message": "Authentication challenge at https://api.titan.email/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.titan.email/mcp",
+    "authorizationServers": [
+      "https://api.titan.email/fa"
+    ]
+  },
+  {
+    "serverId": "jupiterone",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:18:57.440Z",
+    "message": "Authentication challenge at https://mcp.us.jupiterone.io/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.us.jupiterone.io/mcp",
+    "authorizationServers": [
+      "https://mcp.us.jupiterone.io"
+    ]
+  },
+  {
+    "serverId": "supersei-crm",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:19:00.659Z",
+    "message": "Authentication challenge at https://api.supersei.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.supersei.com/mcp",
+    "authorizationServers": [
+      "https://api.supersei.com/"
+    ]
+  },
+  {
+    "serverId": "definely",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:19:02.275Z",
+    "message": "Authentication challenge at https://mcp.app.definely.com/ returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.app.definely.com/",
+    "authorizationServers": [
+      "https://mcp.app.definely.com/auth/mcp"
+    ]
+  },
+  {
+    "serverId": "check-payroll",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:19:05.958Z",
+    "message": "Authentication challenge at https://mcp.checkhq.com/check/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.checkhq.com/check/mcp",
+    "authorizationServers": [
+      "https://mcp.checkhq.com/check"
+    ]
+  },
+  {
+    "serverId": "grasshopper-bank",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:19:09.235Z",
+    "message": "Authentication challenge at https://grasshopper-mcp.prd.narmitech.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://grasshopper-mcp.prd.narmitech.com/mcp",
+    "authorizationServers": [
+      "https://api.grasshopper.bank/"
+    ]
+  },
+  {
+    "serverId": "superlawyer",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:19:14.480Z",
+    "message": "Authentication challenge at https://mcp.superlawyer.co.kr/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.superlawyer.co.kr/api/mcp",
+    "authorizationServers": [
+      "https://mcp.superlawyer.co.kr/api"
+    ]
+  },
+  {
+    "serverId": "mulesoft",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-18T12:19:16.863Z",
+    "message": "Authentication challenge at https://omni.mulesoft.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://omni.mulesoft.com/mcp",
+    "authorizationServers": [
+      "https://anypoint.mulesoft.com"
+    ]
+  },
+  {
     "serverId": "globalreferenceframework",
     "status": "online",
     "transport": "streamable-http",
