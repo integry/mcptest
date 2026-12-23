@@ -182809,6 +182809,1022 @@
       "items": []
     }
   },
+  "sifting-x402": {
+    "version": 1,
+    "observedAt": "2026-12-21T15:10:49.164Z",
+    "provenance": {
+      "testedEndpoint": "https://x402.sifting.io/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 39,
+      "retainedCount": 39,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "convert_amount",
+          "description": "Convert an amount between forex or crypto currencies at the live mid-market rate, e.g. 100 USD to EUR, EUR to JPY or GBP to USD. Costs $0.002 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "amount",
+              "type": "number",
+              "description": "Amount to convert. Defaults to 1 (returns just the rate).",
+              "required": false
+            },
+            {
+              "name": "from",
+              "type": "string",
+              "description": "Source currency or token (e.g. `USD`, `BTC`). Case-insensitive.",
+              "required": true
+            },
+            {
+              "name": "to",
+              "type": "string",
+              "description": "Target currency or token (e.g. `GBP`, `ETH`). Case-insensitive.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_all_market_status",
+          "description": "Open or closed right now for every market at once, with the next open and close time; filterable by region (North America, Europe, Asia-Pacific, Latin America, global). Costs $0.002 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "region",
+              "type": "string",
+              "description": "Region filter.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_commodity_bars",
+          "description": "Historical gold, silver, platinum, palladium, oil, natural gas and copper prices: OHLC candles for XAUUSD, XAGUSD, XPTUSD, XPDUSD, USOUSD (WTI), NATGAS, XCUUSD, 1-minute to monthly intervals, up to 2,000 rows per call, paginated. Costs $0.01 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "Opaque pagination cursor from a previous response's `meta.next_cursor`.",
+              "required": false
+            },
+            {
+              "name": "end",
+              "type": "string",
+              "description": "Inclusive upper bound. Default now.",
+              "required": false
+            },
+            {
+              "name": "interval",
+              "type": "string",
+              "description": "Bar interval. Default 1m. Full set: intraday (1m–1h), `1d` (daily candle with a true session boundary), `1w` (Monday-aligned), and `1mo` (calendar month), all aggregated from 1-minute history.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "order",
+              "type": "string",
+              "description": "Sort direction by time. `asc` (default) returns oldest→newest. `desc` returns newest→oldest and anchors the first page at the most recent bar, so fetching the latest N costs one request instead of paging the whole window. Supported on commodities and forex only; other historical routes are ascending-only.",
+              "required": false
+            },
+            {
+              "name": "start",
+              "type": "string",
+              "description": "Inclusive lower bound (YYYY-MM-DD or RFC3339). Required.",
+              "required": true
+            },
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Commodity code (4-12 upper alphanumerics), e.g. `XAUUSD`, `XCUUSD`.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_company_profile",
+          "description": "Company profile of a US-listed stock from SEC data: name, CIK, exchange, SIC industry code and fiscal year end, e.g. AAPL. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_crypto_bars",
+          "description": "Historical crypto prices: OHLCV candles for BTCUSD, ETHUSD and other crypto pairs, 1-minute to monthly intervals, up to 5,000 rows per call, paginated. Costs $0.01 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "Opaque pagination cursor from a previous response's `meta.next_cursor`.",
+              "required": false
+            },
+            {
+              "name": "end",
+              "type": "string",
+              "description": "Inclusive upper bound. Default now.",
+              "required": false
+            },
+            {
+              "name": "interval",
+              "type": "string",
+              "description": "Bar interval. Default 1m. All `/v1/hist/*` routes accept the same set: intraday (1m–1h), plus `1d` (UTC calendar day), `1w` (Monday-aligned), and `1mo` (calendar month). Coarser bars are aggregated from 1-minute history; a `1d`/`1w`/`1mo` bar opens at midnight UTC of the period start.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "start",
+              "type": "string",
+              "description": "Inclusive lower bound (YYYY-MM-DD or RFC3339). Required.",
+              "required": true
+            },
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "USD-quoted crypto symbol, e.g. `BTCUSD`.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_economic_calendar",
+          "description": "US economic calendar: scheduled macro releases such as CPI inflation, the jobs report (nonfarm payrolls), GDP, the Fed, JOLTS and retail sales, with impact level, consensus, previous and actual values. Filter by date, agency (BLS, BEA, Census, Fed, DOL, EIA) or impact. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "agency",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "country",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "event_id",
+              "type": "string",
+              "description": "Filter to a recurring event, e.g. `us_cpi`.",
+              "required": false
+            },
+            {
+              "name": "from",
+              "type": "string",
+              "description": "Lower bound (YYYY-MM-DD or RFC3339). Default now.",
+              "required": false
+            },
+            {
+              "name": "impact",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "to",
+              "type": "string",
+              "description": "Upper bound. Default from + 30 days.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_filer_holdings",
+          "description": "Institutional holdings from SEC 13F filings: every position a fund such as Berkshire Hathaway (CIK 0001067983) reported in its latest 13F, with shares and value. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "Opaque pagination cursor from a previous response's `meta.next_cursor`.",
+              "required": false
+            },
+            {
+              "name": "filer",
+              "type": "string",
+              "description": "Institutional filer CIK (numeric) or ticker.",
+              "required": true
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Page size. Default 50, max 200.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_filing",
+          "description": "One SEC filing of a US company by accession number: form, filing and period dates, documents. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "accession",
+              "type": "string",
+              "description": "SEC accession number.",
+              "required": true
+            },
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_filing_section",
+          "description": "One section of an SEC 10-K or 10-Q filing as clean text, e.g. risk factors or management's discussion and analysis (MD&A). Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "accession",
+              "type": "string",
+              "description": "SEC accession number.",
+              "required": true
+            },
+            {
+              "name": "section",
+              "type": "string",
+              "description": "Section code, e.g. `business`, `risk-factors`, `mda`, `legal-proceedings`, `market-risk`.",
+              "required": true
+            },
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_filing_sections",
+          "description": "Table of contents of an SEC 10-K or 10-Q filing; each section (business, risk factors, MD&A, ...) is available as clean text. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "accession",
+              "type": "string",
+              "description": "SEC accession number.",
+              "required": true
+            },
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_financial_concept",
+          "description": "Full history of one financial line item of a US company from SEC XBRL filings, e.g. Revenues, NetIncomeLoss, Assets or EarningsPerShareBasic for AAPL. Costs $0.02 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "concept",
+              "type": "string",
+              "description": "XBRL concept tag, e.g. `Assets`.",
+              "required": true
+            },
+            {
+              "name": "taxonomy",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_financials",
+          "description": "Complete financial statements of a US public company from SEC XBRL filings: income statement, balance sheet and cash flow concepts with full history, e.g. AAPL revenue, net income, assets. Costs $0.02 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_forex_bars",
+          "description": "Historical forex exchange rates: OHLC candles for currency pairs such as EURUSD, USDJPY, GBPUSD and AUDUSD, 1-minute to monthly intervals, up to 2,000 rows per call, paginated. Costs $0.01 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "Opaque pagination cursor from a previous response's `meta.next_cursor`.",
+              "required": false
+            },
+            {
+              "name": "end",
+              "type": "string",
+              "description": "Inclusive upper bound. Default now.",
+              "required": false
+            },
+            {
+              "name": "interval",
+              "type": "string",
+              "description": "Bar interval. Default 1m. All `/v1/hist/*` routes accept the same set: intraday (1m–1h), plus `1d` (UTC calendar day), `1w` (Monday-aligned), and `1mo` (calendar month). Coarser bars are aggregated from 1-minute history; a `1d`/`1w`/`1mo` bar opens at midnight UTC of the period start.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "order",
+              "type": "string",
+              "description": "Sort direction by time. `asc` (default) returns oldest→newest. `desc` returns newest→oldest and anchors the first page at the most recent bar, so fetching the latest N costs one request instead of paging the whole window. Supported on commodities and forex only; other historical routes are ascending-only.",
+              "required": false
+            },
+            {
+              "name": "pair",
+              "type": "string",
+              "description": "DEX pair (TOKEN0-TOKEN1) or FX pair (e.g. EURUSD).",
+              "required": true
+            },
+            {
+              "name": "start",
+              "type": "string",
+              "description": "Inclusive lower bound (YYYY-MM-DD or RFC3339). Required.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_fundamental_symbol",
+          "description": "Details of one instrument (stock, crypto pair, forex pair or commodity): name, asset class, base and quote asset, currency and status, e.g. BTCUSD or EURUSD. Costs $0.002 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "asset_class",
+              "type": "string",
+              "description": "Asset-class segment of the catalog slug; case-insensitive.",
+              "required": true
+            },
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Symbol segment returned by the catalog, normalized to uppercase. Encode this segment separately from the slash-delimited slug.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_last_close",
+          "description": "Previous close price of any forex pair, cryptocurrency, US stock or commodity, e.g. AAPL, BTCUSD, EURUSD, XAUUSD. Stocks: official session close; crypto, forex and commodities: price at 00:00 UTC. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Symbol, normalized to the venue's canonical form.",
+              "required": true
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "description": "Market venue for previous close. DEX has no previous-close product; commodities does (unlike the live trade/quote venues).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_last_eod",
+          "description": "Last completed daily OHLCV bar (open, high, low, close, volume) for any forex pair, cryptocurrency, US stock or commodity, e.g. XAUUSD gold, AAPL, BTCUSD, EURUSD. On weekends and holidays it returns the last traded session. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Symbol, normalized to the venue's canonical form.",
+              "required": true
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "description": "Market venue for end-of-day. Same coverage as previous close (stocks, crypto, forex, commodities); DEX has no EOD product.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_last_quote",
+          "description": "Live bid/ask quote (top of book) with sizes for any forex pair, cryptocurrency, US stock or commodity, e.g. BTCUSD, EURUSD, USDJPY, AAPL, XAUUSD gold. Access current bid and ask data for your applications and trading workflows. Costs $0.002 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Symbol, normalized to the venue's canonical form.",
+              "required": true
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "description": "Market venue.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_last_trade",
+          "description": "Live price right now for any forex pair, cryptocurrency, US stock or commodity: e.g. EURUSD, USDJPY, GBPUSD, BTCUSD, ETHUSD, AAPL, XAUUSD (gold), XAGUSD (silver). Returns the latest price and the time the SiftingIO engine produced it (Unix epoch milliseconds). Costs $0.002 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Symbol, normalized to the venue's canonical form.",
+              "required": true
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "description": "Market venue.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_live_signal",
+          "description": "Live technical-analysis signal (strong_sell, sell, neutral, buy, strong_buy) with a score from -1 to 1 and the oscillators and moving averages behind it, for any stock, forex pair, cryptocurrency or commodity, e.g. BTCUSD, AAPL, XAUUSD. Intervals 1m to 1mo. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "interval",
+              "type": "string",
+              "description": "Bar interval the signal is computed on. Default 1h.",
+              "required": false
+            },
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Symbol, normalized to the venue's canonical form.",
+              "required": true
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "description": "Market venue for technical signals.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_market_calendar",
+          "description": "Holidays and early closes of a market such as the US stock market (NYSE, Nasdaq) for a date range. Costs $0.002 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "from",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "market",
+              "type": "string",
+              "description": "Market slug, e.g. `us_equities`, `nyse`, `forex`, `crypto`.",
+              "required": true
+            },
+            {
+              "name": "to",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_market_hours",
+          "description": "Trading hours of a market such as the US stock market (NYSE, Nasdaq): regular session, pre-market and after-hours, with its time zone. Costs $0.002 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "market",
+              "type": "string",
+              "description": "Market slug, e.g. `us_equities`, `nyse`, `forex`, `crypto`.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_market_status",
+          "description": "Is a market open right now? Open or closed status of one market, e.g. the US stock market (us_equities), with the next open and close time. Costs $0.002 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "market",
+              "type": "string",
+              "description": "Market slug, e.g. `us_equities`, `nyse`, `forex`, `crypto`.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_most_active",
+          "description": "Most actively traded US stocks or cryptocurrencies today, ranked by volume (crypto by dollar volume), up to 100 symbols. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Number of rows.",
+              "required": false
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "description": "Market venue.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_movers",
+          "description": "Top gainers and losers right now by percent change since the previous close, for US stocks, crypto, forex pairs or commodities. Gainers, losers or both, up to 100 symbols. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "direction",
+              "type": "string",
+              "description": "Which list to return. `gainers` or `losers` returns only that list (the other key is left out of `data`, which also cuts the payload); `all` or omitted returns both.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Rows per list (gainers and losers each).",
+              "required": false
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "description": "Market venue for previous close. DEX has no previous-close product; commodities does (unlike the live trade/quote venues).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_ratios",
+          "description": "Financial ratios of a US company computed from SEC filings: gross, operating and net margin, ROE, ROA, debt to equity, current and quick ratio, free cash flow; latest and history. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_risk_factors_diff",
+          "description": "What changed in a company's SEC 10-K risk factors versus the previous year: risk statements added and removed, e.g. AAPL. Costs $0.02 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_screener",
+          "description": "One financial metric for one period across every SEC filer, e.g. net income (NetIncomeLoss) for CY2024Q1, to compare and screen US companies. Costs $0.02 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "concept",
+              "type": "string",
+              "description": "XBRL concept tag, e.g. `Assets`, `NetIncomeLoss`.",
+              "required": true
+            },
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "Opaque pagination cursor from a previous response's `meta.next_cursor`.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Page size. Default 50, max 200.",
+              "required": false
+            },
+            {
+              "name": "period",
+              "type": "string",
+              "description": "Reporting period, e.g. `CY2024Q1`, `CY2024FY`.",
+              "required": true
+            },
+            {
+              "name": "taxonomy",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "unit",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_signal_history",
+          "description": "Historical buy/neutral/sell technical signals for a stock, forex pair, cryptocurrency or commodity: one point per bar with score, close and golden cross, death cross and MACD crossover events. Intervals 1m to 1mo, up to 1,000 points. Costs $0.01 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "interval",
+              "type": "string",
+              "description": "Bar interval each point is computed on. Default 1d.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Return the most recent N points (newest last).",
+              "required": false
+            },
+            {
+              "name": "symbol",
+              "type": "string",
+              "description": "Symbol, normalized to the venue's canonical form.",
+              "required": true
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "description": "Market venue for technical signals.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_snapshot",
+          "description": "Live prices for many symbols of one asset class in one call: every forex pair, cryptocurrency, US stock or commodity, or just a watchlist such as EURUSD,USDJPY,GBPUSD or BTCUSD,ETHUSD. Costs $0.02 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "symbols",
+              "type": "string",
+              "description": "Comma-separated symbols (up to 250, case-insensitive). Omit to receive the full market. Any malformed symbol rejects the whole request with 400.",
+              "required": false
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "description": "Market venue.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_stock_bars",
+          "description": "Historical US stock prices: OHLCV candles for US-listed tickers such as AAPL, TSLA and NVDA, regular session, as-traded (not split-adjusted), 1-minute to monthly intervals, up to 1,000 rows per call, paginated. Costs $0.01 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "Opaque pagination cursor from a previous response's `meta.next_cursor`.",
+              "required": false
+            },
+            {
+              "name": "end",
+              "type": "string",
+              "description": "Inclusive upper bound. Default now.",
+              "required": false
+            },
+            {
+              "name": "interval",
+              "type": "string",
+              "description": "Bar interval. Default 1m. Stocks additionally support `1d`, `1w` (Monday-aligned), and `1mo` (calendar month), all aggregated from the same 1-minute history back to 2000. Prices are as-traded (not split/dividend adjusted). A `1d`/`1w`/`1mo` bar opens at midnight UTC of the period start.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "start",
+              "type": "string",
+              "description": "Inclusive lower bound (YYYY-MM-DD or RFC3339).",
+              "required": false
+            },
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_compensation",
+          "description": "Executive compensation of a US public company: DEF 14A proxy statement filings. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "Opaque pagination cursor from a previous response's `meta.next_cursor`.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Page size. Default 50, max 200.",
+              "required": false
+            },
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_earnings",
+          "description": "Earnings releases of a US public company from SEC 8-K filings, newest first. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "Opaque pagination cursor from a previous response's `meta.next_cursor`.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Page size. Default 50, max 200.",
+              "required": false
+            },
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_events",
+          "description": "Material events of a US public company from SEC 8-K filings (deals, leadership changes, results), filterable by 8-K item. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "Opaque pagination cursor from a previous response's `meta.next_cursor`.",
+              "required": false
+            },
+            {
+              "name": "item",
+              "type": "string",
+              "description": "Filter by 8-K item code, e.g. `2.02`.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Page size. Default 50, max 200.",
+              "required": false
+            },
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_filings",
+          "description": "SEC EDGAR filings of a US public company (10-K, 10-Q, 8-K and more), newest first, filterable by form and date. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "Opaque pagination cursor from a previous response's `meta.next_cursor`.",
+              "required": false
+            },
+            {
+              "name": "form",
+              "type": "string",
+              "description": "Comma-separated exact form types, e.g. `10-K,10-Q`.",
+              "required": false
+            },
+            {
+              "name": "from",
+              "type": "string",
+              "description": "Lower bound on filed date (YYYY-MM-DD).",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Page size. Default 50, max 200.",
+              "required": false
+            },
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            },
+            {
+              "name": "to",
+              "type": "string",
+              "description": "Upper bound on filed date (YYYY-MM-DD).",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_fundamental_symbols",
+          "description": "Search and list every supported instrument (US stocks, crypto pairs, forex pairs, commodities) by asset class or text, e.g. 'gold' or 'EUR'. Use it to find the right symbol before calling a price route. Costs $0.002 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "asset_class",
+              "type": "string",
+              "description": "Case-insensitive asset-class filter: stocks, crypto, forex or commodities.",
+              "required": false
+            },
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "Opaque pagination cursor from a previous response's `meta.next_cursor`.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Page size. Omitted, non-numeric or non-positive values use 50; values above 200 are clamped to 200.",
+              "required": false
+            },
+            {
+              "name": "q",
+              "type": "string",
+              "description": "Case-insensitive substring search over symbol or name.",
+              "required": false
+            },
+            {
+              "name": "venue",
+              "type": "string",
+              "description": "Case-insensitive exact match on the catalog row's venue. Use a venue returned by the catalog; unknown values return an empty list.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_insiders",
+          "description": "Insider trading of a US public company from SEC Forms 3, 4 and 5: which officers and directors bought or sold, shares, price and value. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "Opaque pagination cursor from a previous response's `meta.next_cursor`.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Page size (lower cap due to XML parsing).",
+              "required": false
+            },
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_markets",
+          "description": "Every market covered, with its exchanges, time zone and region, e.g. US equities (NYSE, Nasdaq) and Canadian equities (TSX). Costs $0.002 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "region",
+              "type": "string",
+              "description": "Region filter.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_ownership",
+          "description": "Major shareholders of a US public company: Schedule 13D and 13G filings by investors owning 5% or more. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "description": "Opaque pagination cursor from a previous response's `meta.next_cursor`.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Page size. Default 50, max 200.",
+              "required": false
+            },
+            {
+              "name": "ticker",
+              "type": "string",
+              "description": "US equity ticker (case-insensitive).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "search_stocks",
+          "description": "Find the ticker of a US-listed company by name or ticker, e.g. 'apple' returns AAPL. Costs $0.005 USDC per call, paid with x402 on Base; failed calls are not charged.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Max results.",
+              "required": false
+            },
+            {
+              "name": "q",
+              "type": "string",
+              "description": "Search string (ticker, company name, or CIK substring).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "signal-by-stackenhance": {
     "version": 1,
     "observedAt": "2026-12-07T19:45:40.177Z",

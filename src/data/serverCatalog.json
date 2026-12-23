@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "sifting-x402",
+    "name": "SiftingIO Market Data",
+    "url": "https://x402.sifting.io/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Read-only market prices, historical bars, company fundamentals and calendars. Discovery needs no credentials; data calls use x402 payments in USDC on Base, from $0.002 per successful call.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://x402.sifting.io/llms.txt"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/sifting-x402.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-21",
+    "logoLicenseNote": "Locally generated SM monogram for a community submission; it is not an official SiftingIO Market Data mark.",
+    "homepageUrl": "https://x402.sifting.io/llms.txt"
   }
 ]

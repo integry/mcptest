@@ -32500,6 +32500,143 @@
       "items": []
     }
   },
+  "sifting-x402": {
+    "observedAt": "2026-12-21T15:10:49.164Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 39,
+      "retainedCount": 39,
+      "items": [
+        {
+          "name": "convert_amount"
+        },
+        {
+          "name": "get_all_market_status"
+        },
+        {
+          "name": "get_commodity_bars"
+        },
+        {
+          "name": "get_company_profile"
+        },
+        {
+          "name": "get_crypto_bars"
+        },
+        {
+          "name": "get_economic_calendar"
+        },
+        {
+          "name": "get_filer_holdings"
+        },
+        {
+          "name": "get_filing"
+        },
+        {
+          "name": "get_filing_section"
+        },
+        {
+          "name": "get_filing_sections"
+        },
+        {
+          "name": "get_financial_concept"
+        },
+        {
+          "name": "get_financials"
+        },
+        {
+          "name": "get_forex_bars"
+        },
+        {
+          "name": "get_fundamental_symbol"
+        },
+        {
+          "name": "get_last_close"
+        },
+        {
+          "name": "get_last_eod"
+        },
+        {
+          "name": "get_last_quote"
+        },
+        {
+          "name": "get_last_trade"
+        },
+        {
+          "name": "get_live_signal"
+        },
+        {
+          "name": "get_market_calendar"
+        },
+        {
+          "name": "get_market_hours"
+        },
+        {
+          "name": "get_market_status"
+        },
+        {
+          "name": "get_most_active"
+        },
+        {
+          "name": "get_movers"
+        },
+        {
+          "name": "get_ratios"
+        },
+        {
+          "name": "get_risk_factors_diff"
+        },
+        {
+          "name": "get_screener"
+        },
+        {
+          "name": "get_signal_history"
+        },
+        {
+          "name": "get_snapshot"
+        },
+        {
+          "name": "get_stock_bars"
+        },
+        {
+          "name": "list_compensation"
+        },
+        {
+          "name": "list_earnings"
+        },
+        {
+          "name": "list_events"
+        },
+        {
+          "name": "list_filings"
+        },
+        {
+          "name": "list_fundamental_symbols"
+        },
+        {
+          "name": "list_insiders"
+        },
+        {
+          "name": "list_markets"
+        },
+        {
+          "name": "list_ownership"
+        },
+        {
+          "name": "search_stocks"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "signal-by-stackenhance": {
     "observedAt": "2026-12-07T19:45:40.177Z",
     "authentication": "unauthenticated",
