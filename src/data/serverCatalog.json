@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "brshot",
+    "name": "BrShot",
+    "url": "https://mcp.brshot.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "BrShot's hosted MCP server lets your agent list models, quote a take, run it and download the files, with 13 tools. Tested in Claude Code, Codex and OpenCode. Sign in with Google in your agent: 50 free credits a month, with the same account and credits as brshot.com.",
+    "category": "Design",
+    "tags": [
+      "design",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://brshot.com/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/brshot.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-20",
+    "logoLicenseNote": "Locally generated BR monogram for a community submission; it is not an official BrShot mark.",
+    "homepageUrl": "https://brshot.com/mcp"
   }
 ]
