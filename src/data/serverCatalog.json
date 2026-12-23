@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "optionsmatrixpro",
+    "name": "Options Matrix Pro",
+    "url": "https://www.optionsmatrixpro.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Options research data for your AI assistant: run short options scans, read the yield matrix and quotes, and review saved trades. OAuth sign-in; needs a paid Options Matrix Pro account (from $10/month, 7-day trial, card required). Places no broker orders.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://www.optionsmatrixpro.com/ai-connections"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/optionsmatrixpro.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-23",
+    "logoLicenseNote": "Locally generated OM monogram for a community submission; it is not an official Options Matrix Pro mark.",
+    "homepageUrl": "https://www.optionsmatrixpro.com/ai-connections"
   }
 ]
