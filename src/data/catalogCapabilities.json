@@ -151059,6 +151059,86 @@
       "items": []
     }
   },
+  "openvfx": {
+    "version": 1,
+    "observedAt": "2026-12-22T13:06:36.804Z",
+    "provenance": {
+      "testedEndpoint": "https://openvfx.ai/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "find_effects",
+          "description": "Find the closest OpenVFX game effect for each description (any words, any language), in one call. Returns, for each query, a ready fx.play(...) line with its fit p and any words it misses, and the deduplicated script tags to load once. A query that describes several effects in a row comes back as a chain: one fx.sequence(...) line. A query with no confident match lists up to 3 near effects: they are not matches. Put every effect the game needs in one call.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Matches per query (1 = best only).",
+              "required": false
+            },
+            {
+              "name": "queries",
+              "type": "array",
+              "description": "For example, [\"charge up, then a beam, then an explosion\", \"coin pickup\"].",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_effect",
+          "description": "One OpenVFX effect by id (e.g. \"explosion.blast\"): what it is for, timing, game events, its parameters with ranges, named variants and parts, a snippet, and its script URL, as compact text. Use it to customise an effect find_effects returned.",
+          "input": [
+            {
+              "name": "format",
+              "type": "string",
+              "description": "text: one line per parameter and variant. json: the same facts as JSON.",
+              "required": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Effect id, <category>.<name>.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "openzeppelin-solidity": {
     "version": 1,
     "observedAt": "2026-12-07T19:41:28.584Z",

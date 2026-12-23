@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "openvfx",
+    "name": "OpenVFX",
+    "url": "https://openvfx.ai/mcp",
+    "browserAccess": "direct",
+    "description": "An open-source full 3D game visual effects library built for developers and AI agents. Describe any effect in plain words and get working TypeScript or JS.",
+    "category": "AI Infrastructure",
+    "tags": [
+      "ai-infrastructure",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://openvfx.ai/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/openvfx.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-22",
+    "logoLicenseNote": "Locally generated OP monogram for a community submission; it is not an official OpenVFX mark.",
+    "homepageUrl": "https://openvfx.ai/"
   }
 ]
