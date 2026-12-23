@@ -21431,5 +21431,19 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://globalreferenceframework.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://globalreferenceframework.com/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "findata",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-19T21:46:27.978Z",
+    "message": "Authentication challenge at https://mcp.findata.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.findata.com/mcp",
+    "authorizationServers": [
+      "https://ep-proud-butterfly-beqp77bl.neonauth.c-9.us-east-2.aws.neon.tech/neondb/auth"
+    ]
   }
 ]
