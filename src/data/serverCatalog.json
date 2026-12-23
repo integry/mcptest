@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "extensionranker",
+    "name": "Extension Ranker",
+    "url": "https://extensionranker.com/api/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Review tracked Chrome Web Store keyword rankings by market and compare user counts, ratings, and listing changes for indexed extensions. OAuth grants read-only access to an Extension Ranker account.",
+    "category": "Analytics",
+    "tags": [
+      "analytics",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://extensionranker.com/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/extensionranker.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-23",
+    "logoLicenseNote": "Locally generated ER monogram for a community submission; it is not an official Extension Ranker mark.",
+    "homepageUrl": "https://extensionranker.com/mcp"
   }
 ]
