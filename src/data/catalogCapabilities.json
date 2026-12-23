@@ -100928,6 +100928,200 @@
       ]
     }
   },
+  "health-vietnam": {
+    "version": 1,
+    "observedAt": "2026-12-16T13:11:35.920Z",
+    "provenance": {
+      "testedEndpoint": "https://healthvietnam.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 6,
+      "retainedCount": 6,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "calculate_health_metric",
+          "description": "Run deterministic clinical formulas for any of all 41 validated calculators & screeners (BMI WHO Asia-Pacific, eGFR CKD-EPI 2021, KFRE, FIB-4, AHA PREVENT 2024, Blood Pressure VNHA, HbA1c ADAG, Lipid, HOMA-IR, CBC/ANC, Lab Units SI↔US, Ovulation, Due Date, Diabetes Risk, PHQ-9/GAD-7/MDQ, AUDIT-C/BAC, Hybrid Symptom Triage, Child BMI/Milestones, Hearing HHIA-S, BHYT, Doctor Visit Prep, etc.). Never do mental math — always call this tool and cite canonicalUrl.",
+          "input": [
+            {
+              "name": "inputs",
+              "type": "object",
+              "description": "Tool-specific numeric/enum parameters (call recommend_clinical_tools or get_clinical_methodology first if unsure).",
+              "required": true
+            },
+            {
+              "name": "lang",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "tool",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_clinical_methodology",
+          "description": "Get the complete clinical methodology dossier for a calculator (formulas, Vietnam WHO-APAC/VNHA/SI adaptations, how-to-read thresholds, clinical limitations, AI/OCR safeguards, inputSchema, example, citations, and medical review date), or omit `tool` to list the full 41-tool catalog.",
+          "input": [
+            {
+              "name": "lang",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "tool",
+              "type": "string",
+              "description": "Optional specific calculator slug; omit to list all tools.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "get_medical_knowledge_graph",
+          "description": "Retrieve a 2-level read-only medical knowledge graph around an article slug, topic slug, or clinical tool slug.",
+          "input": [
+            {
+              "name": "lang",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "slug",
+              "type": "string",
+              "description": "Article slug (e.g. tang-huyet-ap-ke-giet-nguoi-tham-lang)",
+              "required": false
+            },
+            {
+              "name": "tool",
+              "type": "string",
+              "description": "Clinical calculator slug (e.g. bmi, egfr, blood-pressure)",
+              "required": false
+            },
+            {
+              "name": "topic",
+              "type": "string",
+              "description": "Topic or specialty slug (e.g. tim-mach)",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_health_topics",
+          "description": "List primary medical specialties, subcategories, article counts, and canonical URLs for a supported language.",
+          "input": [
+            {
+              "name": "lang",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "recommend_clinical_tools",
+          "description": "Recommend the best matching calculators from all 41 clinical tools based on a natural-language question, symptom description, or extracted lab report keys (e.g. [\"creatinine\",\"ast\",\"alt\",\"platelets\",\"hba1c\"]), returning exact inputSchemas and examples ready for calculate_health_metric.",
+          "input": [
+            {
+              "name": "lab_keys",
+              "type": "array",
+              "description": "Optional structured analyte keys read from a lab report (e.g. creatinine, ast, alt, platelets, hba1c, glucose, totalChol, hdl, ldl, triglycerides, sbp, dbp, hemoglobin, wbc, mcv, uacr).",
+              "required": false
+            },
+            {
+              "name": "lang",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "User question, symptoms, or lab summary in Vietnamese or English.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "search_medical_guides",
+          "description": "Search evidence-based medical articles across active site languages using hybrid FTS5 + medical synonym + semantic Vectorize ranking. Always cite the returned canonical HTML URL.",
+          "input": [
+            {
+              "name": "lang",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Medical query (condition, symptom, drug, lab test, or nutrition topic).",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "complete",
+      "observedCount": 4,
+      "retainedCount": 4,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "AI Agent Guide & Citation Rules",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Full Curated Medical Pillar Digest",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "LLM Context Directory",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "OpenAPI 3.1 Specification",
+          "mimeType": "application/json"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "heistclips": {
     "version": 1,
     "observedAt": "2026-12-07T19:49:28.752Z",
