@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "btcmox",
+    "name": "BTCMox Research",
+    "url": "https://www.btcmox.com/api/v1/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Estimate Bitcoin transaction fees, model Aave health factors and calculate options payoffs from supplied inputs. The public Streamable HTTP endpoint requires no API key.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://www.btcmox.com/api-documentation/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/btcmox.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-21",
+    "logoLicenseNote": "Locally generated BR monogram for a community submission; it is not an official BTCMox Research mark.",
+    "homepageUrl": "https://www.btcmox.com/api-documentation/"
   }
 ]

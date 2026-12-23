@@ -32848,6 +32848,2057 @@
       "items": []
     }
   },
+  "btcmox": {
+    "version": 1,
+    "observedAt": "2026-12-21T11:59:58.078Z",
+    "provenance": {
+      "testedEndpoint": "https://www.btcmox.com/api/v1/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 162,
+      "retainedCount": 44,
+      "omittedCount": 118,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "aave-health-factor-calculator",
+          "description": "Calculate an Aave-style health factor from collateral, liquidation threshold, and debt. Explore how price changes affect a borrowing position in examples.",
+          "input": [
+            {
+              "name": "collateral",
+              "type": "number",
+              "description": "Collateral market value (USD)",
+              "required": true
+            },
+            {
+              "name": "debt",
+              "type": "number",
+              "description": "Debt market value (USD)",
+              "required": true
+            },
+            {
+              "name": "threshold",
+              "type": "number",
+              "description": "Weighted liquidation threshold (%)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "amm-price-impact-calculator",
+          "description": "Compare average swap price with the starting reserve price, including your input fee. Inspect output, percentage impact, and post-trade reserve prices.",
+          "input": [
+            {
+              "name": "fee",
+              "type": "number",
+              "description": "Swap fee (%)",
+              "required": true
+            },
+            {
+              "name": "inputA",
+              "type": "number",
+              "description": "Input amount (A)",
+              "required": true
+            },
+            {
+              "name": "reserveA",
+              "type": "number",
+              "description": "Reserve A (A)",
+              "required": true
+            },
+            {
+              "name": "reserveB",
+              "type": "number",
+              "description": "Reserve B (B)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "annualized-return-calculator",
+          "description": "Compare a holding-period return with simple and compounded annualized equivalents. Enter starting value, ending value and elapsed days without a yield forecast.",
+          "input": [
+            {
+              "name": "days",
+              "type": "number",
+              "description": "Observed period · days",
+              "required": true
+            },
+            {
+              "name": "end",
+              "type": "number",
+              "description": "Ending capital · USD",
+              "required": true
+            },
+            {
+              "name": "start",
+              "type": "number",
+              "description": "Starting capital · USD",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "arbitrage-break-even-spread-calculator",
+          "description": "Find the minimum crypto arbitrage sell price and spread needed to cover both trading fees and fixed costs for your chosen Bitcoin trade quantity.",
+          "input": [
+            {
+              "name": "buyFee",
+              "type": "number",
+              "description": "Buy fee · %",
+              "required": true
+            },
+            {
+              "name": "buyPrice",
+              "type": "number",
+              "description": "Buy ask price · USD",
+              "required": true
+            },
+            {
+              "name": "cost",
+              "type": "number",
+              "description": "Other total costs · USD",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "type": "number",
+              "description": "Bitcoin quantity · BTC",
+              "required": true
+            },
+            {
+              "name": "sellFee",
+              "type": "number",
+              "description": "Sell fee · %",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "atr-stop-target-planner",
+          "description": "Use completed OHLCV data to calculate Wilder ATR, then model long or short stop and target prices from an entry, ATR multiple and reward-to-risk ratio.",
+          "input": [
+            {
+              "name": "data",
+              "type": "string",
+              "description": "CSV: timestamp, open, high, low, close, volume",
+              "required": true
+            },
+            {
+              "name": "entry",
+              "type": "number",
+              "description": "Planned entry price · USD",
+              "required": true
+            },
+            {
+              "name": "interval",
+              "type": "number",
+              "description": "Expected candle interval · minutes",
+              "required": true
+            },
+            {
+              "name": "multiple",
+              "type": "number",
+              "description": "Stop distance in ATR · ATR",
+              "required": true
+            },
+            {
+              "name": "period",
+              "type": "integer",
+              "description": "Indicator lookback · bars",
+              "required": true
+            },
+            {
+              "name": "reward",
+              "type": "number",
+              "description": "Target distance / stop distance · ×",
+              "required": true
+            },
+            {
+              "name": "side",
+              "type": "string",
+              "description": "Position side",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "autocorrelation-effective-sample-size",
+          "description": "Inspect centered lag-one autocorrelation and an AR(1) effective sample size approximation, with explicit clipping, chronological inputs, and worked arithmetic.",
+          "input": [
+            {
+              "name": "returns",
+              "type": "string",
+              "description": "Equally spaced chronological returns (%)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bear-put-spread-payoff-calculator",
+          "description": "Model a bought higher-strike put paired with a sold lower-strike put at the same expiry.",
+          "input": [
+            {
+              "name": "expiryPrice",
+              "type": "number",
+              "description": "Selected expiry underlying price (USD per unit)",
+              "required": true
+            },
+            {
+              "name": "fees",
+              "type": "number",
+              "description": "Total fixed strategy costs (USD)",
+              "required": true
+            },
+            {
+              "name": "longPremium",
+              "type": "number",
+              "description": "Long put premium paid (USD per base unit)",
+              "required": true
+            },
+            {
+              "name": "lower",
+              "type": "number",
+              "description": "Short put strike (USD per unit)",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "type": "number",
+              "description": "Underlying units per strategy (base units)",
+              "required": true
+            },
+            {
+              "name": "shortPremium",
+              "type": "number",
+              "description": "Short put premium received (USD per base unit)",
+              "required": true
+            },
+            {
+              "name": "upper",
+              "type": "number",
+              "description": "Long put strike (USD per unit)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "benchmark-beta-alpha-calculator",
+          "description": "Calculate sample beta and arithmetic alpha from aligned strategy and benchmark returns, with a periodic risk-free input and explicit annualization limits.",
+          "input": [
+            {
+              "name": "benchmark",
+              "type": "string",
+              "description": "Aligned benchmark returns (%)",
+              "required": true
+            },
+            {
+              "name": "periods",
+              "type": "number",
+              "description": "Observations per year",
+              "required": true
+            },
+            {
+              "name": "portfolio",
+              "type": "string",
+              "description": "Portfolio returns (%), chronological comma/newline series",
+              "required": true
+            },
+            {
+              "name": "riskFree",
+              "type": "number",
+              "description": "Risk-free return per observation (%)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bitcoin-arbitrage-calculator",
+          "description": "Calculate Bitcoin arbitrage profit after buy and sell fees, transfer costs and execution prices. Compare equal BTC quantities before moving capital.",
+          "input": [
+            {
+              "name": "budget",
+              "type": "number",
+              "description": "Total buy budget, including buy fee · USD",
+              "required": true
+            },
+            {
+              "name": "buyFee",
+              "type": "number",
+              "description": "Buy fee · %",
+              "required": true
+            },
+            {
+              "name": "buyPrice",
+              "type": "number",
+              "description": "Buy ask price · USD",
+              "required": true
+            },
+            {
+              "name": "cost",
+              "type": "number",
+              "description": "Other total costs · USD",
+              "required": true
+            },
+            {
+              "name": "sellFee",
+              "type": "number",
+              "description": "Sell fee · %",
+              "required": true
+            },
+            {
+              "name": "sellPrice",
+              "type": "number",
+              "description": "Sell bid price · USD",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bitcoin-dca-average-price-calculator",
+          "description": "Calculate your average Bitcoin purchase cost across multiple DCA buys. Enter each quote amount, purchase price and fee to measure total BTC and cost basis.",
+          "input": [
+            {
+              "name": "purchases",
+              "type": "string",
+              "description": "Purchase rows: total cash amount, BTC price, fee percent",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bitcoin-difficulty-hashrate-dashboard",
+          "description": "Read difficulty from recent Bitcoin blocks, track the next adjustment-height boundary and calculate approximate hash rate implied by a 600-second target. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bitcoin-ethereum-correlation-analyzer",
+          "description": "Calculate BTC/ETH return correlation and annualized realized volatility from completed hourly candles. Inspect gaps, coverage and local CSV data without uploads. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "hours",
+              "type": "number",
+              "description": "Hourly lookback",
+              "required": false
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bitcoin-exchange-spread-monitor",
+          "description": "Compare Kraken and Coinbase BTC/USD bid and ask prices, visible quantities and timestamps. Estimate spreads after your trading fees and execution buffer. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "bufferBps",
+              "type": "number",
+              "description": "Execution buffer in basis points",
+              "required": false
+            },
+            {
+              "name": "feeBps",
+              "type": "number",
+              "description": "Trading fee per leg in basis points",
+              "required": false
+            },
+            {
+              "name": "quantity",
+              "type": "number",
+              "description": "Order quantity in BTC",
+              "required": false
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bitcoin-fee-calculator",
+          "description": "Calculate a Bitcoin transaction fee from virtual bytes and sat/vB. Convert the estimate to BTC and USD, and compare fee rates before signing a transaction.",
+          "input": [
+            {
+              "name": "price",
+              "type": "number",
+              "description": "Bitcoin price assumption · USD",
+              "required": true
+            },
+            {
+              "name": "rate",
+              "type": "number",
+              "description": "Fee rate · sat/vB",
+              "required": true
+            },
+            {
+              "name": "vbytes",
+              "type": "integer",
+              "description": "Transaction virtual size · vB",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bitcoin-mempool-fee-dashboard",
+          "description": "Load Bitcoin fee estimates, mempool backlog and fee bands. Enter transaction virtual size to calculate estimated satoshi and BTC costs for each priority. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            },
+            {
+              "name": "vbytes",
+              "type": "integer",
+              "description": "Virtual size in vbytes",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bitcoin-mining-profitability-calculator",
+          "description": "Estimate daily Bitcoin mining revenue and electricity cost using hashrate, network share, block reward, power consumption and a supplied BTC market price.",
+          "input": [
+            {
+              "name": "electricity",
+              "type": "number",
+              "description": "Electricity tariff · USD/kWh",
+              "required": true
+            },
+            {
+              "name": "hashrate",
+              "type": "number",
+              "description": "Your hashrate · TH/s",
+              "required": true
+            },
+            {
+              "name": "network",
+              "type": "number",
+              "description": "Network hashrate assumption · EH/s",
+              "required": true
+            },
+            {
+              "name": "poolFee",
+              "type": "number",
+              "description": "Pool fee · %",
+              "required": true
+            },
+            {
+              "name": "price",
+              "type": "number",
+              "description": "Bitcoin price assumption · USD",
+              "required": true
+            },
+            {
+              "name": "reward",
+              "type": "number",
+              "description": "Subsidy plus average fees per block · BTC",
+              "required": true
+            },
+            {
+              "name": "watts",
+              "type": "number",
+              "description": "Power at the wall · W",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bitcoin-open-interest-history",
+          "description": "Load Bybit BTCUSDT open-interest history at five selectable intervals. View BTC units, reported versus single-side OI and changes across the returned window. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "interval",
+              "type": "string",
+              "description": "History interval",
+              "required": false
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bitcoin-position-size-calculator",
+          "description": "Calculate a Bitcoin long position size from account risk, entry price, stop price and estimated trading costs. See BTC quantity and required notional.",
+          "input": [
+            {
+              "name": "entry",
+              "type": "number",
+              "description": "Long entry price · USD",
+              "required": true
+            },
+            {
+              "name": "equity",
+              "type": "number",
+              "description": "Account equity · USD",
+              "required": true
+            },
+            {
+              "name": "fee",
+              "type": "number",
+              "description": "Fee on each fill · %",
+              "required": true
+            },
+            {
+              "name": "risk",
+              "type": "number",
+              "description": "Equity risk budget · %",
+              "required": true
+            },
+            {
+              "name": "slippage",
+              "type": "number",
+              "description": "Adverse stop slippage · %",
+              "required": true
+            },
+            {
+              "name": "stop",
+              "type": "number",
+              "description": "Stop trigger price · USD",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bitcoin-profit-calculator",
+          "description": "Calculate Bitcoin spot profit or loss after purchase fees, selling fees and fixed costs. Compare gross price gains with net proceeds for your BTC quantity.",
+          "input": [
+            {
+              "name": "buyFee",
+              "type": "number",
+              "description": "Buy fee · %",
+              "required": true
+            },
+            {
+              "name": "buyPrice",
+              "type": "number",
+              "description": "Purchase price · USD",
+              "required": true
+            },
+            {
+              "name": "cost",
+              "type": "number",
+              "description": "Other total costs · USD",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "type": "number",
+              "description": "Bitcoin quantity · BTC",
+              "required": true
+            },
+            {
+              "name": "sellFee",
+              "type": "number",
+              "description": "Sell fee · %",
+              "required": true
+            },
+            {
+              "name": "sellPrice",
+              "type": "number",
+              "description": "Sale price · USD",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bitcoin-satoshi-converter",
+          "description": "Convert BTC, satoshis and millibitcoin without a price feed. Check Bitcoin decimal units and see the exact unit relationship before entering a transaction.",
+          "input": [
+            {
+              "name": "amount",
+              "type": "number",
+              "description": "Amount to convert",
+              "required": true
+            },
+            {
+              "name": "from",
+              "type": "string",
+              "description": "Input unit",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bitcoin-spot-trade-tape",
+          "description": "Analyze Bybit BTCUSDT executions with signed BTC and USDT cumulative delta, buy/sell volume-by-price bins and size filters. Explicit returned-window scope. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "minimum",
+              "type": "number",
+              "description": "Minimum displayed trade value in USDT",
+              "required": false
+            },
+            {
+              "name": "profileBuckets",
+              "type": "integer",
+              "description": "Price buckets",
+              "required": false
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "borrow-capacity-calculator",
+          "description": "Calculate additional borrowing room from collateral value, loan-to-value limit, and existing debt. Keep borrowing capacity distinct from liquidation risk.",
+          "input": [
+            {
+              "name": "collateral",
+              "type": "number",
+              "description": "Collateral value (USD)",
+              "required": true
+            },
+            {
+              "name": "debt",
+              "type": "number",
+              "description": "Current debt value (USD)",
+              "required": true
+            },
+            {
+              "name": "ltv",
+              "type": "number",
+              "description": "Maximum borrowing LTV (%)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "borrow-rate-break-even-calculator",
+          "description": "Find the maximum simple annual borrowing rate that matches modeled yield after fixed costs, using principal, holding days, and a user-entered yield APR.",
+          "input": [
+            {
+              "name": "days",
+              "type": "number",
+              "description": "Holding period (days)",
+              "required": true
+            },
+            {
+              "name": "fixedCost",
+              "type": "number",
+              "description": "Total non-interest costs (USD)",
+              "required": true
+            },
+            {
+              "name": "principal",
+              "type": "number",
+              "description": "Borrowed principal (USD)",
+              "required": true
+            },
+            {
+              "name": "yieldAPR",
+              "type": "number",
+              "description": "Gross strategy APR assumption (%)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bridge-cost-comparison",
+          "description": "Compare two bridge routes using transfer value, fixed fees, and percentage fees. Calculate total cost, net arrival value, and the cheaper input scenario.",
+          "input": [
+            {
+              "name": "amount",
+              "type": "number",
+              "description": "Transfer value (USD)",
+              "required": true
+            },
+            {
+              "name": "fixedA",
+              "type": "number",
+              "description": "Route A fixed all-in cost (USD)",
+              "required": true
+            },
+            {
+              "name": "fixedB",
+              "type": "number",
+              "description": "Route B fixed all-in cost (USD)",
+              "required": true
+            },
+            {
+              "name": "percentA",
+              "type": "number",
+              "description": "Route A variable fee (%)",
+              "required": true
+            },
+            {
+              "name": "percentB",
+              "type": "number",
+              "description": "Route B variable fee (%)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "bull-call-spread-payoff-calculator",
+          "description": "Inspect the terminal profit and loss of buying a lower-strike call and selling a higher-strike call with the same expiry.",
+          "input": [
+            {
+              "name": "expiryPrice",
+              "type": "number",
+              "description": "Selected expiry underlying price (USD per unit)",
+              "required": true
+            },
+            {
+              "name": "fees",
+              "type": "number",
+              "description": "Total fixed strategy costs (USD)",
+              "required": true
+            },
+            {
+              "name": "longPremium",
+              "type": "number",
+              "description": "Long call premium paid (USD per base unit)",
+              "required": true
+            },
+            {
+              "name": "lower",
+              "type": "number",
+              "description": "Long call strike (USD per unit)",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "type": "number",
+              "description": "Underlying units per strategy (base units)",
+              "required": true
+            },
+            {
+              "name": "shortPremium",
+              "type": "number",
+              "description": "Short call premium received (USD per base unit)",
+              "required": true
+            },
+            {
+              "name": "upper",
+              "type": "number",
+              "description": "Short call strike (USD per unit)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "calmar-ratio-calculator",
+          "description": "Calculate annualized growth, maximum drawdown, and the Calmar ratio from chronological positive equity values and an explicitly entered observation period.",
+          "input": [
+            {
+              "name": "days",
+              "type": "number",
+              "description": "Total observed period (days)",
+              "required": true
+            },
+            {
+              "name": "equity",
+              "type": "string",
+              "description": "Chronological positive equity values",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "cash-and-carry-basis-calculator",
+          "description": "Calculate Bitcoin spot versus dated-futures basis, net carry after costs and simple annualized return on committed capital for your chosen futures expiry.",
+          "input": [
+            {
+              "name": "capital",
+              "type": "number",
+              "description": "Total committed capital · USD",
+              "required": true
+            },
+            {
+              "name": "cost",
+              "type": "number",
+              "description": "Total financing, fees and settlement costs · USD",
+              "required": true
+            },
+            {
+              "name": "days",
+              "type": "number",
+              "description": "Days to expiry · days",
+              "required": true
+            },
+            {
+              "name": "future",
+              "type": "number",
+              "description": "Fixed-expiry futures sale price · USD",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "type": "number",
+              "description": "Matched quantity · BTC",
+              "required": true
+            },
+            {
+              "name": "spot",
+              "type": "number",
+              "description": "Spot entry price · USD",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "collar-payoff-calculator",
+          "description": "Explore a holding protected by a lower-strike put and capped by a higher-strike short call.",
+          "input": [
+            {
+              "name": "callPremium",
+              "type": "number",
+              "description": "Call premium received (USD per base unit)",
+              "required": true
+            },
+            {
+              "name": "callStrike",
+              "type": "number",
+              "description": "Short call strike (USD per unit)",
+              "required": true
+            },
+            {
+              "name": "entry",
+              "type": "number",
+              "description": "Underlying acquisition price (USD per unit)",
+              "required": true
+            },
+            {
+              "name": "expiryPrice",
+              "type": "number",
+              "description": "Selected expiry underlying price (USD per unit)",
+              "required": true
+            },
+            {
+              "name": "fees",
+              "type": "number",
+              "description": "Total fixed strategy costs (USD)",
+              "required": true
+            },
+            {
+              "name": "putPremium",
+              "type": "number",
+              "description": "Put premium paid (USD per base unit)",
+              "required": true
+            },
+            {
+              "name": "putStrike",
+              "type": "number",
+              "description": "Long put strike (USD per unit)",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "type": "number",
+              "description": "Underlying units per strategy (base units)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "collateral-liquidation-price-calculator",
+          "description": "Estimate the collateral price at a health factor of one using units, debt, and liquidation threshold, with a worked example and model limitations.",
+          "input": [
+            {
+              "name": "debt",
+              "type": "number",
+              "description": "Fixed debt value (USD)",
+              "required": true
+            },
+            {
+              "name": "price",
+              "type": "number",
+              "description": "Current collateral price (USD)",
+              "required": true
+            },
+            {
+              "name": "threshold",
+              "type": "number",
+              "description": "Liquidation threshold (%)",
+              "required": true
+            },
+            {
+              "name": "units",
+              "type": "number",
+              "description": "Single collateral quantity (units)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "collateral-top-up-calculator",
+          "description": "Estimate extra collateral value needed for a target health factor, accounting for existing adjusted collateral and the new asset liquidation threshold.",
+          "input": [
+            {
+              "name": "debt",
+              "type": "number",
+              "description": "Debt value (USD)",
+              "required": true
+            },
+            {
+              "name": "newThreshold",
+              "type": "number",
+              "description": "New collateral liquidation threshold (%)",
+              "required": true
+            },
+            {
+              "name": "target",
+              "type": "number",
+              "description": "Target health factor (ratio)",
+              "required": true
+            },
+            {
+              "name": "weightedCollateral",
+              "type": "number",
+              "description": "Existing liquidation-weighted collateral (USD)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "concentrated-liquidity-inventory-calculator",
+          "description": "Calculate token A and B inventory for an idealized concentrated-liquidity position using liquidity, a price range, and normalized token prices.",
+          "input": [
+            {
+              "name": "liquidity",
+              "type": "number",
+              "description": "Normalized liquidity L (L)",
+              "required": true
+            },
+            {
+              "name": "lower",
+              "type": "number",
+              "description": "Lower range price (B per A)",
+              "required": true
+            },
+            {
+              "name": "price",
+              "type": "number",
+              "description": "Current price (B per A)",
+              "required": true
+            },
+            {
+              "name": "upper",
+              "type": "number",
+              "description": "Upper range price (B per A)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "constant-product-swap-calculator",
+          "description": "Estimate swap output from two pool reserves, input size, and a user-entered fee. Follow the constant-product formula with an explicit worked example.",
+          "input": [
+            {
+              "name": "fee",
+              "type": "number",
+              "description": "Swap fee (%)",
+              "required": true
+            },
+            {
+              "name": "inputA",
+              "type": "number",
+              "description": "Input amount (A)",
+              "required": true
+            },
+            {
+              "name": "reserveA",
+              "type": "number",
+              "description": "Reserve A (A)",
+              "required": true
+            },
+            {
+              "name": "reserveB",
+              "type": "number",
+              "description": "Reserve B (B)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "covariance-risk-contribution",
+          "description": "Decompose a three-asset portfolio volatility estimate into signed covariance contributions using aligned returns, fixed weights, and explicit annualization.",
+          "input": [
+            {
+              "name": "a",
+              "type": "string",
+              "description": "Asset A aligned returns (%)",
+              "required": true
+            },
+            {
+              "name": "b",
+              "type": "string",
+              "description": "Asset B aligned returns (%)",
+              "required": true
+            },
+            {
+              "name": "c",
+              "type": "string",
+              "description": "Asset C aligned returns (%)",
+              "required": true
+            },
+            {
+              "name": "periods",
+              "type": "number",
+              "description": "Observations per year",
+              "required": true
+            },
+            {
+              "name": "weightA",
+              "type": "number",
+              "description": "Asset A weight (%)",
+              "required": true
+            },
+            {
+              "name": "weightB",
+              "type": "number",
+              "description": "Asset B weight (%)",
+              "required": true
+            },
+            {
+              "name": "weightC",
+              "type": "number",
+              "description": "Asset C weight (%)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "covered-call-payoff-calculator",
+          "description": "Calculate the terminal outcome of holding an underlying asset while selling a call against the same represented quantity.",
+          "input": [
+            {
+              "name": "callPremium",
+              "type": "number",
+              "description": "Call premium received (USD per base unit)",
+              "required": true
+            },
+            {
+              "name": "entry",
+              "type": "number",
+              "description": "Underlying acquisition price (USD per unit)",
+              "required": true
+            },
+            {
+              "name": "expiryPrice",
+              "type": "number",
+              "description": "Selected expiry underlying price (USD per unit)",
+              "required": true
+            },
+            {
+              "name": "fees",
+              "type": "number",
+              "description": "Total fixed strategy costs (USD)",
+              "required": true
+            },
+            {
+              "name": "quantity",
+              "type": "number",
+              "description": "Underlying units per strategy (base units)",
+              "required": true
+            },
+            {
+              "name": "strike",
+              "type": "number",
+              "description": "Short call strike (USD per unit)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "cross-exchange-funding-arbitrage-calculator",
+          "description": "Compare long and short perpetual funding across exchanges with separate settlement intervals. Estimate daily net carry after costs for matching notionals.",
+          "input": [
+            {
+              "name": "cost",
+              "type": "number",
+              "description": "Total trading, borrow and rebalance costs · USD",
+              "required": true
+            },
+            {
+              "name": "days",
+              "type": "number",
+              "description": "Holding period · days",
+              "required": true
+            },
+            {
+              "name": "longHours",
+              "type": "number",
+              "description": "Long venue interval · hours",
+              "required": true
+            },
+            {
+              "name": "longRate",
+              "type": "number",
+              "description": "Long venue funding rate · %",
+              "required": true
+            },
+            {
+              "name": "notional",
+              "type": "number",
+              "description": "Notional on each perpetual leg · USD",
+              "required": true
+            },
+            {
+              "name": "shortHours",
+              "type": "number",
+              "description": "Short venue interval · hours",
+              "required": true
+            },
+            {
+              "name": "shortRate",
+              "type": "number",
+              "description": "Short venue funding rate · %",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "crypto-funding-rate-comparison",
+          "description": "Compare Bybit BTC, ETH and SOL perpetual funding rates using each reported interval. Inspect daily equivalents, simple APR and hypothetical short cash flow. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "notional",
+              "type": "number",
+              "description": "Notional per contract in USDT",
+              "required": false
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "debt-compounding-sensitivity-calculator",
+          "description": "Debt growth depends on both the quoted rate and how interest is accumulated.",
+          "input": [
+            {
+              "name": "apr",
+              "type": "number",
+              "description": "Nominal borrow APR (%)",
+              "required": true
+            },
+            {
+              "name": "days",
+              "type": "number",
+              "description": "Accrual horizon (days)",
+              "required": true
+            },
+            {
+              "name": "frequency",
+              "type": "integer",
+              "description": "Compounding periods per year (periods)",
+              "required": true
+            },
+            {
+              "name": "principal",
+              "type": "number",
+              "description": "Initial debt (USD)",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "defi-category-concentration",
+          "description": "Compare summed category TVL, protocol count, leader share and within-category HHI after your filters. Understand overlap before interpreting capital totals. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "chain",
+              "type": "string",
+              "description": "Chain filter (blank = all)",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "description": "Displayed / exported rows",
+              "required": false
+            },
+            {
+              "name": "minimum",
+              "type": "number",
+              "description": "Minimum TVL / value · USD",
+              "required": false
+            },
+            {
+              "name": "search",
+              "type": "string",
+              "description": "Search name / symbol / category",
+              "required": false
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "defi-chain-history",
+          "description": "Inspect a blockchain’s historical DeFi TVL over 30, 90 or 365 days, including interval changes, observed-window performance and maximum drawdown. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "chain",
+              "type": "string",
+              "description": "Chain name",
+              "required": false
+            },
+            {
+              "name": "days",
+              "type": "number",
+              "description": "History window",
+              "required": false
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "defi-chain-market-share",
+          "description": "Inspect chain TVL shares, cumulative displayed share, HHI and effective equal-size chain count using the full returned chain universe. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "description": "Displayed / exported rows",
+              "required": false
+            },
+            {
+              "name": "minimum",
+              "type": "number",
+              "description": "Minimum TVL / value · USD",
+              "required": false
+            },
+            {
+              "name": "search",
+              "type": "string",
+              "description": "Search name / symbol / category",
+              "required": false
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "defi-chain-tvl",
+          "description": "Compare chain TVL, market share and native symbols. Filter by chain name and minimum value, with source receipts and clear coverage limits. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "description": "Displayed / exported rows",
+              "required": false
+            },
+            {
+              "name": "minimum",
+              "type": "number",
+              "description": "Minimum TVL / value · USD",
+              "required": false
+            },
+            {
+              "name": "search",
+              "type": "string",
+              "description": "Search name / symbol / category",
+              "required": false
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "defi-chain-tvl-momentum",
+          "description": "Measure a selected chain’s historical TVL change using actual observations, a disclosed baseline and maximum drawdown within the selected window. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "chain",
+              "type": "string",
+              "description": "Chain name",
+              "required": false
+            },
+            {
+              "name": "days",
+              "type": "number",
+              "description": "History window",
+              "required": false
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "defi-fee-rankings",
+          "description": "Rank protocol fees over 24 hours, seven days or 30 days with search, deployment-chain and minimum-value filters. Distinguish fees from retained revenue. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "chain",
+              "type": "string",
+              "description": "Chain filter (blank = all)",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "description": "Displayed / exported rows",
+              "required": false
+            },
+            {
+              "name": "minimum",
+              "type": "number",
+              "description": "Minimum period fees · USD",
+              "required": false
+            },
+            {
+              "name": "search",
+              "type": "string",
+              "description": "Search name / symbol / category",
+              "required": false
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            },
+            {
+              "name": "window",
+              "type": "number",
+              "description": "Fee window",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "defi-fees-to-tvl",
+          "description": "Calculate reported 24-hour fees divided by current TVL using exact protocol identities. Explore a descriptive activity ratio without treating it as APY. Supply timestamped provider responses for replay.",
+          "input": [
+            {
+              "name": "as_of",
+              "type": "string",
+              "description": "RFC 3339 timestamp with timezone",
+              "required": true
+            },
+            {
+              "name": "chain",
+              "type": "string",
+              "description": "Chain filter (blank = all)",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "number",
+              "description": "Displayed / exported rows",
+              "required": false
+            },
+            {
+              "name": "minimum",
+              "type": "number",
+              "description": "Minimum TVL / value · USD",
+              "required": false
+            },
+            {
+              "name": "search",
+              "type": "string",
+              "description": "Search name / symbol / category",
+              "required": false
+            },
+            {
+              "name": "snapshots",
+              "type": "array",
+              "description": "Provider responses captured by the caller. Use the exact URLs in the example, adjusted for your filters.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 260,
+      "retainedCount": 100,
+      "omittedCount": 160,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "158 Crypto and DeFi Tools: Research, Risk & Execution | BTCMox",
+          "description": "Browse 158 functional crypto and DeFi tools for lending, options, liquidity, execution, portfolio statistics, market observations and explicit local scenarios.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "1h, 4h and 8h Funding Rates: Compare Intervals and Signs | BTCMox",
+          "description": "Compare perpetual funding rates with different intervals, understand negative funding and calculate a two-venue funding difference correctly.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "34 Crypto and DeFi Research Guides | BTCMox",
+          "description": "Explore 34 practical guides to market depth, funding, lending, AMMs, staking, portfolio measurement and data quality, with worked examples and related tools.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "50/50 Impermanent Loss Calculator | BTCMox",
+          "description": "Calculate impermanent loss for a 50/50 constant-product liquidity pool. Compare ending pool value with holding the original assets, with optional earned fees.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Aave Health Factor Calculator",
+          "description": "Calculate an Aave-style health factor from collateral, liquidation threshold, and debt. Explore how price changes affect a borrowing position in examples.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "About BTCMox | Crypto Research Organization",
+          "description": "Meet BTCMox, the crypto market research organization behind the tools, charts and guides. LiMiT is its parent organization and LIMIT SRL its legal operator.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "AMM Price Impact Calculator",
+          "description": "Compare average swap price with the starting reserve price, including your input fee. Inspect output, percentage impact, and post-trade reserve prices.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "AMM price impact versus slippage tolerance | BTCMox",
+          "description": "Price impact is a consequence of trading against the current liquidity curve. Slippage tolerance is a limit supplied to a transaction; it does not remove expected impact.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Arbitrage Break-Even Spread Calculator | BTCMox",
+          "description": "Find the minimum crypto arbitrage sell price and spread needed to cover both trading fees and fixed costs for your chosen Bitcoin trade quantity.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Arithmetic Upside and Downside Capture Calculator",
+          "description": "Compare arithmetic strategy and benchmark returns in up and down periods, with separate capture ratios, explicit sample filters, and a worked comparison.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "ATR Stop and Target Planner for Long or Short Trades | BTCMox",
+          "description": "Use completed OHLCV data to calculate Wilder ATR, then model long or short stop and target prices from an entry, ATR multiple and reward-to-risk ratio.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Autocorrelation and Effective Sample Size Calculator",
+          "description": "Inspect centered lag-one autocorrelation and an AR(1) effective sample size approximation, with explicit clipping, chronological inputs, and worked arithmetic.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Avalanche Candlestick Chart with Order Book Depth",
+          "description": "Avalanche (AVAX) price chart with selectable timeframes, market-depth overlay, volume studies, indicators and sampled liquidity from supported spot exchanges.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Base APY versus reward APY in DeFi pools | BTCMox",
+          "description": "A headline pool yield can combine activity-generated yield with incentive tokens. Those components can have different denomination, liquidity and persistence.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bear Put Spread Expiry Payoff Calculator",
+          "description": "Model a bought higher-strike put paired with a sold lower-strike put at the same expiry.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Benchmark Beta and Alpha Calculator",
+          "description": "Calculate sample beta and arithmetic alpha from aligned strategy and benchmark returns, with a periodic risk-free input and explicit annualization limits.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Address Balance and Transaction Activity Lookup | BTCMox",
+          "description": "Look up public Bitcoin address activity through mempool.space. Inspect confirmed and mempool observations without connecting a wallet or entering secrets.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin and Cash Portfolio Rebalancing Calculator | BTCMox",
+          "description": "Calculate the BTC buy or sell needed to reach a target bitcoin allocation after trading fees. Model a two-asset portfolio using your price and cash balance.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Arbitrage Calculator: Profit After Fees | BTCMox",
+          "description": "Calculate Bitcoin arbitrage profit after buy and sell fees, transfer costs and execution prices. Compare equal BTC quantities before moving capital.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Backtesting Without Look-Ahead Bias: Timing and Fills | BTCMox",
+          "description": "Build a credible Bitcoin backtest by separating signal time from fill time, modeling costs and rejecting future information and ambiguous candle paths.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Candlestick Chart with Order Book Depth",
+          "description": "Bitcoin (BTC) price chart with selectable timeframes, market-depth overlay, volume studies, indicators and sampled liquidity from supported spot exchanges.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Cash-and-Carry Basis Calculator | BTCMox",
+          "description": "Calculate Bitcoin spot versus dated-futures basis, net carry after costs and simple annualized return on committed capital for your chosen futures expiry.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Cross-Exchange Arbitrage Matrix with Depth and Costs | BTCMox",
+          "description": "Inspect BTC, ETH and SOL spot arbitrage matrices across Binance, Bybit, OKX and KuCoin with depth-weighted prices and editable trading costs.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin DCA Average Price Calculator With Fees | BTCMox",
+          "description": "Calculate your average Bitcoin purchase cost across multiple DCA buys. Enter each quote amount, purchase price and fee to measure total BTC and cost basis.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin DCA Average Price: A Worked Example With Fees | BTCMox",
+          "description": "Calculate weighted Bitcoin acquisition cost from recurring buys. See why averaging purchase prices is wrong and how fees change your break-even price.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Difficulty Dashboard and Implied Hashrate Calculator | BTCMox",
+          "description": "Read difficulty from recent Bitcoin blocks, track the next adjustment-height boundary and calculate approximate hash rate implied by a 600-second target.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Exchange Spread Monitor: Kraken vs Coinbase BTC/USD | BTCMox",
+          "description": "Compare Kraken and Coinbase BTC/USD bid and ask prices, visible quantities and timestamps. Estimate spreads after your trading fees and execution buffer.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Long Position Size with Stop, Fees and Slippage | BTCMox",
+          "description": "Calculate a long-position quantity from equity, risk budget and a stop price, with supplied trading fees and stop slippage.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Market Data: Fees, Funding, Depth & Network | BTCMox",
+          "description": "Inspect ten public crypto data resources: Bitcoin fees, mempool, blocks, spot quotes, order books, funding history, volatility and stablecoin supply.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Mempool Fee Dashboard and Transaction Cost Estimator | BTCMox",
+          "description": "Load Bitcoin fee estimates, mempool backlog and fee bands. Enter transaction virtual size to calculate estimated satoshi and BTC costs for each priority.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Mining Break-Even Electricity Calculator | BTCMox",
+          "description": "Find the maximum electricity price a Bitcoin mining scenario can cover. Compare expected daily revenue with power usage before other operating expenses.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Mining Hardware Payback Calculator | BTCMox",
+          "description": "Estimate a mining hardware payback period from equipment cost, daily revenue, electricity, other expenses and uptime. See when there is no positive payback.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Mining Profitability Calculator | BTCMox",
+          "description": "Estimate daily Bitcoin mining revenue and electricity cost using hashrate, network share, block reward, power consumption and a supplied BTC market price.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Open Interest History: Bybit BTCUSDT Monitor | BTCMox",
+          "description": "Load Bybit BTCUSDT open-interest history at five selectable intervals. View BTC units, reported versus single-side OI and changes across the returned window.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Options, DVOL and Open Interest Research | BTCMox",
+          "description": "Inspect supported Deribit Bitcoin volatility and options observations with source context. Distinguish implied volatility, historical movement and open interest.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Order Book Depth, Walls and Pressure Charts | BTCMox",
+          "description": "Inspect Bitcoin order-book depth, large visible liquidity clusters, sampled pressure and selectable-timeframe candles. Interactive charts with clear source and timing limits.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Position Size Calculator With Fees | BTCMox",
+          "description": "Calculate a Bitcoin long position size from account risk, entry price, stop price and estimated trading costs. See BTC quantity and required notional.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Profit Calculator After Buy and Sell Fees | BTCMox",
+          "description": "Calculate Bitcoin spot profit or loss after purchase fees, selling fees and fixed costs. Compare gross price gains with net proceeds for your BTC quantity.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin SMA Strategy Backtest with Fees and Slippage | BTCMox",
+          "description": "Test a long/flat SMA crossover on completed hourly BTC, ETH or SOL candles. Inspect simulated trades, final equity and drawdown with costs included.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Spot vs Perpetual vs Dated Futures | BTCMox",
+          "description": "Compare Bitcoin spot, perpetuals and dated futures by ownership, funding, expiry and settlement. Choose the cost model that matches the position you hold.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Trade Tape, Cumulative Delta and Executed Volume Profile | BTCMox",
+          "description": "Analyze Bybit BTCUSDT executions with signed BTC and USDT cumulative delta, buy/sell volume-by-price bins and size filters. Explicit returned-window scope.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Transaction Fee Calculator: sat/vB to USD | BTCMox",
+          "description": "Calculate a Bitcoin transaction fee from virtual bytes and sat/vB. Convert the estimate to BTC and USD, and compare fee rates before signing a transaction.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin UTXO Consolidation Fee Calculator | BTCMox",
+          "description": "Compare the fee to consolidate Bitcoin UTXOs now with a simplified future input-fee saving. Set input sizes, current fees and an assumed future fee rate.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin Virtual Bytes vs Bytes: Fee Units Explained | BTCMox",
+          "description": "Learn the difference between Bitcoin bytes, weight units and virtual bytes. See how transaction vsize connects a sat/vB fee rate to the fee in satoshis.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bitcoin, Satoshi and mBTC Converter | BTCMox",
+          "description": "Convert BTC, satoshis and millibitcoin without a price feed. Check Bitcoin decimal units and see the exact unit relationship before entering a transaction.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BNB Candlestick Chart with Order Book Depth",
+          "description": "BNB (BNB) price chart with selectable timeframes, market-depth overlay, volume studies, indicators and sampled liquidity from supported spot exchanges.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Borrow Capacity Calculator",
+          "description": "Calculate additional borrowing room from collateral value, loan-to-value limit, and existing debt. Keep borrowing capacity distinct from liquidation risk.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Borrow Rate Break-Even Calculator",
+          "description": "Find the maximum simple annual borrowing rate that matches modeled yield after fixed costs, using principal, holding days, and a user-entered yield APR.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Borrowing Debt Compounding Sensitivity",
+          "description": "Debt growth depends on both the quoted rate and how interest is accumulated.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bridge Cost Comparison Calculator",
+          "description": "Compare two bridge routes using transfer value, fixed fees, and percentage fees. Calculate total cost, net arrival value, and the cheaper input scenario.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bridge costs, finality and destination liquidity | BTCMox",
+          "description": "A bridge fee is one part of the economic and operational comparison. The relevant destination asset, network cost, route liquidity and arrival conditions must also match.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Browser Price Alerts for BTC ETH and SOL | BTCMox",
+          "description": "Create local BTC, ETH and SOL threshold rules for fresh observations in an open BTCMox tab. Optional desktop notifications require browser permission.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTC ETH Correlation and Realized Volatility Analyzer | BTCMox",
+          "description": "Calculate BTC/ETH return correlation and annualized realized volatility from completed hourly candles. Inspect gaps, coverage and local CSV data without uploads.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTC ETH SOL Return Correlation and Market Regime | BTCMox",
+          "description": "Compare aligned hourly crypto returns and inspect a transparent moving-average regime heuristic with realized volatility estimates.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox | Crypto Charts, Market Research & Risk Tools",
+          "description": "Crypto charts, market depth and 158 research tools. Explore funding, execution costs, DeFi and portfolio risk with explicit assumptions and named sources.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox API Acceptable Use: Keys, Quotas and Data Rights",
+          "description": "Use BTCMox API access within the agreed plan, protect credentials, respect quotas and provider rights, and keep research outputs separate from execution.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox API Access: Manual Quotes, Quotas and Renewal",
+          "description": "Understand the BTCMox API manual quote and invoice workflow, calculation and research access, request allowances, expiry and operator-issued keys.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox API Data Methodology: Quotes, Candles and Assumptions",
+          "description": "Read the BTCMox API conventions for venue quote units, snapshot timestamps, candle completeness, cache ages, visible depth and six financial scenarios.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox API Documentation: Authentication, JSON and Endpoints",
+          "description": "Integrate BTCMox v1 calculations and licensed market routes with header authentication, strict JSON inputs, account limits and explicit source timestamps.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox API Privacy: Credentials, Usage Counters and Inputs",
+          "description": "Understand what the BTCMox API stores for keys and usage, how scenario inputs are handled, what providers receive and where to contact the operator.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox API Status: Check This Deployment",
+          "description": "Check the current BTCMox API health response without an API key. Understand database health, upstream-provider limits and meaningful availability errors.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox API: Crypto Calculations and Controlled Data Access",
+          "description": "A documented API for crypto scenario calculations and operator-enabled market adapters. Learn about manual access, authenticated requests and data limits.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox Calculation Methodology & Assumptions",
+          "description": "Understand BTCMox calculator units, fee conventions, annualization, live-data labels, testing boundaries and the assumptions behind each scenario.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox Data Sources, Providers & Access Limitations",
+          "description": "Review BTCMox public API providers, timestamp conventions, browser data sharing and the limitations of spot, funding, network and stablecoin observations.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox developer resources | BTCMox",
+          "description": "Integrate documented calculations and permitted market observations through authenticated server requests. Access is provisioned after an agreed paid arrangement.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox Research Capabilities and Tool Directory | BTCMox",
+          "description": "Explore the BTCMox research workspace and its tools for liquidity, funding, risk, technical analysis, journals and Bitcoin network data.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox Sitemap: Tools, Charts, Guides & Policies",
+          "description": "Browse every BTCMox calculator, depth chart, data resource, educational guide and policy page from one crawlable directory.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "BTCMox Workspace Settings, Backups and Data Controls",
+          "description": "Choose workspace density, export or restore local research records and open BTCMox data controls. Market views load public feeds automatically; Pause stops current-tab requests.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bull Call Spread Expiry Payoff Calculator",
+          "description": "Inspect the terminal profit and loss of buying a lower-strike call and selling a higher-strike call with the same expiry.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Calmar Ratio Calculator",
+          "description": "Calculate annualized growth, maximum drawdown, and the Calmar ratio from chronological positive equity values and an explicitly entered observation period.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Candle-derived VWAP versus trade-level VWAP | BTCMox",
+          "description": "Candle-derived VWAP weights an assumed representative candle price by its volume. True executed VWAP requires trade prices and quantities for the same window.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Cardano Candlestick Chart with Order Book Depth",
+          "description": "Cardano (ADA) price chart with selectable timeframes, market-depth overlay, volume studies, indicators and sampled liquidity from supported spot exchanges.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Cash-and-carry basis and convergence assumptions | BTCMox",
+          "description": "A fixed-expiry basis scenario depends on spot inventory, a derivative position, funding or financing costs and the actual settlement mechanism. A premium is not guaranteed net income.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Chain TVL Momentum: Compare 30, 90 and 365-Day Changes",
+          "description": "Measure a selected chain’s historical TVL change using actual observations, a disclosed baseline and maximum drawdown within the selected window.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Chart timeframes and indicator warm-up | BTCMox",
+          "description": "An indicator period counts observations, not a fixed number of clock hours across every chart. Changing timeframe changes the input series and warm-up requirements.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Charts & market depth | BTCMox",
+          "description": "Choose an asset or a specific chart question. Price, executed-volume approximations and resting orders are presented as separate measurements.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Collateral Liquidation Price Calculator",
+          "description": "Estimate the collateral price at a health factor of one using units, debt, and liquidation threshold, with a worked example and model limitations.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Collateral Top-Up Calculator",
+          "description": "Estimate extra collateral value needed for a target health factor, accounting for existing adjusted collateral and the new asset liquidation threshold.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Comparing funding rates with different intervals | BTCMox",
+          "description": "A funding rate needs its settlement interval and cash-flow sign. Equal displayed percentages can imply different simple cash-flow scenarios when the intervals differ.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Concentrated Liquidity Inventory Calculator",
+          "description": "Calculate token A and B inventory for an idealized concentrated-liquidity position using liquidity, a price range, and normalized token prices.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Constant Product Swap Calculator",
+          "description": "Estimate swap output from two pool reserves, input size, and a user-entered fee. Follow the constant-product formula with an explicit worked example.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Correlation alignment with missing crypto candles | BTCMox",
+          "description": "A return comparison requires the same time intervals. Adjacent rows in a file are not necessarily adjacent market periods.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Covariance Portfolio Risk Contribution Calculator",
+          "description": "Decompose a three-asset portfolio volatility estimate into signed covariance contributions using aligned returns, fixed weights, and explicit annualization.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Covered Call Expiry Payoff Calculator",
+          "description": "Calculate the terminal outcome of holding an underlying asset while selling a call against the same represented quantity.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Cross-Exchange Funding Arbitrage Calculator | BTCMox",
+          "description": "Compare long and short perpetual funding across exchanges with separate settlement intervals. Estimate daily net carry after costs for matching notionals.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Crypto Bollinger Bands and Liquidity Chart",
+          "description": "View a rolling mean with two population-standard-deviation bands around completed closes. Select BTC, ETH, SOL, DOGE or another supported asset.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Crypto Candle Volume Profile Chart",
+          "description": "Compare completed-candle volume by typical-price bucket with current displayed orders. Select BTC, ETH, SOL, DOGE or another supported asset.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Crypto Funding Rate Comparison: BTC, ETH and SOL Intervals | BTCMox",
+          "description": "Compare Bybit BTC, ETH and SOL perpetual funding rates using each reported interval. Inspect daily equivalents, simple APR and hypothetical short cash flow.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Crypto Grid Spacing and Trading Fee Calculator | BTCMox",
+          "description": "Generate arithmetic grid levels and compare each step with trading fees. Estimate equal-quantity buy-and-sell results before running a grid trading strategy.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Crypto Liquidity Wall Persistence Tracker",
+          "description": "Compare unusually large displayed price buckets and how often they qualify during the session. Select BTC, ETH, SOL, DOGE or another supported asset.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Crypto MACD Histogram and Price Chart",
+          "description": "Inspect the relationship between fast and slow exponentially weighted closing prices. Select BTC, ETH, SOL, DOGE or another supported asset.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Crypto Opportunity Screener with Fees and Depth Filters | BTCMox",
+          "description": "Filter BTC, ETH and SOL cross-exchange estimates by asset and minimum net spread. Inspect visible depth, both trading fees and supplied execution allowances.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Crypto Research Risk Disclosure | BTCMox",
+          "description": "Understand the limits of Bitcoin arbitrage, funding, leverage, on-chain fees, stablecoin exposure and historical strategy simulations before using research outputs.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Crypto Resting Order Pressure Chart",
+          "description": "Track quote-notional imbalance within the selected distance from mid-price. Select BTC, ETH, SOL, DOGE or another supported asset.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Crypto RSI and Market Depth Chart",
+          "description": "Compare Wilder RSI14 with price, completed volume and current order-book context. Select BTC, ETH, SOL, DOGE or another supported asset.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Crypto Session VWAP Chart",
+          "description": "Compare prices with a UTC-session volume-weighted typical-price reference. Select BTC, ETH, SOL, DOGE or another supported asset.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "DeFi Category Concentration: Leader Share and TVL HHI",
+          "description": "Compare summed category TVL, protocol count, leader share and within-category HHI after your filters. Understand overlap before interpreting capital totals.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "DeFi Chain Market Share and TVL Concentration Calculator",
+          "description": "Inspect chain TVL shares, cumulative displayed share, HHI and effective equal-size chain count using the full returned chain universe.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "DeFi Chain TVL History and Observed Maximum Drawdown",
+          "description": "Inspect a blockchain’s historical DeFi TVL over 30, 90 or 365 days, including interval changes, observed-window performance and maximum drawdown.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "DeFi Chain TVL Monitor: Compare Capital Across Blockchains",
+          "description": "Compare chain TVL, market share and native symbols. Filter by chain name and minimum value, with source receipts and clear coverage limits.",
+          "mimeType": "text/markdown"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "business-model-canvas": {
     "version": 1,
     "observedAt": "2026-12-07T19:49:06.087Z",
