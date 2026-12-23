@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "fullsmm",
+    "name": "FullSMM",
+    "url": "https://fullsmm.space/mcp/",
+    "browserAccess": "direct",
+    "description": "Search FullSMM’s public social media service catalog, browse categories, and estimate quotes. The server is read-only and requires no authentication.",
+    "category": "Marketplace",
+    "tags": [
+      "marketplace",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://fullsmm.space/en/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/fullsmm.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-23",
+    "logoLicenseNote": "Locally generated FU monogram for a community submission; it is not an official FullSMM mark.",
+    "homepageUrl": "https://fullsmm.space/en/"
   }
 ]

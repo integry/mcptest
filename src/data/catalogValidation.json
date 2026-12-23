@@ -21431,5 +21431,17 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://globalreferenceframework.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://globalreferenceframework.com/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "fullsmm",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-23T12:22:44.611Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://fullsmm.space/mcp/; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://fullsmm.space/mcp/",
+    "protocolVersion": "2026-07-28"
   }
 ]
