@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "offhandapp",
+    "name": "Offhand",
+    "url": "https://offhandapp.com/mcp",
+    "browserAccess": "direct",
+    "description": "Offhand is a shared MCP workspace that connects ChatGPT, Claude, Gemini, Cursor, and Muse so your AI agents share context, hand off tasks, and work together like a team. OAuth.",
+    "category": "Productivity",
+    "tags": [
+      "productivity",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://offhandapp.com/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/offhandapp.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-19",
+    "logoLicenseNote": "Locally generated OF monogram for a community submission; it is not an official Offhand mark.",
+    "homepageUrl": "https://offhandapp.com/"
   }
 ]
