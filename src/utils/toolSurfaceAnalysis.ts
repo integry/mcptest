@@ -1911,7 +1911,7 @@ export function analyzeToolSurface(input: ToolSurfaceAnalyzerInput): ToolSurface
       severity: 'medium',
       kind: 'review-signal',
       title: 'Analysis was truncated by deterministic budgets',
-      summary: 'Deterministic limits restricted metrics and the fingerprint to the retained tool surface.'
+      summary: 'Reached deterministic safety budgets; metrics and the fingerprint cover only the retained tool surface.'
         + (schemaAccumulator.schemaDescriptionScanLimited ? ' Input-schema description text was not fully scanned; unscanned text remains unknown.' : ''),
       evidence: budgetEvidence,
       remediation: 'Partition large tool surfaces and simplify oversized schemas, then analyze each bounded subset.',
