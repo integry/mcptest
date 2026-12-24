@@ -1121,7 +1121,7 @@ const visitSchema = (
       continue;
     }
     if (!isRecord(item.schema)) {
-      markMalformedSchema(accumulator, tool, item.path, 'Schema node must be an object or boolean.');
+      markMalformedSchema(accumulator, tool, item.path, 'Expected object or boolean.');
       continue;
     }
     if (ancestors.has(item.schema)) {
@@ -1911,10 +1911,10 @@ export function analyzeToolSurface(input: ToolSurfaceAnalyzerInput): ToolSurface
       severity: 'medium',
       kind: 'review-signal',
       title: 'Analysis was truncated by deterministic budgets',
-      summary: 'One or more deterministic safety budgets were reached, so metrics and the fingerprint describe only the analyzed portion of this tool surface.'
+      summary: 'Deterministic limits restricted metrics and the fingerprint to the retained tool surface.'
         + (schemaAccumulator.schemaDescriptionScanLimited ? ' Input-schema description text was not fully scanned; unscanned text remains unknown.' : ''),
       evidence: budgetEvidence,
-      remediation: 'Reduce or partition the tool surface and simplify oversized schemas, then analyze each bounded subset separately.',
+      remediation: 'Partition large tool surfaces and simplify oversized schemas, then analyze each bounded subset.',
     });
   }
 
@@ -1925,7 +1925,7 @@ export function analyzeToolSurface(input: ToolSurfaceAnalyzerInput): ToolSurface
       severity: 'high',
       kind: 'quality-signal',
       title: 'Malformed tool definitions or schemas',
-      summary: `${tools.filter((tool) => !tool.valid).length} tool definitions are missing required fields; ${schemaAccumulator.malformedToolIndexes.size} input schemas contain structural problems.`,
+      summary: `${tools.filter((tool) => !tool.valid).length} tools lack required fields; ${schemaAccumulator.malformedToolIndexes.size} input schemas have structural problems.`,
       evidence: [...malformedToolEvidence, ...schemaAccumulator.malformedEvidence],
       omittedEvidenceCount: schemaAccumulator.malformedEvidenceCount
         - schemaAccumulator.malformedEvidence.length,

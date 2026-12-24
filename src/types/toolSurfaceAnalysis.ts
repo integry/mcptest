@@ -48,6 +48,8 @@ interface SchemaDescriptionCoverageEvidence {
   version: string;
   inputSchemaDescriptionCoverage?: InputSchemaDescriptionCoverageV1;
   findingCount: number;
+  toolDefinitions?: unknown;
+  toolContractEvidence?: { tools: readonly { name: string }[] };
   metrics: {
     toolCount: number;
     toolListStatus?: unknown;
@@ -69,6 +71,40 @@ const unrelatedBudgetEvidence = ({ path, detail }: { path: string; detail: strin
   // bounded ordering ties. Only the analyzer's fixed fingerprint-specific
   // explanation establishes that this particular budget is independent.
   || (path === '$.tools' && detail.startsWith('Canonical serialization was truncated at deterministic '));
+
+// Contract snapshots can legitimately be partial (redaction, retention limits,
+// duplicate source names) even though every source description was scanned.
+// Only contradictions in the names actually retained discredit that scan.
+const retainedDefinitionNamesAgree = (
+  definitions: unknown, contract: SchemaDescriptionCoverageEvidence['toolContractEvidence'], toolCount: number
+): boolean => {
+  // A partial structural output observation still records the names it actually
+  // retained. Its output/behavior completeness is independent of this scan.
+  const contractNames = new Set((contract?.tools || []).map(tool => tool.name));
+  if (contractNames.size > toolCount) return false;
+  if (definitions === undefined) return true;
+  if (!definitions || typeof definitions !== 'object' || Array.isArray(definitions)) return false;
+  const { status, namesComplete, tools } = definitions as Record<string, unknown>;
+  if (!Array.isArray(tools) || tools.length > toolCount) return false;
+  if (status === 'unavailable') return tools.length === 0 && namesComplete !== true;
+  if (status !== 'complete' && status !== 'partial') return false;
+  const claimsAllNames = status === 'complete' || namesComplete === true;
+  if (claimsAllNames && tools.length !== toolCount) return false;
+  const seen = new Set<string>();
+  for (const tool of tools) {
+    const name = tool && typeof tool === 'object' && 'name' in tool ? tool.name : undefined;
+    if (typeof name !== 'string' || name.trim() === '') return false;
+    // Redaction can collapse distinct names to the same placeholder in an
+    // incomplete public snapshot. This alone is not a discovery contradiction.
+    if (!claimsAllNames && name.includes('[REDACTED]')) continue;
+    if (seen.has(name)) return false;
+    seen.add(name);
+  }
+  if (claimsAllNames && [...contractNames].some(name => !seen.has(name))) return false;
+  // Even when neither projection retained every name, their known names
+  // cannot collectively represent more definitions than the scan counted.
+  return new Set([...seen, ...contractNames]).size <= toolCount;
+};
 
 export const effectiveInputSchemaDescriptionCoverage = (
   analysis?: SchemaDescriptionCoverageEvidence
@@ -101,7 +137,8 @@ export const effectiveInputSchemaDescriptionCoverage = (
     }
     return false;
   });
-  return knownCompleteTools && consistentFindings && !incompleteScope
+  return knownCompleteTools && retainedDefinitionNamesAgree(analysis.toolDefinitions, analysis.toolContractEvidence, metrics.toolCount)
+    && consistentFindings && !incompleteScope
     ? claimed
     : { version: 1, status: 'partial' };
 };
