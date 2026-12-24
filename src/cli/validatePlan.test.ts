@@ -95,6 +95,26 @@ describe('offline plan validation', () => {
     });
   }, 20_000);
 
+  it.each([
+    ['normal', ['scripts/mcptest.ts', '--quiet']],
+    ['preserved separators', ['--script', 'scripts/mcptest.ts', '--', '--output-dir', 'reports', '--']],
+  ] as const)('rejects misplaced plan commands in %s mode before any networking', async (_label, scriptArgs) => {
+    const guard = join(dir, 'offline.cjs');
+    await writeFile(guard, `
+      const deny = () => { process.stderr.write('Unexpected network request'); process.exit(91); };
+      globalThis.fetch = deny;
+      require('node:net').Socket.prototype.connect = deny;
+    `);
+    const cli = createRequire(import.meta.url).resolve('vite-node/cli');
+    await expect(promisify(execFile)(process.execPath, [
+      '--require', guard, cli, ...scriptArgs, 'plan', 'validate', 'docs/examples/echo-plan.json',
+    ], { timeout: 15_000 })).rejects.toMatchObject({
+      code: 3,
+      stderr: expect.stringContaining('Invalid command order.'),
+      stdout: '',
+    });
+  }, 20_000);
+
   it('accepts empty plans without suggesting server readiness', async () => {
     const plan = { ...makePlan(), tools: [] };
     expect(await runPlanValidation(['validate', await save(JSON.stringify(plan))])).toBe(0);

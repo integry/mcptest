@@ -35,6 +35,29 @@ describe('release gate CLI configuration', () => {
     expect(JSON.stringify(configuration.endpoints)).not.toContain('bearer-fixture-secret');
   });
 
+  it.each([
+    ['--quiet', 'plan', 'validate', 'smoke.json'],
+    ['--output-dir', 'reports', '--', 'plan', '--', 'validate'],
+    ['--quiet', 'plan', '--format', 'json', 'validate'],
+    ['https://fixture.example/mcp', 'plan', 'validate'],
+  ])('rejects a misplaced offline command among parsed release positionals (%j)', (...argv) => {
+    expect(() => parseReleaseGateArgs(argv, {})).toThrow('Invalid command order.');
+  });
+
+  it('does not interpret ordinary release option values or explicit endpoint URLs as subcommands', () => {
+    const value = parseReleaseGateArgs(['--output-dir', 'plan', 'validate', 'https://fixture.example/mcp'], {});
+    expect(value.outputDir).toBe('plan');
+    expect(value.endpoints).toEqual(['https://validate/', 'https://fixture.example/mcp']);
+    const endpoints = parseReleaseGateArgs(['--quiet', 'https://plan/', 'https://validate/'], {});
+    expect(endpoints.endpoints).toEqual(['https://plan/', 'https://validate/']);
+    const env = parseReleaseGateArgs(['--endpoints-env', 'plan', 'validate'], { plan: 'https://fixture.example/mcp' });
+    expect(env.endpoints).toEqual(expect.arrayContaining(['https://validate/', 'https://fixture.example/mcp']));
+    const header = parseReleaseGateArgs(['--bearer-token-env', 'plan', 'validate'], { plan: 'synthetic-fixture-token' });
+    expect(header.endpoints).toEqual(['https://validate/']);
+    expect(header.headers?.get('authorization')).toBe('Bearer synthetic-fixture-token');
+    expect(parseReleaseGateArgs(['--help', 'plan', 'validate'], {}).help).toBe(true);
+  });
+
   it('supports API keys and deterministic default thresholds', () => {
     const configuration = parseReleaseGateArgs([
       '--api-key-env', 'MCP_API_KEY',
