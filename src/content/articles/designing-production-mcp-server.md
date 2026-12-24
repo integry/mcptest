@@ -302,3 +302,5 @@ Publish, alongside the server:
 Operations and evidence are part of the integration, not follow-up work.
 
 See also: [tool annotations and client retries](/learn/mcp-tool-annotations-and-client-retries), [long-running tools](/learn/mcp-long-running-tools), [tool errors agents can act on](/learn/mcp-tool-errors-agents-can-act-on) and [bot protection that blocks MCP clients](/learn/mcp-bot-protection-blocking-clients).
+
+Starting with an existing HTTP API? Use the [local OpenAPI tool design preview](/learn/openapi-tool-design) to inspect a small set of simple candidate tools before implementing.
