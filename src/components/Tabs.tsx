@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ConnectionTab } from '../types';
 import { NEW_TAB_LABEL, NEW_TAB_TOOLTIP } from '../content/landingFirstRun';
-import { getCatalogServerByEndpoint } from '../utils/catalogUtils';
+import { getCatalogServerByEndpoint } from '../utils/catalogMetadata';
 import './Tabs.css';
 
 interface TabsProps {

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import React from 'react';
 import type { LearnArticleSummary } from '../../content/contentModel';
-import { getCatalogServers } from '../../utils/catalogUtils';
+import { getCatalogServers } from '../../utils/catalogMetadata';
 import { getServerUrl } from '../../utils/urlUtils';
 import { getPreferredCatalogEndpoint } from '../../utils/clientSetup';
 

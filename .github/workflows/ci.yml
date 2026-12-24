@@ -66,6 +66,22 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+      # upload-artifact deliberately excludes hidden files from dist/.vite.
+      # The E2E inventory request ledger needs the exact verified build stats,
+      # but these test-only metadata must never become public site assets.
+      - name: Stage the exact E2E bundle stats
+        run: |
+          mkdir -p "$RUNNER_TEMP/mcptest-e2e-metadata"
+          cp dist/.vite/bundle-stats.json "$RUNNER_TEMP/mcptest-e2e-metadata/bundle-stats.json"
+
+      - name: Upload the test-only bundle stats
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-bundle-stats
+          path: ${{ runner.temp }}/mcptest-e2e-metadata/bundle-stats.json
+          retention-days: 1
+          if-no-files-found: error
+
       - name: Build workers (dry run)
         run: npm run build:workers
 
@@ -93,6 +109,12 @@ jobs:
         with:
           name: dist
           path: dist/
+
+      - name: Download the exact E2E bundle stats outside dist
+        uses: actions/download-artifact@v8
+        with:
+          name: e2e-bundle-stats
+          path: ${{ runner.temp }}/mcptest-e2e-metadata
 
       - name: Resolve the Playwright version
         id: playwright
@@ -127,6 +149,8 @@ jobs:
         run: npx playwright install-deps chromium
 
       - name: Playwright smoke and WCAG 2.2 accessibility gate
+        env:
+          MCPTEST_E2E_BUNDLE_STATS: ${{ runner.temp }}/mcptest-e2e-metadata/bundle-stats.json
         run: npm run test:e2e
 
       - name: Accessibility findings summary

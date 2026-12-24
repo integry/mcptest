@@ -8,12 +8,11 @@ import { getAnalyticsHost, logPageView, trackEvent } from './utils/analytics';
 
 // Import Components
 import RouteScrollRestoration from './components/RouteScrollRestoration';
+import CatalogRouteBoundary from './components/CatalogRouteBoundary';
 import Header, { MOBILE_DRAWER_ID } from './components/Header';
 import DashboardsHome from './components/DashboardsHome';
 import NotificationPopup from './components/NotificationPopup';
 import SideNav from './components/SideNav';
-import CatalogView from './components/CatalogView';
-import ServerProfileView from './components/ServerProfileView';
 import Tabs, { toStoredTabs } from './components/Tabs';
 import LearnIndex from './components/learn/LearnIndex';
 import LearnNotFound from './components/learn/LearnNotFound';
@@ -22,6 +21,8 @@ import NotFound from './components/NotFound';
 // article renderer and OAuth screens are separate chunks (see views/deferredViews).
 import {
   DashboardsView,
+  CatalogView,
+  ServerProfileRoute,
   LearnArticlePage,
   OAuthCallback,
   OAuthConfig,
@@ -62,7 +63,7 @@ import type { CatalogServer } from './types/catalog';
 // Import Utils
 import { generateSpaceSlug, findSpaceBySlug, getSpaceUrl, extractSlugFromPath, parseServerUrl, parseResultShareUrl } from './utils/urlUtils';
 import { formatErrorForDisplay } from './utils/errorHandling';
-import { getCatalogServerById } from './utils/catalogUtils';
+import { getCatalogServerById } from './utils/catalogMetadata';
 import { getCatalogServerIdFromPath } from './utils/catalogSeo';
 import { getPreferredCatalogEndpoint } from './utils/clientSetup';
 import { OAUTH_CHECKER_PATH, DISCOVERY_CHECKER_PATH, DASHBOARDS_PATH, MCP_TEST_SERVERS_PATH, MCP_TEST_CLIENT_PATH, SERVICE_PAGE_PATH, isKnownAppPath } from './utils/appRoutes';
@@ -1851,9 +1852,6 @@ function App() {
   const keywordLandingPage = getKeywordLandingPage(location.pathname);
   const hasVisited = (view: typeof activeView) => visitedViewsRef.current.has(view);
   const selectedCatalogServerId = getCatalogServerIdFromPath(location.pathname);
-  const selectedCatalogServer = selectedCatalogServerId
-    ? getCatalogServerById(selectedCatalogServerId)
-    : undefined;
   // The submission page belongs to the catalog in the sidebar and prefills from the live connection.
   // An unknown path highlights no primary link.
   const sideNavView = activeView === 'submit' ? 'catalog' : activeView === 'not-found' ? 'docs' : activeView;
@@ -2021,7 +2019,11 @@ function App() {
           {/* Catalog View */}
           {hasVisited('catalog') && (
             <div className={`view-panel ${activeView === 'catalog' ? '' : 'd-none'}`}>
-              <CatalogView onTestServer={handleCatalogTestServer} isActive={activeView === 'catalog'} />
+              <CatalogRouteBoundary view="catalog" href={`${location.pathname}${location.search}${location.hash}`}>
+                <Suspense fallback={<ViewFallback label="Loading the catalog" />}>
+                  <CatalogView onTestServer={handleCatalogTestServer} isActive={activeView === 'catalog'} />
+                </Suspense>
+              </CatalogRouteBoundary>
             </div>
           )}
 
@@ -2084,7 +2086,11 @@ function App() {
           {/* Server Profile View */}
           {activeView === 'server-profile' && (
             <div className="view-panel">
-              <ServerProfileView server={selectedCatalogServer} onTestServer={handleCatalogTestServer} />
+              <CatalogRouteBoundary view="server profile" href={`${location.pathname}${location.search}${location.hash}`}>
+                <Suspense fallback={<ViewFallback label="Loading the server profile" />}>
+                  <ServerProfileRoute serverId={selectedCatalogServerId ?? undefined} onTestServer={handleCatalogTestServer} />
+                </Suspense>
+              </CatalogRouteBoundary>
             </div>
           )}
 

@@ -1,33 +1,29 @@
 import { getCatalogSearchText } from './catalogSearchText';
 import { makeCatalogSearchRecord, observedToolNames, rankCatalogSearch, type CatalogSearchRecord } from './catalogDiscovery';
-import { resolveCatalogEndpointTransport } from './clientSetup';
-import serverCatalog from '../data/serverCatalog.json';
-import catalogValidation from '../data/catalogValidation.json';
 import catalogCapabilities from '../data/catalogCapabilities.json';
 import { validateCapabilityInventory } from './capabilityInventory';
+import {
+  getCatalogServers as getMetadataServers,
+  getCatalogServerById as getMetadataServerById,
+  getCatalogServerByEndpoint as getMetadataServerByEndpoint,
+  type CatalogServerMetadata,
+} from './catalogMetadata';
 import {
   CATALOG_CATEGORY_ALL,
   type CatalogFilters,
   type CatalogAuthType,
-  type CatalogProtocolEra,
   type CatalogServer,
-  type CatalogServerSeed,
   type CatalogSortOrder,
-  type CatalogValidationResult,
-  type CatalogValidationTransport,
   type OAuthFilter,
-  type CatalogTransport,
 } from '../types/catalog';
+
+export { getCatalogEndpointDiagnosticEvidence, type CatalogEndpointDiagnosticEvidence } from './catalogMetadata';
 
 type CatalogFilterInput = Partial<Omit<CatalogFilters, 'oauth'>> & {
   oauth?: OAuthFilter;
   oauthFilter?: OAuthFilter;
 };
 
-const CATALOG_SEEDS = Array.isArray(serverCatalog) ? (serverCatalog as CatalogServerSeed[]) : [];
-const CATALOG_VALIDATION = Array.isArray(catalogValidation)
-  ? (catalogValidation as CatalogValidationResult[])
-  : [];
 const CATALOG_CAPABILITIES = catalogCapabilities as Record<string, unknown>;
 // These build-time snapshots never change during a page visit. Normalizing
 // every inventory again for each catalog lookup creates long tasks on mount.
@@ -39,179 +35,32 @@ const getInventory = (serverId: string) => {
   return inventoryCache.get(serverId)!;
 };
 
-export interface CatalogEndpointDiagnosticEvidence {
-  /** Concrete, endpoint-scoped hint; diagnostic evidence may remain broad. */
-  preferredTransport?: CatalogTransport;
-  transport: CatalogValidationTransport | CatalogTransport;
-  authType: CatalogAuthType;
-  supportsBearerToken: boolean;
-  serverReachable: boolean;
-}
+// Full inventories are route-only. Metadata lookups are kept synchronous in
+// catalogMetadata; attaching the inventory here preserves the same lazy
+// normalization and result shape for catalog/search, profiles and prerendering.
+const withInventory = (server: CatalogServerMetadata): CatalogServer => Object.defineProperty(server, 'capabilityInventory', {
+  // Each metadata lookup creates fresh objects. Attach the same enumerable,
+  // lazy getter without cloning the entire catalog a second time.
+  enumerable: true,
+  configurable: true,
+  get: () => CATALOG_CAPABILITIES[server.id] ? getInventory(server.id) : undefined,
+});
 
-const normalizedEndpointKey = (value: string): string | undefined => {
-  try {
-    const url = new URL(value);
-    // Trusted catalog guidance is endpoint-bound. Fragments and embedded
-    // credentials are never part of an MCP endpoint and must not be silently
-    // discarded during a security-sensitive match.
-    if (url.hash || url.username || url.password) return undefined;
-    return url.toString();
-  } catch {
-    return undefined;
-  }
-};
-
-const isValidationTransport = (transport: string | undefined): transport is CatalogValidationTransport => {
-  return (
-    transport === 'streamable-http' ||
-    transport === 'legacy-sse' ||
-    transport === 'both' ||
-    transport === 'unknown'
-  );
-};
-
-const isCatalogAuthType = (authType: string | undefined): authType is CatalogAuthType => {
-  return (
-    authType === 'none' ||
-    authType === 'oauth' ||
-    authType === 'bearer-token' ||
-    authType === 'api-token' ||
-    authType === 'api-key' ||
-    authType === 'unknown'
-  );
-};
-
-const isCatalogProtocolEra = (era: string | undefined): era is CatalogProtocolEra => {
-  return era === 'stateless' || era === 'stateful' || era === 'legacy' || era === 'unknown';
-};
-
-const getDeclaredAuthType = (seed: CatalogServerSeed): CatalogAuthType => {
-  return isCatalogAuthType(seed.authType)
-    ? seed.authType
-    : seed.requiresOAuth
-      ? 'oauth'
-      : 'none';
-};
-
-const supportsAuthType = (server: CatalogServer, authType: CatalogAuthType): boolean => {
-  return server.authType === authType || server.alternativeAuthTypes?.includes(authType) === true;
-};
-
-const isResponseClass = (value: unknown): value is NonNullable<CatalogServer['responseClass']> => (
-  value === 'bot-protection' || value === 'rate-limited' || value === 'payment-required'
-);
-
-const validationByServerId = new Map(CATALOG_VALIDATION.map((result) => [result.serverId, result]));
-
-const toCatalogServer = (seed: CatalogServerSeed): CatalogServer => {
-  const validation = validationByServerId.get(seed.id);
-  const declaredAuthType = getDeclaredAuthType(seed);
-  const authType = declaredAuthType === 'api-key'
-    || declaredAuthType === 'api-token'
-    || declaredAuthType === 'bearer-token'
-    ? declaredAuthType
-    : isCatalogAuthType(validation?.authType)
-      ? validation.authType
-      : declaredAuthType;
-
-  return {
-    ...seed,
-    declaredTransport: seed.transport,
-    declaredAuthType,
-    authType,
-    status: validation?.status ?? 'unknown',
-    transport: isValidationTransport(validation?.transport)
-      ? validation.transport
-      : 'unknown',
-    requiresOAuth: authType === 'oauth',
-    protocolEra: isCatalogProtocolEra(validation?.protocolEra)
-      ? validation.protocolEra
-      : 'unknown',
-    protocolVersion: validation?.protocolVersion,
-    validatedUrl: validation?.validatedUrl,
-    authorizationServers: validation?.authorizationServers,
-    checkedAt: validation?.checkedAt,
-    validationMessage: validation?.message,
-    ...(isResponseClass(validation?.responseClass) ? { responseClass: validation.responseClass } : {}),
-    // Listing and endpoint lookups need no inventory. Validate only
-    // when a profile or category summary actually reads it.
-    get capabilityInventory() {
-      return CATALOG_CAPABILITIES[seed.id] ? getInventory(seed.id) : undefined;
-    },
-  };
-};
-
-export const getCatalogServers = (): CatalogServer[] => CATALOG_SEEDS.map(toCatalogServer);
+export const getCatalogServers = (): CatalogServer[] => getMetadataServers().map(withInventory);
 
 export const getCatalogServerById = (serverId: string): CatalogServer | undefined => {
-  const seed = CATALOG_SEEDS.find((server) => server.id === serverId);
-  return seed && toCatalogServer(seed);
+  const server = getMetadataServerById(serverId);
+  return server && withInventory(server);
 };
 
-/**
- * Resolve trusted catalog data only for a canonical, exact endpoint. Issuers,
- * hostnames, parent paths, redirects, and decoded/rewritten targets are not
- * evidence that an arbitrary endpoint belongs to a catalog provider.
- */
 export const getCatalogServerByEndpoint = (endpoint: string): CatalogServer | undefined => {
-  const endpointKey = normalizedEndpointKey(endpoint);
-  if (!endpointKey) return undefined;
-
-  return getCatalogServers().find((server) => [
-    server.url,
-    server.browserUrl,
-    server.validatedUrl,
-    ...(server.alternativeEndpoints?.map(({ url }) => url) ?? []),
-  ].some((value) => value && normalizedEndpointKey(value) === endpointKey));
+  const server = getMetadataServerByEndpoint(endpoint);
+  return server && withInventory(server);
 };
 
-/**
- * Resolve only exact catalog endpoints. Hostname or path heuristics would turn
- * unrelated user URLs into authoritative transport/auth evidence.
- */
-export const getCatalogEndpointDiagnosticEvidence = (
-  endpoint: string
-): CatalogEndpointDiagnosticEvidence | undefined => {
-  const endpointKey = normalizedEndpointKey(endpoint);
-  if (!endpointKey) return undefined;
-
-  for (const server of getCatalogServers()) {
-    const primaryUrls = [server.url, server.browserUrl, server.validatedUrl].filter(
-      (value): value is string => Boolean(value)
-    );
-    if (primaryUrls.some((value) => normalizedEndpointKey(value) === endpointKey)) {
-      const validatedEndpointMatches = server.validatedUrl
-        && normalizedEndpointKey(server.validatedUrl) === endpointKey;
-      return {
-        preferredTransport: resolveCatalogEndpointTransport(server, endpoint),
-        transport: validatedEndpointMatches && server.transport !== 'unknown'
-          ? server.transport
-          : server.declaredTransport,
-        authType: server.authType,
-        supportsBearerToken: server.authType === 'bearer-token'
-          || server.alternativeAuthTypes?.includes('bearer-token') === true,
-        serverReachable: server.status === 'online' && Boolean(validatedEndpointMatches),
-      };
-    }
-
-    const alternative = server.alternativeEndpoints?.find(({ url }) => (
-      normalizedEndpointKey(url) === endpointKey
-    ));
-    if (alternative) {
-      return {
-        preferredTransport: resolveCatalogEndpointTransport(server, endpoint),
-        transport: server.declaredTransport,
-        authType: alternative.authType || server.authType,
-        supportsBearerToken: alternative.authType === 'bearer-token'
-          || server.authType === 'bearer-token'
-          || server.alternativeAuthTypes?.includes('bearer-token') === true,
-        serverReachable: server.status === 'online'
-          && normalizedEndpointKey(server.validatedUrl || '') === endpointKey,
-      };
-    }
-  }
-  return undefined;
-};
+const supportsAuthType = (server: CatalogServer, authType: CatalogAuthType): boolean => (
+  server.authType === authType || server.alternativeAuthTypes?.includes(authType) === true
+);
 
 const searchRecords = new WeakMap<CatalogServer, CatalogSearchRecord>();
 const searchRecordFor = (server: CatalogServer) => {

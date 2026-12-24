@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { getAnalyticsHost, trackEvent } from '../utils/analytics';
-import { getCatalogServers } from '../utils/catalogUtils';
+import { getCatalogServers } from '../utils/catalogMetadata';
 import { getPreferredCatalogEndpoint } from '../utils/clientSetup';
 import type { CatalogServer } from '../types/catalog';
 import {
