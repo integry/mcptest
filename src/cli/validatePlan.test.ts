@@ -60,7 +60,11 @@ describe('offline plan validation', () => {
     expect(stderr).toBe('');
   });
 
-  it('validates the documented example through the actual CLI with network access blocked', async () => {
+  it.each([
+    ['normal', ['scripts/mcptest.ts']],
+    ['preserved leading separator', ['--script', 'scripts/mcptest.ts', '--']],
+    ['multiple leading separators', ['--script', 'scripts/mcptest.ts', '--', '--']],
+  ] as const)('validates the documented example in %s mode with network access blocked', async (_label, scriptArgs) => {
     const guard = join(dir, 'offline.cjs');
     await writeFile(guard, `
       const deny = () => { process.stderr.write('Unexpected network request'); process.exit(91); };
@@ -69,10 +73,26 @@ describe('offline plan validation', () => {
     `);
     const cli = createRequire(import.meta.url).resolve('vite-node/cli');
     const result = await promisify(execFile)(process.execPath, [
-      '--require', guard, cli, 'scripts/mcptest.ts', 'plan', 'validate', 'docs/examples/echo-plan.json',
+      '--require', guard, cli, ...scriptArgs, 'plan', 'validate', 'docs/examples/echo-plan.json',
     ], { timeout: 15_000 });
     expect(result.stdout).toContain('Tools: 1. Cases: 1; selected: 1.');
     expect(result.stdout).toContain('No endpoint was contacted and no cases ran.');
+  }, 20_000);
+
+  it('rejects invalid plan usage after a preserved separator without falling through to endpoint evaluation', async () => {
+    const guard = join(dir, 'offline.cjs');
+    await writeFile(guard, `
+      const deny = () => { process.stderr.write('Unexpected network request'); process.exit(91); };
+      globalThis.fetch = deny;
+      require('node:net').Socket.prototype.connect = deny;
+    `);
+    const cli = createRequire(import.meta.url).resolve('vite-node/cli');
+    await expect(promisify(execFile)(process.execPath, [
+      '--require', guard, cli, '--script', 'scripts/mcptest.ts', '--', 'plan', 'validate',
+    ], { timeout: 15_000 })).rejects.toMatchObject({
+      code: 3,
+      stderr: expect.stringContaining('Usage: mcptest plan validate'),
+    });
   }, 20_000);
 
   it('accepts empty plans without suggesting server readiness', async () => {
