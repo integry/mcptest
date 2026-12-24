@@ -57,6 +57,53 @@ names are not printed. A passing check does **not** establish that the current
 server implements the tools, that they are safe to call, or that assertions pass.
 The endpoint release gate below remains a separate command.
 
+## Run a selected read-only plan in a trusted test environment
+
+After validating and reviewing the plan, explicitly opt in to executing it against
+your own or otherwise trusted endpoint. For example, the sample uses the
+mcptest stateless echo fixture:
+
+```sh
+npm run mcptest -- plan run docs/examples/echo-plan.json --endpoint https://mcptest.io/fixtures/echo-stateless/mcp --confirm-read-only
+```
+
+This separate command really calls tools. Do not execute an unreviewed plan
+from a pull request against a production endpoint. The URL must match the
+operator-supplied endpoint after standard normalization, with no userinfo, query
+or fragment. This first version supports HTTPS (or literal loopback HTTP:
+`127.0.0.1` or `[::1]`), stateless MCP 2026-07-28 with JSON responses;
+no credentials, OAuth, stateful/SSE servers, redirects, header mirroring,
+task execution, or inferred/alternative endpoints. References in plan/schema
+data are never followed.
+
+The runner requests a fresh, complete, bounded tool inventory and refuses **all**
+tool calls if any selected case is unsafe or unsupported. It requires live
+`readOnlyHint: true`, `openWorldHint: false`, no conflicting write or destructive
+inference and arguments valid under the live input schema. These annotations
+are the server's self-reported hints, not proof of actual safety or read-only
+behavior. Explicitly confirm only when you trust the server and fixture data.
+Saved safety flags cannot overrule the live checks. Redacted and recognized
+credential-shaped arguments (including values the saved-plan redactor would
+change), missing tools, missing required live output schemas, references, regex
+constraints, pairwise array uniqueness checks (`uniqueItems: true`), and
+unsupported schemas are blocked. Only
+selected happy-path, empty-result and output-shape cases with assertions run;
+unselected cases never run. Error/cancellation/timeout probes are not supported.
+
+Limits: one endpoint, up to 20 selected cases executed sequentially, 30 seconds
+per tool request and a 120-second connection/discovery/execution deadline,
+10 discovery pages and 200 discovered tools, 40 HTTP requests, 512 KiB per JSON
+response, 64 KiB per schema, 16 KiB per fixture argument object, and 50 assertions
+per selected case (larger cases are refused, never truncated). Each selected case
+can send at most one tool request. A transport violation stops execution.
+Output reports only ordinal case results and assertion counts; no raw requests,
+responses, tool names, argument values, error bodies or plan artifacts are
+exported or published. Exit `0` means every selected case passed, `1` means a
+preflight block or failed case, `2` means authorization required, `3` means
+invalid configuration or plan, and `4` means infrastructure, unsupported
+transport, incomplete discovery or deadline failure. The default metadata report
+and GitHub Action remain unchanged and never invoke plan cases.
+
 ## Inputs
 
 | Input | Default | Meaning |

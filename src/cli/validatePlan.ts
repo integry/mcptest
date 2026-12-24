@@ -4,8 +4,10 @@ import Ajv2020 from 'ajv/dist/2020';
 import planSchema from '../../public/schemas/test-plan/v1.schema.json';
 import { containsRedaction } from '../utils/redactionMarker';
 import { inferToolSafety, validateDeterministicTestPlan } from '../utils/deterministicTests';
+import type { DeterministicTestPlanV1 } from '../types/deterministicTests';
 
-const HELP = 'Usage: mcptest plan validate <local-plan.json>\nCheck an exported Playground test plan without connecting or running any cases.\n';
+const HELP = 'Usage: mcptest plan validate <local-plan.json>\nCheck an exported Playground test plan without connecting or running any cases.\n'
+  + 'Use mcptest plan run --help for the separate, explicitly authorized execution command.\n';
 const MAX_BYTES = 1024 * 1024;
 // Compile only our bundled schema, synchronously. A plan's serverUrl, $schema
 // and any $ref inside its captured outputSchema are data, not fetch targets.
@@ -38,7 +40,7 @@ async function readPlan(path: string): Promise<string> {
   }
 }
 
-function preview(text: string): string {
+function validatePlanText(text: string): DeterministicTestPlanV1 {
   let value: unknown;
   try { value = JSON.parse(text); } catch { throw new PlanDiagnostic('Invalid JSON. Export a JSON test plan from the Playground.'); }
   if (!validStructure(value)) {
@@ -51,6 +53,20 @@ function preview(text: string): string {
     throw new PlanDiagnostic('Invalid Playground plan: check for duplicate case IDs, cases targeting a different tool, or invalid assertion paths.');
   }
 
+  return value;
+}
+
+/** The local-file and v1 semantic checks are shared by preview and execution. */
+export async function readValidatedPlan(path: string): Promise<DeterministicTestPlanV1> {
+  if (!isLocalPlanPath(path)) throw new PlanDiagnostic('Provide a regular local JSON file.');
+  return validatePlanText(await readPlan(path));
+}
+
+export const isLocalPlanPath = (path: string): boolean => (
+  Boolean(path) && !path.startsWith('-') && !/^(?:[a-z][a-z0-9+.-]*:\/\/|[\\/]{2})/i.test(path)
+);
+
+function preview(value: DeterministicTestPlanV1): string {
   let total = 0, selected = 0, writeRisk = 0, redacted = 0;
   for (const tool of value.tools) {
     // As in the Playground runner, trust neither a negative snapshot flag nor a
@@ -74,12 +90,12 @@ export async function runPlanValidation(argv: readonly string[]): Promise<0 | 3>
     process.stdout.write(HELP);
     return 0;
   }
-  if (argv.length !== 2 || argv[0] !== 'validate' || !argv[1] || argv[1].startsWith('-') || /^(?:[a-z][a-z0-9+.-]*:\/\/|[\\/]{2})/i.test(argv[1])) {
+  if (argv.length !== 2 || argv[0] !== 'validate' || !isLocalPlanPath(argv[1])) {
     process.stderr.write(HELP);
     return 3;
   }
   try {
-    process.stdout.write(preview(await readPlan(argv[1])));
+    process.stdout.write(preview(await readValidatedPlan(argv[1])));
     return 0;
   } catch (error) {
     process.stderr.write(`mcptest: ${error instanceof PlanDiagnostic ? error.message : 'Could not read or validate the local test plan.'}\n`);
