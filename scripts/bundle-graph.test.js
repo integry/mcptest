@@ -196,6 +196,14 @@ describe.skipIf(!process.env.BUNDLE_GRAPH)('chunk graph of the built site', () =
     }
   });
 
+  it('loads the static DOM handoff snapshot only when preparing the app', () => {
+    const graph = manifest();
+    const handoff = graph['src/staticPage/snapshotState.ts'];
+    expect(handoff?.isDynamicEntry).toBe(true);
+    expect(staticClosure(graph)).not.toContain(handoff.file);
+    expect(forbiddenInitialModules(graph, stats(), [/snapshotState\.ts$/])).toEqual([]);
+  });
+
   it('keeps the initial JavaScript under budget', () => {
     const graph = manifest();
     const bytes = staticClosure(graph).reduce((sum, file) => sum + fs.statSync(path.join(distDir, file)).size, 0);

@@ -19,9 +19,11 @@ for (const entry of ['landing page', 'in-app navigation'] as const) {
     const panel = page.locator('.main-content');
     await expect(panel.getByRole('heading', { level: 1, name: 'Remote MCP server catalog' })).toBeVisible();
     const offset = () => panel.evaluate(element => element.scrollTop);
+    const delta = await panel.evaluate(element => Math.min(4800, Math.floor((element.scrollHeight - element.clientHeight) * 0.65)));
+    expect(delta).toBeGreaterThan(500);
     await panel.hover();
-    await page.mouse.wheel(0, 4800);
-    await expect.poll(offset).toBeGreaterThan(4700);
+    await page.mouse.wheel(0, delta);
+    await expect.poll(offset).toBeGreaterThan(delta - 100);
 
     // Click a link already visible after wheeling so the test runner does not
     // scroll to a link and change the position we expect Back to restore.

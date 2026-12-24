@@ -2157,6 +2157,18 @@ span.health-indicator.health-indicator-gray {
   min-height: 2.25rem;
 }
 
+/* The static directory defaults to unfiltered page one. Never present those
+ * rows and counters as the requested filtered page while the app loads. */
+.catalog-mount-status,
+[data-catalog-mount-loading],
+[data-catalog-mount-failed] { display: none; }
+[data-catalog-mount="loading"] .catalog-mount-status,
+[data-catalog-mount="failed"] .catalog-mount-status,
+[data-catalog-mount="loading"] [data-catalog-mount-loading],
+[data-catalog-mount="failed"] [data-catalog-mount-failed] { display: block; }
+[data-catalog-mount="loading"] :is(.catalog-results-bar, .catalog-content-layout, .catalog-filter-fields, .catalog-filters-toggle),
+[data-catalog-mount="failed"] :is(.catalog-results-bar, .catalog-content-layout, .catalog-filter-fields, .catalog-filters-toggle) { display: none; }
+
 .catalog-results-bar {
   display: flex;
   align-items: center;

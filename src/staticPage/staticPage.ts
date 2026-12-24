@@ -16,7 +16,6 @@ import { enhanceEngagement } from '../utils/pageEngagement';
 import { MENU_OPEN_CLASS } from '../utils/layoutState';
 import { logPageView, recordStaticPageEvent, trackEvent, trackGuideLinkClick } from '../utils/analytics';
 import { handleCodeCopyClick, handleCopyFromClick } from '../utils/codeCopy';
-import { setFieldValue } from './deferredMount';
 import { getPrerenderedCatalog, STATIC_CATALOG_SEARCH_ATTRIBUTE, STATIC_SEARCH_EDITED_ATTRIBUTE } from './prerenderedCatalog';
 
 /** Set by scripts/generate-seo-pages.js on the shell of pages that mount on first input. */
@@ -44,7 +43,7 @@ const toggleTheme = (): void => {
 };
 
 /** Marks a sidebar group the visitor opened or closed on the static page. */
-const TOGGLED_GROUP_ATTRIBUTE = 'data-static-toggled';
+export const TOGGLED_GROUP_ATTRIBUTE = 'data-static-toggled';
 
 const toggleGroup = (button: Element): void => {
   const body = document.getElementById(button.getAttribute('aria-controls') || '');
@@ -53,91 +52,6 @@ const toggleGroup = (button: Element): void => {
   button.setAttribute('aria-expanded', String(expanded));
   body.hidden = !expanded;
   button.setAttribute(TOGGLED_GROUP_ATTRIBUTE, '');
-};
-
-/** Marks a radio group whose choice carries over to the app, such as the server page's client switcher. */
-export const CARRIED_CHOICE_ATTRIBUTE = 'data-carry-choice';
-
-/**
- * The static page switches these radio groups with CSS alone; the app renders
- * them from its default. A choice the visitor made here is clicked again on
- * the app's radio with the same id.
- */
-const snapshotRadioChoices = (root: HTMLElement): (() => void) => {
-  const chosen = Array.from(root.querySelectorAll<HTMLInputElement>(`[${CARRIED_CHOICE_ATTRIBUTE}] input[type="radio"]:checked`))
-    .filter(input => input.id && !input.defaultChecked)
-    .map(input => input.id);
-  return () => {
-    for (const id of chosen) {
-      const input = document.getElementById(id);
-      if (input instanceof HTMLInputElement && root.contains(input) && !input.checked) input.click();
-    }
-  };
-};
-
-/**
- * Called just before the deferred mount replaces the static page; returns
- * what to apply once the app has rendered. The app's sidebar groups
- * (ContentTrackNav's tracks, SideNav's dashboards) start from the route's
- * defaults, so a group the visitor toggled here would snap back: each one
- * whose final state differs is toggled again on the app's own button.
- * A collapsed sidebar shows no group bodies, and the app's toggles expand it
- * there, so nothing carries over while it is collapsed.
- */
-export const snapshotStaticPageState = (root: HTMLElement): (() => void) => {
-  const restoreChoices = snapshotRadioChoices(root);
-  const setup = root.querySelector<HTMLDetailsElement>('#server-client-setup');
-  const summaryFocused = setup?.querySelector('summary') === document.activeElement;
-  const server = setup?.closest<HTMLElement>('[data-server-id]')?.dataset.serverId;
-  const endpoint = root.querySelector<HTMLInputElement>('.seo-landing-fallback #serverUrl');
-  // The editable static input buffers typing while React downloads. Keep the
-  // node until the first commit so even edits after this snapshot survive,
-  // including a search the visitor blurred before the swap.
-  const inlineFields = Array.from(root.querySelectorAll<HTMLInputElement>('[data-inline-test] input'));
-  const search = root.querySelector<HTMLInputElement>('#catalog-search');
-  const searchFocused = search !== null && document.activeElement === search;
-  const restoreInputs = () => {
-    restoreChoices();
-    const mounted = root.querySelector<HTMLDetailsElement>('#server-client-setup');
-    if (setup && mounted && server && mounted.closest<HTMLElement>('[data-server-id]')?.dataset.serverId === server) {
-      mounted.open = setup.open;
-      if (summaryFocused) mounted.querySelector('summary')?.focus({ preventScroll: true });
-    }
-    stopStaticSetup();
-    stopStaticSetup = () => {};
-    const appEndpoint = root.querySelector<HTMLInputElement>('#serverUrl');
-    if (endpoint && appEndpoint && endpoint.value !== appEndpoint.value) {
-      setFieldValue(appEndpoint, endpoint.value);
-    }
-    for (const inline of inlineFields) {
-      const field = document.getElementById(inline.id);
-      if (!(field instanceof HTMLInputElement)) continue;
-      setFieldValue(field, inline.value);
-      if (inline.getAttribute('aria-invalid') === 'true') {
-        field.setAttribute('aria-invalid', 'true');
-        const error = document.getElementById(`${inline.id}-error`);
-        if (error) error.hidden = false;
-      }
-    }
-    const appSearch = root.querySelector<HTMLInputElement>('#catalog-search');
-    // An untouched fallback is empty even for a filtered URL; React's URL
-    // state wins unless the visitor actually edited the static search.
-    if (!search?.hasAttribute(STATIC_SEARCH_EDITED_ATTRIBUTE) || !appSearch) return;
-    if (appSearch.value !== search.value) setFieldValue(appSearch, search.value);
-    if (searchFocused) {
-      appSearch.setSelectionRange(search.selectionStart, search.selectionEnd);
-    }
-  };
-  const groups = Array.from(root.querySelectorAll(`.sidenav-group-toggle[aria-controls][${TOGGLED_GROUP_ATTRIBUTE}]`))
-    .map(button => ({ controls: button.getAttribute('aria-controls')!, expanded: button.getAttribute('aria-expanded') === 'true' }));
-  return () => {
-    restoreInputs();
-    for (const { controls, expanded } of groups) {
-      const button = Array.from(root.querySelectorAll<HTMLElement>('.sidenav-group-toggle[aria-controls]'))
-        .find(candidate => candidate.getAttribute('aria-controls') === controls);
-      if (button && (button.getAttribute('aria-expanded') === 'true') !== expanded) button.click();
-    }
-  };
 };
 
 const isEditable = (target: EventTarget | null): boolean => (
@@ -175,8 +89,14 @@ const reportPageView = (shell: HTMLElement): void => {
 
 let stopStaticSetup = () => {};
 
+/** Release the profile's static-only listeners when the app adopts the page. */
+export const releaseStaticSetup = (): void => {
+  stopStaticSetup();
+  stopStaticSetup = () => {};
+};
+
 /** Wires the static page's controls. */
-export const enhanceStaticPage = (shell: HTMLElement): void => {
+export const enhanceStaticPage = (shell: HTMLElement, onCatalogUnavailable?: () => void, catalogMounting = false): void => {
   const setup = shell.querySelector<HTMLDetailsElement>('#server-client-setup');
   if (setup) {
     // Only server profiles need this, so it stays out of the initial graph
@@ -211,7 +131,7 @@ export const enhanceStaticPage = (shell: HTMLElement): void => {
     const catalog = getPrerenderedCatalog(window.location.pathname);
     if (field && catalog) {
       void import('./catalogSearch').then(({ enhanceCatalogSearch }) => {
-        if (shell.isConnected) enhanceCatalogSearch(shell, search, catalog, element => handledClicks.add(element));
+        if (shell.isConnected) enhanceCatalogSearch(shell, search, catalog, element => handledClicks.add(element), onCatalogUnavailable, catalogMounting);
       }).catch(() => field.removeAttribute(STATIC_CATALOG_SEARCH_ATTRIBUTE));
     } else {
       field?.removeAttribute(STATIC_CATALOG_SEARCH_ATTRIBUTE);

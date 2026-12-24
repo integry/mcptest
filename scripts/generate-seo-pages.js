@@ -95,7 +95,7 @@ const { writeOgImages } = require('./og/ogImages.js');
 const { inlineCriticalCss, restoreStylesheetLinks } = require('./critical-css.js');
 const { SITE_ASSISTANT_META_NAME } = require('../src/siteAssistant/config.mts');
 const { downscalePng, readPngSize } = require('./raster-images.js');
-const { orderByRelevance, renderCatalogFallback, renderCategoryFallback, renderServerConnect, renderToolInventory } = require('./content/catalogPages.js');
+const { buildCatalogRowIndex, orderByRelevance, renderCatalogFallback, renderCategoryFallback, renderServerConnect, renderToolInventory } = require('./content/catalogPages.js');
 const { renderServerOutline, renderServerValidation, renderServerSources, validationStatusLabel, validationDetail } = require('../src/utils/serverProfileDetails.ts');
 const { getServerPageMetaDescription, getServerSetupStructuredData } = require('../src/utils/serverConnect.ts');
 const {
@@ -1505,7 +1505,7 @@ function readServicePageConfig(mode = 'production') {
   });
 }
 
-function renderCatalogHtml(indexHtml, catalogMetadata, { servers = [], shell = {} } = {}) {
+function renderCatalogHtml(indexHtml, catalogMetadata, { servers = [], shell = {}, rowIndexHref = buildCatalogRowIndex(servers).href } = {}) {
   return renderStaticPageHtml(indexHtml, '/catalog', catalogMetadata, {
     structuredData: {
       '@context': 'https://schema.org',
@@ -1517,7 +1517,7 @@ function renderCatalogHtml(indexHtml, catalogMetadata, { servers = [], shell = {
       })),
     },
     fallbackHtml: renderContentShell(renderCatalogFallback({
-      servers, summaries: summarizeCatalogCategories(servers),
+      servers, summaries: summarizeCatalogCategories(servers), rowIndexHref,
     }), { view: 'catalog', pathname: '/catalog', pageViewTitle: catalogMetadata.title, shell }),
   });
 }
@@ -2013,7 +2013,9 @@ function writeCiPage(indexHtml) {
 function writeHomeAndCatalogPages(indexHtml, pageMetadata, servers, shellOptions) {
   // catalog.html, not catalog/index.html: hosts serve /catalog from it without
   // a trailing-slash redirect, and the app matches /catalog exactly.
-  fs.writeFileSync(path.join(distRoot, 'catalog.html'), renderCatalogHtml(indexHtml, pageMetadata.catalog, { servers, shell: shellOptions }), 'utf8');
+  const rowIndex = buildCatalogRowIndex(servers);
+  fs.writeFileSync(path.join(distRoot, rowIndex.href.slice(1)), rowIndex.json, 'utf8');
+  fs.writeFileSync(path.join(distRoot, 'catalog.html'), renderCatalogHtml(indexHtml, pageMetadata.catalog, { servers, shell: shellOptions, rowIndexHref: rowIndex.href }), 'utf8');
   fs.writeFileSync(indexPath, renderHomeHtml(indexHtml, pageMetadata.home, servers.length, shellOptions), 'utf8');
 }
 
@@ -2427,6 +2429,7 @@ module.exports = {
   mergeCatalogServers,
   renderArticleMarkdown,
   renderCatalogHtml,
+  buildCatalogRowIndex,
   renderCategoryHtml,
   renderDiscoveryHtml,
   renderKeywordLandingHtml,

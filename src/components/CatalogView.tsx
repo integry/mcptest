@@ -1,3 +1,4 @@
+import { catalogPageWindow } from '../utils/catalogPagination';
 import React, { useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useCatalog } from '../hooks/useCatalog';
@@ -19,7 +20,7 @@ import CatalogServerCard from './CatalogServerCard';
 import { CatalogCategoryFooter, CatalogCategorySummaryList } from './CatalogCategoryDetails';
 import { getPrerenderedCatalog, STATIC_SEARCH_EDITED_ATTRIBUTE, syncCatalogRows } from '../staticPage/prerenderedCatalog';
 import { syncCatalogMatchedTool } from '../staticPage/catalogMatchedTool';
-import { MAX_CATALOG_QUERY_LENGTH } from '../utils/catalogDiscovery';
+import { MAX_CATALOG_QUERY_LENGTH, CATALOG_OBSERVED_TOOL_NOTE, CATALOG_QUERY_TOO_LONG } from '../utils/catalogDiscovery';
 import { internalLinkPath } from '../utils/internalLink';
 import './CatalogCategory.css';
 
@@ -60,6 +61,8 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
   const {
     allServers,
     filteredServers,
+    page,
+    setPage,
     toolMatches,
     categoryCounts,
     searchQuery,
@@ -73,9 +76,32 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
     sortOrder,
     setSortOrder,
   } = useCatalog(prerenderedSearch);
+  const pageWindow = catalogPageWindow(filteredServers.length, page);
+  const paging = pathname === CATALOG_PATH;
+  const visibleServers = useMemo(() => paging ? filteredServers.slice(pageWindow.start, pageWindow.end) : filteredServers,
+    [paging, filteredServers, pageWindow.start, pageWindow.end]);
+  const viewRef = useRef<HTMLDivElement>(null);
+  const pageAction = useRef<{ button: HTMLButtonElement; focused: boolean } | undefined>(undefined);
+  const movePage = (nextPage: number, button: HTMLButtonElement) => {
+    pageAction.current = { button, focused: button === document.activeElement };
+    setPage(nextPage);
+  };
+  useLayoutEffect(() => {
+    const action = pageAction.current;
+    if (!action) return;
+    pageAction.current = undefined;
+    const panel = viewRef.current?.closest<HTMLElement>('.main-content');
+    // React's route snapshot saves the outgoing offset before this layout
+    // effect. Only an explicit page action resets the incoming scroll.
+    if (panel) { panel.scrollTop = 0; panel.scrollLeft = 0; }
+    if (action.focused && action.button.disabled) {
+      const selector = action.button.hasAttribute('data-catalog-next') ? '[data-catalog-prev]' : '[data-catalog-next]';
+      viewRef.current?.querySelector<HTMLButtonElement>(selector)?.focus({ preventScroll: true });
+    }
+  }, [pageWindow.page]);
   const reuseRows = useMemo(
-    () => prerendered && filteredServers.every(server => prerendered.rows.has(server.id)),
-    [filteredServers, prerendered]
+    () => prerendered && visibleServers.every(server => prerendered.rows.has(server.id)),
+    [visibleServers, prerendered]
   );
   const testServer = (server: CatalogServer) => {
     trackEvent('catalog_open_server', { server_id: server.id, surface: 'list' });
@@ -122,7 +148,7 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
   const totalInScope = categorySummary?.count ?? allServers.length;
 
   return (
-    <div className="catalog-view">
+    <div className="catalog-view" ref={viewRef}>
       <div className="catalog-command-bar">
         <div className="catalog-command-copy">
           {categorySummary ? (
@@ -144,6 +170,7 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
               <p className="text-muted mb-0">
                 Inspect transport, protocol era, and authentication before you connect.
               </p>
+              <p className="text-muted small mb-0 mt-1">{CATALOG_OBSERVED_TOOL_NOTE}</p>
             </>
           )}
           <Link to="/submit" className="btn btn-outline-secondary mt-3">
@@ -151,7 +178,7 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
           </Link>
           <div className="catalog-results-bar" aria-live="polite">
             <p className="catalog-results-count">
-              Showing <strong>{filteredServers.length}</strong> of {totalInScope}{' '}
+              {paging ? 'Matching' : 'Showing'} <strong>{filteredServers.length}</strong> of {totalInScope}{' '}
               {categorySummary ? `${categorySummary.category} ` : ''}
               {totalInScope === 1 ? 'server' : 'servers'}
             </p>
@@ -280,6 +307,11 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
         </nav>
 
         <div className="catalog-results-region">
+          {paging && pageWindow.pages > 1 && <nav className="catalog-pagination" aria-label="Catalog result pages">
+            <button type="button" className="btn btn-outline-secondary" id="catalog-page-prev" data-catalog-prev disabled={pageWindow.page === 1} onClick={event => movePage(pageWindow.page - 1, event.currentTarget)}>Previous</button>
+            <span data-catalog-page-label aria-live="polite">{pageWindow.label}</span>
+            <button type="button" className="btn btn-outline-secondary" id="catalog-page-next" data-catalog-next disabled={pageWindow.page === pageWindow.pages} onClick={event => movePage(pageWindow.page + 1, event.currentTarget)}>Next</button>
+          </nav>}
           {filteredServers.length === 0 ? (
             <section
               className="catalog-empty-state"
@@ -292,7 +324,7 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
                 No servers match your search and filters
               </h3>
               <p>
-                Change the search or filters, or clear them to see every server in scope.
+                {searchQuery.trim().length > MAX_CATALOG_QUERY_LENGTH ? CATALOG_QUERY_TOO_LONG : 'Change the search or filters, or clear them to see every server in scope.'}
               </p>
               <button
                 type="button"
@@ -303,10 +335,10 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
               </button>
             </section>
           ) : reuseRows && prerendered ? (
-            <PrerenderedCatalogRows catalog={prerendered} servers={filteredServers} toolMatches={toolMatches} filterSearch={filterSearch} onTest={testServer} />
+            <PrerenderedCatalogRows catalog={prerendered} servers={visibleServers} toolMatches={toolMatches} filterSearch={filterSearch} onTest={testServer} />
           ) : (
             <ul className="catalog-server-list" aria-label="Catalog servers">
-              {filteredServers.map((server) => (
+              {visibleServers.map((server) => (
                 <li key={server.id} className="catalog-server-list-item">
                   <CatalogServerCard
                     server={server}

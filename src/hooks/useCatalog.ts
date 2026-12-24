@@ -1,3 +1,4 @@
+import { catalogPageWindow, readCatalogPage } from '../utils/catalogPagination';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import {
@@ -51,7 +52,7 @@ const DEFAULT_CATALOG_FILTERS = {
 };
 const SEARCH_ANALYTICS_DEBOUNCE_MS = 500;
 const SEARCH_PARAM_SYNC_DEBOUNCE_MS = 300;
-const CATALOG_PARAM_KEYS = ['q', 'auth', 'category', 'sort'];
+const CATALOG_PARAM_KEYS = ['q', 'auth', 'category', 'sort', 'page'];
 
 const getOAuthFilterFromParams = (params: URLSearchParams): OAuthFilter => {
   const authParam = params.get('auth');
@@ -89,7 +90,8 @@ export const buildCatalogSearchParams = (
   searchQuery: string,
   oauthFilter: OAuthFilter,
   category: string,
-  sortOrder: CatalogSortOrder = 'catalog-order'
+  sortOrder: CatalogSortOrder = 'catalog-order',
+  page = 1,
 ) => {
   const params = new URLSearchParams();
   const normalizedQuery = normalizeSearchQuery(searchQuery);
@@ -110,6 +112,7 @@ export const buildCatalogSearchParams = (
     params.set('sort', sortOrder);
   }
 
+  if (page > 1) params.set('page', String(page));
   return params;
 };
 
@@ -173,10 +176,12 @@ export const useCatalog = (prerenderedSearch?: string) => {
   const [oauthFilter, setOauthFilterState] = useState<OAuthFilter>(initialFilters.oauthFilter);
   const [selectedCategory, setCategoryState] = useState(initialFilters.category);
   const [sortOrder, setSortOrderState] = useState<CatalogSortOrder>(initialFilters.sortOrder);
+  const [page, setPageState] = useState(() => location.pathname === CATALOG_PATH ? readCatalogPage(searchParams) : 1);
   const lastLoggedSearchQueryRef = useRef(normalizeSearchQuery(initialFilters.searchQuery));
   const searchAnalyticsTimeoutRef = useRef<number | null>(null);
   const searchParamSyncTimeoutRef = useRef<number | null>(null);
   const pushNextCatalogParamsRef = useRef(false);
+  const pageNavigationPending = useRef(false);
   const onCatalogRoute = isCatalogRoute(location.pathname);
   const locationCategory = useMemo(
     () => getCategoryFromLocation(location.pathname, searchParams, categories),
@@ -214,24 +219,28 @@ export const useCatalog = (prerenderedSearch?: string) => {
       nextSearchQuery: string,
       nextOauthFilter: OAuthFilter,
       nextSortOrder: CatalogSortOrder,
+      nextPage: number,
       replace: boolean
     ) => {
       if (!onCatalogRoute) {
-        return;
+        return false;
       }
 
       const nextParams = buildCatalogSearchParams(
         nextSearchQuery,
         nextOauthFilter,
         CATALOG_CATEGORY_ALL,
-        nextSortOrder
+        nextSortOrder,
+        location.pathname === CATALOG_PATH ? nextPage : 1,
       );
 
       if (!catalogParamsMatch(searchParams, nextParams)) {
         setSearchParams(nextParams, { replace });
+        return true;
       }
+      return false;
     },
-    [onCatalogRoute, searchParams, setSearchParams]
+    [location.pathname, onCatalogRoute, searchParams, setSearchParams]
   );
 
   useEffect(() => {
@@ -239,6 +248,7 @@ export const useCatalog = (prerenderedSearch?: string) => {
       return;
     }
 
+    pageNavigationPending.current = false;
     const nextFilters = getCatalogFiltersFromParams(searchParams, categories);
 
     // Removing empty/default parameters can navigate just after the static
@@ -261,11 +271,14 @@ export const useCatalog = (prerenderedSearch?: string) => {
       current === nextFilters.sortOrder ? current : nextFilters.sortOrder
     );
 
+    const nextPage = location.pathname === CATALOG_PATH && !locationCategory.fromLegacyParam ? readCatalogPage(searchParams) : 1;
+    setPageState(nextPage);
     const normalizedParams = buildCatalogSearchParams(
       nextFilters.searchQuery,
       nextFilters.oauthFilter,
       CATALOG_CATEGORY_ALL,
-      nextFilters.sortOrder
+      nextFilters.sortOrder,
+      nextPage,
     );
 
     if (locationCategory.fromLegacyParam) {
@@ -279,10 +292,11 @@ export const useCatalog = (prerenderedSearch?: string) => {
     } else if (!catalogParamsMatch(searchParams, normalizedParams)) {
       setSearchParams(normalizedParams, { replace: true });
     }
-  }, [categories, locationCategory, navigate, onCatalogRoute, searchParams, setSearchParams]);
+  }, [categories, location.pathname, locationCategory, navigate, onCatalogRoute, searchParams, setSearchParams]);
 
   const setSearchQuery = useCallback(
-    (nextSearchQuery: string) => {
+    (nextSearchQuery: string, resetPage = true) => {
+      if (resetPage) setPageState(1);
       setSearchQueryState((current) =>
         current === nextSearchQuery ? current : nextSearchQuery
       );
@@ -312,7 +326,7 @@ export const useCatalog = (prerenderedSearch?: string) => {
 
   useEffect(() => {
     // Report a query typed before React mounted just like one typed in the app.
-    if (initialPrerenderedSearch !== undefined) setSearchQuery(initialPrerenderedSearch);
+    if (initialPrerenderedSearch !== undefined) setSearchQuery(initialPrerenderedSearch, false);
   }, [initialPrerenderedSearch, setSearchQuery]);
 
   useEffect(() => {
@@ -332,6 +346,7 @@ export const useCatalog = (prerenderedSearch?: string) => {
         normalizedSearchQuery,
         oauthFilter,
         sortOrder,
+        page,
         !shouldPushHistory
       );
     }, SEARCH_PARAM_SYNC_DEBOUNCE_MS);
@@ -350,6 +365,7 @@ export const useCatalog = (prerenderedSearch?: string) => {
     oauthFilter,
     onCatalogRoute,
     sortOrder,
+    page,
     syncCatalogParams,
   ]);
 
@@ -366,6 +382,7 @@ export const useCatalog = (prerenderedSearch?: string) => {
       }
 
       pushNextCatalogParamsRef.current = true;
+      setPageState(1);
       setOauthFilterState(nextOauthFilter);
       trackEvent('catalog_filter_auth', { filter: nextOauthFilter });
     },
@@ -401,11 +418,31 @@ export const useCatalog = (prerenderedSearch?: string) => {
       }
 
       pushNextCatalogParamsRef.current = true;
+      setPageState(1);
       setSortOrderState(nextSortOrder);
       trackEvent('catalog_sort', { sort: nextSortOrder });
     },
     [sortOrder]
   );
+
+  const setPage = useCallback((nextPage: number) => {
+    // Each intentional page movement is a history entry, not a debounced
+    // search edit. Ignore duplicate activations of the still-rendered old
+    // page until the new router location commits.
+    if (pageNavigationPending.current) return;
+    clearPendingSearchParamSync();
+    pushNextCatalogParamsRef.current = false;
+    pageNavigationPending.current = true;
+    // BrowserRouter commits its location in a transition. Updating the page
+    // urgently first would reset the outgoing scroll before the router's
+    // scroll snapshot. Read the new page from the committed URL instead.
+    if (!syncCatalogParams(normalizedSearchQuery, oauthFilter, sortOrder, nextPage, false)) {
+      pageNavigationPending.current = false;
+      // A filter edit may reset the displayed page before its URL debounce.
+      // If the destination already matches the URL no navigation is needed.
+      setPageState(nextPage);
+    }
+  }, [clearPendingSearchParamSync, normalizedSearchQuery, oauthFilter, sortOrder, syncCatalogParams]);
 
   const curatedServers = useMemo(() => sortCatalogServers(allServers, 'catalog-order'), [allServers]);
   const hits = useMemo(() => normalizedSearchQuery ? searchCatalogServers(curatedServers, normalizedSearchQuery) : null,
@@ -420,9 +457,16 @@ export const useCatalog = (prerenderedSearch?: string) => {
     return sortOrder === 'catalog-order' ? matching : sortCatalogServers(matching, sortOrder);
   }, [candidates, category, oauthFilter, sortOrder]);
 
+  const clampedPage = catalogPageWindow(filteredServers.length, page).page;
+  useEffect(() => {
+    if (onCatalogRoute && location.pathname === CATALOG_PATH && page !== clampedPage) setPageState(clampedPage);
+  }, [clampedPage, location.pathname, onCatalogRoute, page]);
+
   return {
     allServers,
     filteredServers,
+    page,
+    setPage,
     toolMatches,
     categories,
     categoryCounts,

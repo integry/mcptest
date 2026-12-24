@@ -1,3 +1,4 @@
+import { snapshotStaticPageState } from './snapshotState';
 import React, { act, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -14,7 +15,7 @@ vi.mock('../utils/analytics', () => ({
 import ContentTrackNav from '../components/learn/ContentTrackNav';
 import { LEARN_TRACKS } from '../content/navigation';
 import { deferMountUntilInput } from './deferredMount';
-import { enhanceStaticPage, getDeferredStaticPage, isHandledByStaticPage, snapshotStaticPageState } from './staticPage';
+import { enhanceStaticPage, getDeferredStaticPage, isHandledByStaticPage } from './staticPage';
 
 /**
  * The sidebar tracks the visitor opens or closes on a prerendered guide must
