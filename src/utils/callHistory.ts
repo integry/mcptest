@@ -1,5 +1,7 @@
 import type { LogEntry } from '../types';
-import { redactReportString, redactReportValue, REDACTED_VALUE } from './reportArtifact';
+import { redactReportString, redactReportValue } from './reportArtifact';
+import { containsRedaction } from './redactionMarker';
+export { containsRedaction } from './redactionMarker';
 import { redactStandaloneCredentials } from './capabilityInventory';
 import { endpointIdentity } from './endpointIdentity';
 
@@ -56,13 +58,6 @@ export const redactArguments = (value: unknown): Record<string, unknown> => {
     return object ? Object.fromEntries(Object.entries(object).map(([key, item]) => [key, scrub(item)])) : child;
   };
   return record(scrub(redactReportValue(value ?? {}))) ?? {};
-};
-
-export const containsRedaction = (value: unknown): boolean => {
-  if (typeof value === 'string') return value.includes(REDACTED_VALUE);
-  if (Array.isArray(value)) return value.some(containsRedaction);
-  const object = record(value);
-  return object ? Object.entries(object).some(([key, child]) => key.includes(REDACTED_VALUE) || containsRedaction(child)) : false;
 };
 
 const truncate = (value: string): string => {
