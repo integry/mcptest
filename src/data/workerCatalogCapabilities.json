@@ -18509,6 +18509,32 @@
       ]
     }
   },
+  "hiredbyrobots": {
+    "observedAt": "2026-12-24T15:00:19.084Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 2,
+      "retainedCount": 2,
+      "items": [
+        {
+          "name": "human_capabilities"
+        },
+        {
+          "name": "validate_brief"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "hireseeker": {
     "observedAt": "2026-12-07T19:44:58.974Z",
     "authentication": "unauthenticated",
