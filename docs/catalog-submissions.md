@@ -94,6 +94,41 @@ npm run apply-catalog-submission -- report --payload scripts/fixtures/catalog-su
   --state /tmp/state.json --validation-outcome failure --assets-outcome success --output /tmp/pr-body.md
 ```
 
+## Reviewing candidates from the Official MCP Registry
+
+Use the public [Registry list API](https://modelcontextprotocol.io/registry/registry-aggregators) to obtain metadata pages, then build a **local review queue** instead of manually checking every possible duplicate. The script reads only the saved JSON files and our current catalog. It does not fetch metadata, follow repository or logo URLs, contact listed endpoints, install anything, modify the catalog, or open a pull request.
+
+Save a bounded page (one example, not a full synchronization):
+
+```bash
+curl --fail --compressed --max-time 30 'https://registry.modelcontextprotocol.io/v0.1/servers?limit=100' --output /tmp/registry-page.json
+npm run --silent catalog-registry-candidates -- /tmp/registry-page.json > /tmp/registry-review.json
+```
+
+For reproducible offline testing without downloading anything:
+
+```bash
+npm run --silent catalog-registry-candidates -- scripts/fixtures/registry-candidates/page.json
+```
+
+Pass several saved pages as positional arguments for the same review. Input is limited to 20 files, each at most 2 MiB and 100 records, and 10,000 projected remotes per batch. Malformed or oversized list responses fail with no manifest. The manifest covers only the supplied files, not necessarily a complete, current or authentic registry snapshot. Follow the documented cursor when collecting more pages; an incremental synchronization, durable checkpoint and tombstone history are separate work.
+
+Each record includes the namespace, exact version, canonical Registry record link, recorded status and latest-version flag. Only entries marked active and latest with eligible remote URLs enter the review queue. Deleted or deprecated records remain visible as inactive; older, unknown, and conflicting versions are held. An active version is held whenever another supplied version claims to be latest, even if the competing version is deleted, deprecated, or has an unrecognized status. Identical review projections of replayed rows are coalesced, whereas conflicting observations are not silently resolved.
+
+For every eligible literal HTTPS Streamable HTTP or SSE endpoint, the queue distinguishes:
+
+- **Existing endpoint:** exact canonical URL match against the primary, browser, or alternative endpoint of a catalog entry.
+- **Existing registry name:** a known namespace/name, potentially a new version or moved endpoint.
+- **Possible existing endpoint:** the existing submission normalizer matches a nearby URL (for example `/mcp` and `/sse`, path case, or a query-specific variant). This is only a duplicate-review hint, never permission to merge records or rewrite URLs.
+- **Possible registry duplicate:** multiple supplied registry identities advertise the same or normalized-similar endpoint.
+- **New candidate:** no match in the supplied evidence; still requires a curator.
+
+Match lists show up to 20 identities per kind, alongside their full counts, so crowded or spammy endpoints cannot create arbitrarily large reports.
+
+The queue omits unsupported transports, templated/private endpoints, URLs with embedded credentials, recognizable credential-shaped values, query strings or fragments, and remote configuration values. Records with malformed or recognizable credential-shaped names or versions are withheld rather than constructing misleading partial identities. A withheld version claiming latest still holds an active candidate for the same safely identifiable name. It includes a flag when headers are advertised, not their names or values. Do not copy raw registry output into the catalog or assume authentication is optional. Inspect the publisher record and verify a fixed, public endpoint under our normal eligibility rules before validating and opening a manually reviewed catalog PR. An endpoint declaration, even from the registry, is not observed reachability, ownership, safety or release readiness.
+
+The registry's [terms](https://modelcontextprotocol.io/registry/terms-of-service) make submitted metadata available under CC0; this is not a license to copy third-party source code, logos or artwork. The review queue deliberately excludes free-form description, logos, package instructions and configuration. It is not a public feed and should not be committed wholesale; manually review URL paths for any sensitive material a publisher may have mistakenly supplied.
+
 ## Manual pull request
 
 To list a server by hand, open a pull request against `master` that changes the files listed below.
