@@ -1,4 +1,5 @@
-import { getCatalogSearchText, matchesCatalogSearch } from './catalogSearchText';
+import { getCatalogSearchText } from './catalogSearchText';
+import { makeCatalogSearchRecord, observedToolNames, rankCatalogSearch, type CatalogSearchRecord } from './catalogDiscovery';
 import { resolveCatalogEndpointTransport } from './clientSetup';
 import serverCatalog from '../data/serverCatalog.json';
 import catalogValidation from '../data/catalogValidation.json';
@@ -212,6 +213,21 @@ export const getCatalogEndpointDiagnosticEvidence = (
   return undefined;
 };
 
+const searchRecords = new WeakMap<CatalogServer, CatalogSearchRecord>();
+const searchRecordFor = (server: CatalogServer) => {
+  let record = searchRecords.get(server);
+  if (!record) {
+    // Use the already imported public snapshots, not the expensive full-profile schema validator.
+    const names = observedToolNames(CATALOG_CAPABILITIES[server.id]);
+    record = makeCatalogSearchRecord(server.id, server.name, getCatalogSearchText(server), names);
+    searchRecords.set(server, record);
+  }
+  return record;
+};
+
+export const searchCatalogServers = (servers: CatalogServer[], query: string) =>
+  rankCatalogSearch(servers, query, searchRecordFor);
+
 export const filterCatalogServers = (
   servers: CatalogServer[],
   filters: CatalogFilterInput
@@ -224,11 +240,8 @@ export const filterCatalogServers = (
     return servers;
   }
 
-  return servers.filter((server) => {
-    if (query && !matchesCatalogSearch(getCatalogSearchText(server), query)) {
-      return false;
-    }
-
+  const candidates = query ? searchCatalogServers(servers, query).map(hit => hit.item) : servers;
+  return candidates.filter((server) => {
     if (category !== CATALOG_CATEGORY_ALL && server.category !== category) {
       return false;
     }

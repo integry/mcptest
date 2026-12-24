@@ -20,6 +20,7 @@ export interface CatalogServerCardProps {
   onTest: (server: CatalogServer) => void;
   /** Query string (search, auth, sort) the category link keeps. */
   categorySearch?: string;
+  matchedTool?: string;
 }
 
 const formatValidationTime = (checkedAt?: string): string => {
@@ -131,6 +132,7 @@ export const CatalogServerCard: React.FC<CatalogServerCardProps> = ({
   server,
   onTest,
   categorySearch = '',
+  matchedTool,
 }) => {
   const statusDetails = getStatusDetails(server.status, server.checkedAt);
   const transportIsDeclaredOnly = server.transport === 'unknown';
@@ -218,6 +220,7 @@ export const CatalogServerCard: React.FC<CatalogServerCardProps> = ({
         <p className="catalog-server-description" title={server.description}>
           {server.description}
         </p>
+        {matchedTool && <p className="catalog-matched-tool small text-muted mb-0">Observed tool: <code>{matchedTool}</code></p>}
       </div>
 
       <div className="catalog-server-meta">
