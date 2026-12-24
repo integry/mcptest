@@ -44,7 +44,8 @@ describe('catalog startup', () => {
     await import('./main');
     expect(view.getAttribute('data-catalog-mount')).toBe('loading');
     expect(mocks.mountNow).toHaveBeenCalledOnce();
-    const { prepare } = mocks.deferMount.mock.calls.at(-1)![0];
+    const calls = mocks.deferMount.mock.calls;
+    const { prepare } = calls[calls.length - 1]![0];
     if (mode === 'success') {
       await expect(prepare()).resolves.toBe(render);
       expect(view.getAttribute('data-catalog-mount')).toBe('loading');
