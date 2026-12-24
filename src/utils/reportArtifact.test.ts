@@ -1015,9 +1015,12 @@ describe('versioned public report artifacts', () => {
     expect(safeParsePublicReport(unsafe).success).toBe(false);
     const contradicted = structuredClone(parsed);
     contradicted.toolSurfaceAnalysis.toolContractEvidence.tools = [];
-    expect(safeParsePublicReport(contradicted).success).toBe(false);
-    expect(workerRedact(contradicted).toolSurfaceAnalysis.toolContractEvidence.status).toBe('partial');
-    expect((redactReportValue(contradicted) as typeof contradicted).toolSurfaceAnalysis.toolContractEvidence.status).toBe('partial');
+    const held = parsePublicReportJson(JSON.stringify(contradicted));
+    expect(held.toolSurfaceAnalysis?.toolContractEvidence?.status).toBe('partial');
+    expect(held.toolSurfaceAnalysis?.toolDefinitions).toEqual(contradicted.toolSurfaceAnalysis.toolDefinitions);
+    expect(held).toEqual(workerRedact(contradicted));
+    expect(held).toEqual(redactReportValue(contradicted));
+    expect(contradicted.toolSurfaceAnalysis.toolContractEvidence.status).toBe('complete');
     delete parsed.toolSurfaceAnalysis.toolContractEvidence;
     expect(validatePublishedSchema(parsed)).toBe(true);
     expect(safeParsePublicReport(parsed).success).toBe(true);
@@ -1072,7 +1075,7 @@ describe('versioned public report artifacts', () => {
     expect(safeParsePublicReport(artifact).success).toBe(true);
   });
 
-  it('withholds fabricated completeness for missing discovery and conflicting partial definitions in both redactors', async () => {
+  it('withholds fabricated completeness on import and in both redactors without discarding existing evidence', async () => {
     const report = publicReport();
     report.toolSurfaceAnalysis = analyzeToolSurface([{ name: 'fixture', inputSchema: { type: 'object' } }]);
     const artifact = JSON.parse(serializePublicReportJson(createPublicReport(report, FIXED_OPTIONS)));
@@ -1085,11 +1088,21 @@ describe('versioned public report artifacts', () => {
     const mismatched = structuredClone(artifact);
     mismatched.toolSurfaceAnalysis.toolDefinitions = { status: 'partial', tools: [{ name: 'third', inputSchema: { type: 'object' } }] };
     for (const candidate of [missing, mismatched]) {
-      expect(safeParsePublicReport(candidate).success).toBe(false);
+      const imported = safeParsePublicReport(candidate);
+      expect(imported.success).toBe(true);
+      if (!imported.success) throw imported.error;
+      expect(imported.data.toolSurfaceAnalysis?.toolContractEvidence?.status).toBe('partial');
+      expect(imported.data.toolSurfaceAnalysis?.toolDefinitions).toEqual(candidate.toolSurfaceAnalysis.toolDefinitions);
+      expect(imported.data.toolSurfaceAnalysis?.metrics).toEqual(candidate.toolSurfaceAnalysis.metrics);
+      expect(candidate.toolSurfaceAnalysis.toolContractEvidence.status).toBe('complete');
       const redacted = redactReportValue(candidate) as typeof candidate;
       expect(redacted.toolSurfaceAnalysis.toolContractEvidence.status).toBe('partial');
       expect(workerRedact(candidate)).toEqual(redacted);
-      expect(safeParsePublicReport(redacted).success).toBe(true);
+      expect(imported.data.toolSurfaceAnalysis?.toolContractEvidence).toEqual(redacted.toolSurfaceAnalysis.toolContractEvidence);
+      // Import does not run the redactors' existing fingerprint rewrite for
+      // partial input definitions; the optional evidence is the only change.
+      expect(imported.data.toolSurfaceAnalysis?.fingerprint).toEqual(candidate.toolSurfaceAnalysis.fingerprint);
+      expect(parsePublicReportJson(serializePublicReportJson(imported.data))).toEqual(redacted);
     }
   });
 
