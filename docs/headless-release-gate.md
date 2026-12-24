@@ -104,7 +104,9 @@ property names, types, declared required fields, item shapes, boolean
 `additionalProperties`, and the boolean hints. It never retains descriptions,
 titles, examples, defaults, literal values, references, or unsupported validation
 assertions. Unsupported or redacted shapes are `unknown`; bounded-out shapes are
-`truncated`; only observed omission is `absent`. Missing or partial evidence
+`truncated`; only observed omission is `absent`. A well-formed observation that
+contradicts the recorded tool counts or names is read as partial, without
+losing the existing name inventory. Missing or partial evidence
 must not establish compatibility. The gate does not yet compare this optional
 evidence and still lists output-schema and annotation comparison limitations.
 Incomplete tool lists produce an unknown result rather than an assertion that

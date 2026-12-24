@@ -212,7 +212,17 @@ const ToolSurfaceArtifactSchema = z.object({
   }).strict(),
   findingCount: z.number().nonnegative(),
   interpretation: z.string(),
-}).passthrough();
+}).passthrough().transform(surface => {
+  // The optional observation is independently bounded/validated above. If it
+  // disagrees with existing report evidence, withhold only its completeness,
+  // just as the export/Worker redactors do. Older names-complete snapshots can
+  // still prove a removal even when structural or input-schema evidence cannot.
+  if (surface.toolContractEvidence?.status !== 'complete') return surface;
+  return {
+    ...surface,
+    toolContractEvidence: reconcileToolContractEvidence(surface.toolContractEvidence, surface.metrics, surface.toolDefinitions),
+  };
+});
 
 const CapabilityInventoryArgumentSchema = z.object({
   name: z.string().min(1).max(128),
@@ -473,12 +483,6 @@ const PublicReportObjectSchema = z.object({
 }).strict();
 
 export const PublicReportSchema = PublicReportObjectSchema.superRefine((report, context) => {
-  const surface = report.toolSurfaceAnalysis;
-  if (surface?.toolContractEvidence?.status === 'complete'
-      && reconcileToolContractEvidence(surface.toolContractEvidence, surface.metrics, surface.toolDefinitions).status !== 'complete') {
-    context.addIssue({ code: 'custom', path: ['toolSurfaceAnalysis', 'toolContractEvidence'],
-      message: 'Complete tool contract evidence must match the recorded tool count and names.' });
-  }
   if (report.capabilityInventory) {
     try {
       validateCapabilityInventory(report.capabilityInventory);
