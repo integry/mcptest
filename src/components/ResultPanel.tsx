@@ -1,15 +1,12 @@
-import { Link } from 'react-router-dom';
 import React from 'react';
 import NextStepsStrip from './NextStepsStrip';
 import { LogEntry, Space, SpaceCard, SelectedTool, ResourceTemplate } from '../types';
 import ToolResultView from './ToolResultView';
 import FailureGuidanceSummary, { FailureLearnLink } from './FailureGuidance';
 import { getCallGuidance } from '../utils/connectionGuidance';
-import { SHARE_REPORT_EXPLANATION } from './ConnectedSummary';
 import './ConnectedGuide.css';
 
 interface ResultPanelProps {
-  onCallTool?: () => void;
   callHistoryCount?: number;
   onOpenHistory?: () => void;
   lastResult: LogEntry | null;
@@ -21,9 +18,8 @@ interface ResultPanelProps {
   selectedResourceTemplate: ResourceTemplate | null;
   toolParams: Record<string, any>;
   resourceArgs: Record<string, any>;
-  /** Set after the first successful run while the share hint is active. */
+  /** Set after a successful live run while optional release guidance is active. */
   shareReportHref?: string;
-  onDismissShareHint?: () => void;
   /** The scrolling result region; focus moves here after a call. */
   controlsTarget?: HTMLElement | null;
   resultRef?: React.Ref<HTMLDivElement>;
@@ -43,30 +39,13 @@ const CallFailure: React.FC<{ entry: LogEntry }> = ({ entry }) => {
   );
 };
 
-export const ShareReportHint: React.FC<{ href: string; onDismiss?: () => void }> = ({ href, onDismiss }) => (
-  <aside className="onboarding-hint onboarding-hint--share" aria-label="Next step: share a report">
-    <div className="onboarding-hint-text">
-      <p className="onboarding-hint-title"><i className="bi bi-share onboarding-hint-icon" aria-hidden="true"></i> Next: share a report</p>
-      <p>{SHARE_REPORT_EXPLANATION}</p>
-      <Link className="btn btn-sm btn-outline-secondary" to={href}>Share report</Link>
-    </div>
-    {onDismiss && (
-      <button type="button" className="btn btn-sm btn-ghost" onClick={onDismiss} aria-label="Dismiss the share report hint">
-        Dismiss
-      </button>
-    )}
-  </aside>
-);
-
 const ResultPanel: React.FC<ResultPanelProps> = ({
   lastResult,
   isConnected,
   shareReportHref,
-  onDismissShareHint,
   resultRef,
   controlsTarget,
   serverUrl,
-  onCallTool,
   callHistoryCount = 0,
   onOpenHistory,
 }) => {
@@ -76,8 +55,9 @@ const ResultPanel: React.FC<ResultPanelProps> = ({
         {lastResult ? (
           <>
             {lastResult.type === 'error' ? <CallFailure entry={lastResult} /> : <ToolResultView logEntry={lastResult} controlsTarget={controlsTarget} />}
-            {isConnected && serverUrl && onCallTool && <NextStepsStrip endpoint={serverUrl} onCallTool={onCallTool} />}
-            {shareReportHref && <ShareReportHint href={shareReportHref} onDismiss={onDismissShareHint} />}
+            {isConnected && serverUrl && shareReportHref
+              && lastResult.type === 'tool_result' && lastResult.toolCall?.result.isError !== true
+              && <NextStepsStrip endpoint={serverUrl} reportHref={shareReportHref} />}
           </>
         ) : (
           <div className="result-empty-state">

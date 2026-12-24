@@ -141,8 +141,8 @@ visitor asks goes to solv.chat, not to analytics.
 | --- | --- | --- |
 | `server_page_action` | A server profile action is followed, including before React mounts | `action`: `test_live`, `report`, `similar_server`, `guide`, `watch` |
 | `guide_inline_test` | An inline test form is submitted or rejected | `outcome`: `submitted`, `invalid` |
-| `next_steps_click` | A connected playground visitor follows a next step | `step`: `tool`, `report`, `badge`, `watch`, `ci` |
-| `next_steps_dismiss` | The visitor dismisses the strip for this browser | none |
+| `next_steps_click` | A connected playground visitor follows an optional release action | `step`: `report`, `badge`, `watch`, `ci` (legacy: `tool`) |
+| `next_steps_dismiss` | The visitor dismisses optional release guidance for this browser | none |
 | `scroll_depth` | A guide or server profile's 25/50/75/100 percent sentinel enters the viewport, once per page view | `depth`: `25`, `50`, `75`, `100` |
 
-These events include no endpoint, host, entered text, path, or query parameters. The shared analytics sender retains its sanitized page location and honors DNT/GPC. IntersectionObserver measures depth without scroll listeners; the static page hands its recorded depths to React to avoid counting them twice. Native static anchors report before navigation and are not replayed; form buttons handled by the static page are excluded from deferred click replay. Progress checks use browser session storage; dismissal uses local storage and is read before the strip's first render.
+These events include no endpoint, host, entered text, path, or query parameters. The shared analytics sender retains its sanitized page location and honors DNT/GPC. IntersectionObserver measures depth without scroll listeners; the static page hands its recorded depths to React to avoid counting them twice. Native static anchors report before navigation and are not replayed; form buttons handled by the static page are excluded from deferred click replay. Release guidance uses local progress and dismissal state; older session progress and browser dismissals still count.

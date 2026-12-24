@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page, TestInfo } from '@playwright/test';
 import { connect, expect, hasHorizontalScroll, mockUrl, test } from './fixtures';
+import { getResultShareUrl } from '../../src/utils/urlUtils';
 
 /**
  * Connected view guidance (issue #560): real connection stages, a summary
@@ -23,7 +24,7 @@ const summary = (page: Page) => page.locator('.connected-summary');
 const resultView = (page: Page) => page.getByRole('tabpanel', { name: 'Result' });
 
 for (const width of [1280, 390]) {
-  test(`a new visitor is guided from connect to a tool call to the share prompt at ${width}px`, async ({ page }, testInfo) => {
+  test(`a new visitor is guided from connect to a tool call to optional release checks at ${width}px`, async ({ page, externalRequests }, testInfo) => {
     test.setTimeout(60_000);
     await page.setViewportSize({ width, height: 900 });
 
@@ -100,23 +101,51 @@ for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 900 });
     }
 
-    // The share prompt follows the first successful run.
-    const share = page.getByRole('complementary', { name: 'Next step: share a report' });
-    await expect(share).toContainText('redacted');
-    await expect(share.getByRole('link', { name: 'Share report' })).toHaveAttribute('href', `/report/${encodeURIComponent(mockUrl('2026'))}`);
+    // One optional readiness suggestion follows success. It does not open a
+    // report, or obscure the raw inspector and logs.
+    const share = page.getByRole('complementary', { name: 'Optional release checks' });
+    await expect(page.locator('.onboarding-hint')).toHaveCount(1);
+    await expect(page).not.toHaveURL(/\/report\//);
+    const caution = 'Other query values can remain; review the report and link before sharing.';
+    await expect(share).toContainText('values under recognized sensitive URL query keys');
+    await expect(share).toContainText(caution);
+    await expect(summary(page).locator('[role="tooltip"]')).toContainText(caution);
+    await expect(share.getByRole('link', { name: 'Run readiness report' })).toHaveAttribute('href', `/report/${encodeURIComponent(mockUrl('2026'))}`);
     await expect(summary(page).getByRole('link', { name: 'Share report', exact: true })).toBeVisible();
+    const more = share.locator('summary');
+    await expect(share.getByRole('link', { name: 'Add the GitHub Action to CI' })).not.toBeVisible();
+    await more.focus();
+    await page.keyboard.press('Enter');
+    await expect(share.getByRole('link', { name: 'Add the GitHub Action to CI' })).toBeVisible();
+    await page.keyboard.press('Enter');
+    await expect(share.getByRole('link', { name: 'Add the GitHub Action to CI' })).not.toBeVisible();
     expect(await hasHorizontalScroll(page)).toBe(false);
     if (width === 1280) {
       await share.scrollIntoViewIfNeeded();
-      await testInfo.attach('first-call-share-prompt', { body: await page.screenshot(), contentType: 'image/png' });
+      await testInfo.attach('first-call-release-guidance', { body: await page.screenshot(), contentType: 'image/png' });
     }
     expect(await blockingViolations(page, testInfo, `guided-${width}`)).toEqual([]);
 
     // Dismissed hints stay dismissed on the next visit.
-    await share.getByRole('button', { name: 'Dismiss the share report hint' }).click();
+    const dismiss = share.getByRole('button', { name: 'Dismiss optional release checks' });
+    await dismiss.focus();
+    await page.keyboard.press('Enter');
     await expect(share).toHaveCount(0);
+    await expect(page.getByRole('region', { name: 'Last result' })).toBeFocused();
     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('mcptest-onboarding-dismissed') || '[]')))
       .toContain('share-report');
+    await expect(page.getByRole('tab', { name: 'Logs & Events' })).toBeVisible();
+    await page.getByRole('tab', { name: 'Logs & Events' }).click();
+    await expect(page.getByRole('tabpanel', { name: 'Logs & Events' })).toBeVisible();
+    const city = page.getByLabel(/^city/);
+    await city.fill('Bergen');
+    await city.press('Enter');
+    await expect(page.locator('.output-panel > [role="status"]')).toHaveText('Call 2: get_forecast returned a result.');
+    await expect(city).toBeFocused();
+    await page.getByRole('tab', { name: 'Result', exact: true }).click();
+    await expect(resultView(page)).toContainText('Bergen');
+    await expect(page.locator('.onboarding-hint')).toHaveCount(0);
+    expect(externalRequests).toEqual([]);
   });
 }
 
@@ -135,6 +164,27 @@ test('a returning visitor who has completed the steps sees no hints', async ({ p
   await expect(page.locator('.onboarding-hint')).toHaveCount(0);
   // The primary action still moves on; it is not a hint.
   await expect(summary(page).getByRole('link', { name: 'Share report', exact: true })).toBeVisible();
+});
+
+test('a first tool error does not show release guidance or require success to use logs', async ({ page, externalRequests }) => {
+  await connect(page, '2026');
+  await page.getByRole('option', { name: /always_fails/ }).click();
+  await page.locator('#executeBtn').click();
+  await expect(page.locator('.output-panel > [role="status"]')).toHaveText('Call 1: always_fails reported an error result.');
+  await expect(page.locator('.onboarding-hint')).toHaveCount(0);
+  await page.getByRole('tab', { name: 'Logs & Events' }).click();
+  await expect(page.getByRole('tabpanel', { name: 'Logs & Events' })).toBeVisible();
+  expect(externalRequests).toEqual([]);
+});
+
+test('a shared fixture call remains a direct result with no release suggestion', async ({ page, externalRequests }) => {
+  const path = getResultShareUrl(mockUrl('2026'), 'tool', 'get_forecast', { city: 'Oslo' });
+  await page.goto(path);
+  await expect(resultView(page)).toContainText('Oslo', { timeout: 20_000 });
+  await expect(page).toHaveURL(/\/call\//);
+  await expect(page.locator('.onboarding-hint')).toHaveCount(0);
+  await expect(page.getByRole('tab', { name: 'Logs & Events' })).toBeVisible();
+  expect(externalRequests).toEqual([]);
 });
 
 test('repeated runs started with Enter in a form field are each announced', async ({ page }) => {

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import ActionIcon from './ActionIcon';
 import React, { useEffect, useId, useRef, useMemo, useState } from 'react';
+import { SHARE_REPORT_EXPLANATION } from '../content/reportSharingCopy';
 import { STAGE_ICONS } from './ConnectionProgress';
 import { listOutcome, STAGE_LABELS, stageStatusWord, type CapabilitySection, type ConnectionStage, type ListOutcome } from '../utils/connectionStages';
 import type { DiscoveryStatus } from '../hooks/useToolsAndResources';
@@ -76,8 +77,7 @@ export const chooseNextAction = ({ hasSuccessfulRun, toolCount, listing, toolsOu
   return toolsOutcome === 'failed' ? 'retry-lists' : 'run-report';
 };
 
-/** What the report shares, and what it never shares. Kept to one line. */
-export const SHARE_REPORT_EXPLANATION = 'Runs the protocol, auth, CORS and tool checks for this endpoint and gives you a link to share. Tokens, keys, auth headers and URL query values are redacted.';
+export { SHARE_REPORT_EXPLANATION } from '../content/reportSharingCopy';
 
 /**
  * The connected summary: who the server is, how the session was negotiated,

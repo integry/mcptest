@@ -9,7 +9,6 @@ import { getResultShareUrl } from '../utils/urlUtils';
 import { useShare } from '../hooks/useShare';
 
 interface OutputPanelProps {
-  onCallTool?: () => void;
   callHistoryCount?: number;
   onOpenHistory?: () => void;
   lastResult: LogEntry | null;
@@ -27,9 +26,8 @@ interface OutputPanelProps {
   resourceArgs: Record<string, any>;
   onRunAgain?: (callContext: LogEntry['callContext']) => void;
   useProxy?: boolean;
-  /** Set after the first successful run while the share hint is active. */
+  /** Set after a successful live run while optional release guidance is active. */
   shareReportHref?: string;
-  onDismissShareHint?: () => void;
 }
 
 /** What assistive technology hears when a call finishes. */
