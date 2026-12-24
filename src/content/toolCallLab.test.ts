@@ -4,6 +4,7 @@ import { handleFixtureRequest } from '../../cloudflare-worker/src/fixtures.js';
 import { fixtureTestEnv } from '../../cloudflare-worker/src/fixtureTestEnv.js';
 import { renderToStaticMarkup } from 'react-dom/server';
 import React from 'react';
+import { MemoryRouter } from 'react-router-dom';
 import { PUBLIC_FIXTURE_STATELESS_VERSION } from '../data/publicFixtures';
 import {
   exchangeLab, inspectLab, labOutcome, LAB_SCENARIOS, makeLabRequest, TOOL_CALL_LAB_PATH,
@@ -33,11 +34,14 @@ afterEach(() => vi.restoreAllMocks());
 describe('first tool call lab uses the actual first-party fixture', () => {
   it('renders the safe disabled first action before hydration, without contacting any server', () => {
     const blocked = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('No fetch during render'));
-    const html = renderToStaticMarkup(React.createElement(ToolCallLab));
+    const html = renderToStaticMarkup(React.createElement(MemoryRouter, null, React.createElement(ToolCallLab)));
     expect(html).toContain('Discover &amp; list tools');
     expect(html).toContain('disabled=""');
     expect(html).toContain('No discovery request sent yet.');
     expect(html).toContain('0/2 verified experiments');
+    expect(html).toContain('href="/docs/testing-guide"');
+    expect(html).toContain('href="/learn/test-remote-mcp-server-in-ci"');
+    expect(html).toContain('aria-label="Discover and inspect"');
     expect(blocked).not.toHaveBeenCalled();
   });
 

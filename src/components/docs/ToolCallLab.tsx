@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { getPublicFixtureUrl, PUBLIC_FIXTURE_STATELESS_VERSION } from '../../data/publicFixtures';
 import { getServerUrl } from '../../utils/urlUtils';
 import {
@@ -137,8 +138,11 @@ export default function ToolCallLab() {
     <p className="lab-notice">Nothing is called until you click. Requests go only to this site’s public stateless fixture; no credentials, personal input, automatic retries or other servers.</p>
     <noscript><p>Enable JavaScript to run the lab, or read the expected results below.</p></noscript>
 
-    <section className="lab-step" aria-labelledby="lab-discover-title">
-      <h3 id="lab-discover-title"><span className="lab-step-number">1</span> Discover and inspect</h3>
+    {/* Embedded component headings are semantic, not article outline anchors.
+        Give each lab step its own accessible region name without adding ids
+        to the Markdown-derived heading outline. */}
+    <section className="lab-step" aria-label="Discover and inspect">
+      <h3><span className="lab-step-number">1</span> Discover and inspect</h3>
       <p>Ask <code>server/discover</code> which version the server speaks, then <code>tools/list</code> for its tool definitions. Neither request executes a tool.</p>
       <div className="lab-actions">
         <button type="button" className="btn btn-primary" onClick={connect} disabled={!mounted || Boolean(busy)}>
@@ -169,8 +173,8 @@ export default function ToolCallLab() {
       </>}
     </section>
 
-    <section className="lab-step" aria-labelledby="lab-predict-title">
-      <h3 id="lab-predict-title"><span className="lab-step-number">2</span> Predict and call</h3>
+    <section className="lab-step" aria-label="Predict and call">
+      <h3><span className="lab-step-number">2</span> Predict and call</h3>
       {!inspection && <p>Discover the live contract to unlock the experiments.</p>}
       <fieldset disabled={!mounted || !inspection || Boolean(busy)}>
         <legend>Choose the arguments</legend>
@@ -224,12 +228,12 @@ export default function ToolCallLab() {
       {observed && <WireExchange exchange={observed.exchange} title="View actual tools/call exchange" />}
     </section>
 
-    <section className="lab-step" aria-labelledby="lab-next-title">
-      <h3 id="lab-next-title"><span className="lab-step-number">3</span> Make it a regression test</h3>
+    <section className="lab-step" aria-label="Make it a regression test">
+      <h3><span className="lab-step-number">3</span> Make it a regression test</h3>
       <p>{completed === 2 ? 'You have verified both sides of the contract. ' : 'After trying both experiments, '}
         move the successful call into the playground and assert that <code>$.structuredContent.sum</code> equals <code>5</code>.</p>
-      <a className="btn btn-outline-primary" href={getServerUrl(getPublicFixtureUrl('echo-stateless'), 'streamable-http')}>Open echo fixture in Playground</a>
-      <p className="lab-next-links">Then follow the <a href="/docs/testing-guide">testing guide</a> and <a href="/learn/test-remote-mcp-server-in-ci">CI release gate guide</a>.</p>
+      <Link className="btn btn-outline-primary" to={getServerUrl(getPublicFixtureUrl('echo-stateless'), 'streamable-http')}>Open echo fixture in Playground</Link>
+      <p className="lab-next-links">Then follow the <Link to="/docs/testing-guide">testing guide</Link> and <Link to="/learn/test-remote-mcp-server-in-ci">CI release gate guide</Link>.</p>
     </section>
   </section>;
 }
