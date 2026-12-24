@@ -55,6 +55,9 @@ const APP_ONLY = [
   /\/src\/data\//,
   /\/src\/content\/articles\//,
   /\/src\/content\/learnRegistry\.ts$/,
+  // Only the route flag is needed on initial paint; the service API and
+  // quote assistant configuration belongs to the lazy service page.
+  /\/src\/servicePage\/(?:config\.mts|runtimeConfig\.ts)$/,
   // Component code; the entry only imports stylesheets from src/components.
   /\/src\/components\/.*\.tsx?$/,
 ];
