@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "domains",
+    "name": "domains.fun portfolio",
+    "url": "https://domains.fun/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Read domains, renewal dates, estimates and offers in an authorized workspace. Uses OAuth and can also preview imports and prepare private sale drafts with additional permissions.",
+    "category": "Productivity",
+    "tags": [
+      "productivity",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://domains.fun/agents"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/domains.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-24",
+    "logoLicenseNote": "Locally generated DF monogram for a community submission; it is not an official domains.fun portfolio mark.",
+    "homepageUrl": "https://domains.fun/agents"
   }
 ]
