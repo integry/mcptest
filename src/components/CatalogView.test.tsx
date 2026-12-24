@@ -15,6 +15,8 @@ vi.mock('../hooks/useCatalog', () => ({
   useCatalog: () => ({
     allServers: [{ id: 'example' }],
     filteredServers: catalogMocks.filteredServers,
+    page: 1,
+    setPage: vi.fn(),
     toolMatches: new Map(),
     categories: ['Developer tools'],
     categoryCounts: {

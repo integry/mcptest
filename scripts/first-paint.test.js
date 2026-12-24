@@ -86,11 +86,13 @@ describe.skipIf(!process.env.FIRST_PAINT)('first paint of the built catalog', ()
     expect(last).toMatchObject({ catalog: true, ...controls });
     if (expectedPathname) expect(new URL(last.url).pathname).toBe(expectedPathname);
     expect(last.catalogRows).toBeGreaterThan(0);
-    if (filtered) expect(last.catalogRows).toBeLessThan(rowCount);
-    else expect(last.catalogRows).toBe(rowCount);
+    const count = Number(html.match(/Matching <strong>(\d+)<\/strong>/)[1]);
+    if (filtered) expect(last.catalogMatches).toBeLessThan(count);
+    if (expectedPathname) expect(last.catalogRows).toBe(last.catalogMatches);
+    else expect(last.catalogRows).toBe(Math.min(rowCount, last.catalogMatches));
   }, 90000);
 
-  it.each([{ width: 1280, height: 800 }, { width: 390, height: 844 }])('paints every row and mounts without shifting at $width px', async (viewport) => {
+  it.each([{ width: 1280, height: 800 }, { width: 390, height: 844 }])('paints the bounded window and mounts without shifting at $width px', async (viewport) => {
     const html = fs.readFileSync(path.join(distDir, 'catalog.html'), 'utf8');
     const rowCount = (html.match(/class="catalog-server-row"/g) || []).length;
     expect(rowCount).toBeGreaterThan(0);

@@ -136,6 +136,17 @@ export const saveHistoryScroll = (panel: HTMLElement | null) => {
   window.history.replaceState({ ...window.history.state, routeScroll: readRouteScroll(panel) }, '');
 };
 
+const STATIC_HISTORY_PUSH_EVENT = 'mcptest-static-history-push';
+
+/** An in-document static control creates the same keyed entry the router will
+ * adopt. Notify the deferred mount while the outgoing DOM/scroll still exist. */
+export const pushStaticHistoryEntry = (url: URL, panel: HTMLElement | null): void => {
+  saveHistoryScroll(panel);
+  const idx = (window.history.state?.idx ?? 0) + 1;
+  window.history.pushState({ idx, key: `static-${Math.random().toString(36).slice(2)}`, usr: null }, '', url);
+  window.dispatchEvent(new Event(STATIC_HISTORY_PUSH_EVENT));
+};
+
 // Give native fragment entries a key BrowserRouter will reuse after mounting.
 // Replacing state leaves the native link, URL and history entry intact.
 const keyStaticEntry = (index: number): string => {
@@ -215,12 +226,14 @@ export const deferMountUntilInput = ({
   const saveStaticPosition = () => {
     if (!staticPage?.isConnected) return;
     navigationCount += 1;
-    // popstate precedes the browser's scroll to the incoming entry.
+    // Both popstate and a static pager push arrive before the incoming
+    // entry's content/scroll is restored; record the outgoing position.
     prerenderedScrollPositions.set(entryKey, readRouteScroll(panel));
     entryKey = keyStaticEntry(entryIndex + 1);
     entryIndex = window.history.state?.idx ?? entryIndex;
   };
   window.addEventListener('popstate', saveStaticPosition, { capture: true });
+  window.addEventListener(STATIC_HISTORY_PUSH_EVENT, saveStaticPosition, { capture: true });
 
   const listeners: [string, EventListener][] = [];
   const listen = (type: string, listener: EventListener) => {
@@ -268,6 +281,7 @@ export const deferMountUntilInput = ({
       const stopRecording = () => {
         document.removeEventListener('click', recordLateClick, { capture: true });
         window.removeEventListener('popstate', saveStaticPosition, { capture: true });
+        window.removeEventListener(STATIC_HISTORY_PUSH_EVENT, saveStaticPosition, { capture: true });
       };
       render!()
         .then(() => {

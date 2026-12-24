@@ -176,7 +176,7 @@ const reportPageView = (shell: HTMLElement): void => {
 let stopStaticSetup = () => {};
 
 /** Wires the static page's controls. */
-export const enhanceStaticPage = (shell: HTMLElement): void => {
+export const enhanceStaticPage = (shell: HTMLElement, onCatalogUnavailable?: () => void): void => {
   const setup = shell.querySelector<HTMLDetailsElement>('#server-client-setup');
   if (setup) {
     // Only server profiles need this, so it stays out of the initial graph
@@ -211,7 +211,7 @@ export const enhanceStaticPage = (shell: HTMLElement): void => {
     const catalog = getPrerenderedCatalog(window.location.pathname);
     if (field && catalog) {
       void import('./catalogSearch').then(({ enhanceCatalogSearch }) => {
-        if (shell.isConnected) enhanceCatalogSearch(shell, search, catalog, element => handledClicks.add(element));
+        if (shell.isConnected) enhanceCatalogSearch(shell, search, catalog, element => handledClicks.add(element), onCatalogUnavailable);
       }).catch(() => field.removeAttribute(STATIC_CATALOG_SEARCH_ATTRIBUTE));
     } else {
       field?.removeAttribute(STATIC_CATALOG_SEARCH_ATTRIBUTE);

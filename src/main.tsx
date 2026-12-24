@@ -73,6 +73,7 @@ const catalogParams = new URLSearchParams(window.location.search)
 const isCatalog = window.location.pathname === '/catalog' || window.location.pathname.startsWith('/catalog/')
 const hasCatalogFilters = isCatalog
   && (Boolean(catalogParams.get('q')?.trim())
+    || Number(catalogParams.get('page')) > 1
     || ['auth', 'category', 'sort'].some(key => {
       const value = catalogParams.get(key)
       const defaultValue = key === 'sort' ? 'catalog-order' : 'all'
@@ -100,11 +101,11 @@ if (staticPage) {
       if (target.closest(`[${STATIC_CATALOG_SEARCH_ATTRIBUTE}]`)) {
         return event instanceof KeyboardEvent && event.key === 'Tab'
       }
-      if (target.closest('[data-static-catalog-clear]')) return false
+      if (target.closest('[data-static-catalog-clear], [data-static-catalog-pager]')) return false
       return event.type !== 'pointerdown' || Boolean(target.closest('.catalog-filters, button, input, select, textarea'))
     },
   })
-  enhanceStaticPage(staticPage)
+  enhanceStaticPage(staticPage, mountNow)
   // The header shows the signed-in user, which only the app knows.
   // Returning workspaces and connection deep links still restore immediately.
   const restoringWorkspace = window.location.pathname === '/'

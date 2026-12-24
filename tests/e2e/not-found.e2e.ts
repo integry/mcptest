@@ -96,6 +96,7 @@ test('the legacy Retell profile opens the canonical profile listed once in the c
   await expect(heading).toBeVisible();
 
   await page.goto('/catalog');
+  await page.getByRole('searchbox', { name: 'Search servers' }).fill('Retell AI ChatGPT App');
   const rows = page.locator('.catalog-server-list');
   const retell = rows.getByRole('link', { name: 'Retell AI ChatGPT App', exact: true });
   await expect(retell).toHaveCount(1);

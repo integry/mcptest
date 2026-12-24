@@ -169,6 +169,24 @@ describe('catalog query params', () => {
     view.unmount();
   });
 
+  it('keeps pages in history and resets the page when the search changes', () => {
+    const view = renderCatalogHook('/catalog?page=2');
+    try {
+      expect(view.catalog.page).toBe(2);
+      act(() => view.catalog.setPage(3));
+      act(() => vi.advanceTimersByTime(350));
+      expect(view.catalog.page).toBe(3);
+      expect(view.location.search).toBe('?page=3');
+      act(() => view.navigate(-1));
+      expect(view.catalog.page).toBe(2);
+      act(() => view.catalog.setSearchQuery('Retell AI ChatGPT App'));
+      expect(view.catalog.page).toBe(1);
+      act(() => vi.advanceTimersByTime(350));
+      expect(new URLSearchParams(view.location.search).get('page')).toBeNull();
+      expect(new URLSearchParams(view.location.search).get('q')).toBe('Retell AI ChatGPT App');
+    } finally { view.unmount(); }
+  });
+
   it('hydrates category, auth, and sort together and produces filtered name order', () => {
     const view = renderCatalogHook('/catalog/finance?auth=no-auth&sort=name');
 
