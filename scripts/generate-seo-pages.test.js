@@ -1063,6 +1063,12 @@ describe('content pages in the app shell (issue #405)', () => {
 
   });
 
+  it('mounts the file-input guide at load rather than replacing selected local files on first input', () => {
+    const article = articles.find(item => item.slug === 'release-handoff');
+    const app = rootOf(renderLearnArticleHtml(indexHtml, article, articles, learnIndex, { shell })).firstElementChild;
+    expect(app.hasAttribute('data-deferred-mount')).toBe(false);
+  });
+
   it('logs documentation articles under the docs page view title', () => {
     const article = articles.find(item => item.path === '/docs/testing-guide');
     const app = rootOf(renderLearnArticleHtml(indexHtml, article, articles, learnIndex, { shell })).firstElementChild;

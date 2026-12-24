@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import Contact from '../components/docs/Contact';
+import ReleaseHandoff from '../components/docs/ReleaseHandoff';
 import DashboardDemo from '../components/docs/DashboardDemo';
 import PrivacyPolicy from '../components/docs/PrivacyPolicy';
 import TermsOfService from '../components/docs/TermsOfService';
@@ -9,6 +10,7 @@ import type { ComponentPage } from './learnRegistry';
 /** Components an article may embed via the `component:` frontmatter field. */
 export const CONTENT_COMPONENTS: Record<ContentComponentName, ComponentType> = {
   DashboardDemo,
+  ReleaseHandoff,
 };
 
 /** Components backing the React-only pages registered in `COMPONENT_PAGES`. */
