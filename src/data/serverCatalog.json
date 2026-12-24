@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "ringtrove",
+    "name": "Ringtrove",
+    "url": "https://api.ringtrove.com/mcp",
+    "browserAccess": "direct",
+    "description": "Reads missed calls, texts and voicemail, sends or schedules texts, and sets business hours for the phone numbers in your own Twilio, Telnyx or other provider account. Requires Ringtrove OAuth; sending, calling and settings changes are separate permissions.",
+    "category": "Communication",
+    "tags": [
+      "communication",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://www.ringtrove.com/guides/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/ringtrove.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-24",
+    "logoLicenseNote": "Locally generated RI monogram for a community submission; it is not an official Ringtrove mark.",
+    "homepageUrl": "https://www.ringtrove.com/guides/mcp"
   }
 ]
