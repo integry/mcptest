@@ -76,7 +76,7 @@ export const PROMPTS = [
   },
 ];
 
-const MODES = new Set(['2026', '2025', 'accept-406', 'no-expose', 'rate-limited', 'session-replicas']);
+const MODES = new Set(['2026', '2025', 'accept-406', 'no-expose', 'rate-limited', 'session-replicas', 'progress']);
 const STATEFUL_MODES = new Set(['2025', 'no-expose', 'session-replicas']);
 const EXPOSED_HEADERS = 'Mcp-Session-Id, MCP-Protocol-Version, Retry-After, WWW-Authenticate';
 
@@ -315,6 +315,27 @@ export function createMockMcpServer({ log = () => {} } = {}) {
 
     try {
       const result = handleMethod(message.method, params);
+      // Dedicated, owned fixture: only stream progress if the client requested
+      // notifications. Leave all usual mock endpoints and list counts unchanged.
+      if (mode === 'progress' && message.method === 'tools/call' && params?._meta?.progressToken !== undefined) {
+        response.writeHead(200, {
+          ...cors,
+          'Content-Type': 'text/event-stream',
+          'Cache-Control': 'no-cache',
+          'MCP-Protocol-Version': STATELESS_VERSION,
+        });
+        const event = data => response.write(`event: message\ndata: ${JSON.stringify(data)}\n\n`);
+        event({
+          jsonrpc: '2.0', method: 'notifications/progress',
+          params: { progressToken: params._meta.progressToken, progress: 1, total: 3, message: 'Preparing forecast' },
+        });
+        const timer = setTimeout(() => {
+          event({ jsonrpc: '2.0', id: message.id, result: encodeStateless(message.method, result) });
+          response.end();
+        }, 3000);
+        response.once('close', () => clearTimeout(timer));
+        return;
+      }
       send(
         200,
         { jsonrpc: '2.0', id: message.id, result: stateful ? result : encodeStateless(message.method, result) },
