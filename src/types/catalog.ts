@@ -1,3 +1,4 @@
+import type { CatalogProbeOutcome } from '../utils/badges';
 import type { ResponseClass } from '../utils/responseClassification';
 /**
  * Sentinel category value used by the catalog UI to represent an unfiltered
@@ -352,6 +353,8 @@ export interface CatalogServer extends Omit<CatalogServerSeed, 'transport'> {
   authorizationServers?: string[];
   /** Current catalog reachability state. */
   status: CatalogServerStatus;
+  /** Raw connection probe outcome, independent of merged publisher metadata. */
+  catalogProbeOutcome?: CatalogProbeOutcome;
   /** ISO timestamp for the latest validation result, when available. */
   checkedAt?: string;
   /** Optional validation detail surfaced to maintainers or debug views. */

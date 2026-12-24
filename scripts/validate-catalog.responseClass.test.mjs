@@ -30,7 +30,7 @@ describe('catalog validation response classes', () => {
     });
     expect(result.message).toContain('Bot protection is blocking MCP clients on /mcp (Cloudflare). Observed HTTP 403');
     expect(result.message).toContain('cf-mitigated: challenge');
-    expect(getCatalogBadgeVariant(result)).toBe('unknown');
+    expect(getCatalogBadgeVariant(result)).toBe('catalog-inconclusive');
   });
 
   it('keeps an x402 server online with payment-required evidence and badge, not broken', async () => {
@@ -47,7 +47,7 @@ describe('catalog validation response classes', () => {
     });
     expect(result.errorCode).toBeUndefined();
     expect(result.message).toMatch(/^Payment required on \/mcp \(x402\)/);
-    expect(getCatalogBadgeVariant(result)).toBe('payment-required');
+    expect(getCatalogBadgeVariant(result)).toBe('catalog-payment-required');
   });
 
   it('records a plain rate limit as rate limited', async () => {

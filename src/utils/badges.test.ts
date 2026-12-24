@@ -5,6 +5,11 @@ import catalogValidation from '../data/catalogValidation.json';
 import {
   BADGE_DEFINITIONS,
   BADGE_VARIANTS,
+  CATALOG_BADGE_FRESHNESS_MS,
+  getCatalogBadgePresentation,
+  getCatalogProbeOutcome,
+  renderCatalogBadgeSvg,
+  type CatalogBadgeEvidence,
   createBadgeSnippets,
   createCatalogBadgeSnippets,
   createPublishedReportBadgeSnippets,
@@ -37,6 +42,7 @@ describe('badge selection by result', () => {
   it('falls back to the neutral badge without a result', () => {
     expect(getBadgeVariantForResult(undefined)).toBe('neutral');
     expect(getBadgeVariantForResult('passed' as ReleaseReadinessStatus)).toBe('neutral');
+    expect(getBadgeVariantForResult('catalog-negotiated' as ReleaseReadinessStatus)).toBe('neutral');
     expect(renderBadgeSvg('neutral')).toContain('<title>tested on: mcptest.io</title>');
   });
 
@@ -51,25 +57,64 @@ describe('badge selection by result', () => {
     expect(BADGE_DEFINITIONS['payment-required'].color).toBe(token('info-color'));
   });
 
-  it('maps catalog validation evidence onto the release vocabulary', () => {
-    expect(getCatalogBadgeVariant(undefined)).toBe('neutral');
-    expect(getCatalogBadgeVariant({ status: 'online', protocolVersion: '2025-11-25', authType: 'none' })).toBe('ready');
-    expect(getCatalogBadgeVariant({ status: 'online', requiresOAuth: true, authType: 'oauth' })).toBe('authorization-required');
-    expect(getCatalogBadgeVariant({ status: 'online', authType: 'api-key' })).toBe('authorization-required');
-    expect(getCatalogBadgeVariant({ status: 'online', authType: 'none' })).toBe('unknown');
-    expect(getCatalogBadgeVariant({ status: 'offline', protocolVersion: '2025-11-25' })).toBe('blocked');
-    expect(getCatalogBadgeVariant({ status: 'unknown' })).toBe('unknown');
-    // A 402 is a deliberate payment wall, distinct from blocked; bot protection proves nothing about the server.
-    expect(getCatalogBadgeVariant({ status: 'online', authType: 'none', responseClass: 'payment-required' })).toBe('payment-required');
-    expect(getCatalogBadgeVariant({ status: 'unknown', responseClass: 'bot-protection' })).toBe('unknown');
-    expect(getCatalogBadgeVariant({ status: 'unknown', responseClass: 'rate-limited' })).toBe('unknown');
+});
+
+describe('catalog connection-probe badges', () => {
+  const checkedAt = '2026-12-01T12:00:00.000Z';
+  const now = Date.parse(checkedAt) + 60_000;
+  const evidence: CatalogBadgeEvidence = { status: 'online', checkedAt };
+  const catalogVariant = (fields: Partial<CatalogBadgeEvidence>) => getCatalogBadgeVariant({ ...evidence, ...fields }, now);
+
+  it('uses a distinct vocabulary for bounded observations, never release decisions', () => {
+    expect(getCatalogBadgeVariant(undefined, now)).toBe('catalog-not-checked');
+    expect(catalogVariant({ protocolVersion: '2025-11-25', authType: 'none' })).toBe('catalog-negotiated');
+    expect(catalogVariant({ protocolVersion: '2026-07-28', authType: 'oauth' })).toBe('catalog-negotiated');
+    expect(catalogVariant({ requiresOAuth: true, authType: 'oauth' })).toBe('catalog-auth-challenge');
+    expect(catalogVariant({ authType: 'api-key' })).toBe('catalog-auth-challenge');
+    expect(catalogVariant({ authType: 'unknown' })).toBe('catalog-inconclusive');
+    expect(catalogVariant({ authType: 'none' })).toBe('catalog-inconclusive');
+    expect(catalogVariant({ status: 'offline', protocolVersion: '2025-11-25' })).toBe('catalog-probe-failed');
+    expect(catalogVariant({ status: 'unknown' })).toBe('catalog-inconclusive');
+    expect(catalogVariant({ responseClass: 'payment-required' })).toBe('catalog-payment-required');
+    expect(catalogVariant({ status: 'unknown', responseClass: 'bot-protection' })).toBe('catalog-inconclusive');
+    expect(catalogVariant({ status: 'unknown', responseClass: 'rate-limited' })).toBe('catalog-inconclusive');
   });
 
-  it('gives every bundled catalog validation result a result badge', () => {
-    for (const entry of catalogValidation as Parameters<typeof getCatalogBadgeVariant>[0][]) {
-      expect(getCatalogBadgeVariant(entry)).not.toBe('neutral');
+  it('uses the raw validation outcome instead of auth inferred from publisher metadata', () => {
+    expect(catalogVariant({ authType: 'api-key', catalogProbeOutcome: 'catalog-inconclusive' })).toBe('catalog-inconclusive');
+    expect(catalogVariant({ authType: 'none', catalogProbeOutcome: 'catalog-auth-challenge' })).toBe('catalog-auth-challenge');
+  });
+
+  it('expires exactly after two weekly windows and stamps the date on dynamic badges', () => {
+    const protocol = { ...evidence, protocolVersion: '2026-07-28' };
+    const expires = Date.parse(checkedAt) + CATALOG_BADGE_FRESHNESS_MS;
+    const fresh = getCatalogBadgePresentation(protocol, expires - 1);
+    expect(fresh).toEqual({ variant: 'catalog-negotiated', checkedAt, freshForMs: 1 });
+    expect(renderCatalogBadgeSvg(fresh)).toContain('<title>mcptest.io catalog: MCP negotiated · 2026-12-01</title>');
+    const stale = getCatalogBadgePresentation(protocol, expires);
+    expect(stale).toEqual({ variant: 'catalog-stale', checkedAt, freshForMs: 0 });
+    expect(renderCatalogBadgeSvg(stale)).toContain('<title>mcptest.io catalog: stale probe · 2026-12-01</title>');
+    expect(renderCatalogBadgeSvg(stale)).not.toContain('MCP negotiated');
+    expect(getCatalogBadgeVariant({ ...protocol, status: 'offline' }, expires)).toBe('catalog-stale');
+  });
+
+  it.each([undefined, '', 'not-a-date', '2026-02-31T12:00:00Z', '2026-12-02T00:00:00.000Z', '<svg>', '2026-12-01'])(
+    'does not claim dated evidence for invalid, missing or future checkedAt (%s)', (date) => {
+      const result = getCatalogBadgePresentation({ ...evidence, checkedAt: date, protocolVersion: '2026-07-28' }, now);
+      expect(result).toEqual({ variant: 'catalog-not-checked', freshForMs: 0 });
+      expect(renderCatalogBadgeSvg(result)).toContain('<title>mcptest.io catalog: no dated probe</title>');
+    },
+  );
+
+  it('every bundled result maps to a scoped probe outcome and has a canonical timestamp', () => {
+    for (const entry of catalogValidation as CatalogBadgeEvidence[]) {
+      const result = getCatalogBadgePresentation(entry, Date.parse(entry.checkedAt!));
+      expect(result.variant).toBe(getCatalogProbeOutcome(entry));
+      expect(result.variant).not.toBe('catalog-not-checked');
+      expect(result.checkedAt).toBe(new Date(entry.checkedAt!).toISOString());
     }
   });
+
 });
 
 describe('static badge assets', () => {
@@ -125,7 +170,7 @@ describe('badge snippets', () => {
     expect(getCatalogBadgeUrl('my server/x')).toBe('https://mcptest.io/badge/server/my%20server%2Fx.svg');
     expect(getStaticBadgeUrl('review', '')).toBe('/badge/review.svg');
     expect(createCatalogBadgeSnippets('context7').markdown).toBe(
-      '[![Tested on mcptest.io](https://mcptest.io/badge/server/context7.svg)](https://mcptest.io/servers/context7/)'
+      '[![Catalog connection probe on mcptest.io](https://mcptest.io/badge/server/context7.svg)](https://mcptest.io/servers/context7/)'
     );
   });
 });

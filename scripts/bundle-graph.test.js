@@ -29,6 +29,7 @@ const INSPECTOR_ONLY = [
   /\/node_modules\/ajv\/|\/node_modules\/@cfworker\//,
   /\/src\/utils\/evaluation\.ts$/,
   /\/src\/utils\/oauthFlow\.ts$/,
+  /(?:^|[\\/])src[\\/]utils[\\/]oauth(?:Analytics|ProviderPolicy)\.ts$/,
   /\/src\/utils\/transportDetection\.ts$/,
   /\/src\/utils\/deterministicTests\.ts$/,
   /\/src\/utils\/reportArtifact\.ts$/,

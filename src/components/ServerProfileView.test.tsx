@@ -10,6 +10,7 @@ import { getServerPageSeo } from '../utils/serverConnect';
 import { getPreferredCatalogEndpoint } from '../utils/clientSetup';
 import { createCapabilityInventory } from '../utils/capabilityInventory';
 import type { CatalogServer } from '../types/catalog';
+import { getCatalogBadgePresentation, getBadgeTitle, getStaticBadgeUrl } from '../utils/badges';
 import { getCatalogServerById } from '../utils/catalogUtils';
 
 describe('ServerProfileView capability inventory', () => {
@@ -135,20 +136,24 @@ describe('ServerProfileView capability inventory', () => {
 
     const section = container.querySelector('section[aria-labelledby="server-badge-embed-title"]');
     expect(section?.querySelector('h2')?.textContent).toBe('Share and embed');
-    expect(section?.querySelector('img')?.getAttribute('src')).toBe('/badge/ready.svg');
+    const expected = getCatalogBadgePresentation(context7!);
+    expect(section?.querySelector('img')?.getAttribute('src')).toBe(getStaticBadgeUrl(expected.variant, ''));
+    expect(section?.querySelector('img')?.getAttribute('alt')).toBe(getBadgeTitle(expected.variant));
+    expect(section?.textContent).toContain('not a release-readiness report');
+    expect(section?.textContent).toContain(expected.checkedAt);
     expect(Array.from(section?.querySelectorAll('textarea') ?? []).map((field) => field.textContent)).toEqual([
-      '[![Tested on mcptest.io](https://mcptest.io/badge/server/context7.svg)](https://mcptest.io/servers/context7/)',
-      '<a href="https://mcptest.io/servers/context7/"><img src="https://mcptest.io/badge/server/context7.svg" alt="Tested on mcptest.io"></a>',
-      '.. image:: https://mcptest.io/badge/server/context7.svg\n   :alt: Tested on mcptest.io\n   :target: https://mcptest.io/servers/context7/',
+      '[![Catalog connection probe on mcptest.io](https://mcptest.io/badge/server/context7.svg)](https://mcptest.io/servers/context7/)',
+      '<a href="https://mcptest.io/servers/context7/"><img src="https://mcptest.io/badge/server/context7.svg" alt="Catalog connection probe on mcptest.io"></a>',
+      '.. image:: https://mcptest.io/badge/server/context7.svg\n   :alt: Catalog connection probe on mcptest.io\n   :target: https://mcptest.io/servers/context7/',
     ]);
   });
 
-  it('previews the authorization-required badge for an OAuth catalog server', () => {
+  it('previews the scoped probe result for an OAuth catalog server', () => {
     const github = getCatalogServerById('github');
     const markup = renderToStaticMarkup(
       <MemoryRouter><ServerProfileView server={github!} onTestServer={vi.fn()} /></MemoryRouter>
     );
-    expect(markup).toContain('src="/badge/authorization-required.svg"');
+    expect(markup).toContain(`src="${getStaticBadgeUrl(getCatalogBadgePresentation(github!).variant, '')}"`);
     expect(markup).toContain('https://mcptest.io/badge/server/github.svg');
   });
 });

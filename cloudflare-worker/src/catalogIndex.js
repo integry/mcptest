@@ -12,11 +12,11 @@
 import serverCatalog from "../../src/data/serverCatalog.json";
 import catalogValidation from "../../src/data/catalogValidation.json";
 import catalogCapabilities from "../../src/data/workerCatalogCapabilities.json";
-import { getCatalogBadgeVariant } from "../../src/utils/badges.ts";
+import { getCatalogProbeOutcome } from "../../src/utils/badges.ts";
 import { getCatalogCategoryPath } from "../../src/utils/catalogCategories.ts";
 import { SITE_URL, getCatalogServerPath } from "../../src/utils/catalogSeo.ts";
 
-/** The validation states a catalog tool reports; badges.ts variants outside this set map to unknown. */
+/** Legacy public API filter values. These describe the last connection probe, not release readiness. */
 export const CATALOG_STATUSES = ["ready", "authorization-required", "blocked", "unknown"];
 export const MAX_SUMMARY_LENGTH = 200;
 export const MAX_DESCRIPTION_LENGTH = 1_000;
@@ -37,8 +37,12 @@ const oneLine = (description) => {
 };
 
 const validationStatus = (validation) => {
-  const variant = getCatalogBadgeVariant(validation);
-  return CATALOG_STATUSES.includes(variant) ? variant : "unknown";
+  switch (getCatalogProbeOutcome(validation)) {
+    case "catalog-negotiated": return "ready";
+    case "catalog-auth-challenge": return "authorization-required";
+    case "catalog-probe-failed": return "blocked";
+    default: return "unknown";
+  }
 };
 
 const countOf = (section) => {
