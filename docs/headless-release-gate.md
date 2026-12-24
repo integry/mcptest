@@ -97,9 +97,18 @@ Removed tools, new required inputs and narrowed schemas block the gate.
 Risky description or behavior changes require review; safe additions do not.
 Changes are grouped by tool in the job summary and PR comment, with links to the
 [breaking changes reference](https://mcptest.io/learn/which-mcp-tool-changes-break-clients).
-Report snapshots currently omit output schemas and annotations, so the summary
-explicitly lists those comparison limitations. Incomplete tool lists produce an
-unknown result rather than an assertion that nothing broke.
+Recent v2 JSON reports may include optional `toolSurfaceAnalysis.toolContractEvidence`
+(version 1), a bounded structural observation of supported output schemas and
+the four declared behavioral hints. It contains only exact, safe tool and
+property names, types, declared required fields, item shapes, boolean
+`additionalProperties`, and the boolean hints. It never retains descriptions,
+titles, examples, defaults, literal values, references, or unsupported validation
+assertions. Unsupported or redacted shapes are `unknown`; bounded-out shapes are
+`truncated`; only observed omission is `absent`. Missing or partial evidence
+must not establish compatibility. The gate does not yet compare this optional
+evidence and still lists output-schema and annotation comparison limitations.
+Incomplete tool lists produce an unknown result rather than an assertion that
+nothing broke.
 
 The job summary and sticky PR comment include the release decision, a client
 compatibility table, grouped tool changes, and top findings with reference

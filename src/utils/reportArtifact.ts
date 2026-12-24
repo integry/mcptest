@@ -2,8 +2,9 @@ import { canonicalKey, isSensitiveQueryKey } from './urlUtils';
 import { z } from 'zod';
 import packageJson from '../../package.json';
 import type { CompatibilityMatrixV1 } from '../compatibility';
-import type { ToolSurfaceAnalysisV1 } from '../types/toolSurfaceAnalysis';
+import type { ToolSurfaceAnalysisV1, ToolContractEvidenceV1 } from '../types/toolSurfaceAnalysis';
 import { contextCostSummaryLines, isToolContextCost } from './toolTokenCost';
+import { isToolContractEvidence, outputShapeAsSchema, reconcileToolContractEvidence, redactToolContractEvidence } from './toolContractEvidence';
 import type { CapabilityInventoryV1 } from '../types/capabilityInventory';
 import { validateCapabilityInventory } from './capabilityInventory';
 import {
@@ -193,6 +194,7 @@ const ToolSurfaceArtifactSchema = z.object({
       inputSchema: JsonValueSchema,
     }).strict()),
   }).strict().optional(),
+  toolContractEvidence: z.custom<ToolContractEvidenceV1>(isToolContractEvidence, 'Invalid bounded tool contract evidence.').optional(),
   contextCost: ToolContextCostArtifactSchema.optional(),
   findings: z.object({
     critical: z.array(ToolSurfaceFindingArtifactSchema),
@@ -464,6 +466,12 @@ const PublicReportObjectSchema = z.object({
 }).strict();
 
 export const PublicReportSchema = PublicReportObjectSchema.superRefine((report, context) => {
+  const surface = report.toolSurfaceAnalysis;
+  if (surface?.toolContractEvidence?.status === 'complete'
+      && reconcileToolContractEvidence(surface.toolContractEvidence, surface.metrics, surface.toolDefinitions).status !== 'complete') {
+    context.addIssue({ code: 'custom', path: ['toolSurfaceAnalysis', 'toolContractEvidence'],
+      message: 'Complete tool contract evidence must match the recorded tool count and names.' });
+  }
   if (report.capabilityInventory) {
     try {
       validateCapabilityInventory(report.capabilityInventory);
@@ -1675,6 +1683,16 @@ const redactReportValueAtPath = (
   schemaReferencesRedacted = false,
   inputSchemaSanitized = false
 ): unknown => {
+  if (key === 'toolContractEvidence' && path.length === 2 && path[0] === 'toolSurfaceAnalysis') {
+    return redactToolContractEvidence(
+      value,
+      name => redactReportString(name) === name,
+      shape => {
+        const schema = outputShapeAsSchema(shape);
+        return sameReportValue(schema, redactReportValueAtPath(schema, 'inputSchema', ['toolDefinitions', 'inputSchema']));
+      },
+    );
+  }
   if (key && isToolInputSchemaRedactedValue(key, path)) return REDACTED_VALUE;
   if (key
       && isSensitiveQueryKey(key)
@@ -1771,6 +1789,11 @@ const redactReportValueAtPath = (
           redactedObject
         ),
       };
+    }
+    if (key === 'toolSurfaceAnalysis' && path.length === 1 && redactedObject.toolContractEvidence !== undefined) {
+      redactedObject.toolContractEvidence = reconcileToolContractEvidence(
+        redactedObject.toolContractEvidence, redactedObject.metrics, redactedObject.toolDefinitions,
+      );
     }
     const redactedDefinitions = redactedObject.toolDefinitions;
     const redactedFingerprint = redactedObject.fingerprint;

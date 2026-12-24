@@ -986,6 +986,129 @@ describe('versioned public report artifacts', () => {
     ).toBe(true);
   });
 
+  it('exports bounded tool contract evidence compatibly with earlier v2 reports and the Worker', async () => {
+    const report = publicReport();
+    report.toolSurfaceAnalysis = analyzeToolSurface([{
+      name: 'fixture', inputSchema: { type: 'object' },
+      outputSchema: { type: 'object', properties: { count: { type: 'integer', description: 'private-output-description' } }, required: ['count'] },
+      annotations: { readOnlyHint: true, title: 'private-annotation-title' },
+    }]);
+    const artifact = createPublicReport(report, FIXED_OPTIONS);
+    const evidence = artifact.toolSurfaceAnalysis?.toolContractEvidence;
+    expect(evidence).toMatchObject({ version: 1, status: 'complete', tools: [{
+      name: 'fixture', output: { status: 'observed', schema: { type: 'object', properties: [{ name: 'count', schema: { type: 'integer' } }], required: ['count'] } },
+      behavior: { status: 'observed', hints: { readOnlyHint: true } },
+    }] });
+    const text = serializePublicReportJson(artifact);
+    const parsed = JSON.parse(text);
+    expect(text).not.toMatch(/private-output-description|private-annotation-title/);
+    expect(validatePublishedSchema(parsed), JSON.stringify(validatePublishedSchema.errors)).toBe(true);
+    expect(safeParsePublicReport(parsed).success).toBe(true);
+    const { compileSchema } = await import('../../cloudflare-worker/src/jsonSchema.js');
+    expect(compileSchema(publicJsonSchema)(parsed).valid).toBe(true);
+    const { redactReportValue: workerRedact } = await import('../../cloudflare-worker/src/reportRedaction.js');
+    expect(workerRedact(parsed)).toEqual(parsed);
+    const unsafe = structuredClone(parsed);
+    unsafe.toolSurfaceAnalysis.toolContractEvidence.tools[0].output.schema.enum = ['private-output-literal'];
+    expect(validatePublishedSchema(unsafe)).toBe(false);
+    expect(compileSchema(publicJsonSchema)(unsafe).valid).toBe(false);
+    expect(safeParsePublicReport(unsafe).success).toBe(false);
+    const contradicted = structuredClone(parsed);
+    contradicted.toolSurfaceAnalysis.toolContractEvidence.tools = [];
+    expect(safeParsePublicReport(contradicted).success).toBe(false);
+    expect(workerRedact(contradicted).toolSurfaceAnalysis.toolContractEvidence.status).toBe('partial');
+    expect((redactReportValue(contradicted) as typeof contradicted).toolSurfaceAnalysis.toolContractEvidence.status).toBe('partial');
+    delete parsed.toolSurfaceAnalysis.toolContractEvidence;
+    expect(validatePublishedSchema(parsed)).toBe(true);
+    expect(safeParsePublicReport(parsed).success).toBe(true);
+  });
+
+  it('bounds imported structural depth consistently across app and public validators', async () => {
+    const report = publicReport();
+    report.toolSurfaceAnalysis = analyzeToolSurface([{ name: 'fixture', inputSchema: { type: 'object' } }]);
+    const artifact = JSON.parse(serializePublicReportJson(createPublicReport(report, FIXED_OPTIONS)));
+    const { compileSchema } = await import('../../cloudflare-worker/src/jsonSchema.js');
+    const validateWorker = compileSchema(publicJsonSchema);
+    // Allow a terminal object's empty property declaration at the eighth edge.
+    const nested = (depth: number): unknown => {
+      let shape: unknown = { type: 'object', properties: [], required: [] };
+      for (let i = depth - 1; i >= 0; i--) {
+        shape = i % 2 === 0
+          ? { type: 'object', properties: [{ name: 'child', schema: shape }] }
+          : { type: 'array', items: shape };
+      }
+      return shape;
+    };
+    const row = artifact.toolSurfaceAnalysis.toolContractEvidence.tools[0];
+    row.output = { status: 'observed', schema: nested(8) };
+    expect(safeParsePublicReport(artifact).success).toBe(true);
+    expect(validatePublishedSchema(artifact), JSON.stringify(validatePublishedSchema.errors)).toBe(true);
+    expect(validateWorker(artifact).valid).toBe(true);
+    row.output.schema = nested(9);
+    expect(safeParsePublicReport(artifact).success).toBe(false);
+    expect(validatePublishedSchema(artifact)).toBe(false);
+    expect(validateWorker(artifact).valid).toBe(false);
+  });
+
+  it('retains existing input contract properties that share the report evidence names', async () => {
+    const inputSchema = {
+      type: 'object',
+      properties: {
+        toolContractEvidence: { type: 'string' },
+        toolSurfaceAnalysis: { type: 'object', properties: { toolContractEvidence: { type: 'number' } } },
+      },
+      required: ['toolContractEvidence'],
+    };
+    const report = publicReport();
+    report.toolSurfaceAnalysis = analyzeToolSurface([{ name: 'fixture', inputSchema }]);
+    const artifact = JSON.parse(serializePublicReportJson(createPublicReport(report, FIXED_OPTIONS)));
+    const { redactReportValue: workerRedact } = await import('../../cloudflare-worker/src/reportRedaction.js');
+    expect(artifact.toolSurfaceAnalysis.toolDefinitions).toMatchObject({ status: 'complete', tools: [{ name: 'fixture', inputSchema }] });
+    expect(artifact.toolSurfaceAnalysis.toolContractEvidence.status).toBe('complete');
+    expect(workerRedact(artifact)).toEqual(artifact);
+    delete artifact.toolSurfaceAnalysis.toolContractEvidence;
+    expect(redactReportValue(artifact)).toEqual(artifact);
+    expect(workerRedact(artifact)).toEqual(artifact);
+    expect(safeParsePublicReport(artifact).success).toBe(true);
+  });
+
+  it('withholds fabricated completeness for missing discovery and conflicting partial definitions in both redactors', async () => {
+    const report = publicReport();
+    report.toolSurfaceAnalysis = analyzeToolSurface([{ name: 'fixture', inputSchema: { type: 'object' } }]);
+    const artifact = JSON.parse(serializePublicReportJson(createPublicReport(report, FIXED_OPTIONS)));
+    const { redactReportValue: workerRedact } = await import('../../cloudflare-worker/src/reportRedaction.js');
+    const missing = structuredClone(artifact);
+    const missingSurface = missing.toolSurfaceAnalysis;
+    missingSurface.metrics = { ...missingSurface.metrics, toolCount: 0, validToolCount: 0, malformedToolCount: 0, toolListStatus: 'missing' };
+    missingSurface.toolDefinitions = { status: 'unavailable', tools: [] };
+    missingSurface.toolContractEvidence.tools = [];
+    const mismatched = structuredClone(artifact);
+    mismatched.toolSurfaceAnalysis.toolDefinitions = { status: 'partial', tools: [{ name: 'third', inputSchema: { type: 'object' } }] };
+    for (const candidate of [missing, mismatched]) {
+      expect(safeParsePublicReport(candidate).success).toBe(false);
+      const redacted = redactReportValue(candidate) as typeof candidate;
+      expect(redacted.toolSurfaceAnalysis.toolContractEvidence.status).toBe('partial');
+      expect(workerRedact(candidate)).toEqual(redacted);
+      expect(safeParsePublicReport(redacted).success).toBe(true);
+    }
+  });
+
+  it('downgrades altered contract evidence without inventing identities in app and Worker redaction', async () => {
+    const value = { toolSurfaceAnalysis: { toolContractEvidence: {
+      version: 1, status: 'complete', tools: [
+        { name: 'fixture', output: { status: 'observed', schema: { type: 'object', properties: [{
+          name: 'access_token', schema: { type: 'string' },
+        }] } }, behavior: { status: 'observed', hints: {} } },
+        { name: 'ghp_' + 'X'.repeat(36), output: { status: 'absent' }, behavior: { status: 'observed', hints: {} } },
+      ],
+    } } };
+    expect(redactReportValue(value)).toEqual({ toolSurfaceAnalysis: { toolContractEvidence: {
+      version: 1, status: 'partial', tools: [{ name: 'fixture', output: { status: 'unknown' }, behavior: { status: 'observed', hints: {} } }],
+    } } });
+    const { redactReportValue: workerRedact } = await import('../../cloudflare-worker/src/reportRedaction.js');
+    expect(workerRedact(value)).toEqual(redactReportValue(value));
+  });
+
   it('redacts numeric schema literals without relying on a sensitive property name', () => {
     const makeArtifact = (credential: number) => {
       const report = publicReport();

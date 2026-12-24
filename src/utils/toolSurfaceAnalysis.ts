@@ -15,6 +15,7 @@ import {
 } from '../types/toolSurfaceAnalysis';
 import { analyzeToolAnnotations } from './toolAnnotationAnalysis';
 import { CONTEXT_COST_METHOD, computeToolContextCost } from './toolTokenCost';
+import { createToolContractEvidence } from './toolContractEvidence';
 
 const EVIDENCE_LIMIT = 12;
 const EVIDENCE_FIELD_CHARACTER_LIMIT = 2_000;
@@ -2174,13 +2175,24 @@ export function analyzeToolSurface(input: ToolSurfaceAnalyzerInput): ToolSurface
   const remainingBytes = ANALYSIS_BYTE_TARGET
     - utf8ByteLength(JSON.stringify(analysis))
     - ANNOTATION_SUMMARY_OVERHEAD_BYTES;
-  if (remainingBytes <= 0) return analysis;
-  analysis.toolAnnotations = createToolAnnotationSummary(
-    tools,
-    extracted.tools.length,
-    extracted.incompleteDiscovery.includes('tools'),
-    extracted.status,
-    Math.min(ANNOTATION_BYTE_LIMIT, remainingBytes)
-  );
+  if (remainingBytes > 0) {
+    analysis.toolAnnotations = createToolAnnotationSummary(
+      tools,
+      extracted.tools.length,
+      extracted.incompleteDiscovery.includes('tools'),
+      extracted.status,
+      Math.min(ANNOTATION_BYTE_LIMIT, remainingBytes)
+    );
+  }
+  // Existing budgets and annotation preflight take priority. Missing contract
+  // evidence is unknown, never a claim that schemas or hints were absent.
+  const contractBytes = ANALYSIS_BYTE_TARGET - utf8ByteLength(JSON.stringify(analysis)) - 80;
+  if (contractBytes > 80) {
+    const listingStatus = extracted.status === 'missing' || extracted.status === 'malformed'
+      ? 'unavailable' : extracted.incompleteDiscovery.includes('tools') ? 'partial' : 'complete';
+    analysis.toolContractEvidence = createToolContractEvidence(
+      tools.map(tool => tool.raw), extracted.tools.length, listingStatus, contractBytes,
+    );
+  }
   return analysis;
 }

@@ -24,6 +24,7 @@
 // per request, past which the artifact is refused as uninspectable (422).
 import reportSchema from '../../public/schemas/report/v2.schema.json';
 import { getBadgeVariantForResult, renderBadgeSvg } from '../../src/utils/badges.ts';
+import { isToolContractEvidence } from '../../src/utils/toolContractEvidence.ts';
 import {
   PUBLISHED_REPORT_MAX_BYTES,
   PUBLISHED_REPORT_RETENTION,
@@ -191,6 +192,14 @@ const publish = async (request, env, url) => {
   }
   if (!received || typeof received !== 'object' || Array.isArray(received)) {
     return errorResponse(request, 400, 'invalid_json', 'The request body must be a JSON object.', methods);
+  }
+  // The new structural evidence has semantic, depth, node and byte limits
+  // beyond JSON Schema's vocabulary. Check those before the generic validator
+  // or redaction traversal sees a caller-controlled tree. The shared validator
+  // bounds its own recursion and only serializes a validated, bounded shape.
+  const contractEvidence = received.toolSurfaceAnalysis?.toolContractEvidence;
+  if (contractEvidence !== undefined && !isToolContractEvidence(contractEvidence)) {
+    return errorResponse(request, 422, 'schema_validation_failed', 'The artifact contains invalid or oversized tool contract evidence.', methods);
   }
   const validation = validateReport(received);
   if (!validation.valid) {
