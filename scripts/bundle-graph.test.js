@@ -73,6 +73,8 @@ const MARKDOWN = [
 /** Views that must be their own chunks, loaded on demand. */
 const LAZY_VIEWS = [
   'src/components/TabContent.tsx',
+  'src/components/CatalogView.tsx',
+  'src/components/ServerProfileRoute.tsx',
   'src/components/DashboardsView.tsx',
   'src/components/ReportView.tsx',
   'src/components/SubmitServerView.tsx',
@@ -152,6 +154,27 @@ describe.skipIf(!process.env.BUNDLE_GRAPH)('chunk graph of the built site', () =
   it('keeps React and the app out of the initial graph', () => {
     const offenders = forbiddenInitialModules(manifest(), stats(), APP_ONLY);
     expect(offenders, offenders.map(item => `${item.module} (in ${item.chunk})`).join('\n')).toEqual([]);
+  });
+
+  it('fetches observed catalog inventories on catalog/profile routes, not app launch or inspection', () => {
+    const graph = manifest();
+    const buildStats = stats();
+    const inventory = [/\/src\/data\/catalogCapabilities\.json$/];
+    // Like the SEO preloader, resolve the actual app dynamic target even when
+    // Rolldown gives a shared entry chunk a synthetic manifest key.
+    const bootstrap = graph['index.html'].dynamicImports?.find(key =>
+      graph[key]?.src === 'src/bootstrapApp.tsx' || graph[key]?.name === 'bootstrapApp'
+    );
+    expect(bootstrap, 'app bootstrap is a dynamic entry').toBeDefined();
+    for (const entry of ['index.html', bootstrap, 'src/components/TabContent.tsx', 'src/components/ReportView.tsx']) {
+      const offenders = forbiddenInitialModules(graph, buildStats, inventory, entry);
+      expect(offenders, `${entry}: ${offenders.map(item => item.module).join(', ')}`).toEqual([]);
+    }
+    for (const entry of ['src/components/CatalogView.tsx', 'src/components/ServerProfileRoute.tsx']) {
+      // A vacuous exclusion is not enough: both real inventory consumers
+      // must still include the generated snapshot in their static closure.
+      expect(forbiddenInitialModules(graph, buildStats, inventory, entry).length, entry).toBeGreaterThan(0);
+    }
   });
 
   it('mounts a prerendered guide without the Markdown parser or highlight.js', () => {

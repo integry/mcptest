@@ -41,7 +41,7 @@ import {
   type ConnectionErrorDetails,
   type ConnectionFailureEvidence,
 } from '../utils/connectionDiagnostics';
-import { getCatalogEndpointDiagnosticEvidence } from '../utils/catalogUtils';
+import { getCatalogEndpointDiagnosticEvidence } from '../utils/catalogMetadata';
 import { RECENT_SERVERS_KEY, loadRecentServers } from '../utils/recentServers';
 
 const MAX_RECENT_SERVERS = 100;

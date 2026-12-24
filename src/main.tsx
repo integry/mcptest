@@ -22,7 +22,8 @@ import { APP_ROUTE_OPTIONS } from './servicePage/buildFlag'
  * content pages (guides, the Learn index, server profiles) are complete
  * without React, so they wait for an interaction that needs the app.
  */
-const prepareApp = () => import('./bootstrapApp').then(module => module.prepareApp())
+const prepareApp = (preserveStaticPage = false) => import('./bootstrapApp')
+  .then(module => module.prepareApp(preserveStaticPage))
 
 // A served alias of a page (/catalog.html, /learn/index.html) takes the
 // page's canonical URL before anything reads the path, so the app renders the
@@ -84,7 +85,7 @@ if (staticPage) {
   let snapshotState: typeof import('./staticPage/snapshotState')['snapshotStaticPageState']
   const prepareDeferredApp = async () => {
     try {
-      const [render, handoff] = await Promise.all([prepareApp(), import('./staticPage/snapshotState')])
+      const [render, handoff] = await Promise.all([prepareApp(true), import('./staticPage/snapshotState')])
       snapshotState = handoff.snapshotStaticPageState
       return render
     } catch (error) {

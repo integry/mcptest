@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { getCatalogServerById, getCatalogServers } from '../utils/catalogUtils';
+import { getCatalogServerById, getCatalogServers } from '../utils/catalogMetadata';
 import {
   findCatalogCategoryBySlug,
   getCatalogCategoryNames,
+  getCatalogCategoryPath,
   getCatalogCategorySeo,
   getCatalogCategorySlugFromPath,
   summarizeCatalogCategory,
@@ -11,7 +12,8 @@ import {
 import {
   getCatalogServerIdFromPath,
   getCatalogServerPath,
-  getCatalogServerSeo,
+  getCatalogServerTitle,
+  getCatalogServerMetaDescription,
   SITE_URL,
 } from '../utils/catalogSeo';
 import { SERVICE_PAGE_METADATA, MCP_TEST_CLIENT_METADATA, MCP_TEST_SERVERS_METADATA, OAUTH_CHECKER_METADATA, BREAKING_CHANGES_METADATA, CATALOG_METADATA, DISCOVERY_METADATA, HOME_METADATA, REPORT_METADATA, SUBMIT_METADATA } from '../utils/pageMetadata';
@@ -147,6 +149,15 @@ const applyMetadata = ({
   setStructuredData(structuredData);
 };
 
+/** Keep the complete prerendered head for this canonical page. On SPA
+ * navigation, the route may wait for a large chunk or fail to load. Replace
+ * the previous route's head with listing-only metadata, never with an
+ * inventory-absent approximation or the previous route's structured evidence. */
+const applyCatalogRouteBaseline = (metadata: Parameters<typeof applyMetadata>[0]) => {
+  const previous = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href;
+  if (previous !== metadata.canonicalUrl) applyMetadata(metadata);
+};
+
 export const useMetaTags = () => {
   const location = useLocation();
 
@@ -162,14 +173,26 @@ export const useMetaTags = () => {
     const keywordLandingPage = getKeywordLandingPage(location.pathname);
 
     if (catalogServer) {
-      const imageUrl = ogImage(getCatalogServerPath(catalogServer.id));
-      applyMetadata({ ...getCatalogServerSeo(catalogServer), imageUrl });
-      // The setup description and JSON-LD need the compatibility engine, which
-      // the server page loads with its "Connect it" section (preloaded on the
-      // profile route), so they follow as soon as that chunk is in.
-      import('../utils/serverConnect').then(({ getServerPageSeo }) => {
-        if (current) applyMetadata({ ...getServerPageSeo(catalogServer), imageUrl });
-      }).catch(() => {});
+      const path = getCatalogServerPath(catalogServer.id);
+      const imageUrl = ogImage(path);
+      applyCatalogRouteBaseline({
+        title: getCatalogServerTitle(catalogServer.name),
+        description: getCatalogServerMetaDescription(catalogServer),
+        canonicalUrl: `${SITE_URL}${path}`,
+        imageUrl,
+      });
+      // Do not turn a deferred inventory into a false 'not observed' claim.
+      // The direct prerendered page already has complete metadata; leave it
+      // intact until the route-only evidence is loaded. On SPA navigation,
+      // apply only metadata for the route that is still active.
+      // Both the inventory and client setup belong to this route. Apply the
+      // complete head once, rather than temporarily dropping setup JSON-LD.
+      Promise.all([import('../utils/catalogUtils'), import('../utils/serverConnect')])
+        .then(([{ getCatalogServerById: getFullServer }, { getServerPageSeo }]) => {
+          if (!current) return;
+          const fullServer = getFullServer(catalogServer.id);
+          if (fullServer) applyMetadata({ ...getServerPageSeo(fullServer), imageUrl });
+        }).catch(() => {});
     } else if (serverId) {
       applyMetadata({
         title: 'MCP Server Not Found | mcptest.io',
@@ -178,11 +201,21 @@ export const useMetaTags = () => {
         robots: 'noindex, follow',
       });
     } else if (category) {
-      const summary = summarizeCatalogCategory(catalogServers, category);
-      applyMetadata({
-        ...getCatalogCategorySeo(summary),
-        imageUrl: ogImage(summary.path),
+      const path = getCatalogCategoryPath(category);
+      applyCatalogRouteBaseline({
+        title: `${category} MCP Servers | mcptest.io`,
+        description: `Browse remote ${category} MCP server listings and compare published connection details.`,
+        canonicalUrl: `${SITE_URL}${path}`,
+        imageUrl: ogImage(path),
       });
+      import('../utils/catalogUtils').then(({ getCatalogServers: getFullServers }) => {
+        if (!current) return;
+        const summary = summarizeCatalogCategory(getFullServers(), category);
+        applyMetadata({
+          ...getCatalogCategorySeo(summary),
+          imageUrl: ogImage(summary.path),
+        });
+      }).catch(() => {});
     } else if (categorySlug !== null) {
       applyMetadata({
         title: 'Catalog Category Not Found | mcptest.io',

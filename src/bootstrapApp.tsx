@@ -4,7 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { AuthProvider } from './context/AuthContext'
 import { capturePrerenderedArticle } from './content/prerenderedArticle'
-import { preloadViewsForPath } from './views/deferredViews'
+import { getRouteView, preloadViewsForPath } from './views/deferredViews'
 
 /**
  * The app itself, loaded by src/main.tsx: at once on the playground and the
@@ -63,16 +63,21 @@ const waitForDeferredStylesheets = (): Promise<void> => {
  * Fetches the view chunks the current route renders first and the full
  * stylesheet, then returns the function that mounts. The mount replaces the
  * static HTML with the finished view in one frame rather than a loading
- * fallback. A failed preload still mounts; the lazy component retries the
- * download when it renders.
+ * fallback. If the route-only catalog/profile data cannot load, preserve the
+ * real prerendered page rather than replacing working content with an error.
+ * App-only catalog/profile routes still mount their shell and local error view.
  */
-export const prepareApp = async (): Promise<() => Promise<void>> => {
+export const prepareApp = async (preserveStaticPage = false): Promise<() => Promise<void>> => {
   const rootElement = document.getElementById('root')!
   // The guide body the generator prerendered; LearnArticlePage keeps it rather than rendering the Markdown again.
   capturePrerenderedArticle(rootElement)
+  const { pathname, search } = window.location
+  const route = getRouteView(pathname, search)
   await Promise.all([
-    preloadViewsForPath(window.location.pathname, window.location.search)
-      .catch(error => console.warn('[Startup] View chunk preload failed; mounting anyway.', error)),
+    preloadViewsForPath(pathname, search).catch(error => {
+      if (preserveStaticPage && (route === 'catalog' || route === 'server-profile')) throw error
+      console.warn('[Startup] View chunk preload failed; mounting anyway.', error)
+    }),
     waitForDeferredStylesheets(),
   ])
   return () => new Promise<void>((resolve) => {
