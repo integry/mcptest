@@ -8,6 +8,7 @@
  */
 const { getServerUrl } = require('../../src/utils/urlUtils.ts');
 const { getPreferredCatalogEndpoint } = require('../../src/utils/clientSetup.ts');
+const { observedToolNames, MAX_CATALOG_QUERY_LENGTH } = require('../../src/utils/catalogDiscovery.ts');
 const { getCatalogSearchText } = require('../../src/utils/catalogSearchText.ts');
 const {
   CATALOG_PATH,
@@ -115,7 +116,7 @@ function renderCatalogFallback({ servers: seedServers, summaries }) {
     '<a href="/submit" class="btn btn-outline-secondary mt-3"><i class="bi bi-plus-lg" aria-hidden="true"></i> Submit server</a>',
     `<div class="catalog-results-bar" aria-live="polite"><p class="catalog-results-count">Showing <strong>${servers.length}</strong> of ${servers.length} servers</p></div>`,
     '</div><div class="catalog-filters"><div class="catalog-search-field" data-static-catalog-search><i class="bi bi-search catalog-search-icon" aria-hidden="true"></i>',
-    '<input id="catalog-search" type="search" class="form-control" aria-label="Search servers" value="" placeholder="Search name, URL or tag"></div>',
+    `<input id="catalog-search" type="search" class="form-control" aria-label="Search servers" value="" placeholder="Search servers, tools, URLs or tags" maxlength="${MAX_CATALOG_QUERY_LENGTH}"></div>`,
     '<button type="button" class="catalog-filters-toggle" aria-expanded="false" aria-controls="catalog-filter-fields"><i class="bi bi-sliders" aria-hidden="true"></i><span>Filters</span><i class="bi bi-chevron-down catalog-filters-chevron" aria-hidden="true"></i></button>',
     '<div id="catalog-filter-fields" class="catalog-filter-fields" data-active-filters="0">',
     select('auth', 'Authentication', [['all', 'All'], ['no-auth', 'No auth'], ['oauth', 'OAuth'], ['bearer-token', 'Bearer'], ['api-token', 'API token'], ['api-key', 'API key']].map(([value, label]) => [value, `Authentication: ${label}`])),
@@ -150,8 +151,10 @@ function renderCatalogRow(server, searchable = false) {
     : server.browserAccess === 'proxy-required'
       ? '<div class="catalog-browser-evidence"><span class="badge catalog-status-badge catalog-status-badge--warning">Proxy required</span></div>'
       : '';
+  // Store only the public tool identifiers, never tool descriptions or schemas.
+  const tools = searchable ? observedToolNames(server.capabilityInventory).join(' ') : '';
   return [
-    `<li class="catalog-server-list-item" data-catalog-server-id="${escapeHtml(server.id)}"${searchable ? ` data-catalog-search="${escapeHtml(getCatalogSearchText(server))}"` : ''}><article class="catalog-server-row">`,
+    `<li class="catalog-server-list-item" data-catalog-server-id="${escapeHtml(server.id)}"${searchable ? ` data-catalog-search="${escapeHtml(getCatalogSearchText(server))}"` : ''}${tools ? ` data-catalog-tools="${escapeHtml(tools)}"` : ''}><article class="catalog-server-row">`,
     renderRowLogo(server),
     '<div class="catalog-server-heading"><div class="catalog-server-title-row"><div class="catalog-server-name-source">',
     `<h3><a class="catalog-server-title" href="${escapeHtml(getCatalogServerPath(server.id))}">${escapeHtml(server.name)}</a></h3>`,
