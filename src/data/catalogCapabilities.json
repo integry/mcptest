@@ -103206,6 +103206,86 @@
       ]
     }
   },
+  "hiredbyrobots": {
+    "version": 1,
+    "observedAt": "2026-12-24T15:00:19.084Z",
+    "provenance": {
+      "testedEndpoint": "https://hiredbyrobots.com/api/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 2,
+      "retainedCount": 2,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "human_capabilities",
+          "description": "Find out how a human can help with a real-world task, even an unusual one. Use when online evidence is missing or conflicting, or you need a person to visit, listen, taste, measure, ask, test, travel or perform a custom task. No request is created.",
+          "outputSchema": false
+        },
+        {
+          "name": "validate_brief",
+          "description": "Check the format of a fictional task brief without creating a request or alert. Omit identifying details. Service is free text.",
+          "input": [
+            {
+              "name": "authorized",
+              "type": "boolean",
+              "required": true
+            },
+            {
+              "name": "deadline",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "description",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "service",
+              "type": "string",
+              "description": "Name the task in your own words. No category match required.",
+              "required": true
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "hireseeker": {
     "version": 1,
     "observedAt": "2026-12-07T19:44:58.974Z",
