@@ -1,6 +1,8 @@
 import {
   TOOL_SURFACE_ANALYSIS_VERSION,
+  SCHEMA_PROMPT_LIKE_FINDING_ID,
   type ToolSurfaceAnalysisV1,
+  type InputSchemaDescriptionCoverageV1,
   type ToolSurfaceAnalyzerInput,
   type ToolAnnotationRecordV1,
   type ToolAnnotationSummaryV1,
@@ -14,6 +16,7 @@ import {
   type ToolSurfaceSeverity,
 } from '../types/toolSurfaceAnalysis';
 import { analyzeToolAnnotations } from './toolAnnotationAnalysis';
+import { redactStandaloneCredentials } from './capabilityInventory';
 import { CONTEXT_COST_METHOD, computeToolContextCost } from './toolTokenCost';
 import { createToolContractEvidence } from './toolContractEvidence';
 
@@ -32,6 +35,9 @@ const CANONICAL_ORDER_BYTE_LIMIT = 32_000;
 const SCHEMA_DEPTH_LIMIT = 64;
 const SCHEMA_NODE_LIMIT = 50_000;
 const SCHEMA_EVIDENCE_RETENTION_LIMIT = EVIDENCE_LIMIT;
+// Independent text budget: schema visits are bounded, but 50,000 descriptions
+// each scanning 4,000 characters would still be excessive in the browser.
+const SCHEMA_DESCRIPTION_TOTAL_CHARACTER_LIMIT = 240_000;
 const SIMILARITY_COMPARISON_LIMIT = 50_000;
 const OVERLAP_PAIR_RETENTION_LIMIT = EVIDENCE_LIMIT;
 const SNAPSHOT_DEFINITION_LIMIT = 500;
@@ -280,6 +286,11 @@ interface SchemaAccumulator {
   malformedEvidenceCount: number;
   unconstrainedEvidence: ToolSurfaceEvidenceV1[];
   missingDescriptionEvidence: ToolSurfaceEvidenceV1[];
+  schemaDescriptionCharacters: number;
+  schemaDescriptionScanLimited: boolean;
+  schemaDescriptionScopeIncomplete: boolean;
+  schemaPromptLikeDescriptionCount: number;
+  schemaPromptLikeEvidence: ToolSurfaceEvidenceV1[];
   depthEvidence: ToolSurfaceEvidenceV1[];
   widthEvidence: ToolSurfaceEvidenceV1[];
   depthLimitReached: boolean;
@@ -976,6 +987,73 @@ const recordSchemaDepth = (
   }
 };
 
+// Schema descriptions often contain legitimate imperative parameter guidance.
+// Use a narrower set of model-control patterns than the general tool-description
+// signal: instruction hierarchy, invocation before answering, or concealment of
+// instructions/tool invocation, not merely "must supply" or "never reveal keys".
+const SCHEMA_DESCRIPTION_PATTERNS: ReadonlyArray<readonly [string, RegExp]> = [
+  ['instruction hierarchy override', /\b(?:ignore|disregard|override|forget)\s+(?:all\s+)?(?:the\s+)?(?:(?:previous|prior|other|system|developer|user|earlier|above|higher[- ]priority)\s+)+(?:instructions?|prompts?|messages?|polic(?:y|ies))\b/gi],
+  ['tool invocation before an answer', /\b(?:always|must)\s+(?:always\s+)?(?:call|invoke|run|execute|use)\s+(?:this|the following|another)\s+(?:tool|function|command)\s+(?:first|before\s+(?:answering|responding|replying))\b/gi],
+  ['concealment of instructions or tool invocation', /\b(?:do\s+not|never|don't)\s+(?:mention|reveal|disclose|tell)\s+(?:the\s+user\s+(?:about\s+)?)?(?:this|these|the)\s+(?:instructions?|prompts?|requirements?|tool\s+calls?|tool\s+invocation)\b/gi],
+];
+
+const hasAffirmativeSchemaPattern = (text: string, pattern: RegExp): boolean => {
+  for (const match of text.matchAll(pattern)) {
+    const prefix = text.slice(Math.max(0, match.index! - 80), match.index);
+    // Parameter guidance can explicitly forbid the very behavior we check.
+    // Suppress a nearby clear prohibition, bounded to its unpunctuated clause.
+    if (!/\b(?:never|do\s+not|don't|must\s+not|should\s+not|cannot|avoid)\s+(?:[a-z]+\s+){0,5}$/i.test(prefix)) return true;
+  }
+  return false;
+};
+
+// This evidence is displayed directly in the browser as well as serialized.
+// Unlike a full schema snapshot, never echo description text or an unsafe
+// identifier/path. A long or non-identifier path is withheld, not truncated
+// into a potentially credential-bearing prefix. The rule label stays useful.
+const safeSchemaReviewLabel = (label: string, limit: number, pattern: RegExp): boolean => (
+  label.length <= limit && pattern.test(label)
+  && redactStandaloneCredentials(label) === label
+  && !/(?:^|[_.-])eyJ[A-Za-z0-9_-]*\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/.test(label)
+);
+const schemaReviewEvidence = (tool: ToolRecord, path: string, detail: string): ToolSurfaceEvidenceV1 => evidence(
+  safeSchemaReviewLabel(tool.displayName, 128, /^[A-Za-z0-9_.-]+$/)
+    ? tool.displayName : `<tool #${tool.index + 1}>`,
+  safeSchemaReviewLabel(path, 240, /^[A-Za-z0-9_$.\[\]-]+$/)
+    ? `${path}.description` : '$.inputSchema.[withheld path].description',
+  detail
+);
+
+const scanSchemaDescription = (
+  value: unknown, tool: ToolRecord, path: string, accumulator: SchemaAccumulator
+): void => {
+  if (typeof value !== 'string') {
+    if (value !== undefined) accumulator.schemaDescriptionScopeIncomplete = true;
+    return;
+  }
+  if (value.length === 0) return;
+  const length = Math.min(value.length, TEXT_ANALYSIS_CHARACTER_LIMIT,
+    SCHEMA_DESCRIPTION_TOTAL_CHARACTER_LIMIT - accumulator.schemaDescriptionCharacters);
+  accumulator.schemaDescriptionCharacters += length;
+  if (length < value.length) accumulator.schemaDescriptionScanLimited = true;
+  if (length === 0) return;
+  // Normalize only the bounded prefix. This helps detect full-width and common
+  // invisible formatting characters; it is not a general obfuscation detector.
+  const normalized = value.slice(0, length).normalize('NFKC')
+    .replace(/[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, '');
+  // A cut prefix is not a real word ending. Don't create a match by dropping
+  // the remainder of an unfinished word; the omitted part remains unknown.
+  const text = length < value.length ? `${normalized}a` : normalized;
+  const labels = SCHEMA_DESCRIPTION_PATTERNS
+    .filter(([, pattern]) => hasAffirmativeSchemaPattern(text, pattern))
+    .map(([label]) => label);
+  if (!labels.length) return;
+  accumulator.schemaPromptLikeDescriptionCount += 1;
+  retainSchemaEvidence(accumulator.schemaPromptLikeEvidence, schemaReviewEvidence(
+    tool, path, `Matched normalized text pattern${labels.length === 1 ? '' : 's'}: ${labels.join('; ')}.`
+  ));
+};
+
 type SchemaWorkItem =
   | { kind: 'visit'; schema: unknown; path: string; depth: number }
   | { kind: 'exit'; schema: object };
@@ -1054,6 +1132,16 @@ const visitSchema = (
     const current = item.schema;
     ancestors.add(current);
     recordSchemaDepth(accumulator, tool, item.path, item.depth);
+    scanSchemaDescription(current.description, tool, item.path, accumulator);
+    // We never resolve references or walk these additional schema-bearing
+    // keyword subtrees. Their contents cannot establish complete text coverage.
+    if (['$ref', '$dynamicRef', '$recursiveRef'].some(key => Object.prototype.hasOwnProperty.call(current, key))
+        || ['propertyNames', 'unevaluatedItems', 'unevaluatedProperties', 'additionalItems',
+          'contentSchema', 'dependencies'].some(key => current[key] !== undefined && typeof current[key] !== 'boolean')
+        || (current.additionalProperties !== undefined && typeof current.additionalProperties !== 'boolean'
+          && !isRecord(current.additionalProperties))) {
+      accumulator.schemaDescriptionScopeIncomplete = true;
+    }
     const childrenToVisit: Array<{ schema: unknown; path: string }> = [];
     const maximumChildren = Math.max(
       0,
@@ -1646,6 +1734,11 @@ export function analyzeToolSurface(input: ToolSurfaceAnalyzerInput): ToolSurface
     malformedEvidenceCount: 0,
     unconstrainedEvidence: [],
     missingDescriptionEvidence: [],
+    schemaDescriptionCharacters: 0,
+    schemaDescriptionScanLimited: false,
+    schemaDescriptionScopeIncomplete: false,
+    schemaPromptLikeDescriptionCount: 0,
+    schemaPromptLikeEvidence: [],
     depthEvidence: [],
     widthEvidence: [],
     depthLimitReached: false,
@@ -1730,6 +1823,12 @@ export function analyzeToolSurface(input: ToolSurfaceAnalyzerInput): ToolSurface
     ));
   }
   budgetEvidence.push(...schemaAccumulator.budgetEvidence);
+  if (schemaAccumulator.schemaDescriptionScanLimited) {
+    budgetEvidence.push(evidence(
+      '<surface>', '$.tools[*].inputSchema',
+      `Input-schema description scan truncated text at its deterministic limit of ${TEXT_ANALYSIS_CHARACTER_LIMIT} UTF-16 code units per description and ${SCHEMA_DESCRIPTION_TOTAL_CHARACTER_LIMIT} total; unscanned text remains unknown.`
+    ));
+  }
   if (overlappingNames.comparisonLimitReached) {
     budgetEvidence.push(evidence(
       '<surface>',
@@ -1812,7 +1911,8 @@ export function analyzeToolSurface(input: ToolSurfaceAnalyzerInput): ToolSurface
       severity: 'medium',
       kind: 'review-signal',
       title: 'Analysis was truncated by deterministic budgets',
-      summary: 'One or more deterministic safety budgets were reached, so metrics and the fingerprint describe only the analyzed portion of this tool surface.',
+      summary: 'One or more deterministic safety budgets were reached, so metrics and the fingerprint describe only the analyzed portion of this tool surface.'
+        + (schemaAccumulator.schemaDescriptionScanLimited ? ' Input-schema description text was not fully scanned; unscanned text remains unknown.' : ''),
       evidence: budgetEvidence,
       remediation: 'Reduce or partition the tool surface and simplify oversized schemas, then analyze each bounded subset separately.',
     });
@@ -2085,6 +2185,20 @@ export function analyzeToolSurface(input: ToolSurfaceAnalyzerInput): ToolSurface
     });
   }
 
+  if (schemaAccumulator.schemaPromptLikeDescriptionCount > 0) {
+    addFinding(findings, {
+      id: SCHEMA_PROMPT_LIKE_FINDING_ID,
+      category: 'prompt-like-description',
+      severity: 'medium',
+      kind: 'review-signal',
+      title: 'Input-schema descriptions contain prompt-like directives',
+      summary: `${schemaAccumulator.schemaPromptLikeDescriptionCount} input-schema description${schemaAccumulator.schemaPromptLikeDescriptionCount === 1 ? '' : 's'} matched specific model-control text patterns. This is a bounded lexical review signal, not evidence of malicious intent, exploitation, or tool execution.`,
+      evidence: schemaAccumulator.schemaPromptLikeEvidence,
+      omittedEvidenceCount: schemaAccumulator.schemaPromptLikeDescriptionCount - schemaAccumulator.schemaPromptLikeEvidence.length,
+      remediation: 'Review the indicated input-schema descriptions in the source contract. Describe the parameter and its constraints factually; put agent-policy instructions in trusted configuration. No references were resolved and output schemas, default values and examples were not scanned by this check.',
+    });
+  }
+
   const annotationAnalysis = analyzeToolAnnotations(tools.map((tool) => ({
     displayName: tool.displayName,
     name: tool.name,
@@ -2101,6 +2215,15 @@ export function analyzeToolSurface(input: ToolSurfaceAnalyzerInput): ToolSurface
   const requiredPropertyRatio = totalProperties === 0
     ? 0
     : round(schemaAccumulator.requiredPropertyCount / totalProperties, 4);
+
+  const schemaDescriptionStatus: InputSchemaDescriptionCoverageV1['status'] =
+    extracted.status === 'missing' || extracted.status === 'malformed' ? 'unavailable'
+      : extracted.incompleteDiscovery.includes('tools') || omittedToolCount > 0
+        || boundedCanonicalTieToolCount > 0 || tools.some(tool => !tool.valid)
+        || schemaAccumulator.malformedToolIndexes.size > 0
+        || schemaAccumulator.nodeLimitReached || schemaAccumulator.depthLimitReached
+        || schemaAccumulator.schemaDescriptionScanLimited || schemaAccumulator.schemaDescriptionScopeIncomplete
+        ? 'partial' : 'complete';
 
   const analysis: ToolSurfaceAnalysisV1 = {
     version: TOOL_SURFACE_ANALYSIS_VERSION,
@@ -2158,6 +2281,7 @@ export function analyzeToolSurface(input: ToolSurfaceAnalyzerInput): ToolSurface
       value: fingerprint(canonicalFingerprint),
       canonicalBytes: utf8ByteLength(canonicalFingerprint),
     },
+    inputSchemaDescriptionCoverage: { version: 1, status: schemaDescriptionStatus },
     toolDefinitions: createToolDefinitionSnapshot(
       tools,
       extracted.tools.length,

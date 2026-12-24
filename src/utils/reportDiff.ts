@@ -1,5 +1,6 @@
 import type { PublicReport } from './reportArtifact';
 import type { ToolContextCostDeltaV1 } from '../types/toolContextCost';
+import { effectiveInputSchemaDescriptionCoverage, SCHEMA_PROMPT_LIKE_FINDING_ID, TOOL_SURFACE_ANALYSIS_VERSION } from '../types/toolSurfaceAnalysis';
 import {
   computeToolContextCost, contextCostAccessLimitation, diffToolContextCost, isToolContextCost,
 } from './toolTokenCost';
@@ -1001,11 +1002,40 @@ const findingMap = (report: PublicReport): Map<string, FindingObservation> => {
 
 const completedReport = (report: PublicReport): boolean => report.outcome.status === 'scored';
 
-const toolFindingsWereEvaluated = (report: PublicReport): boolean => (
-  completedReport(report)
-  && report.toolSurfaceAnalysis !== undefined
-  && sectionWasEvaluated(report, 'capabilities')
+const incompleteToolAnalysisIds = new Set([
+  'analysis.incomplete-budget', 'analysis.incomplete-pagination',
+  'availability.malformed-tool-list', 'schema.malformed-definitions',
+]);
+
+const hasKnownToolList = (analysis: PublicReport['toolSurfaceAnalysis']): boolean => (
+  analysis?.version === TOOL_SURFACE_ANALYSIS_VERSION
+  && (analysis.metrics.toolListStatus === 'present' || analysis.metrics.toolListStatus === 'empty')
 );
+
+const toolFindingsWereEvaluated = (report: PublicReport): boolean => {
+  const analysis = report.toolSurfaceAnalysis;
+  if (!completedReport(report) || !analysis || !hasKnownToolList(analysis)
+      || !sectionWasEvaluated(report, 'capabilities')) return false;
+  const findings = Object.values(analysis.findings).flat();
+  return findings.length === analysis.findingCount
+    && !findings.some(finding => incompleteToolAnalysisIds.has(finding.id));
+};
+
+const schemaDescriptionFinding = (id: string): boolean => (
+  id === `tool:${SCHEMA_PROMPT_LIKE_FINDING_ID}` || id === `release:tool.${SCHEMA_PROMPT_LIKE_FINDING_ID}`
+);
+
+// This particular finding has its own bounded assessment evidence. Neither
+// older artifacts nor unrelated resource pagination or fingerprint budgets
+// establish (or invalidate) the completeness of that input-schema scan.
+const schemaDescriptionsWereAssessed = (report: PublicReport, id: string): boolean => {
+  const analysis = report.toolSurfaceAnalysis;
+  const coverage = effectiveInputSchemaDescriptionCoverage(analysis);
+  return (completedReport(report) || report.outcome.status === 'partial')
+    && hasKnownToolList(analysis)
+    && coverage?.version === 1 && coverage.status === 'complete'
+    && (!id.startsWith('release:') || report.releaseDecision !== undefined);
+};
 
 const findingSourceWasEvaluated = (report: PublicReport, source: FindingSource): boolean => {
   if (!completedReport(report)) return false;
@@ -1045,26 +1075,51 @@ const compareFindings = (before: PublicReport, after: PublicReport): ReportDiffC
   const right = findingMap(after);
   for (const id of [...right.keys()].filter((key) => !left.has(key)).sort()) {
     const finding = right.get(id)!;
+    const earlierCoverageUnknown = schemaDescriptionFinding(id) && !schemaDescriptionsWereAssessed(before, id);
     changes.push(makeChange(
-      'risk', 'findings', `findings.${id}`, `New finding: ${finding.title}`,
-      `The latest report added a ${finding.severity} finding.`
+      'risk', 'findings', `findings.${id}`,
+      earlierCoverageUnknown ? `Observed finding: ${finding.title}` : `New finding: ${finding.title}`,
+      earlierCoverageUnknown
+        ? `The latest report contains a ${finding.severity} finding. Earlier input-schema description scan coverage was incomplete or not recorded, so this does not establish a newly introduced finding.`
+        : `The latest report added a ${finding.severity} finding.`
     ));
   }
   for (const id of [...left.keys()].filter((key) => !right.has(key)).sort()) {
     const finding = left.get(id)!;
-    const comparable = findingSourceWasEvaluated(before, finding.source)
-      && findingSourceWasEvaluated(after, finding.source);
+    const isSchemaDescription = schemaDescriptionFinding(id);
+    const comparable = isSchemaDescription
+      ? schemaDescriptionsWereAssessed(before, id) && schemaDescriptionsWereAssessed(after, id)
+        // If a derived priority disappeared but its underlying signal remains,
+        // absence from the priority list does not establish resolution.
+        && (!id.startsWith('release:') || !right.has(`tool:${SCHEMA_PROMPT_LIKE_FINDING_ID}`))
+      : findingSourceWasEvaluated(before, finding.source) && findingSourceWasEvaluated(after, finding.source);
     changes.push(makeChange(
       comparable ? 'removal' : 'unknown', 'findings', `findings.${id}`,
       comparable ? `Finding resolved: ${finding.title}` : `Finding is not comparable: ${finding.title}`,
       comparable
         ? 'This finding is absent from the latest report.'
-        : 'The finding source was not completely evaluated in both snapshots.'
+        : isSchemaDescription
+          ? 'Resolution is not established by both input-schema description scans and the retained finding evidence.'
+          : 'The finding source was not completely evaluated in both snapshots.'
     ));
   }
   for (const id of [...left.keys()].filter((key) => right.has(key)).sort()) {
     const oldFinding = left.get(id)!;
     const newFinding = right.get(id)!;
+    if (schemaDescriptionFinding(id)
+        && (!schemaDescriptionsWereAssessed(before, id) || !schemaDescriptionsWereAssessed(after, id))) {
+      // Preserve positive observations on both sides; a change in retained
+      // evidence may be due to incomplete coverage, rather than a changed tool.
+      if (oldFinding.severity !== newFinding.severity || oldFinding.outcome !== newFinding.outcome
+          || !same(oldFinding.material, newFinding.material)) {
+        changes.push(makeChange(
+          'unknown', 'findings', `findings.${id}.content`,
+          `Finding evidence is not comparable: ${newFinding.title}`,
+          'Both reports observed a pattern, but incomplete or unrecorded input-schema description coverage may explain the evidence difference.'
+        ));
+      }
+      continue;
+    }
     if (oldFinding.severity !== newFinding.severity) {
       const worsened = (severityRank[newFinding.severity] || 0) > (severityRank[oldFinding.severity] || 0);
       changes.push(makeChange(

@@ -30,6 +30,91 @@ export const TOOL_ANNOTATION_FINDING_IDS = [
 
 export type ToolAnnotationFindingId = typeof TOOL_ANNOTATION_FINDING_IDS[number];
 
+/** Stable id of the bounded input-schema description review signal. */
+export const SCHEMA_PROMPT_LIKE_FINDING_ID = 'schema.prompt-like-text' as const;
+
+/** Version 1 covers only inline input-schema descriptions visited by the bounded
+ * lexical review. Absence means the report did not record this assessment. */
+export interface InputSchemaDescriptionCoverageV1 {
+  version: 1;
+  status: 'complete' | 'partial' | 'unavailable';
+}
+
+// Public artifacts are imported data, not authenticated analyzer output. A
+// claimed "complete" scan must agree with the other evidence that survived the
+// report. Keep this small structural interface compatible with older parsers,
+// whose additional metric fields are not necessarily known.
+interface SchemaDescriptionCoverageEvidence {
+  version: string;
+  inputSchemaDescriptionCoverage?: InputSchemaDescriptionCoverageV1;
+  findingCount: number;
+  metrics: {
+    toolCount: number;
+    toolListStatus?: unknown;
+    validToolCount?: unknown;
+    malformedToolCount?: unknown;
+    schemas?: unknown;
+  };
+  findings: Record<string, readonly {
+    id: string;
+    summary: string;
+    evidence: readonly { path: string; detail: string }[];
+    omittedEvidenceCount: number;
+  }[]>;
+}
+
+const unrelatedBudgetEvidence = ({ path, detail }: { path: string; detail: string }): boolean =>
+  path === '$.tools[*].name|description' || path === '$.tools[*].name' || path === '$.tools[*].description'
+  // Canonical serialization uses the same path as tool-count omissions and
+  // bounded ordering ties. Only the analyzer's fixed fingerprint-specific
+  // explanation establishes that this particular budget is independent.
+  || (path === '$.tools' && detail.startsWith('Canonical serialization was truncated at deterministic '));
+
+export const effectiveInputSchemaDescriptionCoverage = (
+  analysis?: SchemaDescriptionCoverageEvidence
+): InputSchemaDescriptionCoverageV1 | undefined => {
+  const claimed = analysis?.inputSchemaDescriptionCoverage;
+  if (!analysis || !claimed || claimed.version !== 1) return undefined;
+  if (claimed.status !== 'complete') return claimed;
+  const { metrics } = analysis;
+  const findings = Object.values(analysis.findings).flat();
+  const schemas = metrics.schemas;
+  const malformedSchemas = schemas && typeof schemas === 'object' && 'malformedSchemaCount' in schemas
+    ? schemas.malformedSchemaCount : undefined;
+  const knownCompleteTools = analysis.version === TOOL_SURFACE_ANALYSIS_VERSION
+    && Number.isSafeInteger(metrics.toolCount) && metrics.toolCount >= 0
+    && metrics.toolListStatus === (metrics.toolCount === 0 ? 'empty' : 'present')
+    && metrics.validToolCount === metrics.toolCount && metrics.malformedToolCount === 0
+    && malformedSchemas === 0;
+  const consistentFindings = findings.length === analysis.findingCount
+    && new Set(findings.map(finding => finding.id)).size === findings.length;
+  const incompleteScope = findings.some(finding => {
+    if (finding.id === 'availability.malformed-tool-list' || finding.id === 'schema.malformed-definitions') return true;
+    if (finding.id === 'analysis.incomplete-pagination') {
+      return finding.omittedEvidenceCount !== 0 || !finding.evidence.length
+        || finding.evidence.some(evidence => evidence.path !== '$.resources' && evidence.path !== '$.prompts');
+    }
+    if (finding.id === 'analysis.incomplete-budget') {
+      return finding.omittedEvidenceCount !== 0 || !finding.evidence.length
+        || finding.summary.includes('Input-schema description text was not fully scanned')
+        || finding.evidence.some(evidence => !unrelatedBudgetEvidence(evidence));
+    }
+    return false;
+  });
+  return knownCompleteTools && consistentFindings && !incompleteScope
+    ? claimed
+    : { version: 1, status: 'partial' };
+};
+
+export const describeInputSchemaDescriptionCoverage = (coverage?: InputSchemaDescriptionCoverageV1): string => {
+  switch (coverage?.status) {
+    case 'complete': return 'Complete within the bounded inline scan; not a safety guarantee.';
+    case 'partial': return 'Partial — some input-schema description coverage is incomplete or could not be established.';
+    case 'unavailable': return 'Unavailable — no inspectable tool list.';
+    default: return 'Not recorded — this report does not establish scan coverage.';
+  }
+};
+
 export type ToolSurfaceFindingKind =
   | 'measurement'
   | 'quality-signal'
@@ -226,6 +311,8 @@ export interface ToolSurfaceAnalysisV1 {
   metrics: ToolSurfaceMetricsV1;
   fingerprint: ToolSurfaceFingerprintV1;
   toolDefinitions: ToolDefinitionSnapshotSetV1;
+  /** Optional for existing reports that predate this specific review check. */
+  inputSchemaDescriptionCoverage?: InputSchemaDescriptionCoverageV1;
   /** Absent in analyses recorded before annotation metadata was kept. */
   toolAnnotations?: ToolAnnotationSummaryV1;
   /** Optional v1 evidence; missing in earlier artifacts means unknown. */

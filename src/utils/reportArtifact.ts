@@ -2,7 +2,10 @@ import { canonicalKey, isSensitiveQueryKey } from './urlUtils';
 import { z } from 'zod';
 import packageJson from '../../package.json';
 import type { CompatibilityMatrixV1 } from '../compatibility';
-import type { ToolSurfaceAnalysisV1, ToolContractEvidenceV1 } from '../types/toolSurfaceAnalysis';
+import {
+  describeInputSchemaDescriptionCoverage, effectiveInputSchemaDescriptionCoverage,
+  type ToolSurfaceAnalysisV1, type ToolContractEvidenceV1,
+} from '../types/toolSurfaceAnalysis';
 import { contextCostSummaryLines, isToolContextCost } from './toolTokenCost';
 import { isToolContractEvidence, outputShapeAsSchema, reconcileToolContractEvidence, redactToolContractEvidence } from './toolContractEvidence';
 import type { CapabilityInventoryV1 } from '../types/capabilityInventory';
@@ -185,6 +188,10 @@ const ToolSurfaceArtifactSchema = z.object({
     algorithm: z.string().min(1),
     value: z.string().min(1),
   }).passthrough(),
+  inputSchemaDescriptionCoverage: z.object({
+    version: z.literal(1),
+    status: z.enum(['complete', 'partial', 'unavailable']),
+  }).strict().optional(),
   toolDefinitions: z.object({
     status: z.enum(['complete', 'partial', 'unavailable']),
     namesComplete: z.boolean().optional(),
@@ -2399,6 +2406,7 @@ export const serializePublicReportMarkdown = (report: PublicReport): string => {
       `- Prompts: ${analysis.metrics.promptCount}`,
       `- Estimated context tokens: ${analysis.metrics.estimatedContextTokens}${isToolContextCost(analysis.contextCost) ? '' : ' (bytes / 4)'}`,
       `- Fingerprint: ${markdownInline(analysis.fingerprint.algorithm)}:${markdownInline(analysis.fingerprint.value)}`,
+      `- Input-schema description scan: ${describeInputSchemaDescriptionCoverage(effectiveInputSchemaDescriptionCoverage(analysis))}`,
       ''
     );
     if (isToolContextCost(analysis.contextCost)) {
