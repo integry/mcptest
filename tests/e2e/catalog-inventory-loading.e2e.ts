@@ -1,5 +1,35 @@
+import type { Page } from '@playwright/test';
 import { connectAndWait, expect, test } from './fixtures';
 import { inventoryAssets } from './catalogInventoryAssets';
+
+// Playwright's visible-text matcher intentionally skips <script> content.
+// Read and parse the actual JSON-LD head, checking observed tool and setup
+// evidence for this exact canonical profile rather than unrelated prose.
+const expectContext7Head = async (page: Page) => {
+  const canonical = 'https://mcptest.io/servers/context7/';
+  await expect.poll(() => page.evaluate(() => {
+    const script = document.querySelector<HTMLScriptElement>('script[type="application/ld+json"]#server-structured-data');
+    if (!script?.textContent) return null;
+    const data = JSON.parse(script.textContent);
+    return {
+      canonical: document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.href,
+      name: data.name,
+      url: data.url,
+      tool: Array.isArray(data.featureList) ? data.featureList.find(
+        item => typeof item === 'string' && /^resolve-library-id(?:: |$)/.test(item),
+      ) : undefined,
+      installUrl: data.installUrl,
+      softwareRequirements: data.softwareRequirements,
+    };
+  })).toMatchObject({
+    canonical,
+    name: 'Context7 MCP Server',
+    url: canonical,
+    tool: expect.stringMatching(/^resolve-library-id(?:: |$)/),
+    installUrl: `${canonical}#server-connect-title`,
+    softwareRequirements: expect.stringMatching(/^An MCP client/),
+  });
+};
 
 test('Inspector connects and calls before loading observed catalog inventories; catalog search and profile load them on demand', async ({ page, externalRequests }) => {
   const assets = inventoryAssets();
@@ -25,7 +55,7 @@ test('Inspector connects and calls before loading observed catalog inventories; 
   await expect(result).toBeVisible();
   await result.click();
   await expect(page.getByRole('region', { name: 'Tool inventory' })).toContainText('resolve-library-id');
-  await expect(page.locator('#server-structured-data')).toContainText('resolve-library-id');
+  await expectContext7Head(page);
   await page.goBack();
   await expect(search).toHaveValue('resolve-library-id');
   await page.goBack();
@@ -50,6 +80,7 @@ test('direct static server profile retains full evidence and its head until rout
     await expect(inventory).toContainText('resolve-library-id');
     await expect(page.locator('[data-deferred-mount]')).toBeVisible();
     expect(requested).toBe(false);
+    await expectContext7Head(page);
     const originalHead = await page.locator('#server-structured-data').textContent();
     await page.keyboard.press('Shift');
     await expect.poll(() => requested).toBe(true);
@@ -59,7 +90,7 @@ test('direct static server profile retains full evidence and its head until rout
     release();
     await expect(page.locator('[data-deferred-mount]')).toHaveCount(0);
     await expect(inventory).toContainText('resolve-library-id');
-    await expect(page.locator('#server-structured-data')).toContainText('resolve-library-id');
+    await expectContext7Head(page);
     await expect(page.getByRole('heading', { level: 1, name: 'Context7 MCP server', exact: true })).toBeVisible();
     expect(externalRequests).toEqual([]);
   } finally { release(); }
