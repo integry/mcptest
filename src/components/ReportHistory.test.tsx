@@ -77,6 +77,29 @@ describe('ReportHistory', () => {
     );
   });
 
+  it('shows recorded and missing verdicts separately from evaluation scores', () => {
+    const current = createReportSnapshot(report('streamable-http'), undefined, '2026-08-11T20:01:00.000Z');
+    const old = createReportSnapshot(report('streamable-http'), undefined, '2026-08-11T20:00:00.000Z');
+    delete old.report.releaseDecision;
+    expect(current.report.releaseDecision?.status).toBe('review');
+    const markup = renderToStaticMarkup(
+      <ReportHistory
+        endpoint={current.endpoint}
+        snapshots={[current, old]}
+        onDeleteSnapshot={() => undefined}
+        onDeleteAll={() => undefined}
+        onExportAll={() => undefined}
+      />
+    );
+    const container = document.createElement('div');
+    container.innerHTML = markup;
+    const scores = Array.from(container.querySelectorAll('.report-history-item-heading p'), item => item.textContent);
+    expect(scores).toEqual([
+      'Evaluation score: 100% · Release verdict: review before shipping',
+      'Evaluation score: 100% · Release verdict: not recorded',
+    ]);
+  });
+
   it('renders global controls without an endpoint-specific timeline', () => {
     const snapshot = createReportSnapshot(
       report('streamable-http'), undefined, '2026-08-11T20:00:00.000Z'
