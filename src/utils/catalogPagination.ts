@@ -1,6 +1,12 @@
 /** Keep the all-server directory bounded. Category pages remain complete native-link indexes. */
 export const CATALOG_PAGE_SIZE = 50;
 
+/** These filters need the mounted catalog, not its public q/page row index. */
+export const hasCatalogAppFilters = (params: URLSearchParams): boolean => ['auth', 'category', 'sort'].some(key => {
+  const value = params.get(key);
+  return Boolean(value) && value !== (key === 'sort' ? 'catalog-order' : 'all');
+});
+
 export const readCatalogPage = (params: URLSearchParams): number => {
   const raw = params.get('page');
   if (!raw || !/^\d+$/.test(raw)) return 1;

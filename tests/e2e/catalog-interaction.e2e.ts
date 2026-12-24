@@ -106,3 +106,38 @@ test('mobile catalog keeps a bounded window, searches the full directory and res
   await expect(search).toHaveValue('Retell AI ChatGPT App');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test('hydrated deep-linked catalog pages navigate immediately and keep terminal keyboard focus without downloading the static index', async ({ page }) => {
+  const indexRequests: string[] = [];
+  page.on('request', request => { if (/catalog-row-index-.*\.json$/.test(request.url())) indexRequests.push(request.url()); });
+  await page.goto('/catalog?page=999999');
+  await expect(page.locator('[data-deferred-mount]')).toHaveCount(0);
+  const total = Number(await page.locator('.catalog-results-count strong').textContent());
+  const last = Math.ceil(total / 50);
+  expect(last).toBeGreaterThan(3);
+  await expect(page).toHaveURL(new RegExp(`\\?page=${last}$`));
+  expect(indexRequests).toHaveLength(0);
+  const previous = page.getByRole('button', { name: 'Previous', exact: true });
+  const next = page.getByRole('button', { name: 'Next', exact: true });
+  await expect(next).toBeDisabled();
+  // Intentional page movements each belong in history, even if they occur
+  // inside the normal text-query debounce interval.
+  await previous.press('Enter');
+  await previous.press('Enter');
+  await expect(page).toHaveURL(new RegExp(`\\?page=${last - 2}$`));
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`\\?page=${last - 1}$`));
+  const panel = page.locator('.main-content');
+  await next.focus();
+  const outgoingScroll = await panel.evaluate(element => { element.scrollTop = 180; return element.scrollTop; });
+  expect(outgoingScroll).toBeGreaterThan(0);
+  await next.press('Enter');
+  await expect(page).toHaveURL(new RegExp(`\\?page=${last}$`));
+  await expect(next).toBeDisabled();
+  await expect(previous).toBeFocused();
+  await expect.poll(() => panel.evaluate(element => element.scrollTop)).toBe(0);
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(`\\?page=${last - 1}$`));
+  await expect.poll(() => panel.evaluate(element => element.scrollTop)).toBe(outgoingScroll);
+  expect(indexRequests).toHaveLength(0);
+});

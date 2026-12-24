@@ -1,6 +1,6 @@
 import { trackEvent } from '../utils/analytics';
 import { makeCatalogSearchRecord, rankCatalogSearch, MAX_CATALOG_QUERY_LENGTH, CATALOG_QUERY_TOO_LONG } from '../utils/catalogDiscovery';
-import { catalogPageWindow, readCatalogPage } from '../utils/catalogPagination';
+import { catalogPageWindow, readCatalogPage, hasCatalogAppFilters } from '../utils/catalogPagination';
 import { prerenderedScrollPositions, pushStaticHistoryEntry, readHistoryScroll } from './deferredMount';
 import { syncCatalogMatchedTool } from './catalogMatchedTool';
 import { STATIC_SEARCH_EDITED_ATTRIBUTE, syncCatalogRows, type PrerenderedCatalog } from './prerenderedCatalog';
@@ -13,7 +13,10 @@ export const enhanceCatalogSearch = (
   catalog: PrerenderedCatalog,
   onHandled: (element: Element) => void,
   onUnavailable: () => void = () => {},
+  mounting = false,
 ): void => {
+  const mountView = search.closest<HTMLElement>('[data-catalog-mount]');
+  const canServe = () => !hasCatalogAppFilters(new URLSearchParams(window.location.search));
   const count = shell.querySelector('.catalog-results-count strong')!;
   const empty = shell.querySelector<HTMLElement>('.catalog-empty-state')!;
   const emptyDescription = empty.querySelector('p');
@@ -116,7 +119,7 @@ export const enhanceCatalogSearch = (
   };
   const updateResults = async () => {
     resultsTimer = undefined;
-    if (!shell.isConnected) return;
+    if (!shell.isConnected || !canServe()) return;
     const currentRevision = ++revision;
     const query = search.value.trim();
     const params = queryString(query);
@@ -126,7 +129,7 @@ export const enhanceCatalogSearch = (
         catalog.list.setAttribute('aria-busy', 'true');
         rows = await loadIndex();
       }
-      if (!shell.isConnected || currentRevision !== revision || query !== search.value.trim()) return;
+      if (!shell.isConnected || currentRevision !== revision || query !== search.value.trim() || !canServe()) return;
       const matches = rankCatalogSearch(rows, query, item => item.record);
       const categories = new Map<string, number>();
       for (const { item } of matches) categories.set(item.category, (categories.get(item.category) ?? 0) + 1);
@@ -160,11 +163,17 @@ export const enhanceCatalogSearch = (
       catalog.list.hidden = matches.length === 0;
       empty.hidden = matches.length > 0;
       if (emptyDescription) emptyDescription.textContent = query.length > MAX_CATALOG_QUERY_LENGTH ? CATALOG_QUERY_TOO_LONG : defaultEmptyDescription;
+      const focused = document.activeElement;
       if (pager) pager.hidden = page.pages === 1;
       if (prev) prev.disabled = page.page === 1;
       if (next) next.disabled = page.page === page.pages;
+      // A focused native button becoming disabled can leave keyboard users
+      // at the document body. Keep them on the remaining page control.
+      if (focused === prev && prev?.disabled && next && !next.disabled) next.focus({ preventScroll: true });
+      if (focused === next && next?.disabled && prev && !prev.disabled) prev.focus({ preventScroll: true });
       if (label) label.textContent = page.label;
       if (loading) loading.hidden = true;
+      mountView?.setAttribute('data-catalog-mount', 'ready');
       catalog.list.removeAttribute('aria-busy');
       if (pendingScroll) {
         restorePanel(pendingScroll);
@@ -172,7 +181,10 @@ export const enhanceCatalogSearch = (
       }
     } catch {
       if (!shell.isConnected || currentRevision !== revision) return;
-      if (loading) { loading.hidden = false; loading.textContent = 'Could not load catalog results. Opening the full catalog…'; }
+      if (mountView && mountView.getAttribute('data-catalog-mount') !== 'ready') {
+        // A failed fallback remains visibly unavailable, with a native reload.
+        mountView.setAttribute('data-catalog-mount', 'failed');
+      } else if (loading) { loading.hidden = false; loading.textContent = 'Could not load catalog results. Opening the full catalog…'; }
       catalog.list.removeAttribute('aria-busy');
       onUnavailable();
     }
@@ -193,15 +205,19 @@ export const enhanceCatalogSearch = (
     }
     scheduleResults();
     window.clearTimeout(syncTimer);
-    syncTimer = window.setTimeout(() => writeUrl(false), 300);
+    // A native retry must use the current edit even while the app or index
+    // is still unavailable. Keep normal static search's debounce otherwise.
+    if (mountView && mountView.getAttribute('data-catalog-mount') !== 'ready') writeUrl(false);
+    else syncTimer = window.setTimeout(() => writeUrl(false), 300);
   };
-  search.addEventListener('focus', () => { void loadIndex().catch(() => {}); }, { once: true });
+  search.addEventListener('focus', () => { if (!mounting) void loadIndex().catch(() => {}); }, { once: true });
   search.addEventListener('input', searchChanged);
   if (pager) pager.setAttribute('data-static-catalog-pager', '');
   const changePage = (button: HTMLButtonElement, delta: number) => {
     onHandled(button);
     const page = catalogPageWindow(Number(count.textContent), requestedPage + delta).page;
-    if (page === requestedPage || resultsTimer !== undefined || catalog.list.hasAttribute('aria-busy')) return;
+    if (page === requestedPage || resultsTimer !== undefined || catalog.list.hasAttribute('aria-busy')
+      || (mountView && mountView.getAttribute('data-catalog-mount') !== 'ready')) return;
     requestedPage = page;
     window.clearTimeout(syncTimer);
     writeUrl(true);
@@ -223,7 +239,17 @@ export const enhanceCatalogSearch = (
     searchChanged();
   });
   if (search.hasAttribute(STATIC_SEARCH_EDITED_ATTRIBUTE)) searchChanged();
-  else if (lastQuery || requestedPage > 1) { search.value = lastQuery; scheduleResults(); }
+  else if (lastQuery || requestedPage > 1) {
+    search.value = lastQuery;
+    // Direct filtered/page links already start the full app. Do not fetch
+    // the large static row index merely to replace it at the same time.
+    // Real edits and paging still use the static index if needed.
+    if (!mounting) scheduleResults();
+  }
+  // App or handoff loading may fail before or after this chunk arrives.
+  // Only the all-server q/page path can be fulfilled by the public row index.
+  mountView?.addEventListener('catalog-mount-failed', scheduleResults);
+  if (mountView?.getAttribute('data-catalog-mount') === 'failed') scheduleResults();
   const restoreSearch = () => {
     if (!shell.isConnected) {
       window.removeEventListener('popstate', restoreSearch);

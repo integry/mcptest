@@ -76,10 +76,29 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
     sortOrder,
     setSortOrder,
   } = useCatalog(prerenderedSearch);
-  const window = catalogPageWindow(filteredServers.length, page);
+  const pageWindow = catalogPageWindow(filteredServers.length, page);
   const paging = pathname === CATALOG_PATH;
-  const visibleServers = useMemo(() => paging ? filteredServers.slice(window.start, window.end) : filteredServers,
-    [paging, filteredServers, window.start, window.end]);
+  const visibleServers = useMemo(() => paging ? filteredServers.slice(pageWindow.start, pageWindow.end) : filteredServers,
+    [paging, filteredServers, pageWindow.start, pageWindow.end]);
+  const viewRef = useRef<HTMLDivElement>(null);
+  const pageAction = useRef<{ button: HTMLButtonElement; focused: boolean } | undefined>(undefined);
+  const movePage = (nextPage: number, button: HTMLButtonElement) => {
+    pageAction.current = { button, focused: button === document.activeElement };
+    setPage(nextPage);
+  };
+  useLayoutEffect(() => {
+    const action = pageAction.current;
+    if (!action) return;
+    pageAction.current = undefined;
+    const panel = viewRef.current?.closest<HTMLElement>('.main-content');
+    // React's route snapshot saves the outgoing offset before this layout
+    // effect. Only an explicit page action resets the incoming scroll.
+    if (panel) { panel.scrollTop = 0; panel.scrollLeft = 0; }
+    if (action.focused && action.button.disabled) {
+      const selector = action.button.hasAttribute('data-catalog-next') ? '[data-catalog-prev]' : '[data-catalog-next]';
+      viewRef.current?.querySelector<HTMLButtonElement>(selector)?.focus({ preventScroll: true });
+    }
+  }, [pageWindow.page]);
   const reuseRows = useMemo(
     () => prerendered && visibleServers.every(server => prerendered.rows.has(server.id)),
     [visibleServers, prerendered]
@@ -129,7 +148,7 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
   const totalInScope = categorySummary?.count ?? allServers.length;
 
   return (
-    <div className="catalog-view">
+    <div className="catalog-view" ref={viewRef}>
       <div className="catalog-command-bar">
         <div className="catalog-command-copy">
           {categorySummary ? (
@@ -288,10 +307,10 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
         </nav>
 
         <div className="catalog-results-region">
-          {paging && window.pages > 1 && <nav className="catalog-pagination" aria-label="Catalog result pages">
-            <button type="button" className="btn btn-outline-secondary" id="catalog-page-prev" data-catalog-prev disabled={window.page === 1} onClick={() => setPage(window.page - 1)}>Previous</button>
-            <span data-catalog-page-label aria-live="polite">{window.label}</span>
-            <button type="button" className="btn btn-outline-secondary" id="catalog-page-next" data-catalog-next disabled={window.page === window.pages} onClick={() => setPage(window.page + 1)}>Next</button>
+          {paging && pageWindow.pages > 1 && <nav className="catalog-pagination" aria-label="Catalog result pages">
+            <button type="button" className="btn btn-outline-secondary" id="catalog-page-prev" data-catalog-prev disabled={pageWindow.page === 1} onClick={event => movePage(pageWindow.page - 1, event.currentTarget)}>Previous</button>
+            <span data-catalog-page-label aria-live="polite">{pageWindow.label}</span>
+            <button type="button" className="btn btn-outline-secondary" id="catalog-page-next" data-catalog-next disabled={pageWindow.page === pageWindow.pages} onClick={event => movePage(pageWindow.page + 1, event.currentTarget)}>Next</button>
           </nav>}
           {filteredServers.length === 0 ? (
             <section

@@ -1,3 +1,4 @@
+import { snapshotStaticPageState } from './snapshotState';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../utils/analytics', () => ({
@@ -8,7 +9,7 @@ vi.mock('../utils/analytics', () => ({
 }));
 
 import { logPageView, recordStaticPageEvent, trackEvent } from '../utils/analytics';
-import { enhanceStaticPage, getDeferredStaticPage, isHandledByStaticPage, snapshotStaticPageState } from './staticPage';
+import { enhanceStaticPage, getDeferredStaticPage, isHandledByStaticPage } from './staticPage';
 
 const SHELL = `
   <div class="app-shell seo-shell-fallback" data-deferred-mount data-page-view-title="Learn: Guide" data-guide-slug="guide" data-guide-track="use">

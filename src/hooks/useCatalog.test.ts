@@ -174,9 +174,14 @@ describe('catalog query params', () => {
     try {
       expect(view.catalog.page).toBe(2);
       act(() => view.catalog.setPage(3));
-      act(() => vi.advanceTimersByTime(350));
       expect(view.catalog.page).toBe(3);
       expect(view.location.search).toBe('?page=3');
+      act(() => view.catalog.setPage(4));
+      expect(view.location.search).toBe('?page=4');
+      // Neither movement waits for the text-search debounce or disappears
+      // from history if another page is clicked immediately afterward.
+      act(() => view.navigate(-1));
+      expect(view.catalog.page).toBe(3);
       act(() => view.navigate(-1));
       expect(view.catalog.page).toBe(2);
       act(() => view.catalog.setSearchQuery('Retell AI ChatGPT App'));

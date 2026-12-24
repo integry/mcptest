@@ -121,16 +121,23 @@ function buildCatalogRowIndex(servers) {
   return { href, json };
 }
 
+// Filtered URLs can mount immediately over the unfiltered static directory.
+// A failed app download must offer an honest retry, not mislabel those rows.
+function renderCatalogMountStatus() {
+  return '<div class="catalog-mount-status" role="status"><p data-catalog-mount-loading>Loading requested catalog results…</p><p data-catalog-mount-failed>Could not load the requested catalog results. <a href="">Reload this page</a> or <a href="/catalog">browse all servers without filters</a>.</p></div>';
+}
+
 function renderCatalogFallback({ servers: seedServers, summaries, rowIndexHref }) {
   const servers = orderByRelevance(seedServers);
   const window = catalogPageWindow(servers.length, 1);
   const select = (field, label, options) => `<div class="catalog-${field}-field"><label class="visually-hidden" for="catalog-${field}">${label}</label><select id="catalog-${field}" class="form-select" inert>${options.map(([value, text], index) => `<option value="${escapeHtml(value)}"${index === 0 ? ' selected' : ''}>${escapeHtml(text)}</option>`).join('')}</select></div>`;
   return [
-    '<div class="catalog-view"><div class="catalog-command-bar"><div class="catalog-command-copy">',
+    '<div class="catalog-view" data-catalog-mount="ready"><div class="catalog-command-bar"><div class="catalog-command-copy">',
     '<h1 class="mb-1">Remote MCP server catalog</h1><p class="text-muted mb-0">Inspect transport, protocol era, and authentication before you connect.</p>',
     `<p class="text-muted small mb-0 mt-1">${escapeHtml(CATALOG_OBSERVED_TOOL_NOTE)}</p>`,
     '<a href="/submit" class="btn btn-outline-secondary mt-3"><i class="bi bi-plus-lg" aria-hidden="true"></i> Submit server</a>',
     `<div class="catalog-results-bar" aria-live="polite"><p class="catalog-results-count">Matching <strong>${servers.length}</strong> of ${servers.length} servers</p></div>`,
+    renderCatalogMountStatus(),
     '</div><div class="catalog-filters"><div class="catalog-search-field" data-static-catalog-search><i class="bi bi-search catalog-search-icon" aria-hidden="true"></i>',
     `<input id="catalog-search" type="search" class="form-control" aria-label="Search servers" value="" placeholder="Search servers, tools, URLs or tags" maxlength="${MAX_CATALOG_QUERY_LENGTH}"></div>`,
     '<button type="button" class="catalog-filters-toggle" aria-expanded="false" aria-controls="catalog-filter-fields"><i class="bi bi-sliders" aria-hidden="true"></i><span>Filters</span><i class="bi bi-chevron-down catalog-filters-chevron" aria-hidden="true"></i></button>',
@@ -262,7 +269,7 @@ function renderCategoryFooter(summary, categories, articles) {
 function renderCategoryFallback({ summary, summaries, servers, articles }) {
   const members = orderByRelevance(servers).filter(server => server.category === summary.category);
   return [
-    `<div class="catalog-view seo-catalog-category" data-category="${escapeHtml(summary.slug)}">`,
+    `<div class="catalog-view seo-catalog-category" data-catalog-mount="ready" data-category="${escapeHtml(summary.slug)}">`,
     '<div class="catalog-command-bar"><div class="catalog-command-copy">',
     `<nav aria-label="Breadcrumb" class="catalog-category-breadcrumb"><a href="${CATALOG_PATH}">Server catalog</a><span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(summary.category)}</span></nav>`,
     `<h1 class="mb-1">${escapeHtml(summary.category)} MCP servers</h1>`,
@@ -270,6 +277,7 @@ function renderCategoryFallback({ summary, summaries, servers, articles }) {
     renderCategorySummaryList(summary),
     '<a href="/submit" class="btn btn-outline-secondary mt-3"><i class="bi bi-plus-lg" aria-hidden="true"></i> Submit server</a>',
     `<div class="catalog-results-bar"><p class="catalog-results-count">Showing <strong>${members.length}</strong> of ${summary.count} ${escapeHtml(summary.category)} ${summary.count === 1 ? 'server' : 'servers'}</p></div>`,
+    renderCatalogMountStatus(),
     '</div></div>',
     '<div class="catalog-content-layout">',
     renderCategoryRail(summaries, summary.category),

@@ -1,3 +1,4 @@
+import { snapshotStaticPageState } from '../src/staticPage/snapshotState';
 import { gzipSync } from 'node:zlib';
 import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -6,7 +7,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import { deferMountUntilInput, prerenderedScrollPositions } from '../src/staticPage/deferredMount';
-import { enhanceStaticPage, isHandledByStaticPage, snapshotStaticPageState } from '../src/staticPage/staticPage';
+import { enhanceStaticPage, isHandledByStaticPage } from '../src/staticPage/staticPage';
 import CatalogView from '../src/components/CatalogView';
 import { enhanceCatalogSearch } from '../src/staticPage/catalogSearch';
 import { capturePrerenderedCatalog, getPrerenderedCatalog } from '../src/staticPage/prerenderedCatalog';

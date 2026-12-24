@@ -181,6 +181,7 @@ export const useCatalog = (prerenderedSearch?: string) => {
   const searchAnalyticsTimeoutRef = useRef<number | null>(null);
   const searchParamSyncTimeoutRef = useRef<number | null>(null);
   const pushNextCatalogParamsRef = useRef(false);
+  const pageNavigationPending = useRef(false);
   const onCatalogRoute = isCatalogRoute(location.pathname);
   const locationCategory = useMemo(
     () => getCategoryFromLocation(location.pathname, searchParams, categories),
@@ -222,7 +223,7 @@ export const useCatalog = (prerenderedSearch?: string) => {
       replace: boolean
     ) => {
       if (!onCatalogRoute) {
-        return;
+        return false;
       }
 
       const nextParams = buildCatalogSearchParams(
@@ -235,7 +236,9 @@ export const useCatalog = (prerenderedSearch?: string) => {
 
       if (!catalogParamsMatch(searchParams, nextParams)) {
         setSearchParams(nextParams, { replace });
+        return true;
       }
+      return false;
     },
     [location.pathname, onCatalogRoute, searchParams, setSearchParams]
   );
@@ -245,6 +248,7 @@ export const useCatalog = (prerenderedSearch?: string) => {
       return;
     }
 
+    pageNavigationPending.current = false;
     const nextFilters = getCatalogFiltersFromParams(searchParams, categories);
 
     // Removing empty/default parameters can navigate just after the static
@@ -422,9 +426,23 @@ export const useCatalog = (prerenderedSearch?: string) => {
   );
 
   const setPage = useCallback((nextPage: number) => {
-    pushNextCatalogParamsRef.current = true;
-    setPageState(nextPage);
-  }, []);
+    // Each intentional page movement is a history entry, not a debounced
+    // search edit. Ignore duplicate activations of the still-rendered old
+    // page until the new router location commits.
+    if (pageNavigationPending.current) return;
+    clearPendingSearchParamSync();
+    pushNextCatalogParamsRef.current = false;
+    pageNavigationPending.current = true;
+    // BrowserRouter commits its location in a transition. Updating the page
+    // urgently first would reset the outgoing scroll before the router's
+    // scroll snapshot. Read the new page from the committed URL instead.
+    if (!syncCatalogParams(normalizedSearchQuery, oauthFilter, sortOrder, nextPage, false)) {
+      pageNavigationPending.current = false;
+      // A filter edit may reset the displayed page before its URL debounce.
+      // If the destination already matches the URL no navigation is needed.
+      setPageState(nextPage);
+    }
+  }, [clearPendingSearchParamSync, normalizedSearchQuery, oauthFilter, sortOrder, syncCatalogParams]);
 
   const curatedServers = useMemo(() => sortCatalogServers(allServers, 'catalog-order'), [allServers]);
   const hits = useMemo(() => normalizedSearchQuery ? searchCatalogServers(curatedServers, normalizedSearchQuery) : null,

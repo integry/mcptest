@@ -5,6 +5,8 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const catalogMocks = vi.hoisted(() => ({
   filteredServers: [] as Array<{ id: string }>,
+  page: 1,
+  setPage: vi.fn(),
   setSearchQuery: vi.fn(),
   setOauthFilter: vi.fn(),
   setCategory: vi.fn(),
@@ -15,8 +17,8 @@ vi.mock('../hooks/useCatalog', () => ({
   useCatalog: () => ({
     allServers: [{ id: 'example' }],
     filteredServers: catalogMocks.filteredServers,
-    page: 1,
-    setPage: vi.fn(),
+    page: catalogMocks.page,
+    setPage: catalogMocks.setPage,
     toolMatches: new Map(),
     categories: ['Developer tools'],
     categoryCounts: {
@@ -52,7 +54,39 @@ beforeAll(() => {
 describe('CatalogView', () => {
   beforeEach(() => {
     catalogMocks.filteredServers = [];
+    catalogMocks.page = 1;
     vi.clearAllMocks();
+  });
+
+  it('resets panel scroll after a page action and keeps keyboard focus at the page boundary', () => {
+    catalogMocks.filteredServers = Array.from({ length: 51 }, (_, index) => ({ id: `page-${index}` }));
+    const container = document.createElement('div');
+    document.body.append(container);
+    const root = createRoot(container);
+    const view = () => <MemoryRouter initialEntries={['/catalog']}><div className="main-content"><CatalogView onTestServer={vi.fn()} /></div></MemoryRouter>;
+    try {
+      act(() => root.render(view()));
+      const panel = container.querySelector<HTMLElement>('.main-content')!;
+      const next = container.querySelector<HTMLButtonElement>('[data-catalog-next]')!;
+      const previous = container.querySelector<HTMLButtonElement>('[data-catalog-prev]')!;
+      panel.scrollTop = 243;
+      next.focus();
+      act(() => next.click());
+      expect(catalogMocks.setPage).toHaveBeenCalledWith(2);
+      // The hook owns the selected page and React commits the incoming rows.
+      catalogMocks.page = 2;
+      act(() => root.render(view()));
+      expect(panel.scrollTop).toBe(0);
+      expect(next.disabled).toBe(true);
+      expect(document.activeElement).toBe(previous);
+      panel.scrollTop = 120;
+      act(() => previous.click());
+      catalogMocks.page = 1;
+      act(() => root.render(view()));
+      expect(panel.scrollTop).toBe(0);
+      expect(previous.disabled).toBe(true);
+      expect(document.activeElement).toBe(next);
+    } finally { act(() => root.unmount()); container.remove(); }
   });
 
   it('anchors the search field with an icon and offers to clear every filter', () => {

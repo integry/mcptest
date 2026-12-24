@@ -9,9 +9,10 @@ import './components/LandingHero.css'
 import './components/ConnectionConsole.css'
 import { loadFirebase, scheduleAnalyticsLoad, shouldRestoreAuthSession } from './firebase'
 import { deferMountUntilInput } from './staticPage/deferredMount'
-import { enhanceStaticPage, getDeferredStaticPage, isHandledByStaticPage, snapshotStaticPageState } from './staticPage/staticPage'
+import { enhanceStaticPage, getDeferredStaticPage, isHandledByStaticPage } from './staticPage/staticPage'
 import { capturePrerenderedCatalog, STATIC_CATALOG_SEARCH_ATTRIBUTE } from './staticPage/prerenderedCatalog'
 import { canonicalAliasPath } from './utils/appRoutes'
+import { hasCatalogAppFilters } from './utils/catalogPagination'
 import { startSiteAssistant } from './siteAssistant/siteAssistant'
 import { APP_ROUTE_OPTIONS } from './servicePage/buildFlag'
 
@@ -74,18 +75,32 @@ const isCatalog = window.location.pathname === '/catalog' || window.location.pat
 const hasCatalogFilters = isCatalog
   && (Boolean(catalogParams.get('q')?.trim())
     || Number(catalogParams.get('page')) > 1
-    || ['auth', 'category', 'sort'].some(key => {
-      const value = catalogParams.get(key)
-      const defaultValue = key === 'sort' ? 'catalog-order' : 'all'
-      return Boolean(value) && value !== defaultValue
-    }))
+    || hasCatalogAppFilters(catalogParams))
 if (staticPage) {
+  // The synchronous snapshot is only needed at commit. Fetch its code in
+  // parallel with the app, before taking the snapshot of the still-live DOM.
+  const catalogView = hasCatalogFilters ? staticPage.querySelector<HTMLElement>('[data-catalog-mount]') : null
+  catalogView?.setAttribute('data-catalog-mount', 'loading')
+  let snapshotState: typeof import('./staticPage/snapshotState')['snapshotStaticPageState']
+  const prepareDeferredApp = async () => {
+    try {
+      const [render, handoff] = await Promise.all([prepareApp(), import('./staticPage/snapshotState')])
+      snapshotState = handoff.snapshotStaticPageState
+      return render
+    } catch (error) {
+      if (catalogView?.isConnected && catalogView.getAttribute('data-catalog-mount') === 'loading') {
+        catalogView.setAttribute('data-catalog-mount', 'failed')
+        catalogView.dispatchEvent(new Event('catalog-mount-failed'))
+      }
+      throw error
+    }
+  }
   capturePrerenderedCatalog(root, window.location.pathname)
   const mountNow = deferMountUntilInput({
     root,
-    prepare: prepareApp,
+    prepare: prepareDeferredApp,
     isHandled: isHandledByStaticPage,
-    snapshotState: snapshotStaticPageState,
+    snapshotState: root => snapshotState(root),
     // The catalog search and links already work on the prerendered page.
     // Tab can move from search into the app's other filter controls.
     shouldStartOnInput: event => {
@@ -105,7 +120,7 @@ if (staticPage) {
       return event.type !== 'pointerdown' || Boolean(target.closest('.catalog-filters, button, input, select, textarea'))
     },
   })
-  enhanceStaticPage(staticPage, mountNow)
+  enhanceStaticPage(staticPage, mountNow, hasCatalogFilters)
   // The header shows the signed-in user, which only the app knows.
   // Returning workspaces and connection deep links still restore immediately.
   const restoringWorkspace = window.location.pathname === '/'
