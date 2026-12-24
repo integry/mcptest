@@ -915,8 +915,9 @@ function renderLearnArticleHtml(indexHtml, article, articles, learnIndex = DEFAU
         pathname: article.path,
         pageViewTitle: articlePageViewTitle(article),
         guide: { slug: article.slug, track: article.track },
-        // File input selections cannot be carried across a deferred DOM replacement.
-        deferMount: !['ReleaseHandoff', 'OpenApiToolDesign'].includes(article.component),
+        // Interactive file inputs and explicit lab controls need to be ready
+        // without replacing the initial DOM on the learner's first click.
+        deferMount: !['ReleaseHandoff', 'OpenApiToolDesign', 'ToolCallLab'].includes(article.component),
         shell: options.shell,
       })
       : page,
