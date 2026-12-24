@@ -21431,5 +21431,19 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://globalreferenceframework.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://globalreferenceframework.com/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "tuoyuanai",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-24T03:39:20.876Z",
+    "message": "Authentication challenge at https://tuoyuanai.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://tuoyuanai.com/mcp",
+    "authorizationServers": [
+      "https://tuoyuanai.com"
+    ]
   }
 ]

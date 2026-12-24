@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "tuoyuanai",
+    "name": "Tuoyuan AI",
+    "url": "https://tuoyuanai.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Plan storyboards, upload reference images, generate images and video clips, and check the status of creative tasks in Tuoyuan AI. The server requires browser-based OAuth, and new generations use account credits.",
+    "category": "Design",
+    "tags": [
+      "design",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://tuoyuanai.com/plugin"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/tuoyuanai.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-24",
+    "logoLicenseNote": "Locally generated TA monogram for a community submission; it is not an official Tuoyuan AI mark.",
+    "homepageUrl": "https://tuoyuanai.com/plugin"
   }
 ]
