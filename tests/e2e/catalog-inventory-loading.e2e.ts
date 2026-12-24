@@ -1,18 +1,5 @@
-import fs from 'node:fs';
 import { connectAndWait, expect, test } from './fixtures';
-
-// Identify the real content chunk from the exact production visualizer data;
-// do not merely assert a filename convention or skip when it changes.
-const inventoryAssets = () => {
-  const stats = JSON.parse(fs.readFileSync('dist/.vite/bundle-stats.json', 'utf8')) as {
-    nodeMetas: Record<string, { id: string; moduleParts: Record<string, string> }>;
-  };
-  const assets = Object.values(stats.nodeMetas)
-    .filter(module => /\/src\/data\/catalogCapabilities\.json$/.test(module.id))
-    .flatMap(module => Object.keys(module.moduleParts).map(path => `/${path}`));
-  expect(assets.length).toBeGreaterThan(0);
-  return new Set(assets);
-};
+import { inventoryAssets } from './catalogInventoryAssets';
 
 test('Inspector connects and calls before loading observed catalog inventories; catalog search and profile load them on demand', async ({ page, externalRequests }) => {
   const assets = inventoryAssets();
