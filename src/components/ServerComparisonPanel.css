@@ -1,0 +1,39 @@
+.server-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+.server-comparison-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.server-comparison-facts dt {
+  margin-top: 0.75rem;
+}
+.server-comparison-facts dd, .server-comparison-inventory {
+  margin-bottom: 0.5rem;
+}
+.server-comparison-inventory {
+  padding-left: 1.25rem;
+}
+.server-comparison-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.server-comparison-suggestions li {
+  min-width: 0;
+  max-width: 100%;
+}
+.server-comparison-suggestions button {
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.server-comparison-link {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
