@@ -34,6 +34,29 @@ caches npm downloads, and installs and runs from its own action directory.
 Report artifacts are written into the caller's workspace, including on gate
 failure. Linux runners are recommended.
 
+## Validate a Playground test plan offline
+
+Export a deterministic test plan as JSON from the Playground. From a checkout
+with the project dependencies installed, check the file before committing it:
+
+```sh
+npm run mcptest -- plan validate docs/examples/echo-plan.json
+```
+
+Replace the [sample echo plan](examples/echo-plan.json) with your own JSON file.
+This checks the [v1 format](../public/schemas/test-plan/v1.schema.json) and
+Playground rules (including unique case IDs and matching tool names). It counts
+tools, cases, selection, saved/inferred write risks and redaction placeholders.
+Counts can overlap. Empty plans and plans with no selected cases are valid, but
+prove nothing about a server. Exit `0` means the file is valid; `3` means
+invalid input or usage. Input must be a regular UTF-8 JSON file, at most 1 MiB.
+
+No network, authentication, report publication or tool calls are involved.
+The plan's URL and schema references are not followed. Plan contents and tool
+names are not printed. A passing check does **not** establish that the current
+server implements the tools, that they are safe to call, or that assertions pass.
+The endpoint release gate below remains a separate command.
+
 ## Inputs
 
 | Input | Default | Meaning |
