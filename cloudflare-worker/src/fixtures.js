@@ -393,7 +393,7 @@ const errorResponseFor = (error, id) => {
   if (error instanceof FixtureRpcError) {
     return { status: error.httpStatus ?? 200, body: rpcError(id, error.code, error.message, error.data) };
   }
-  console.error('[fixtures] unexpected error', error);
+  console.error('[fixtures] unexpected error');
   return { status: 200, body: rpcError(id, -32603, 'Internal error') };
 };
 

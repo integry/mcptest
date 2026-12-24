@@ -28,8 +28,14 @@ name = "DISCOVERY_RATE_LIMITER"
 namespace_id = "3322"
 simple = { limit = 150, period = 60 }
 
+# Requests can carry private endpoint URLs or client-supplied headers. Keep
+# application diagnostics and aggregate Workers metrics, not invocation records.
+[observability]
+redact_query_string = true
+
 [observability.logs]
 enabled = true
+invocation_logs = false
 
 # Deploy to workers.dev subdomain
 # After deployment, the URL will be: https://cors-proxy-worker.livecart.workers.dev/

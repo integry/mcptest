@@ -2,6 +2,12 @@
 
 This guide explains how to deploy the MCPTest State API and CORS Proxy to Cloudflare Workers.
 
+## Worker diagnostics
+
+The checked-in state and proxy Worker configurations keep application logs enabled but turn off per-request invocation logs. Both also request query-string redaction: the proxy carries the MCP target URL in `?target=`. Use aggregate Worker metrics for request volume and errors, and the bounded auth, storage, limiter, OAuth and proxy failure messages for triage. Do not log saved state, caller IDs, credentials, endpoint URLs or raw exceptions.
+
+These settings apply when the relevant Worker is deployed. They do not remove previously retained data or change independently configured logs or exports. See [Cloudflare Workers Logs](https://developers.cloudflare.com/workers/observability/logs/workers-logs/#invocation-logs).
+
 ## Deployment Methods
 
 ### Method 1: Deploy from Cloudflare Dashboard (Recommended)
