@@ -20,7 +20,7 @@ stable exit codes, see the [headless release gate guide](docs/headless-release-g
 
 ## Embedding a badge
 
-Show that your MCP server has been tested by adding a badge to its README. Every report page and catalog server profile has a "Share and embed" section with ready-to-copy Markdown, HTML and reStructuredText snippets that link to the public report for the endpoint.
+Show that your MCP server has been tested by adding a badge to its README. Every report page and catalog server profile has a "Share and embed" section with ready-to-copy Markdown, HTML and reStructuredText snippets that link to the endpoint report or catalog profile.
 
 ```markdown
 [![Tested on mcptest.io](https://mcptest.io/badge/mcptest.svg)](https://mcptest.io/report/https%3A%2F%2Fexample.com%2Fmcp)
@@ -28,13 +28,13 @@ Show that your MCP server has been tested by adding a badge to its README. Every
 
 Replace the URL-encoded endpoint after `/report/` with your own. Result badges use the release decision vocabulary from the report: `ready.svg`, `review.svg`, `blocked.svg`, `unknown.svg` and `authorization-required.svg` under `https://mcptest.io/badge/`. These static badges record the result at the time you copied the snippet.
 
-Catalog servers can use a badge that follows the latest catalog validation instead:
+Catalog servers can use a distinct connection-probe badge that follows the latest bundled validation instead:
 
 ```markdown
-[![Tested on mcptest.io](https://mcptest.io/badge/server/context7.svg)](https://mcptest.io/servers/context7/)
+[![Catalog connection probe on mcptest.io](https://mcptest.io/badge/server/context7.svg)](https://mcptest.io/servers/context7/)
 ```
 
-The main worker serves `GET /badge/server/<catalog id>.svg` from validation data bundled at build time (`src/data/catalogValidation.json`), so a badge request never contacts the MCP server. Redeploy the worker after running `npm run validate-catalog` to publish new results. A negotiated session maps to `ready`, an authentication challenge to `authorization-required`, an offline endpoint to `blocked` and an inconclusive probe to `unknown`. Unknown ids return the neutral badge with HTTP 200, so an embed never shows a broken image. Run `npm run generate-badges` after changing `src/utils/badges.ts` to regenerate the static SVGs in `public/badge/`.
+The main worker serves `GET /badge/server/<catalog id>.svg` from validation data bundled at build time (`src/data/catalogValidation.json`), so a badge request never contacts the MCP server. Redeploy the worker after running `npm run validate-catalog` to publish new results. Catalog badges say “MCP negotiated”, “auth challenge”, “payment required”, “probe failed” or “inconclusive”, with the recorded UTC date. They say “stale probe” after 14 days (two weekly revalidation windows), and “no dated probe” when dated evidence is unavailable, including for unknown ids. Unknown ids still return HTTP 200 so an embed never shows a broken image. Negotiation does not establish tool access, correct results, client compatibility or release readiness; use the full report for those separate checks. On the catalog badge route, the `X-Badge-Result` header uses the new `catalog-*` values, with `X-Badge-Scope: catalog-connection-probe` and `X-Catalog-Checked-At` when dated. The public catalog MCP tools retain their legacy status filter values for compatibility: `ready` means negotiation completed, `blocked` means the probe failed, and `checkedAt` identifies the historical observation. Run `npm run generate-badges` after changing `src/utils/badges.ts` to regenerate the static SVGs in `public/badge/`.
 
 ## Catalog MCP server
 

@@ -2,6 +2,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { describe, expect, it } from 'vitest';
+import { getCatalogBadgePresentation, getBadgeTitle, getBadgeWidth, getStaticBadgeUrl } from '../src/utils/badges';
 import { parseServerUrl } from '../src/utils/urlUtils';
 import seoGenerator from './generate-seo-pages.js';
 import catalogPages from './content/catalogPages.js';
@@ -1007,19 +1008,22 @@ describe('generated server profile badge embed', () => {
     const html = renderServerHtml(indexHtml, server);
     expect(html).toContain('<h2 id="server-badge-embed-title">Share and embed</h2>');
     // Sized like the badge SVG, so the preview reserves its box before it loads.
-    expect(html).toContain('<img src="/badge/ready.svg" alt="mcptest.io: ready" width="110" height="20">');
+    const expected = getCatalogBadgePresentation(server);
+    expect(html).toContain(`<img src="${getStaticBadgeUrl(expected.variant, '')}" alt="${getBadgeTitle(expected.variant)}" width="${getBadgeWidth(expected.variant)}" height="20">`);
+    expect(html).toContain('not a release-readiness report');
+    expect(html).toContain(expected.checkedAt);
     expect(html).toContain(
-      '[![Tested on mcptest.io](https://mcptest.io/badge/server/context7.svg)](https://mcptest.io/servers/context7/)'
+      '[![Catalog connection probe on mcptest.io](https://mcptest.io/badge/server/context7.svg)](https://mcptest.io/servers/context7/)'
     );
     expect(html).toContain(
       '&lt;a href=&quot;https://mcptest.io/servers/context7/&quot;&gt;&lt;img src=&quot;https://mcptest.io/badge/server/context7.svg&quot;'
     );
-    expect(html).toContain('.. image:: https://mcptest.io/badge/server/context7.svg\n   :alt: Tested on mcptest.io\n   :target: https://mcptest.io/servers/context7/');
+    expect(html).toContain('.. image:: https://mcptest.io/badge/server/context7.svg\n   :alt: Catalog connection probe on mcptest.io\n   :target: https://mcptest.io/servers/context7/');
   });
 
-  it('previews the neutral badge for a server without a validation run', () => {
+  it('previews the undated probe badge for a server without a validation run', () => {
     const html = renderServerHtml(indexHtml, catalogServer('https://example.com/mcp', 'streamable-http'));
-    expect(html).toContain('<img src="/badge/mcptest.svg" alt="tested on: mcptest.io" width="130" height="20">');
+    expect(html).toContain(`<img src="/badge/catalog-not-checked.svg" alt="mcptest.io catalog: no dated probe" width="${getBadgeWidth('catalog-not-checked')}" height="20">`);
     expect(html).toContain('https://mcptest.io/badge/server/example-server.svg');
   });
 });
@@ -1086,7 +1090,7 @@ describe('content pages in the app shell (issue #405)', () => {
     expect(app.querySelector('.sidenav-group:first-child a.nav-link.active').getAttribute('href')).toBe('/catalog');
     expect(app.querySelector('.server-profile-logo img').getAttribute('width')).toBe('40');
     expect(app.querySelector('.server-profile-logo img').getAttribute('height')).toBe('40');
-    expect(app.querySelector('.badge-embed-preview img').getAttribute('width')).toBe('130');
+    expect(app.querySelector('.badge-embed-preview img').getAttribute('width')).toBe(String(getBadgeWidth('catalog-not-checked')));
   });
 
   it('defers the home page while keeping the endpoint editable', () => {

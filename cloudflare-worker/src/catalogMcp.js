@@ -49,7 +49,7 @@ const nullable = (type) => ({ type: [type, "null"] });
 const validationSchema = {
   type: "object",
   properties: {
-    status: { type: "string", enum: CATALOG_STATUSES },
+    status: { type: "string", enum: CATALOG_STATUSES, description: "Legacy catalog connection-probe status, not release readiness: ready means MCP negotiation completed, blocked means the probe failed. Check checkedAt for the age of this evidence." },
     checkedAt: { ...nullable("string"), description: "When the catalog validation run last checked the endpoint (ISO 8601)." },
   },
   required: ["status", "checkedAt"],
@@ -78,7 +78,7 @@ const searchCatalogTool = {
       properties: {
         query: { type: "string", maxLength: MAX_QUERY_LENGTH, description: "Search words, for example \"github issues\". Omit to list in catalog order." },
         category: { type: "string", minLength: 1, maxLength: MAX_CATEGORY_LENGTH, description: "Category name, case-insensitive, as returned by list_catalog_categories." },
-        status: { type: "string", enum: CATALOG_STATUSES, description: "Only servers whose latest validation had this result." },
+        status: { type: "string", enum: CATALOG_STATUSES, description: "Only servers whose recorded connection probe had this legacy result; ready means negotiation completed, not release readiness." },
         limit: { type: "integer", minimum: 1, maximum: MAX_SEARCH_LIMIT, description: `Maximum results (default ${DEFAULT_SEARCH_LIMIT}, at most ${MAX_SEARCH_LIMIT}).` },
       },
       additionalProperties: false,
