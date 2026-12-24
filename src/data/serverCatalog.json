@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "domains-public",
+    "name": "domains.fun public research",
+    "url": "https://public.domains.fun/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Estimate a public domain’s resale range in USD, explore potential buyer audiences and search published domain listings. The three tools are read-only and require no sign-in.",
+    "category": "Search",
+    "tags": [
+      "search",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://domains.fun/agents#public"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/domains-public.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-24",
+    "logoLicenseNote": "Locally generated DF monogram for a community submission; it is not an official domains.fun public research mark.",
+    "homepageUrl": "https://domains.fun/agents#public"
   }
 ]

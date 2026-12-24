@@ -60908,6 +60908,107 @@
       "items": []
     }
   },
+  "domains-public": {
+    "version": 1,
+    "observedAt": "2026-12-24T22:48:42.726Z",
+    "provenance": {
+      "testedEndpoint": "https://public.domains.fun/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 3,
+      "retainedCount": 3,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "appraise_domain",
+          "description": "Estimate one domain in USD from name features, available Sedo sales and standard renewal prices. Reported sales include prices and character counts without names. No DNS or ownership check. Estimates are not offers.",
+          "input": [
+            {
+              "name": "domain",
+              "type": "string",
+              "description": "One root domain, like example.com. Do not include a URL, path, email or private data.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "buyer_ideas",
+          "description": "Get plausible buyer categories, possible uses and what to check for one domain. No company lookup, paid report, contact information or outreach. These ideas do not indicate buyer interest.",
+          "input": [
+            {
+              "name": "domain",
+              "type": "string",
+              "description": "One root domain, like example.com. Do not include a URL, path, email or private data.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "find_listings",
+          "description": "Search current domains.fun marketplace names by keyword or extension. A null asking price means the seller invites offers. This is not a registrar availability check. No offer is submitted.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Part of a domain name, such as studio or .xyz. Omit to browse.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "partial",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "Domain appraisal",
+          "description": "Read-only range, midpoint, confidence, renewal reference and supporting evidence for one name."
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "complete",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "complete",
+      "observedCount": 1,
+      "retainedCount": 1,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "try_domain_research",
+          "description": "Try a public estimate and buyer ideas without a portfolio."
+        }
+      ]
+    }
+  },
   "domus-aedes": {
     "version": 1,
     "observedAt": "2026-12-07T19:44:41.534Z",
