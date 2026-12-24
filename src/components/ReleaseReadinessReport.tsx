@@ -237,9 +237,11 @@ const ReleaseReadinessReport: React.FC<ReleaseReadinessReportProps> = ({
         </div>
         <div className="release-decision-actions">
           {reportIsScored && (
-            <div className="release-score" aria-label={`Evaluation score ${report.finalScore} out of ${reportMaximum}`}>
+            <div className="release-score">
+              <span>Evaluation score</span>
               <strong>{report.finalScore} / {reportMaximum}</strong>
               <span>{Math.round(reportPercentage)}% · Grade {scoreGrade(reportPercentage)}</span>
+              <span>Scored checks, not release readiness.</span>
             </div>
           )}
           <div className="release-downloads" aria-label="Download report">

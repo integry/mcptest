@@ -30,12 +30,13 @@ import {
 } from '../utils/evaluation';
 import {
   createTestedServerHistoryEntry,
+  getReleaseVerdictLabel,
   getTestedServerResultLabel,
   type TestedServerHistoryEntry,
   upsertTestedServerHistoryEntry,
 } from '../utils/reportPresentation';
 import { getStoredOAuthTrace, type OAuthTraceV1 } from '../utils/oauthTrace';
-import { createObservedServerFacts } from '../utils/releaseReadiness';
+import { createObservedServerFacts, type ReleaseReadinessStatus } from '../utils/releaseReadiness';
 import { SERVICE_PAGE_ENABLED } from '../servicePage/buildFlag';
 import { trackEvent, trackOAuthFlow } from '../utils/analytics';
 import { getReportGeneratedParams } from '../utils/reportAnalytics';
@@ -362,8 +363,8 @@ const ReportView: React.FC = () => {
     });
   };
 
-  const addOrUpdateServer = useCallback((reportData: EvaluationReport) => {
-    const newServer = createTestedServerHistoryEntry(reportData);
+  const addOrUpdateServer = useCallback((reportData: EvaluationReport, releaseStatus?: ReleaseReadinessStatus) => {
+    const newServer = createTestedServerHistoryEntry(reportData, Date.now(), releaseStatus);
     setTestedServers((currentServers) => {
       const updatedServers = upsertTestedServerHistoryEntry(currentServers, newServer);
       localStorage.setItem('mcpTestedServers', JSON.stringify(updatedServers));
@@ -453,8 +454,10 @@ const ReportView: React.FC = () => {
         setOAuthTrace(evaluationTrace);
       }
       trackEvent('report_generated', getReportGeneratedParams(reportData, evaluationTrace, 'report_page'));
+      let releaseStatus: ReleaseReadinessStatus | undefined;
       try {
         const snapshot = createReportSnapshot(reportData, evaluationTrace);
+        releaseStatus = snapshot.report.releaseDecision?.status;
         setReportSnapshots(storeReportSnapshot(snapshot, localStorage));
         setHistoryError(null);
       } catch (snapshotError) {
@@ -462,7 +465,7 @@ const ReportView: React.FC = () => {
         setHistoryError('This report completed, but its local snapshot could not be saved. Browser storage may be full or unavailable.');
       }
       
-      addOrUpdateServer(reportData);
+      addOrUpdateServer(reportData, releaseStatus);
       if (resolveEvaluationOutcome(reportData) !== 'authorization-required' || isProxyAuthenticationRequired(reportData)) {
         pendingSavedPlanRef.current = null;
       }
@@ -751,7 +754,7 @@ const ReportView: React.FC = () => {
                   >
                     <div className="fw-bold">{server.url}</div>
                     <small className="text-muted">
-                      {getTestedServerResultLabel(server)}. Tested {new Date(server.timestamp).toLocaleString()}
+                      {getTestedServerResultLabel(server)} · {getReleaseVerdictLabel(server.releaseStatus)}. Tested {new Date(server.timestamp).toLocaleString()}
                     </small>
                   </button>
                   <button
