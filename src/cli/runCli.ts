@@ -71,6 +71,7 @@ const HELP = `mcptest headless release gate
 
 Usage:
   npm run mcptest -- [options] <endpoint...>
+  npm run mcptest -- plan validate <local-plan.json>  Validate a saved plan offline; no cases run.
 
 Endpoint options:
   --endpoints-env <name>       Read newline-delimited endpoints from an environment variable
