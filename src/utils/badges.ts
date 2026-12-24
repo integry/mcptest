@@ -123,7 +123,7 @@ export const getCatalogBadgePresentation = (
   const freshForMs = Math.max(0, CATALOG_BADGE_FRESHNESS_MS - (now - timestamp));
   const recordedOutcome = evidence?.catalogProbeOutcome;
   const outcome = typeof recordedOutcome === 'string' && recordedOutcome !== 'catalog-not-checked'
-    && recordedOutcome.startsWith('catalog-') && Object.hasOwn(BADGE_DEFINITIONS, recordedOutcome)
+    && recordedOutcome.startsWith('catalog-') && Object.prototype.hasOwnProperty.call(BADGE_DEFINITIONS, recordedOutcome)
     ? recordedOutcome : getCatalogProbeOutcome(evidence);
   const variant = freshForMs === 0 ? 'catalog-stale' : outcome;
   return { variant, checkedAt, freshForMs };
