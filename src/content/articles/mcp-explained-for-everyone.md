@@ -33,6 +33,8 @@ MCP stands for Model Context Protocol. It is a shared set of rules that lets an 
 
 Anthropic published MCP in November 2024 as an open standard. In December 2025 Anthropic donated it to the Agentic AI Foundation, part of the Linux Foundation. ChatGPT, Gemini, Microsoft Copilot, Cursor and Visual Studio Code all support it.
 
+Want to see exactly what a client sends to a server? The [first tool call lab](/learn/first-tool-call-lab) lets you try two fixed examples with our test fixture, no account or model required.
+
 ## The problem MCP solves
 
 A chat assistant on its own only knows what it learned during training and what you paste into the conversation. It cannot see today's meeting list, read a file in your company drive, or file a ticket.
