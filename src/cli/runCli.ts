@@ -71,6 +71,7 @@ const HELP = `mcptest headless release gate
 
 Usage:
   npm run mcptest -- [options] <endpoint...>
+  npm run mcptest -- plan validate <local-plan.json>  Validate a saved plan offline; no cases run.
 
 Endpoint options:
   --endpoints-env <name>       Read newline-delimited endpoints from an environment variable
@@ -262,6 +263,16 @@ export const parseReleaseGateArgs = (
       endpoints: [], outputDir, format, policy: { failOnResults, failOnSeverity }, quiet,
       help, contextCostTop, consumedSecretEnvironmentVariables: [],
     };
+  }
+  // The offline command is dispatched before release-gate parsing. If its
+  // reserved bare words arrive as positional endpoints after release options,
+  // fail closed rather than treating the plan filename as another target.
+  // Inspect the parsed positionals, not raw argv: option values and endpoint
+  // environment variables are legitimate data, not subcommands.
+  if (positionalEndpoints.some((argument, index) => argument === 'plan' && positionalEndpoints[index + 1] === 'validate')) {
+    throw new ReleaseGateConfigurationError(
+      'Invalid command order. Run mcptest plan validate <local-plan.json> without release-gate options. Use explicit URLs for endpoints named plan or validate.'
+    );
   }
   if (bearerEnvironment && apiKeyEnvironment) {
     throw new ReleaseGateConfigurationError(
