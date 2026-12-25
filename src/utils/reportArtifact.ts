@@ -1,4 +1,5 @@
 import { canonicalKey, isSensitiveQueryKey } from './urlUtils';
+import { REDACTED_VALUE } from './redactionMarker';
 import { z } from 'zod';
 import packageJson from '../../package.json';
 import type { CompatibilityMatrixV1 } from '../compatibility';
@@ -27,7 +28,7 @@ import { documentedEvidenceIdFor, isCanonicalReferenceUrl, referenceUrlFor, tool
 
 export const REPORT_SCHEMA_VERSION = '2.0.0' as const;
 export const REPORT_SCHEMA_URL = 'https://mcptest.io/schemas/report/v2.schema.json' as const;
-export const REDACTED_VALUE = '[REDACTED]' as const;
+export { REDACTED_VALUE } from './redactionMarker';
 
 const SCORE_PERCENTAGE_TOLERANCE = 1e-9;
 const MAX_REDACTION_PASSES = 8;
