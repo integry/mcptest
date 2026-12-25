@@ -75929,5 +75929,31 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "deedarc",
+    "name": "DeedArc MCP Server",
+    "url": "https://mcp.deedarc.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Remote MCP server for UK bridging finance with indicative quotes, scenario calculations and borrower/lender deal workflows. Public tools cover quotes, contact and general scenarios; OAuth role checks protect deal-specific operations.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://deedarc.com/mcp/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/deedarc.svg",
+    "logoSourceUrl": "https://deedarc.com/brand/deedarc-crown-arch-icon.svg",
+    "logoSourceKind": "official-brand",
+    "logoRetrievedAt": "2026-12-25",
+    "logoLicenseNote": "DeedArc MCP Server mark from the publisher's brand asset page on deedarc.com, as stated by the submitter; trademark rights remain with the publisher.",
+    "homepageUrl": "https://deedarc.com/mcp/"
   }
 ]

@@ -10227,6 +10227,86 @@
       "items": []
     }
   },
+  "deedarc": {
+    "observedAt": "2026-12-25T14:28:37.906Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 20,
+      "retainedCount": 20,
+      "items": [
+        {
+          "name": "ask_deal"
+        },
+        {
+          "name": "calculate_deal_scenario"
+        },
+        {
+          "name": "calculate_scenario"
+        },
+        {
+          "name": "compare_proposals"
+        },
+        {
+          "name": "get_case_answers"
+        },
+        {
+          "name": "get_deal_chat"
+        },
+        {
+          "name": "get_deal_status"
+        },
+        {
+          "name": "get_deedarc_contact"
+        },
+        {
+          "name": "get_evidence_checklist"
+        },
+        {
+          "name": "get_indicative_quote"
+        },
+        {
+          "name": "get_intake_answers"
+        },
+        {
+          "name": "get_sharing_history"
+        },
+        {
+          "name": "get_support_receipt"
+        },
+        {
+          "name": "list_deal_files"
+        },
+        {
+          "name": "list_deal_updates"
+        },
+        {
+          "name": "list_deals"
+        },
+        {
+          "name": "open_deal_source"
+        },
+        {
+          "name": "prepare_support_message"
+        },
+        {
+          "name": "save_case_answers"
+        },
+        {
+          "name": "save_intake_answers"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "deel": {
     "observedAt": "2026-12-07T19:42:26.720Z",
     "authentication": "unauthenticated",
