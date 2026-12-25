@@ -56322,6 +56322,532 @@
       "items": []
     }
   },
+  "deedarc": {
+    "version": 1,
+    "observedAt": "2026-12-25T14:28:37.906Z",
+    "provenance": {
+      "testedEndpoint": "https://mcp.deedarc.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 20,
+      "retainedCount": 20,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "ask_deal",
+          "description": "Ask a private question about case facts, selected file editions or all permitted files. Use continue with an authorised parent turn for follow-ups. For an exact retry reuse the same message ID. Save one private turn. At the history limit this can displace an older turn. Ask only at the user’s request and respect the client’s write confirmation.",
+          "input": [
+            {
+              "name": "case_revision",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "conversation_position",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "deal",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "evidence",
+              "type": "object",
+              "required": true
+            },
+            {
+              "name": "message_id",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "parent_turn",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "question",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "calculate_deal_scenario",
+          "description": "Use only a current, unsubmitted indicative quote with a single advance. For a submitted case, use calculate_scenario with the repayment amount and due date the user supplies. A hypothetical first draw date sets the repayment deadline only. No changes are saved. Use whole pounds expressed in GBP pence. For two alternatives enter sale proceeds and refinance proceeds separately. Never add them together. A negative balance is a shortfall.",
+          "input": [
+            {
+              "name": "case_revision",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "deal",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "draw_date",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "net_proceeds_pence",
+              "type": "integer",
+              "required": true
+            },
+            {
+              "name": "proceeds_date",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "refinance_date",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "refinance_pence",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "calculate_scenario",
+          "description": "Use your own repayment amount and due date for a hypothetical check. This does not generate a quote. Use whole pounds expressed in GBP pence. For two alternatives enter sale proceeds and refinance proceeds separately. Never add them together. A negative balance is a shortfall.",
+          "input": [
+            {
+              "name": "due",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "net_proceeds_pence",
+              "type": "integer",
+              "required": true
+            },
+            {
+              "name": "proceeds_date",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "refinance_date",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "refinance_pence",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "repayment_pence",
+              "type": "integer",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "compare_proposals",
+          "description": "Compare written proposals against the submitted details. Show the summary, dates and checks with the amounts in GBP pence. Missing costs are unknown. This does not select a lender. The funding_deadline field can be a target. Treat it as contractual only when the case explicitly says so.",
+          "input": [
+            {
+              "name": "deal",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_case_answers",
+          "description": "Read the permitted draft answers and current entry version. Only fields listed in allowed_fields can change. Use whole pounds (GBP) for cash, value and payoff. For example, enter 350000 for £350,000.",
+          "input": [
+            {
+              "name": "deal",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_deal_chat",
+          "description": "Read the permitted range of your own conversation, or refresh one turn without pagination.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "deal",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "turn",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_deal_status",
+          "description": "Check the current stage, who should act, relevant dates and any blocker. Only use the returned destination when available. The funding_deadline field can be a target. Treat it as contractual only when the case explicitly says so.",
+          "input": [
+            {
+              "name": "deal",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_deedarc_contact",
+          "description": "Look up DeedArc’s verified phone number, contact form and privacy details without signing in. No message is sent.",
+          "outputSchema": true
+        },
+        {
+          "name": "get_evidence_checklist",
+          "description": "Read your borrower checklist. A complete item records coverage on DeedArc. Lenders still check the evidence.",
+          "input": [
+            {
+              "name": "deal",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_indicative_quote",
+          "description": "Start with review, even for partial facts. DeedArc is the broker. The bridging lender takes the charge. Ask the next missing question. Include propertyCheck.priority only when propertyCheck.mortgage is \"other\". All money is in GBP pence. cash_pence is the net cash requested. The gross loan ranges from £50,000 to £50,000,000, including debt repaid and financed charges. Each lender sets its own limits. Before pricing, show no estimated rates, costs, LTV or other borrowing ratios. Never divide cash by the value or purchase price. Show the review and ask for confirmation. Keep the review ID privat",
+          "input": [
+            {
+              "name": "agreed_price_pence",
+              "description": "For a purchase only. Omit if unanswered. Use null if unknown.",
+              "required": false
+            },
+            {
+              "name": "companyFormation",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "deadline",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "deadlineBasis",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "deal",
+              "type": "object",
+              "required": false
+            },
+            {
+              "name": "debtMaturity",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "exitProceedsDate",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "intent",
+              "type": "string",
+              "description": "Defaults to review. Price only after showing and confirming the reviewed answers.",
+              "required": false
+            },
+            {
+              "name": "proceeds_pence",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "redemptionAsOf",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "review_id",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_intake_answers",
+          "description": "Read the permitted draft answers and current entry version. Only fields listed in allowed_fields can change. Use whole pounds (GBP) for cash, value and payoff. For example, enter 350000 for £350,000.",
+          "outputSchema": true
+        },
+        {
+          "name": "get_sharing_history",
+          "description": "Read sharing permissions by lender number and case revision. Permission alone does not confirm delivery. A missing opening date cannot establish whether a lender opened the pack.",
+          "input": [
+            {
+              "name": "deal",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "get_support_receipt",
+          "description": "Check receipt for your own support request on this connection. Only received confirms intake. The team replies by email.",
+          "input": [
+            {
+              "name": "message",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "list_deal_files",
+          "description": "List the files you can use on one deal. Each handle refers to a particular edition. Check all pages. If several files match, show the labels, sources and dates and ask the user to choose before reading a file. Never choose by list order.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "deal",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "list_deal_updates",
+          "description": "Read the newest updates visible to you. Use next_cursor with the same limit for older entries. This does not mark updates as read.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "deal",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "list_deals",
+          "description": "Find permitted deals by reference, stage, responsible party or task due date in UK local time. If several deals match, show the references and ask the user to choose before opening files or saving a question. Never assume the first match. The funding_deadline field can be a target. Treat it as contractual only when the case explicitly says so.",
+          "input": [
+            {
+              "name": "cursor",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "due_date",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "intent",
+              "type": "string",
+              "description": "Omit to browse. For questions choose facts, cited_facts, selected files or all permitted files. Use updates for the latest case update or desk_terms for the lender’s own terms. Borrowers can choose checklist for missing evidence, sharing for pack openings, proposals for funding or comparison, or funding_and_sharing only when asking about both. Append _follow_up for a conversation. For reading alone use the matching history option. Only choose a with_draft variant if the borrower asks to include their saved draft. After consent repeat this list and reselect current handles.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "reference",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "responsible_party",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "stage",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "open_deal_source",
+          "description": "Check a permitted passage supporting one answer. Opening the protected source on DeedArc requires sign-in.",
+          "input": [
+            {
+              "name": "deal",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "turn",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "prepare_support_message",
+          "description": "Only on request, start with an empty object or just the chosen intent to obtain a key. Then give the key, topic and plain message. Leave out financial records, credentials, private links, transcripts and other people’s details. Create a temporary, editable draft. Nothing is sent to staff. Review and send the message yourself on deedarc.com.",
+          "input": [
+            {
+              "name": "deal",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "idempotency_key",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "intent",
+              "type": "string",
+              "description": "Only when requesting a key. Include receipt access, a selected deal or both on this connection.",
+              "required": false
+            },
+            {
+              "name": "message",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "topic",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "save_case_answers",
+          "description": "Read the draft first. Use its entry_version and only the requested changes to allowed_fields. Use whole pounds (GBP) for cash, value and payoff. For example, enter 350000 for £350,000. Generate a fresh idempotency key and reuse it only for the identical request. After a conflict read the draft again. Prepare a temporary review. This does not submit a case, contact lenders or recalculate a quote. Show the review link to the borrower. They must compare the old and new answers and choose Save on DeedArc. Only saved confirms a change.",
+          "input": [
+            {
+              "name": "changes",
+              "type": "object",
+              "required": true
+            },
+            {
+              "name": "deal",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "entry_version",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "idempotency_key",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "save_intake_answers",
+          "description": "Read the draft first. Use its entry_version and only the requested changes to allowed_fields. Use whole pounds (GBP) for cash, value and payoff. For example, enter 350000 for £350,000. Generate a fresh idempotency key and reuse it only for the identical request. After a conflict read the draft again. Prepare a temporary review. This does not submit a case, contact lenders or recalculate a quote. Show the review link to the borrower. They must compare the old and new answers and choose Save on DeedArc. Only saved confirms a change.",
+          "input": [
+            {
+              "name": "changes",
+              "type": "object",
+              "required": true
+            },
+            {
+              "name": "entry_version",
+              "type": "string",
+              "required": true
+            },
+            {
+              "name": "idempotency_key",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "deel": {
     "version": 1,
     "observedAt": "2026-12-07T19:42:26.720Z",

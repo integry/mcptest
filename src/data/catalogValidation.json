@@ -21431,5 +21431,20 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://globalreferenceframework.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://globalreferenceframework.com/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "deedarc",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-25T14:28:38.217Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.deedarc.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://mcp.deedarc.com/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://deedarc.com"
+    ]
   }
 ]
