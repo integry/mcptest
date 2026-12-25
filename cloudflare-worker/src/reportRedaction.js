@@ -23,6 +23,8 @@
 // On an artifact the app produced the transform is the identity, so published
 // content hashes, permalinks and diffs are unchanged by it.
 
+import { outputShapeAsSchema, reconcileToolContractEvidence, redactToolContractEvidence } from '../../src/utils/toolContractEvidence.ts';
+
 export const REDACTED_VALUE = '[REDACTED]';
 export const MAX_REDACTION_PASSES = 8;
 export const MAX_URL_REDACTION_DEPTH = 4;
@@ -1146,6 +1148,16 @@ const redactObjectEntries = (value, path, inputSchemaSanitized) => {
 };
 
 const redactReportValueAtPath = (value, key, path, inputSchemaSanitized = false) => {
+  if (key === 'toolContractEvidence' && path.length === 2 && path[0] === 'toolSurfaceAnalysis') {
+    return redactToolContractEvidence(
+      value,
+      name => redactReportString(name) === name,
+      shape => {
+        const schema = outputShapeAsSchema(shape);
+        return sameReportValue(schema, redactReportValueAtPath(schema, 'inputSchema', ['toolDefinitions', 'inputSchema']));
+      },
+    );
+  }
   if (key && isToolInputSchemaRedactedValue(key, path)) return REDACTED_VALUE;
   if (key && isSensitiveQueryKey(key) && isToolInputSchemaPropertyDeclaration(key, path)) return REDACTED_VALUE;
   if (key
@@ -1174,6 +1186,11 @@ const redactReportValueAtPath = (value, key, path, inputSchemaSanitized = false)
     const redactedObject = redactObjectEntries(value, path, inputSchemaSanitized);
     if (key === 'toolDefinitions' && path.includes('toolSurfaceAnalysis') && !sameReportValue(value, redactedObject)) {
       return { ...redactedObject, status: 'partial', namesComplete: retainedToolNamesAreComplete(value, redactedObject) };
+    }
+    if (key === 'toolSurfaceAnalysis' && path.length === 1 && redactedObject.toolContractEvidence !== undefined) {
+      redactedObject.toolContractEvidence = reconcileToolContractEvidence(
+        redactedObject.toolContractEvidence, redactedObject.metrics, redactedObject.toolDefinitions,
+      );
     }
     const { toolDefinitions, fingerprint } = redactedObject;
     if (key === 'toolSurfaceAnalysis' && isSchemaObject(toolDefinitions) && toolDefinitions.status === 'partial'

@@ -310,6 +310,210 @@
         "documentationUrl": { "type": "string" }
       }
     },
+    "toolContractIdentifier": {
+      "type": "string",
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._/-]*$"
+    },
+    "toolOutputType": {
+      "enum": ["array", "boolean", "integer", "null", "number", "object", "string"]
+    },
+    "toolOutputShapeFields": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "oneOf": [
+            { "$ref": "#/$defs/toolOutputType" },
+            { "type": "array", "minItems": 1, "maxItems": 7, "items": { "$ref": "#/$defs/toolOutputType" } }
+          ]
+        },
+        "required": {
+          "type": "array", "maxItems": 32,
+          "items": { "$ref": "#/$defs/toolContractIdentifier" }
+        },
+        "additionalProperties": { "type": "boolean" }
+      }
+    },
+    "toolOutputProperty": {
+      "type": "object", "additionalProperties": false, "required": ["name", "schema"],
+      "properties": {
+        "name": { "$ref": "#/$defs/toolContractIdentifier" },
+        "schema": true
+      }
+    },
+    "toolOutputShape": {
+      "$comment": "Finite depth 0 through 8, matching projectShape. Never use a recursive reference on untrusted report bodies.",
+      "allOf": [{ "$ref": "#/$defs/toolOutputShapeFields" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "properties": { "type": "array", "maxItems": 32, "items": {
+          "allOf": [{ "$ref": "#/$defs/toolOutputProperty" }],
+          "properties": { "schema": { "$ref": "#/$defs/toolOutputShapeDepth1" } }
+        } },
+        "items": { "$ref": "#/$defs/toolOutputShapeDepth1" }
+      }
+    },
+    "toolOutputShapeDepth1": {
+      "allOf": [{ "$ref": "#/$defs/toolOutputShapeFields" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "properties": { "type": "array", "maxItems": 32, "items": {
+          "allOf": [{ "$ref": "#/$defs/toolOutputProperty" }],
+          "properties": { "schema": { "$ref": "#/$defs/toolOutputShapeDepth2" } }
+        } },
+        "items": { "$ref": "#/$defs/toolOutputShapeDepth2" }
+      }
+    },
+    "toolOutputShapeDepth2": {
+      "allOf": [{ "$ref": "#/$defs/toolOutputShapeFields" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "properties": { "type": "array", "maxItems": 32, "items": {
+          "allOf": [{ "$ref": "#/$defs/toolOutputProperty" }],
+          "properties": { "schema": { "$ref": "#/$defs/toolOutputShapeDepth3" } }
+        } },
+        "items": { "$ref": "#/$defs/toolOutputShapeDepth3" }
+      }
+    },
+    "toolOutputShapeDepth3": {
+      "allOf": [{ "$ref": "#/$defs/toolOutputShapeFields" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "properties": { "type": "array", "maxItems": 32, "items": {
+          "allOf": [{ "$ref": "#/$defs/toolOutputProperty" }],
+          "properties": { "schema": { "$ref": "#/$defs/toolOutputShapeDepth4" } }
+        } },
+        "items": { "$ref": "#/$defs/toolOutputShapeDepth4" }
+      }
+    },
+    "toolOutputShapeDepth4": {
+      "allOf": [{ "$ref": "#/$defs/toolOutputShapeFields" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "properties": { "type": "array", "maxItems": 32, "items": {
+          "allOf": [{ "$ref": "#/$defs/toolOutputProperty" }],
+          "properties": { "schema": { "$ref": "#/$defs/toolOutputShapeDepth5" } }
+        } },
+        "items": { "$ref": "#/$defs/toolOutputShapeDepth5" }
+      }
+    },
+    "toolOutputShapeDepth5": {
+      "allOf": [{ "$ref": "#/$defs/toolOutputShapeFields" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "properties": { "type": "array", "maxItems": 32, "items": {
+          "allOf": [{ "$ref": "#/$defs/toolOutputProperty" }],
+          "properties": { "schema": { "$ref": "#/$defs/toolOutputShapeDepth6" } }
+        } },
+        "items": { "$ref": "#/$defs/toolOutputShapeDepth6" }
+      }
+    },
+    "toolOutputShapeDepth6": {
+      "allOf": [{ "$ref": "#/$defs/toolOutputShapeFields" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "properties": { "type": "array", "maxItems": 32, "items": {
+          "allOf": [{ "$ref": "#/$defs/toolOutputProperty" }],
+          "properties": { "schema": { "$ref": "#/$defs/toolOutputShapeDepth7" } }
+        } },
+        "items": { "$ref": "#/$defs/toolOutputShapeDepth7" }
+      }
+    },
+    "toolOutputShapeDepth7": {
+      "allOf": [{ "$ref": "#/$defs/toolOutputShapeFields" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "properties": { "type": "array", "maxItems": 32, "items": {
+          "allOf": [{ "$ref": "#/$defs/toolOutputProperty" }],
+          "properties": { "schema": { "$ref": "#/$defs/toolOutputShapeDepth8" } }
+        } },
+        "items": { "$ref": "#/$defs/toolOutputShapeDepth8" }
+      }
+    },
+    "toolOutputShapeDepth8": {
+      "allOf": [{ "$ref": "#/$defs/toolOutputShapeFields" }],
+      "unevaluatedProperties": false,
+      "properties": {
+        "properties": { "type": "array", "maxItems": 0 },
+        "items": false
+      }
+    },
+    "toolContractEvidence": {
+      "type": "object",
+      "description": "Bounded structural output and annotation evidence. Missing means unknown; partial is not proof of compatibility.",
+      "additionalProperties": false,
+      "required": ["version", "status", "tools"],
+      "properties": {
+        "version": { "const": 1 },
+        "status": { "enum": ["complete", "partial", "unavailable"] },
+        "tools": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "output", "behavior"],
+            "properties": {
+              "name": { "$ref": "#/$defs/toolContractIdentifier" },
+              "output": {
+                "oneOf": [
+                  {
+                    "type": "object", "additionalProperties": false, "required": ["status", "schema"],
+                    "properties": {
+                      "status": { "const": "observed" },
+                      "schema": { "allOf": [{ "$ref": "#/$defs/toolOutputShape" }, { "properties": { "type": { "const": "object" } } }] }
+                    }
+                  },
+                  {
+                    "type": "object", "additionalProperties": false, "required": ["status"],
+                    "properties": { "status": { "enum": ["absent", "unknown", "truncated"] } }
+                  }
+                ]
+              },
+              "behavior": {
+                "oneOf": [
+                  {
+                    "type": "object", "additionalProperties": false, "required": ["status", "hints"],
+                    "properties": {
+                      "status": { "const": "observed" },
+                      "hints": {
+                        "type": "object", "additionalProperties": false,
+                        "properties": {
+                          "readOnlyHint": { "type": "boolean" },
+                          "destructiveHint": { "type": "boolean" },
+                          "idempotentHint": { "type": "boolean" },
+                          "openWorldHint": { "type": "boolean" }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object", "additionalProperties": false, "required": ["status"],
+                    "properties": { "status": { "const": "unknown" } }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "unavailable" } } },
+          "then": { "properties": { "tools": { "maxItems": 0 } } }
+        },
+        {
+          "if": { "properties": { "status": { "const": "complete" } } },
+          "then": { "properties": { "tools": { "items": {
+            "properties": {
+              "output": { "properties": { "status": { "enum": ["observed", "absent"] } } },
+              "behavior": { "properties": { "status": { "const": "observed" } } }
+            }
+          } } } }
+        }
+      ]
+    },
     "toolSurfaceAnalysis": {
       "type": "object",
       "required": ["version", "metrics", "fingerprint", "findings", "findingCount", "interpretation"],
@@ -401,6 +605,7 @@
             }
           }
         },
+        "toolContractEvidence": { "$ref": "#/$defs/toolContractEvidence" },
         "contextCost": { "$ref": "#/$defs/toolContextCost" },
         "findingCount": { "type": "number", "minimum": 0 },
         "interpretation": { "type": "string" }

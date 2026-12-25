@@ -175,6 +175,47 @@ export interface ToolAnnotationSummaryV1 {
   tools: ToolAnnotationRecordV1[];
 }
 
+/** Exact, bounded structural evidence for the supported output schema subset.
+ * This is not a raw JSON Schema or a promise of tool behavior. */
+export type ContractJsonType = 'array' | 'boolean' | 'integer' | 'null' | 'number' | 'object' | 'string';
+
+export interface OutputSchemaShapeV1 {
+  type: ContractJsonType | ContractJsonType[];
+  /** Records avoid putting untrusted property names in artifact object keys. */
+  properties?: { name: string; schema: OutputSchemaShapeV1 }[];
+  required?: string[];
+  items?: OutputSchemaShapeV1;
+  additionalProperties?: boolean;
+}
+
+export type OutputSchemaEvidenceV1 =
+  | { status: 'observed'; schema: OutputSchemaShapeV1 }
+  | { status: 'absent' | 'unknown' | 'truncated' };
+
+export type ToolBehaviorEvidenceV1 =
+  | { status: 'observed'; hints: {
+    readOnlyHint?: boolean;
+    destructiveHint?: boolean;
+    idempotentHint?: boolean;
+    openWorldHint?: boolean;
+  } }
+  | { status: 'unknown' };
+
+export interface ToolContractRecordV1 {
+  name: string;
+  output: OutputSchemaEvidenceV1;
+  behavior: ToolBehaviorEvidenceV1;
+}
+
+export interface ToolContractEvidenceV1 {
+  version: 1;
+  /** Complete means exact tool identities, all supported output schemas (or
+   * known absence), and all four standard hints observed including omissions.
+   * Partial/unavailable must not establish contract compatibility. */
+  status: 'complete' | 'partial' | 'unavailable';
+  tools: ToolContractRecordV1[];
+}
+
 export type ToolSurfaceFindingsBySeverityV1 = Record<
   ToolSurfaceSeverity,
   ToolSurfaceFindingV1[]
@@ -187,6 +228,8 @@ export interface ToolSurfaceAnalysisV1 {
   toolDefinitions: ToolDefinitionSnapshotSetV1;
   /** Absent in analyses recorded before annotation metadata was kept. */
   toolAnnotations?: ToolAnnotationSummaryV1;
+  /** Optional v1 evidence; missing in earlier artifacts means unknown. */
+  toolContractEvidence?: ToolContractEvidenceV1;
   /** Per-tool and per-parameter breakdown; absent from reports made before it existed. */
   contextCost?: ToolContextCostV1;
   findings: ToolSurfaceFindingsBySeverityV1;
