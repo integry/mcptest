@@ -12,9 +12,11 @@
  *
  * Pure (no DOM, no import.meta.env): vite.config.mjs and
  * scripts/generate-seo-pages.js pass their env in, and the browser reads the
- * build's values through ./buildFlag.ts.
+ * build's values through ./runtimeConfig.ts only on the service page.
  */
 import { extendCsp, resolveSiteAssistantConfig, transformCspMeta, type SiteAssistantConfig } from '../siteAssistant/config.mts';
+import { isServicePageFlagOn } from './flag.mts';
+export { isServicePageFlagOn } from './flag.mts';
 
 export const SERVICE_PAGE_PATH = '/mcp-server-development';
 
@@ -32,8 +34,6 @@ export interface ServicePageConfig {
 }
 
 export const SERVICE_PAGE_OFF: ServicePageConfig = { enabled: false, serviceApi: null, quoteAssistant: null };
-
-export const isServicePageFlagOn = (value: string | undefined): boolean => value?.trim() === 'true';
 
 /**
  * The service API base URL, or null when it is not a usable one: https only,

@@ -1,0 +1,127 @@
+.tool-call-lab {
+  background: var(--card-bg);
+  padding: clamp(var(--space-3), 3vw, var(--space-6));
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.lab-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.tool-call-lab .lab-header h3 { margin-top: var(--space-2); }
+.lab-header > div { flex: 1 1 15rem; min-width: 0; }
+.lab-kicker {
+  display: block;
+  font-family: var(--font-family-mono);
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+  font-weight: var(--weight-semibold);
+}
+.lab-progress {
+  font-family: var(--font-family-mono);
+  font-size: var(--text-xs);
+  color: var(--accent-text);
+  background: var(--accent-wash);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-2);
+}
+.lab-notice {
+  background: var(--card-bg-secondary);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-3);
+}
+.lab-step {
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--space-4);
+  margin-top: var(--space-4);
+}
+.tool-call-lab .lab-step > h3 { margin-top: 0; }
+.lab-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  background: var(--accent-wash);
+  color: var(--accent-text);
+  border-radius: var(--border-radius-sm);
+  font-family: var(--font-family-mono);
+  font-size: var(--text-sm);
+  margin-right: var(--space-2);
+}
+.lab-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.tool-call-lab .lab-status { color: var(--text-muted); margin-top: var(--space-3); }
+.tool-call-lab .lab-error { color: var(--danger-color); margin-top: var(--space-3); }
+.lab-wire-grid, .lab-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: var(--space-3);
+}
+.lab-panel, .lab-choice {
+  min-width: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: var(--space-3);
+  background: var(--card-bg);
+}
+.lab-panel p, .lab-choice p { margin-bottom: var(--space-2); }
+.lab-code {
+  background: var(--card-bg-secondary);
+  color: var(--text-color);
+  font-family: var(--font-family-mono);
+  font-size: var(--code-font-size);
+  line-height: var(--code-line-height);
+  padding: var(--space-3);
+  margin: var(--space-2) 0;
+  border-radius: var(--code-radius);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 20rem;
+  overflow-y: auto;
+  min-width: 0;
+}
+.lab-wire {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  padding: var(--space-2) var(--space-3);
+  margin: var(--space-3) 0;
+}
+.lab-wire summary { cursor: pointer; font-weight: var(--weight-semibold); }
+.lab-wire-grid > div { min-width: 0; }
+.lab-choice { cursor: pointer; }
+.lab-choice--selected {
+  background: var(--accent-wash);
+  border-color: var(--input-focus-border);
+}
+.lab-choice-label, .lab-prediction {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+.lab-choice-label input, .lab-prediction input { accent-color: var(--primary-color); flex-shrink: 0; }
+.lab-choice-args {
+  display: block;
+  background: var(--card-bg-secondary);
+  padding: var(--space-2);
+  margin: var(--space-2) 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.lab-choice-note { color: var(--text-muted); font-size: var(--text-xs); }
+.lab-predictions { margin-top: var(--space-4); }
+.tool-call-lab legend { font-size: var(--text-md); font-weight: var(--weight-semibold); }
+.lab-prediction { padding: var(--space-2) 0; cursor: pointer; }
+.tool-call-lab fieldset:disabled label { cursor: default; }
+.lab-observation {
+  margin-top: var(--space-3);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  background: var(--card-bg-secondary);
+  padding: var(--space-3);
+}
+.lab-observation > strong { display: block; margin-bottom: var(--space-2); }
+.lab-observation > p { margin-top: var(--space-2); margin-bottom: 0; }
+.lab-next-links { margin: var(--space-3) 0 0; }

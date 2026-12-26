@@ -43,6 +43,8 @@ sourceLinks:
 
 A useful MCP test proves more than reachability. It identifies the protocol era, validates HTTP and JSON-RPC behavior, exercises every advertised capability, checks authentication, and confirms failures are safe and actionable. This guide covers the whole job: what to test at each level, how to do it in the browser, in the MCP Inspector, with `curl` and in CI, and a checklist to run before every release. It covers stateless 2026 servers and the stateful 2025 servers still widely deployed.
 
+New to tool contracts? Try the [hands-on first tool call lab](/learn/first-tool-call-lab) to discover a real tool, predict a result, and compare valid and invalid arguments without an account.
+
 ## Why testing an MCP server is not like testing a REST API
 
 A REST API is called by code written against its documentation. An MCP server is called by a model that reads the tool list at run time and decides what to send. That changes the contract:
