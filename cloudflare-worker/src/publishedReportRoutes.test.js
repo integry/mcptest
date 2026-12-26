@@ -2,7 +2,8 @@ import Ajv2020 from 'ajv/dist/2020';
 import addFormats from 'ajv-formats';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import reportSchema from '../../public/schemas/report/v2.schema.json';
-import { createPublicReport, serializePublicReportJson } from '../../src/utils/reportArtifact.ts';
+import { createPublicReport, safeParsePublicReport, serializePublicReportJson } from '../../src/utils/reportArtifact.ts';
+import { compileSchema } from './jsonSchema.js';
 import { analyzeToolSurface } from '../../src/utils/toolSurfaceAnalysis.ts';
 import { createCapabilityInventory } from '../../src/utils/capabilityInventory.ts';
 import { assessToolListConsistency } from '../../src/utils/toolListConsistency.ts';
@@ -169,6 +170,73 @@ beforeEach(() => {
 });
 
 describe('publishing a report', () => {
+  it('publishes the new bounded contract evidence and holds contradictory complete claims', async () => {
+    const artifact = artifactFor(evaluation({
+      toolSurfaceAnalysis: analyzeToolSurface([{
+        name: 'search', inputSchema: { type: 'object' },
+        outputSchema: { type: 'object', properties: { count: { type: 'integer', description: 'private-output-detail' } }, required: ['count'] },
+        annotations: { readOnlyHint: true },
+      }]),
+    }));
+    const response = await publish(artifact);
+    expect(response.status).toBe(201);
+    const { id } = await response.json();
+    const stored = await (await request(`/r/${id}`)).json();
+    expect(stored.toolSurfaceAnalysis.toolContractEvidence).toEqual(artifact.toolSurfaceAnalysis.toolContractEvidence);
+    expect(stored.toolSurfaceAnalysis.toolContractEvidence.status).toBe('complete');
+    expect(JSON.stringify(stored)).not.toContain('private-output-detail');
+    const contradicted = clone(artifact);
+    contradicted.toolSurfaceAnalysis.toolContractEvidence.tools = [];
+    const held = await publish(contradicted);
+    expect(held.status).toBe(201);
+    const heldId = (await held.json()).id;
+    const heldArtifact = await (await request(`/r/${heldId}`)).json();
+    expect(heldArtifact.toolSurfaceAnalysis.toolContractEvidence).toEqual({ version: 1, status: 'partial', tools: [] });
+  });
+
+  it('refuses deep and oversized tool contract evidence before inspection or storage', async () => {
+    const artifact = clone(baseArtifact);
+    const row = artifact.toolSurfaceAnalysis.toolContractEvidence.tools[0];
+    row.output = { status: 'observed', schema: 'deep-placeholder' };
+    const template = JSON.stringify(artifact);
+    const schemaText = (depth) => '{"type":"object","properties":[{"name":"field","schema":'
+      + '{"type":"array","items":'.repeat(depth - 1) + '{"type":"string"}' + '}'.repeat(depth - 1) + '}]}';
+    const validateWorker = compileSchema(reportSchema);
+    for (const depth of [9, 2000, 3000]) {
+      const body = template.replace('"deep-placeholder"', schemaText(depth));
+      expect(new TextEncoder().encode(body).length).toBeLessThan(PUBLISHED_REPORT_MAX_BYTES);
+      const received = JSON.parse(body);
+      expect(validateWorker(received).valid).toBe(false);
+      expect(validateStored(received)).toBe(false);
+      expect(safeParsePublicReport(received).success).toBe(false);
+      const refusal = await publish(body);
+      expect(refusal.status).toBe(422);
+      expect(await refusal.json()).toMatchObject({ error: 'schema_validation_failed' });
+      expect(env.PUBLISHED_REPORTS.instances.size).toBe(0);
+    }
+
+    const oversized = clone(baseArtifact);
+    const tools = oversized.toolSurfaceAnalysis.toolContractEvidence.tools;
+    for (let i = 0; i < 80; i++) tools.push({
+      name: `tool-${i}-${'a'.repeat(100)}`,
+      output: { status: 'absent' }, behavior: { status: 'observed', hints: {} },
+    });
+    oversized.toolSurfaceAnalysis.toolContractEvidence.status = 'partial';
+    expect(safeParsePublicReport(oversized).success).toBe(false);
+    const tooMuch = await publish(oversized);
+    expect(tooMuch.status).toBe(422);
+    expect(env.PUBLISHED_REPORTS.instances.size).toBe(0);
+
+    const validBody = template.replace('"deep-placeholder"', schemaText(8));
+    expect(validateWorker(JSON.parse(validBody)).valid).toBe(true);
+    expect(validateStored(JSON.parse(validBody))).toBe(true);
+    expect(safeParsePublicReport(JSON.parse(validBody)).success).toBe(true);
+    const accepted = await publish(validBody);
+    expect(accepted.status).toBe(201);
+    const stored = await (await request(`/r/${(await accepted.json()).id}`)).json();
+    expect(stored.toolSurfaceAnalysis.toolContractEvidence).toEqual(JSON.parse(validBody).toolSurfaceAnalysis.toolContractEvidence);
+  });
+
   it('stores the redacted artifact, returns a removal token once and serves the permalink', async () => {
     const artifact = artifactFor(evaluation());
     const response = await publish(artifact);

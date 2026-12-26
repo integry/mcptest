@@ -102,6 +102,31 @@ describe('headless release gate', () => {
     expect(result.targets[0].markdown).toContain('## Capabilities provided');
   });
 
+  it('exports observed contract evidence and downgrades shape/name collisions with a credential', async () => {
+    const credential = 'opaque-private-fixture-872';
+    const evaluation = evaluatedReport('https://mcp.acme-tools.dev/mcp');
+    evaluation.toolSurfaceAnalysis = analyzeToolSurface([
+      { name: 'fixture', inputSchema: { type: 'object' }, outputSchema: {
+        type: 'object', properties: { [credential]: { type: 'string' } },
+      }, annotations: { readOnlyHint: true } },
+      { name: credential, inputSchema: { type: 'object' }, outputSchema: { type: 'object' } },
+      { name: 'unaffected', inputSchema: { type: 'object' }, outputSchema: { type: 'object', properties: { count: { type: 'integer' } } } },
+    ]);
+    const result = await runReleaseGate({
+      endpoints: [evaluation.serverUrl],
+      headers: new Headers({ Authorization: `Bearer ${credential}` }),
+      policy: { failOnResults: new Set(), failOnSeverity: 'none' },
+    }, { evaluate: async () => evaluation });
+    const target = result.targets[0];
+    const evidence = target.report?.toolSurfaceAnalysis?.toolContractEvidence;
+    expect(evidence).toMatchObject({ status: 'partial', tools: [
+      { name: 'fixture', output: { status: 'unknown' }, behavior: { status: 'observed', hints: { readOnlyHint: true } } },
+      { name: 'unaffected', output: { status: 'observed', schema: { type: 'object', properties: [{ name: 'count', schema: { type: 'integer' } }] } } },
+    ] });
+    expect(evidence?.tools).toHaveLength(2);
+    expect(target.json).not.toContain(credential);
+  });
+
   it('adds the connector directory preflight to the result and the Markdown artifact', async () => {
     const evaluation = evaluatedReport('https://mcp.acme-tools.dev/mcp');
     evaluation.toolSurfaceAnalysis = analyzeToolSurface({
