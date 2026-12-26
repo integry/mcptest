@@ -35,6 +35,8 @@ const mount = (element: React.ReactElement) => {
   return host;
 };
 
+const REPORT_SHARING_COPY = 'Checks protocol, authorization, CORS and tools. Shared report artifacts redact known credential patterns and values under recognized sensitive URL query keys. Other query values can remain; review the report and link before sharing.';
+
 const COMPLETE: DiscoveryStatus = { tools: 'complete', resources: 'complete', resourceTemplates: 'complete', prompts: 'complete' };
 
 describe('ConnectionProgress', () => {
@@ -155,7 +157,7 @@ describe('ConnectedSummary', () => {
     expect(link.textContent?.trim()).toBe('Share report');
     expect(link.classList.contains('btn-outline-secondary')).toBe(true);
     expect(link.getAttribute('href')).toBe('/report/x');
-    expect(view.querySelector('.connected-summary-next [role="tooltip"]')?.textContent).toMatch(/redacted/);
+    expect(view.querySelector('.connected-summary-next [role="tooltip"]')?.textContent).toBe(REPORT_SHARING_COPY);
   });
 
   it('shows the list progress while capabilities load and a failed list afterwards', () => {
@@ -455,10 +457,10 @@ describe('ResultPanel', () => {
 
   it('opens existing history without claiming no calls exist or showing workflow upsells', () => {
     const onOpenHistory = vi.fn();
-    const view = mount(<ResultPanel {...base} lastResult={null} callHistoryCount={21} onOpenHistory={onOpenHistory} serverUrl="https://example.com" onCallTool={vi.fn()} />);
+    const view = mount(<ResultPanel {...base} lastResult={null} callHistoryCount={21} onOpenHistory={onOpenHistory} serverUrl="https://example.com" shareReportHref="/report/x" />);
     expect(view.textContent).toContain('No result selected');
     expect(view.textContent).not.toContain('No calls yet');
-    expect(view.querySelector('.next-steps-strip')).toBeNull();
+    expect(view.querySelector('[aria-label="Optional release checks"]')).toBeNull();
     act(() => view.querySelector<HTMLButtonElement>('button')!.click());
     expect(onOpenHistory).toHaveBeenCalledOnce();
   });
@@ -472,13 +474,21 @@ describe('ResultPanel', () => {
     expect(failure.querySelector('.failure-guidance-learn a')?.getAttribute('href')).toMatch(/mcp-json-rpc-error-codes$/);
   });
 
-  it('offers the share step after a successful run, dismissibly', () => {
-    const onDismiss = vi.fn();
-    const view = mount(<ResultPanel {...base} lastResult={plainResult} shareReportHref="/report/x" onDismissShareHint={onDismiss} />);
-    const hint = view.querySelector('.onboarding-hint--share')!;
-    expect(hint.querySelector('a')?.getAttribute('href')).toBe('/report/x');
-    expect(hint.textContent).toMatch(/redacted/);
-    act(() => hint.querySelector('button')!.click());
-    expect(onDismiss).toHaveBeenCalledOnce();
+  it('offers one optional readiness action after a successful live tool result', () => {
+    const view = mount(<ResultPanel {...base} lastResult={plainResult} serverUrl="https://example.com" shareReportHref="/report/x" />);
+    const hints = view.querySelectorAll('.onboarding-hint');
+    expect(hints).toHaveLength(1);
+    expect(hints[0].querySelector('a')?.getAttribute('href')).toBe('/report/x');
+    expect(hints[0].querySelector('p:not(.onboarding-hint-title)')?.textContent).toBe(REPORT_SHARING_COPY);
+    expect(hints[0].querySelector('details')?.open).toBe(false);
+  });
+
+  it.each([
+    { type: 'error', data: 'Connection failed', timestamp: '' },
+    { ...plainResult, toolCall: { ...plainResult.toolCall!, result: { isError: true, content: [] } } },
+    { ...plainResult, type: 'resource_result' },
+  ])('does not present any release suggestion for a non-successful-tool result ($type)', (lastResult) => {
+    const view = mount(<ResultPanel {...base} lastResult={lastResult} serverUrl="https://example.com" shareReportHref="/report/x" />);
+    expect(view.querySelector('.onboarding-hint')).toBeNull();
   });
 });

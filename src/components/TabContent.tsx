@@ -28,7 +28,6 @@ import InterfaceChangeStrip from './InterfaceChangeStrip';
 import WorkbenchStatusBar from './WorkbenchStatusBar';
 import ConnectedSummary, { chooseNextAction, type ConnectedAuthMode } from './ConnectedSummary';
 import { connectionStages, listOutcome, listStageFromDiscovery } from '../utils/connectionStages';
-import { dismissHint } from '../utils/nextStepsProgress';
 import { useOnboardingProgress } from '../hooks/useOnboardingProgress';
 
 // Import Hooks
@@ -1426,7 +1425,6 @@ const TabContent: React.FC<TabContentProps> = ({ tab, isActive, onUpdateTab, spa
               <OutputPanel
                 callHistoryCount={playgroundHistory.calls.length}
                 onOpenHistory={() => setOpenHistoryRequest((count) => count + 1)}
-                onCallTool={focusFirstTool}
                 lastResult={lastResult}
                 responses={responses}
                 autoScroll={autoScroll}
@@ -1443,7 +1441,6 @@ const TabContent: React.FC<TabContentProps> = ({ tab, isActive, onUpdateTab, spa
                 onRunAgain={handleRunAgain}
                 useProxy={isProxied}
                 shareReportHref={showShareHint ? reportHref : undefined}
-                onDismissShareHint={() => dismissHint('share-report')}
               />
             </section>
           </>
