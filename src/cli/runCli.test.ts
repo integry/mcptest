@@ -44,6 +44,20 @@ describe('release gate CLI configuration', () => {
     expect(() => parseReleaseGateArgs(argv, {})).toThrow('Invalid command order.');
   });
 
+  it.each([
+    ['--quiet', 'plan', 'run', 'https://fixture.example/mcp'],
+    ['--output-dir', 'reports', '--', 'plan', '--', 'run'],
+    ['--quiet', 'plan', '--format', 'json', 'run'],
+  ])('rejects a misplaced execution command among parsed release positionals (%j)', (...argv) => {
+    expect(() => parseReleaseGateArgs(argv, {})).toThrow('Invalid command order.');
+  });
+
+  it('still accepts plan as an ordinary option value when run is an endpoint', () => {
+    const value = parseReleaseGateArgs(['--output-dir', 'plan', 'run', 'https://fixture.example/mcp'], {});
+    expect(value.outputDir).toBe('plan');
+    expect(value.endpoints).toEqual(['https://run/', 'https://fixture.example/mcp']);
+  });
+
   it('does not interpret ordinary release option values or explicit endpoint URLs as subcommands', () => {
     const value = parseReleaseGateArgs(['--output-dir', 'plan', 'validate', 'https://fixture.example/mcp'], {});
     expect(value.outputDir).toBe('plan');
