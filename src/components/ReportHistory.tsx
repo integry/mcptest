@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { diffPublicReports } from '../utils/reportDiff';
 import ReportDiffChanges from './ReportDiffChanges';
+import { getReleaseVerdictLabel } from '../utils/reportPresentation';
 import {
   REPORT_SNAPSHOT_RETENTION_PER_ENDPOINT,
   REPORT_SNAPSHOT_RETENTION_TOTAL,
@@ -22,7 +23,7 @@ const snapshotResult = (snapshot: ReportSnapshotV1): string => {
       ? 'Authorization required, not scored'
       : `${snapshot.report.outcome.status.charAt(0).toUpperCase()}${snapshot.report.outcome.status.slice(1)}, not scored`;
   }
-  return `${Math.round(snapshot.report.score.percentage)}% score`;
+  return `Evaluation score: ${Math.round(snapshot.report.score.percentage)}%`;
 };
 
 const ReportHistory: React.FC<ReportHistoryProps> = ({
@@ -69,7 +70,7 @@ const ReportHistory: React.FC<ReportHistoryProps> = ({
                 <div className="report-history-item-heading">
                   <div>
                     <h4>{new Date(snapshot.createdAt).toLocaleString()}</h4>
-                    <p>{snapshotResult(snapshot)}</p>
+                    <p>{snapshotResult(snapshot)} · {getReleaseVerdictLabel(snapshot.report.releaseDecision?.status)}</p>
                   </div>
                   <button
                     type="button"
