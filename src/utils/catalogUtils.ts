@@ -1,3 +1,4 @@
+import { getCatalogProbeOutcome } from './badges';
 import { getCatalogSearchText } from './catalogSearchText';
 import { makeCatalogSearchRecord, observedToolNames, rankCatalogSearch, type CatalogSearchRecord } from './catalogDiscovery';
 import { resolveCatalogEndpointTransport } from './clientSetup';
@@ -130,6 +131,7 @@ const toCatalogServer = (seed: CatalogServerSeed): CatalogServer => {
     protocolVersion: validation?.protocolVersion,
     validatedUrl: validation?.validatedUrl,
     authorizationServers: validation?.authorizationServers,
+    catalogProbeOutcome: getCatalogProbeOutcome(validation),
     checkedAt: validation?.checkedAt,
     validationMessage: validation?.message,
     ...(isResponseClass(validation?.responseClass) ? { responseClass: validation.responseClass } : {}),

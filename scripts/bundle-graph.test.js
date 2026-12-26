@@ -29,6 +29,7 @@ const INSPECTOR_ONLY = [
   /\/node_modules\/ajv\/|\/node_modules\/@cfworker\//,
   /\/src\/utils\/evaluation\.ts$/,
   /\/src\/utils\/oauthFlow\.ts$/,
+  /(?:^|[\\/])src[\\/]utils[\\/]oauth(?:Analytics|ProviderPolicy)\.ts$/,
   /\/src\/utils\/transportDetection\.ts$/,
   /\/src\/utils\/deterministicTests\.ts$/,
   /\/src\/utils\/reportArtifact\.ts$/,
@@ -171,6 +172,17 @@ describe.skipIf(!process.env.BUNDLE_GRAPH)('chunk graph of the built site', () =
     for (const view of LAZY_VIEWS) expect(dynamicTargets.has(view), `${view} is imported dynamically`).toBe(true);
     const initial = new Set(staticClosure(graph));
     for (const view of LAZY_VIEWS) expect(initial.has(graph[view].file), `${view} is not in the initial graph`).toBe(false);
+  });
+
+  it('keeps the catalog comparison panel behind its opt-in lazy boundary', () => {
+    const graph = manifest();
+    const compare = graph['src/components/ServerComparisonPanel.tsx'];
+    expect(compare?.isDynamicEntry).toBe(true);
+    for (const entry of ['index.html', 'src/bootstrapApp.tsx']) {
+      expect(staticClosure(graph, entry)).not.toContain(compare.file);
+      const offenders = forbiddenInitialModules(graph, stats(), [/ServerComparisonPanel\.tsx$/, /catalogComparison\.ts$/], entry);
+      expect(offenders).toEqual([]);
+    }
   });
 
   it('loads every guide body on demand, never with the initial graph', () => {

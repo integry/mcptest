@@ -76,6 +76,7 @@ const hasCatalogFilters = isCatalog
   && (Boolean(catalogParams.get('q')?.trim())
     || Number(catalogParams.get('page')) > 1
     || hasCatalogAppFilters(catalogParams))
+const hasProfileComparison = /^\/servers\/[^/]+\/?$/.test(window.location.pathname) && catalogParams.has('compare')
 if (staticPage) {
   // The synchronous snapshot is only needed at commit. Fetch its code in
   // parallel with the app, before taking the snapshot of the still-live DOM.
@@ -125,7 +126,7 @@ if (staticPage) {
   // Returning workspaces and connection deep links still restore immediately.
   const restoringWorkspace = window.location.pathname === '/'
     && document.documentElement.getAttribute('data-returning-visitor') === 'true'
-  if (restoringSession || restoringWorkspace || hasCatalogFilters) mountNow()
+  if (restoringSession || restoringWorkspace || hasCatalogFilters || hasProfileComparison) mountNow()
 } else {
   prepareApp()
     .then(render => render())
