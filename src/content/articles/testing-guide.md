@@ -108,6 +108,8 @@ To check your client, proxy or curl setup before pointing it at your own server,
 
 To test a remote MCP server online, open [mcptest.io](/), enter the endpoint and connect. No install or account is needed. The playground first probes with `server/discover`. If the server offers `2026-07-28`, the client uses stateless, self-describing requests. If the endpoint is 2025-only, it falls back to `initialize`, sends `notifications/initialized`, and preserves a server-issued `Mcp-Session-Id`. The deprecated HTTP+SSE transport is the last fallback. Authentication responses are surfaced instead of being misclassified as an old protocol.
 
+For a long-running tool call, the playground asks for MCP progress notifications and shows the latest update reported by the server, if any. Try the slow fixture on the [MCP test servers page](/mcp-test-servers). A missing update is not a failure, and reaching a reported total does not mean the call succeeded; wait for its result.
+
 Check the connection log before testing features. For a stateless server, confirm the negotiated version and that discovery capabilities match reality. For a stateful server, confirm the initialization result, selected version, capabilities, and any session header. The same client API then lists and invokes capabilities in either era. Generate the report for a release decision with prioritized findings; [testing before you deploy](/learn/test-mcp-server-before-deploying) explains it.
 
 ### Capabilities

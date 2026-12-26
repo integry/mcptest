@@ -14,6 +14,7 @@ import {
   type CapabilityInputDefinition,
 } from '../utils/capabilityParams';
 import ToolSchemaDetails from './ToolSchemaDetails';
+import type { ToolCallProgress } from '../hooks/useToolCallProgress';
 import './ConnectedGuide.css';
 
 // Use 'any' for now until correct SDK types are confirmed/exported
@@ -44,6 +45,7 @@ interface ParamsPanelProps {
   // Execution state
   isExecuting: boolean;
   executionStartTime: number | null;
+  toolCallProgress?: ToolCallProgress;
   /** Renders the server's call history; `showRequest` switches back to the form. */
   renderCallHistory?: (showRequest: () => void) => React.ReactNode;
   callHistoryCount?: number;
@@ -103,6 +105,7 @@ const ParamsPanel: React.FC<ParamsPanelProps> = ({
   parseUriTemplateArgs,
   isExecuting,
   executionStartTime,
+  toolCallProgress,
   renderCallHistory,
   callHistoryCount = 0,
   openHistoryRequest = 0,
@@ -518,6 +521,14 @@ const ParamsPanel: React.FC<ParamsPanelProps> = ({
                actionLabel
              )}
             </button>
+            <p className={isExecuting && toolCallProgress ? 'mb-0 mt-2 small text-break' : 'mb-0'}
+              role="status" aria-label="Tool call progress">
+              {isExecuting && toolCallProgress && <>
+                Server progress for {toolCallProgress.toolName}: {toolCallProgress.progress}
+                {toolCallProgress.total !== undefined && ` / ${toolCallProgress.total}`}
+                {toolCallProgress.message && ` · ${toolCallProgress.message}`}
+              </>}
+            </p>
           </div>
         )}
     </div>

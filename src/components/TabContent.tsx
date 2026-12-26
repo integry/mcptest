@@ -37,6 +37,7 @@ import { useConnection } from '../hooks/useConnection';
 import { useToolsAndResources } from '../hooks/useToolsAndResources';
 import { useResourceAccess } from '../hooks/useResourceAccess';
 import { usePlaygroundHistory } from '../hooks/usePlaygroundHistory';
+import { useToolCallProgress } from '../hooks/useToolCallProgress';
 import { useAuth } from '../context/AuthContext';
 
 // Import Utils
@@ -149,8 +150,8 @@ const TabContent: React.FC<TabContentProps> = ({ tab, isActive, onUpdateTab, spa
   }, [catalogCredential, credentialHeader, prerequisiteBearerCredential, tab.catalogAuthType]);
   
   // Execution state
-  const [isExecuting, setIsExecuting] = useState(false);
-  const [executionStartTime, setExecutionStartTime] = useState<number | null>(null);
+  const [otherExecuting, setIsExecuting] = useState(false);
+  const [otherExecutionStartTime, setExecutionStartTime] = useState<number | null>(null);
   const [showDeterministicTests, setShowDeterministicTests] = useState(false);
   const [historyTestPlan, setHistoryTestPlan] = useState<{ plan: DeterministicTestPlanV1; notice: string } | null>(null);
 
@@ -274,6 +275,12 @@ const TabContent: React.FC<TabContentProps> = ({ tab, isActive, onUpdateTab, spa
     handleSelectResourceTemplate: originalHandleSelectResourceTemplate,
     handleSelectPrompt: originalHandleSelectPrompt
   } = useToolsAndResources(client, addLogEntry, connectionStatus, serverUrl);
+
+  const toolCallProgress = useToolCallProgress(client, connectionStatus === 'Connected');
+  // Tool executions own their lifecycle; a stale resource / prompt completion
+  // cannot stop the spinner belonging to a newer tool request.
+  const isExecuting = otherExecuting || toolCallProgress.startedAt !== undefined;
+  const executionStartTime = toolCallProgress.startedAt ?? otherExecutionStartTime;
 
   const handleSelectTool = (tool: any) => {
     originalHandleSelectTool(tool);
@@ -948,36 +955,38 @@ const TabContent: React.FC<TabContentProps> = ({ tab, isActive, onUpdateTab, spa
     ));
   }, [prerequisiteBearerCredential, serverUrl]);
 
-  // Wrapper for handleExecuteTool to save history
+  // Wrapper for handleExecuteTool to save history and display correlated progress.
   const handleExecuteToolWrapper = async () => {
-    if (!selectedTool || !client) return;
-    
-    setIsExecuting(true);
-    setExecutionStartTime(Date.now());
-    
+    if (!selectedTool || !client || otherExecuting) return;
     const toolName = selectedTool.name;
+    const request = toolCallProgress.begin(toolName);
+    if (!request) return;
+
     const startedAt = Date.now();
     // History keeps the arguments as sent, so copy and replay match the wire.
     let sentArguments: Record<string, unknown> | undefined;
-    const result = await handleExecuteTool((args) => { sentArguments = args; });
-    setLastResult(result);
-    if (sentArguments) playgroundHistory.recordCall(toolName, sentArguments, result, Date.now() - startedAt);
-    
-    setIsExecuting(false);
-    setExecutionStartTime(null);
+    try {
+      const result = await handleExecuteTool((args) => { sentArguments = args; }, request.report);
+      // A stale request cannot clear a newer spinner or populate a reconnected tab.
+      if (!request.isCurrent()) return;
+      setLastResult(result);
+      if (sentArguments) playgroundHistory.recordCall(toolName, sentArguments, result, Date.now() - startedAt);
 
-    if (Object.keys(toolParams).length > 0) {
-      setToolCallHistory(prevHistory => {
-        const toolNameKey = toolName as string ?? '';
-        const currentList = prevHistory[toolNameKey] || [];
-        if (JSON.stringify(currentList[0]) === JSON.stringify(toolParams)) {
-          return prevHistory;
-        }
-        const updatedList = [toolParams, ...currentList].slice(0, MAX_HISTORY_ITEMS);
-        const newHistory = { ...prevHistory, [toolNameKey]: updatedList };
-        saveData(TOOL_HISTORY_KEY, newHistory);
-        return newHistory;
-      });
+      if (Object.keys(toolParams).length > 0) {
+        setToolCallHistory(prevHistory => {
+          const toolNameKey = toolName as string ?? '';
+          const currentList = prevHistory[toolNameKey] || [];
+          if (JSON.stringify(currentList[0]) === JSON.stringify(toolParams)) {
+            return prevHistory;
+          }
+          const updatedList = [toolParams, ...currentList].slice(0, MAX_HISTORY_ITEMS);
+          const newHistory = { ...prevHistory, [toolNameKey]: updatedList };
+          saveData(TOOL_HISTORY_KEY, newHistory);
+          return newHistory;
+        });
+      }
+    } finally {
+      request.finish();
     }
   };
 
@@ -1378,6 +1387,7 @@ const TabContent: React.FC<TabContentProps> = ({ tab, isActive, onUpdateTab, spa
                 setResourceArgs={setResourceArgs}
                 isExecuting={isExecuting}
                 executionStartTime={executionStartTime}
+                toolCallProgress={toolCallProgress.progress}
                 firstToolName={tools[0]?.name}
                 onOpenFirstTool={() => { if (tools[0]) handleSelectTool(tools[0]); }}
                 openHistoryRequest={openHistoryRequest}
