@@ -25,6 +25,8 @@ export function makeCatalogSearchRecord(id: string, name: string, text: string, 
 }
 
 export const MAX_CATALOG_QUERY_LENGTH = 200;
+export const CATALOG_OBSERVED_TOOL_NOTE = 'Tool names come from observed public inventories, which may be incomplete.';
+export const CATALOG_QUERY_TOO_LONG = 'Search is limited to 200 characters. Shorten your query and try again.';
 
 export interface CatalogSearchHit<T> {
   item: T;

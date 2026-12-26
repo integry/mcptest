@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import criticalCss from './critical-css.js';
 
 const {
@@ -37,6 +38,17 @@ const PAGE = '<body><div id="root"><header class="app-header"><h1>T</h1></header
   + '<div class="desktop-sidebar"></div><p class="b"><span class="c">c</span></p></div></body>';
 
 describe('critical CSS extraction', () => {
+  it('retains the catalog loading/retry rules in the default static directory first frame', () => {
+    const html = '<div class="catalog-view" data-catalog-mount="ready">'
+      + '<div class="catalog-mount-status" role="status"><p data-catalog-mount-loading>Loading</p><p data-catalog-mount-failed>Retry</p></div>'
+      + '<div class="catalog-results-bar"></div><div class="catalog-filter-fields"></div><button class="catalog-filters-toggle"></button><div class="catalog-content-layout"></div></div>';
+    const css = extractCriticalCss(readFileSync('src/styles/components.css', 'utf8'), html);
+    expect(css).toContain('[data-catalog-mount="loading"] [data-catalog-mount-loading]');
+    expect(css).toContain('[data-catalog-mount="failed"] [data-catalog-mount-failed]');
+    expect(css).toContain('[data-catalog-mount="loading"] :is(.catalog-results-bar, .catalog-content-layout, .catalog-filter-fields, .catalog-filters-toggle)');
+    expect(css).toContain('[data-catalog-mount="failed"] :is(.catalog-results-bar, .catalog-content-layout, .catalog-filter-fields, .catalog-filters-toggle)');
+  });
+
   it('parses nested at-rules, strings and comments without losing rules', () => {
     const nodes = parseCss(STYLESHEET);
     expect(nodes.map(node => node.type)).toEqual([
