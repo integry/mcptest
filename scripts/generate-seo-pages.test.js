@@ -1063,8 +1063,8 @@ describe('content pages in the app shell (issue #405)', () => {
 
   });
 
-  it('mounts the file-input guide at load rather than replacing selected local files on first input', () => {
-    const article = articles.find(item => item.slug === 'release-handoff');
+  it.each(['release-handoff', 'openapi-tool-design'])('mounts file-input guide %s at load rather than replacing selected local files on first input', (slug) => {
+    const article = articles.find(item => item.slug === slug);
     const app = rootOf(renderLearnArticleHtml(indexHtml, article, articles, learnIndex, { shell })).firstElementChild;
     expect(app.hasAttribute('data-deferred-mount')).toBe(false);
   });

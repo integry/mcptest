@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import Contact from '../components/docs/Contact';
+import OpenApiToolDesign from '../components/docs/OpenApiToolDesign';
 import ReleaseHandoff from '../components/docs/ReleaseHandoff';
 import DashboardDemo from '../components/docs/DashboardDemo';
 import PrivacyPolicy from '../components/docs/PrivacyPolicy';
@@ -11,6 +12,7 @@ import type { ComponentPage } from './learnRegistry';
 export const CONTENT_COMPONENTS: Record<ContentComponentName, ComponentType> = {
   DashboardDemo,
   ReleaseHandoff,
+  OpenApiToolDesign,
 };
 
 /** Components backing the React-only pages registered in `COMPONENT_PAGES`. */
