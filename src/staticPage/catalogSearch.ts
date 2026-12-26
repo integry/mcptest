@@ -1,5 +1,6 @@
 import { trackEvent } from '../utils/analytics';
-import { matchesCatalogSearch } from '../utils/catalogSearchText';
+import { makeCatalogSearchRecord, rankCatalogSearch } from '../utils/catalogDiscovery';
+import { syncCatalogMatchedTool } from './catalogMatchedTool';
 import { STATIC_SEARCH_EDITED_ATTRIBUTE, syncCatalogRows, type PrerenderedCatalog } from './prerenderedCatalog';
 
 export const enhanceCatalogSearch = (
@@ -12,7 +13,8 @@ export const enhanceCatalogSearch = (
   const empty = shell.querySelector<HTMLElement>('.catalog-empty-state')!;
   const rows = Array.from(catalog.rows.values(), row => ({
     row,
-    text: row.dataset.catalogSearch ?? '',
+    record: makeCatalogSearchRecord(row.dataset.catalogServerId!, row.querySelector('.catalog-server-title')?.textContent ?? '',
+      row.dataset.catalogSearch ?? '', row.dataset.catalogTools?.split(' ') ?? []),
     category: row.querySelector<HTMLAnchorElement>('.catalog-metadata-badge--category')!.pathname,
   }));
   const rail = Array.from(shell.querySelectorAll<HTMLAnchorElement>('.catalog-category-rail a'), link => ({
@@ -28,14 +30,14 @@ export const enhanceCatalogSearch = (
     resultsTimer = undefined;
     if (!shell.isConnected) return;
     const query = search.value.trim();
-    const normalized = query.toLowerCase();
     const params = queryString(query);
-    const matches = rows.filter(({ text }) => matchesCatalogSearch(text, normalized));
+    const matches = rankCatalogSearch(rows, query, item => item.record);
     const categories = new Map<string, number>();
-    for (const { category } of matches) {
+    for (const { item: { category, row }, matchedTool } of matches) {
+      syncCatalogMatchedTool(row, matchedTool);
       categories.set(category, (categories.get(category) ?? 0) + 1);
     }
-    syncCatalogRows(catalog.list, matches.map(({ row }) => row));
+    syncCatalogRows(catalog.list, matches.map(({ item }) => item.row));
     for (const item of rail) {
       const total = item.path === '/catalog' ? matches.length : categories.get(item.path) ?? 0;
       item.count.textContent = String(total);

@@ -11,6 +11,7 @@ import {
   getCatalogCategories,
   getCatalogServers,
   sortCatalogServers,
+  searchCatalogServers,
 } from '../utils/catalogUtils';
 import { trackEvent } from '../utils/analytics';
 import {
@@ -406,26 +407,23 @@ export const useCatalog = (prerenderedSearch?: string) => {
     [sortOrder]
   );
 
-  const categoryCounts = useMemo(() => {
-    return getCatalogCategoryCounts(
-      allServers,
-      { query: normalizedSearchQuery, oauthFilter },
-      categories
-    );
-  }, [allServers, categories, normalizedSearchQuery, oauthFilter]);
-
+  const curatedServers = useMemo(() => sortCatalogServers(allServers, 'catalog-order'), [allServers]);
+  const hits = useMemo(() => normalizedSearchQuery ? searchCatalogServers(curatedServers, normalizedSearchQuery) : null,
+    [curatedServers, normalizedSearchQuery]);
+  const candidates = useMemo(() => hits ? hits.map(hit => hit.item) : curatedServers, [hits, curatedServers]);
+  const toolMatches = useMemo(() => new Map(hits?.flatMap(hit => hit.matchedTool
+    ? [[hit.item.id, hit.matchedTool] as const] : [])), [hits]);
+  const categoryCounts = useMemo(() => getCatalogCategoryCounts(candidates, { oauthFilter }, categories),
+    [candidates, categories, oauthFilter]);
   const filteredServers = useMemo(() => {
-    const matchingServers = filterCatalogServers(allServers, {
-      query: normalizedSearchQuery,
-      category,
-      oauthFilter,
-    });
-    return sortCatalogServers(matchingServers, sortOrder);
-  }, [allServers, normalizedSearchQuery, category, oauthFilter, sortOrder]);
+    const matching = filterCatalogServers(candidates, { category, oauthFilter });
+    return sortOrder === 'catalog-order' ? matching : sortCatalogServers(matching, sortOrder);
+  }, [candidates, category, oauthFilter, sortOrder]);
 
   return {
     allServers,
     filteredServers,
+    toolMatches,
     categories,
     categoryCounts,
     searchQuery,

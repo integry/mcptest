@@ -18,6 +18,8 @@ import {
 import CatalogServerCard from './CatalogServerCard';
 import { CatalogCategoryFooter, CatalogCategorySummaryList } from './CatalogCategoryDetails';
 import { getPrerenderedCatalog, STATIC_SEARCH_EDITED_ATTRIBUTE, syncCatalogRows } from '../staticPage/prerenderedCatalog';
+import { syncCatalogMatchedTool } from '../staticPage/catalogMatchedTool';
+import { MAX_CATALOG_QUERY_LENGTH } from '../utils/catalogDiscovery';
 import { internalLinkPath } from '../utils/internalLink';
 import './CatalogCategory.css';
 
@@ -58,6 +60,7 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
   const {
     allServers,
     filteredServers,
+    toolMatches,
     categoryCounts,
     searchQuery,
     setSearchQuery,
@@ -165,7 +168,8 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
               aria-label="Search servers"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search name, URL or tag"
+              maxLength={MAX_CATALOG_QUERY_LENGTH}
+              placeholder="Search servers, tools, URLs or tags"
             />
           </div>
 
@@ -299,7 +303,7 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
               </button>
             </section>
           ) : reuseRows && prerendered ? (
-            <PrerenderedCatalogRows catalog={prerendered} servers={filteredServers} filterSearch={filterSearch} onTest={testServer} />
+            <PrerenderedCatalogRows catalog={prerendered} servers={filteredServers} toolMatches={toolMatches} filterSearch={filterSearch} onTest={testServer} />
           ) : (
             <ul className="catalog-server-list" aria-label="Catalog servers">
               {filteredServers.map((server) => (
@@ -308,6 +312,7 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
                     server={server}
                     onTest={testServer}
                     categorySearch={filterSearch}
+                    matchedTool={toolMatches.get(server.id)}
                   />
                 </li>
               ))}
@@ -321,9 +326,10 @@ const CatalogView: React.FC<CatalogViewProps> = ({ onTestServer, isActive = true
 };
 
 /** React controls filters and navigation while the server-rendered list keeps its existing nodes. */
-function PrerenderedCatalogRows({ catalog, servers, filterSearch, onTest }: {
+function PrerenderedCatalogRows({ catalog, servers, filterSearch, toolMatches, onTest }: {
   catalog: NonNullable<ReturnType<typeof getPrerenderedCatalog>>;
   servers: CatalogServer[];
+  toolMatches: ReadonlyMap<string, string>;
   filterSearch: string;
   onTest: (server: CatalogServer) => void;
 }) {
@@ -336,12 +342,13 @@ function PrerenderedCatalogRows({ catalog, servers, filterSearch, onTest }: {
     const visible = servers.map(server => rows.get(server.id)!);
     syncCatalogRows(list, visible);
     for (const row of visible) {
+      syncCatalogMatchedTool(row, toolMatches.get(row.dataset.catalogServerId!));
       const category = row.querySelector<HTMLAnchorElement>('.catalog-metadata-badge--category');
       if (category && category.search !== filterSearch) category.search = filterSearch;
     }
     list.hidden = false;
     if (list.parentElement !== host.current) host.current!.append(list);
-  }, [catalog, servers, filterSearch]);
+  }, [catalog, servers, filterSearch, toolMatches]);
 
   return <div ref={host} onClick={event => {
     const path = internalLinkPath(event);
