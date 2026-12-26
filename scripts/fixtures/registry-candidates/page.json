@@ -1,0 +1,34 @@
+{
+  "servers": [
+    {
+      "server": {
+        "name": "io.github.fixture/weather",
+        "version": "1.0.0",
+        "description": "Synthetic registry fixture. Never connect.",
+        "remotes": [
+          { "type": "streamable-http", "url": "https://mcp.fixture-weather.dev/mcp", "headers": [{ "name": "X-Api-Key", "value": "SYNTHETIC_OMIT_ME" }] }
+        ]
+      },
+      "_meta": { "io.modelcontextprotocol.registry/official": { "status": "active", "isLatest": true } }
+    },
+    {
+      "server": {
+        "name": "io.github.fixture/previous",
+        "version": "0.9.0",
+        "description": "Synthetic retired fixture.",
+        "remotes": [{ "type": "sse", "url": "https://mcp.fixture-retired.dev/sse" }]
+      },
+      "_meta": { "io.modelcontextprotocol.registry/official": { "status": "deleted", "isLatest": false } }
+    },
+    {
+      "server": {
+        "name": "io.github.fixture/private",
+        "version": "1.0.0",
+        "description": "Synthetic ineligible fixture.",
+        "remotes": [{ "type": "streamable-http", "url": "https://mcp.fixture-weather.dev/mcp?token=SYNTHETIC_OMIT_ME" }]
+      },
+      "_meta": { "io.modelcontextprotocol.registry/official": { "status": "active", "isLatest": true } }
+    }
+  ],
+  "metadata": { "count": 3 }
+}
