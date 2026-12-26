@@ -16,5 +16,9 @@ it('keeps the server landing actions and recommendations identical before and af
       return ['.server-outline', '.server-profile-actions', '#server-validation', '#server-sources', '.server-next-steps'].map(selector => doc.querySelector(selector)?.outerHTML);
     };
     expect(sections(staticHtml)).toEqual(sections(react));
+    expect(staticHtml).toContain(`href="/servers/${id}/?compare=${id}"`);
+    expect(react).toContain(`href="/servers/${id}/?compare=${id}"`);
+    expect(staticHtml).not.toContain('Compare catalog servers');
+    expect(react).not.toContain('Compare catalog servers');
   }
 });

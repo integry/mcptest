@@ -22,12 +22,12 @@ import {
   sanitizePageTitle,
   trackEvent,
   trackGuideLinkClick,
-  trackOAuthFlow,
   type AnalyticsEventCatalog,
   type AnalyticsEventName,
   type AnalyticsEventParams,
 } from './analytics';
 import { hasPrivacyOptOut } from './privacySignals';
+import { trackOAuthFlow } from './oauthAnalytics';
 
 /**
  * One representative payload per catalog event. The mapped type makes this

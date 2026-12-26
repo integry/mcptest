@@ -902,7 +902,8 @@ describe('published report badges', () => {
 
   it('keeps the catalog badge route and answers HEAD', async () => {
     const catalog = await request('/badge/server/context7.svg');
-    expect(catalog.headers.get('X-Badge-Result')).toBe('ready');
+    expect(catalog.headers.get('X-Badge-Result')).toMatch(/^catalog-/);
+    expect(catalog.headers.get('X-Badge-Scope')).toBe('catalog-connection-probe');
     const head = await request(`/badge/report/${encodeURIComponent(ENDPOINT)}.svg`, { method: 'HEAD' });
     expect(head.status).toBe(200);
     expect(await head.text()).toBe('');

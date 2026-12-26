@@ -1,3 +1,4 @@
+import { getCatalogProbeOutcome } from './badges';
 import { resolveCatalogEndpointTransport } from './clientSetup';
 import serverCatalog from '../data/serverCatalog.json';
 import catalogValidation from '../data/catalogValidation.json';
@@ -104,6 +105,7 @@ const toCatalogServer = (seed: CatalogServerSeed): CatalogServerMetadata => {
     protocolVersion: validation?.protocolVersion,
     validatedUrl: validation?.validatedUrl,
     authorizationServers: validation?.authorizationServers,
+    catalogProbeOutcome: getCatalogProbeOutcome(validation),
     checkedAt: validation?.checkedAt,
     validationMessage: validation?.message,
     ...(isResponseClass(validation?.responseClass) ? { responseClass: validation.responseClass } : {}),

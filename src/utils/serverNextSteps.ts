@@ -35,7 +35,7 @@ export const serverActionPaths = (server: CatalogServer) => {
 };
 export const renderServerActions = (server: CatalogServer) => {
   const paths = serverActionPaths(server);
-  return `<div class="server-profile-actions"><a class="btn btn-primary server-profile-action" data-server-action="test_live" href="${escape(paths.test)}">Test it live</a><a data-server-action="report" href="${escape(paths.report)}">Run readiness report</a></div>`;
+  return `<div class="server-profile-actions"><a class="btn btn-primary server-profile-action" data-server-action="test_live" href="${escape(paths.test)}">Test it live</a><a data-server-action="report" href="${escape(paths.report)}">Run readiness report</a><a id="server-compare-launch" href="/servers/${encodeURIComponent(server.id)}/?compare=${encodeURIComponent(server.id)}">Compare servers</a></div>`;
 };
 // A server name and one complete sentence are enough for comparison. Keep
 // credential requirements separate from descriptive copy.
