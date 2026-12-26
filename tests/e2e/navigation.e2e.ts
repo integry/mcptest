@@ -43,7 +43,14 @@ for (const entry of ['landing page', 'in-app navigation'] as const) {
     const { x, y, path: serverPath, catalogPosition } = serverLink!;
     await page.mouse.click(x, y);
     await expect(page).toHaveURL(url => url.pathname === serverPath);
-    await expect(panel.getByRole('heading', { level: 1 })).toBeVisible();
+    // URL changes can precede a lazy route commit. A generic h1/offset=0
+    // can still match the old catalog or a short loading fallback. Wait for
+    // the actual clicked profile to be visible and scrollable before wheeling.
+    const serverId = decodeURIComponent(serverPath.split('/')[2]);
+    const profile = panel.locator('article.server-profile[data-server-id]');
+    await expect(profile).toHaveAttribute('data-server-id', serverId);
+    await expect(profile.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect.poll(() => panel.evaluate(element => element.scrollHeight - element.clientHeight)).toBeGreaterThanOrEqual(400);
     await expect.poll(offset).toBe(0);
 
     await panel.hover();
@@ -57,6 +64,8 @@ for (const entry of ['landing page', 'in-app navigation'] as const) {
     await expect.poll(async () => Math.abs(await offset() - catalogPosition)).toBeLessThanOrEqual(3);
     await page.goForward();
     await expect(page).toHaveURL(url => url.pathname === serverPath);
+    await expect(profile).toHaveAttribute('data-server-id', serverId);
+    await expect(profile.getByRole('heading', { level: 1 })).toBeVisible();
     await expect.poll(async () => Math.abs(await offset() - serverPosition)).toBeLessThanOrEqual(3);
   });
 }

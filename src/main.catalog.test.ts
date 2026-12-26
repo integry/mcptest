@@ -31,7 +31,8 @@ describe('catalog startup', () => {
   it.each(['app', 'handoff', 'success'])('marks a direct page link honestly while preparing %s', async mode => {
     vi.resetModules();
     const render = vi.fn(async () => {});
-    vi.doMock('./bootstrapApp', () => ({ prepareApp: mode === 'app' ? vi.fn().mockRejectedValue(new Error('offline app')) : vi.fn().mockResolvedValue(render) }));
+    const prepareApp = mode === 'app' ? vi.fn().mockRejectedValue(new Error('offline app')) : vi.fn().mockResolvedValue(render);
+    vi.doMock('./bootstrapApp', () => ({ prepareApp }));
     vi.doMock('./staticPage/snapshotState', () => {
       if (mode === 'handoff') throw new Error('offline handoff');
       return { snapshotStaticPageState: () => () => {} };
@@ -55,6 +56,7 @@ describe('catalog startup', () => {
       expect(view.getAttribute('data-catalog-mount')).toBe('failed');
       expect(failed).toHaveBeenCalledOnce();
     }
+    expect(prepareApp).toHaveBeenCalledWith(true);
   });
 
   it.each([

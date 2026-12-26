@@ -12,12 +12,14 @@ import { APP_ROUTE_OPTIONS } from '../servicePage/buildFlag';
 /*
  * Route-level code splitting. Each view below is its own chunk (plus the
  * vendor chunks only it needs: the MCP SDK and zod, Firebase, the Markdown
- * renderer, highlight.js, Bootstrap's JS). The shell, catalog and server
- * profile stay in the entry chunk because the prerendered pages mount them
- * directly from their static HTML.
+ * renderer, highlight.js, Bootstrap's JS). Preload the catalog and server
+ * profile only on their routes; their prerendered pages keep visible content
+ * until the required chunks load, including the observed capability inventory.
  */
 
 const playground = createDeferredComponent(() => import('../components/TabContent'));
+const catalog = createDeferredComponent(() => import('../components/CatalogView'));
+const serverProfile = createDeferredComponent(() => import('../components/ServerProfileRoute'));
 const dashboards = createDeferredComponent(() => import('../components/DashboardsView'));
 const report = createDeferredComponent(() => import('../components/ReportView'));
 const submit = createDeferredComponent(() => import('../components/SubmitServerView'));
@@ -41,6 +43,8 @@ const serverConnect = createDeferredComponent(() => import('../components/Server
 const highlighter = () => import('../components/learn/highlighter').then(module => module.loadHighlighter());
 
 export const TabContent = playground.Component;
+export const CatalogView = catalog.Component;
+export const ServerProfileRoute = serverProfile.Component;
 export const DashboardsView = dashboards.Component;
 export const ReportView = report.Component;
 export const SubmitServerView = submit.Component;
@@ -153,8 +157,11 @@ export const preloadViewsForPath = (pathname: string, search = ''): Promise<void
     case 'oauth-callback':
       loads.push(oauthCallback.preload());
       break;
+    case 'catalog':
+      loads.push(catalog.preload());
+      break;
     case 'server-profile':
-      loads.push(serverConnect.preload());
+      loads.push(serverProfile.preload(), serverConnect.preload());
       break;
     case 'article': {
       loads.push(article.preload());

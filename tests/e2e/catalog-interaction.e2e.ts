@@ -114,30 +114,40 @@ test('hydrated deep-linked catalog pages navigate immediately and keep terminal 
   await expect(page.locator('[data-deferred-mount]')).toHaveCount(0);
   const total = Number(await page.locator('.catalog-results-count strong').textContent());
   const last = Math.ceil(total / 50);
+  const pageLabel = page.locator('[data-catalog-page-label]');
+  const label = (number: number) => `Results ${(number - 1) * 50 + 1}–${Math.min(total, number * 50)} · Page ${number} of ${last}`;
   expect(last).toBeGreaterThan(3);
   await expect(page).toHaveURL(new RegExp(`\\?page=${last}$`));
+  await expect(pageLabel).toHaveText(label(last));
   expect(indexRequests).toHaveLength(0);
   const previous = page.getByRole('button', { name: 'Previous', exact: true });
   const next = page.getByRole('button', { name: 'Next', exact: true });
   await expect(next).toBeDisabled();
-  // Intentional page movements each belong in history, even if they occur
-  // inside the normal text-query debounce interval.
+  // Intentional page movements each belong in history. A second activation
+  // on the still-rendered old page during a pending route is a duplicate,
+  // not a new page movement; wait for the real first page to commit.
   await previous.press('Enter');
+  await expect(page).toHaveURL(new RegExp(`\\?page=${last - 1}$`));
+  await expect(pageLabel).toHaveText(label(last - 1));
   await previous.press('Enter');
   await expect(page).toHaveURL(new RegExp(`\\?page=${last - 2}$`));
+  await expect(pageLabel).toHaveText(label(last - 2));
   await page.goBack();
   await expect(page).toHaveURL(new RegExp(`\\?page=${last - 1}$`));
+  await expect(pageLabel).toHaveText(label(last - 1));
   const panel = page.locator('.main-content');
   await next.focus();
   const outgoingScroll = await panel.evaluate(element => { element.scrollTop = 180; return element.scrollTop; });
   expect(outgoingScroll).toBeGreaterThan(0);
   await next.press('Enter');
   await expect(page).toHaveURL(new RegExp(`\\?page=${last}$`));
+  await expect(pageLabel).toHaveText(label(last));
   await expect(next).toBeDisabled();
   await expect(previous).toBeFocused();
   await expect.poll(() => panel.evaluate(element => element.scrollTop)).toBe(0);
   await page.goBack();
   await expect(page).toHaveURL(new RegExp(`\\?page=${last - 1}$`));
+  await expect(pageLabel).toHaveText(label(last - 1));
   await expect.poll(() => panel.evaluate(element => element.scrollTop)).toBe(outgoingScroll);
   expect(indexRequests).toHaveLength(0);
 });
