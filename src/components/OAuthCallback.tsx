@@ -5,7 +5,7 @@ import {
   completeOAuthFlow,
   getHostedOAuthTokenProxyUrl,
 } from '../utils/oauthFlow';
-import { trackOAuthFlow } from '../utils/analytics';
+import { trackOAuthFlow } from '../utils/oauthAnalytics';
 import { getSpaceUrl } from '../utils/urlUtils';
 import { storeOAuthReconnectRequest } from '../utils/oauthReconnect';
 import { useAuth } from '../context/AuthContext';

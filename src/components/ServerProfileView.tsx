@@ -24,7 +24,8 @@ import BadgeEmbed from './BadgeEmbed';
 import {
   createCatalogBadgeSnippets,
   getBadgeTitle,
-  getCatalogBadgeVariant,
+  getCatalogBadgePresentation,
+  getCatalogBadgeDescription,
   getServerProfileUrl,
   getStaticBadgeUrl,
 } from '../utils/badges';
@@ -68,8 +69,8 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
   const preferredEndpoint = getPreferredCatalogEndpoint(server);
   const authorizationGuidance = createAuthorizationGuidance(server);
   const auth = getCatalogAuthAnswer(server);
-  // Servers without a recorded validation run get the neutral badge, as the worker serves.
-  const catalogBadgeVariant = getCatalogBadgeVariant(server.checkedAt ? server : undefined);
+  const catalogBadge = getCatalogBadgePresentation(server);
+  const catalogBadgeVariant = catalogBadge.variant;
 
   return (
     <article className="server-profile" data-server-id={server.id} ref={pageRef}>
@@ -150,7 +151,7 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
         <BadgeEmbed
           titleId="server-badge-embed-title"
           titleLevel={2}
-          description={<>Maintain {server.name}? Embed this badge in your README. It follows the latest catalog validation result and links to this server profile.</>}
+          description={<>Maintain {server.name}? Embed this badge in your README. {getCatalogBadgeDescription(catalogBadge)}</>}
           previewSrc={getStaticBadgeUrl(catalogBadgeVariant, '')}
           previewAlt={getBadgeTitle(catalogBadgeVariant)}
           linkUrl={getServerProfileUrl(server.id)}

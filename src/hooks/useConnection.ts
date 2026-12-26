@@ -15,7 +15,8 @@ import {
   shouldRetryMcpConnectionThroughProxy,
   type ObservedTransportRequest,
 } from '../utils/transportDetection';
-import { formatDiagnosticIds, trackEvent, trackOAuthFlow, type ConnectOutcome } from '../utils/analytics';
+import { formatDiagnosticIds, trackEvent, type ConnectOutcome } from '../utils/analytics';
+import { trackOAuthFlow } from '../utils/oauthAnalytics';
 import { useAuth } from '../context/AuthContext';
 import {
   beginOAuthFlow,
