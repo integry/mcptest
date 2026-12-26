@@ -465,6 +465,16 @@ The evidence shows the hint and the word that contradicts it.
 
 For everything else the line states what the specification says the hints mean. The same two behaviours are host compatibility rules (`tools.retry-hints` for Claude Code and `tools.parallel-read-only` for Codex CLI) in client compatibility assessments. Hints are advisory: the specification tells clients not to rely on them from untrusted servers.
 
+## tool.schema.prompt-like-text {#tool-schema-prompt-like-text}
+
+**Observed:** an inline input-schema description (including nested properties, definitions and supported composition nodes in the existing bounded schema walk) matched a narrow text pattern for ignoring other instructions, invoking a tool before answering, or concealing instructions or invocation. The finding shows the matching rule and a bounded location; unsafe identifier or path text is withheld. It does not repeat the description.
+
+**Severity:** medium, review signal. Matching text with limited normalization for full-width and invisible formatting characters does not establish malicious intent, vulnerability, exploitation or whether a model followed the text.
+
+**Why:** clients give models a tool's input contract, including property descriptions. Policy-like text there can distract a model from the user's intent even if the server itself is legitimate.
+
+**Fix:** inspect the indicated property in your source tool contract. Describe what the argument means, accepted values and actual effect; keep agent policy in trusted configuration. The check is local, deterministic and uses only discovery data. It is not a comprehensive schema-security scan: it only checks description fields visited by the bounded schema walker, not every possible schema keyword. It does not call tools, resolve references, scan output schemas or scan default values and examples. It examines at most 4,000 UTF-16 code units per description and 240,000 across input schemas, within the existing schema traversal bounds. Truncation produces an incomplete-analysis finding. The report records whether this specific scan was complete, partial (including unresolved references, skipped schema locations or insufficient discovery), or unavailable; older reports have no such coverage record. A missing finding is only called resolved when both reports have complete, consistent coverage of this check. Conflicting retained tool counts or name inventories make the comparison unknown; a merely redacted or bounded contract snapshot does not on its own invalidate the scan. Absence of a match is not a safety guarantee.
+
 ## Session resilience checks
 
 The four `session.*` ids are active probes on a 2025-era stateful server. They run only from **Check session resilience**, an opted-in report, or `--session-resilience` in the release gate, and use temporary probe sessions, never the inspector's own. Each request has a five-second deadline, and a full run makes at most 22 HTTP requests, including initialization, notifications and cleanup. Network, CORS and proxy failures make a check not checked rather than failed. Evidence records the method, status and redacted relevant headers; credentials and real session ids are never kept.

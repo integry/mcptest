@@ -236,10 +236,14 @@ const LOCAL_METADATA_VALUE_KEYS = new Set([
   'route', 'transportType',
 ]);
 
-const isLocalToolAnalysisString = (path: readonly string[]): boolean => (
+const isLocalToolAnalysisString = (path: readonly string[], value: string): boolean => (
   pathMatches(['version'], path)
   || pathMatches(['fingerprint', 'algorithm'], path)
   || pathMatches(['fingerprint', 'value'], path)
+  || (pathMatches(['inputSchemaDescriptionCoverage', 'status'], path)
+    && ['complete', 'partial', 'unavailable'].includes(value))
+  || (pathMatches(['metrics', 'toolListStatus'], path)
+    && ['present', 'empty', 'missing', 'malformed'].includes(value))
   || pathMatches(['findings', '*', '*', 'id'], path)
   || pathMatches(['findings', '*', '*', 'category'], path)
   || pathMatches(['findings', '*', '*', 'severity'], path)
@@ -251,7 +255,7 @@ const redactStructuredCredentials = (
   credentials: readonly string[],
   options: {
     localKeys?: ReadonlySet<string>;
-    localString?: (path: readonly string[]) => boolean;
+    localString?: (path: readonly string[], value: string) => boolean;
     localStringKeys?: ReadonlySet<string>;
     preserveKeys?: boolean;
     trustedStrings?: ReadonlySet<string>;
@@ -262,7 +266,7 @@ const redactStructuredCredentials = (
   if (typeof value === 'string') {
     return options.trustedStrings?.has(value)
       || (sourceKey !== undefined && options.localStringKeys?.has(sourceKey))
-      || options.localString?.(path)
+      || options.localString?.(path, value)
       ? value
       : redactKnownCredentialString(value, credentials);
   }

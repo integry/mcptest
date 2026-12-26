@@ -537,6 +537,15 @@
             "value": { "type": "string", "minLength": 1 }
           }
         },
+        "inputSchemaDescriptionCoverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["version", "status"],
+          "properties": {
+            "version": { "const": 1 },
+            "status": { "enum": ["complete", "partial", "unavailable"] }
+          }
+        },
         "toolDefinitions": {
           "type": "object",
           "additionalProperties": false,
