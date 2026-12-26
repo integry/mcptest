@@ -78,6 +78,7 @@ const hasCatalogFilters = isCatalog
       const defaultValue = key === 'sort' ? 'catalog-order' : 'all'
       return Boolean(value) && value !== defaultValue
     }))
+const hasProfileComparison = /^\/servers\/[^/]+\/?$/.test(window.location.pathname) && catalogParams.has('compare')
 if (staticPage) {
   capturePrerenderedCatalog(root, window.location.pathname)
   const mountNow = deferMountUntilInput({
@@ -109,7 +110,7 @@ if (staticPage) {
   // Returning workspaces and connection deep links still restore immediately.
   const restoringWorkspace = window.location.pathname === '/'
     && document.documentElement.getAttribute('data-returning-visitor') === 'true'
-  if (restoringSession || restoringWorkspace || hasCatalogFilters) mountNow()
+  if (restoringSession || restoringWorkspace || hasCatalogFilters || hasProfileComparison) mountNow()
 } else {
   prepareApp()
     .then(render => render())

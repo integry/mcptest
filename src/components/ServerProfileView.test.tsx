@@ -117,6 +117,11 @@ describe('ServerProfileView capability inventory', () => {
         action: 'report',
         href: '/report/https%3A%2F%2Fexample.com%2Fmcp',
       },
+      {
+        text: 'Compare servers',
+        action: null,
+        href: '/servers/example/?compare=example',
+      },
     ]);
     expect(markup).toContain('server-profile-breadcrumb-parent');
     expect(markup).toContain('server-profile-breadcrumb-current');
