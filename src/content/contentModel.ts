@@ -56,7 +56,7 @@ export const CONTENT_LEVEL_LABELS: Record<ContentLevel, string> = {
 };
 
 /** Names of React components an article may embed through `component:`. */
-export const CONTENT_COMPONENT_NAMES = ['DashboardDemo'] as const;
+export const CONTENT_COMPONENT_NAMES = ['DashboardDemo', 'ReleaseHandoff'] as const;
 export type ContentComponentName = (typeof CONTENT_COMPONENT_NAMES)[number];
 
 /** Marker line that positions the embedded component inside the body. */

@@ -915,6 +915,8 @@ function renderLearnArticleHtml(indexHtml, article, articles, learnIndex = DEFAU
         pathname: article.path,
         pageViewTitle: articlePageViewTitle(article),
         guide: { slug: article.slug, track: article.track },
+        // File input selections cannot be carried across a deferred DOM replacement.
+        deferMount: article.component !== 'ReleaseHandoff',
         shell: options.shell,
       })
       : page,
@@ -1266,7 +1268,7 @@ function renderShellFallback({
  * than at load (issue #405); the attributes carry what the static page
  * reports to analytics in the meantime.
  */
-function renderContentShell(content, { view, pathname, pageViewTitle, guide, shell }) {
+function renderContentShell(content, { view, pathname, pageViewTitle, guide, shell, deferMount = true }) {
   return renderAppShell({
     ...shell,
     content,
@@ -1275,7 +1277,7 @@ function renderContentShell(content, { view, pathname, pageViewTitle, guide, she
     // App.tsx: content views fill at least the panel; the server profile panel is the panel.
     panelStyle: 'min-height: 100%;',
     attributes: {
-      'data-deferred-mount': true,
+      'data-deferred-mount': deferMount,
       'data-page-view-title': pageViewTitle,
       'data-guide-slug': guide?.slug,
       'data-guide-track': guide?.track,
