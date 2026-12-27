@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "bitpont",
+    "name": "Bitpont MCP",
+    "url": "https://www.bitpont.com/api/v1/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Look up token data, swap quotes, bridge routes and transfer status. Rate-limited public reads need no key. Higher limits and some tools require a bearer token.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/bitpont.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-27",
+    "logoLicenseNote": "Locally generated BM monogram for a community submission; it is not an official Bitpont MCP mark.",
+    "homepageUrl": "https://www.bitpont.com/help/ai-agents/connect-bitpont-mcp/"
   }
 ]

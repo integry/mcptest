@@ -29011,6 +29011,1838 @@
       "items": []
     }
   },
+  "bitpont": {
+    "version": 1,
+    "observedAt": "2026-12-27T09:49:47.831Z",
+    "provenance": {
+      "testedEndpoint": "https://www.bitpont.com/api/v1/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 1253,
+      "retainedCount": 42,
+      "omittedCount": 1211,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "bitpont_aavePrepare",
+          "description": "Prepare an exact USDC supply, withdrawal, variable-rate borrow or repayment for the signing wallet on Ethereum, Base or Avalanche. Credit actions check this reserve and wallet at a verified block. Keyless when enabled.",
+          "input": [
+            {
+              "name": "action",
+              "type": "string",
+              "description": "Operation to perform with the selected adapter.",
+              "required": true
+            },
+            {
+              "name": "amount",
+              "type": "string",
+              "description": "Quantity of the selected asset in integer base units, encoded as a decimal string.",
+              "required": true
+            },
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": true
+            },
+            {
+              "name": "wallet",
+              "type": "string",
+              "description": "Public wallet address on the selected network.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_acrossPrepare",
+          "description": "Prepare an Across approval or transfer with a verified SpokePool and minimum received. Native route has zero Bitpont fee. Keyless when enabled.",
+          "input": [
+            {
+              "name": "amount",
+              "type": "string",
+              "description": "Quantity of the selected asset in integer base units, encoded as a decimal string.",
+              "required": true
+            },
+            {
+              "name": "destination",
+              "type": "string",
+              "description": "Network or destination selected for the receiving leg.",
+              "required": true
+            },
+            {
+              "name": "minOut",
+              "type": "string",
+              "description": "Minimum acceptable output in the receiving token’s base units.",
+              "required": true
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "description": "Source of the funds, records or workflow leg.",
+              "required": true
+            },
+            {
+              "name": "wallet",
+              "type": "string",
+              "description": "Public wallet address on the selected network.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_acrossQuote",
+          "description": "Quote a native USDC transfer via Across. minOut is the owner’s base-unit minimum. Keyless when enabled.",
+          "input": [
+            {
+              "name": "amount",
+              "type": "string",
+              "description": "Quantity of the selected asset in integer base units, encoded as a decimal string.",
+              "required": true
+            },
+            {
+              "name": "destination",
+              "type": "string",
+              "description": "Network or destination selected for the receiving leg.",
+              "required": true
+            },
+            {
+              "name": "minOut",
+              "type": "string",
+              "description": "Minimum acceptable output in the receiving token’s base units.",
+              "required": true
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "description": "Source of the funds, records or workflow leg.",
+              "required": true
+            },
+            {
+              "name": "wallet",
+              "type": "string",
+              "description": "Public wallet address on the selected network.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_actionCoverage",
+          "description": "List wallet execution workflows by product, including their live check, signing, settlement and recovery tools. Derive orders use the local options MCP. Keyless when enabled.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximum number of records to return.",
+              "required": false
+            },
+            {
+              "name": "page",
+              "type": "integer",
+              "description": "Page number to read from the directory, starting at 1.",
+              "required": false
+            },
+            {
+              "name": "product",
+              "type": "string",
+              "description": "Product profile ID whose execution workflows should be listed.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_apiUsage",
+          "description": "Check this identity’s request limits and current usage. Process counters reset when the service restarts. Keyless when enabled.",
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_aptosPreflight",
+          "description": "Check the selected Aptos fungible asset and APT gas balance at the same ledger version for this owner and input amount. Keyless when enabled.",
+          "input": [
+            {
+              "name": "amount",
+              "type": "string",
+              "description": "Quantity of the selected asset in integer base units, encoded as a decimal string.",
+              "required": true
+            },
+            {
+              "name": "owner",
+              "type": "string",
+              "description": "Public Aptos account to check for input funds and APT gas.",
+              "required": true
+            },
+            {
+              "name": "token",
+              "type": "string",
+              "description": "Hex Aptos fungible-asset metadata address of the input asset.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_aptosPrepare",
+          "description": "Validate and simulate a Panora quote for its owner. Review token changes, fee, chain and gas before signing the exact Aptos message locally. Keyless when enabled.",
+          "input": [
+            {
+              "name": "owner",
+              "type": "string",
+              "description": "Same public Aptos account used for the owner-bound quote.",
+              "required": true
+            },
+            {
+              "name": "quoteId",
+              "type": "string",
+              "description": "Exact quote identifier returned by the preceding quote request.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_aptosQuote",
+          "description": "Quote an owner-bound APT or native USDC swap through Panora with the configured Bitpont fee. Values use exact asset base units. Keyless when enabled.",
+          "input": [
+            {
+              "name": "amount",
+              "type": "string",
+              "description": "Quantity of the selected asset in integer base units, encoded as a decimal string.",
+              "required": true
+            },
+            {
+              "name": "from",
+              "type": "string",
+              "description": "Hex Aptos fungible-asset metadata address to sell.",
+              "required": true
+            },
+            {
+              "name": "owner",
+              "type": "string",
+              "description": "Public Aptos account that will sign this swap.",
+              "required": true
+            },
+            {
+              "name": "slippageBps",
+              "type": "integer",
+              "description": "Maximum price slippage in basis points (100 = 1%).",
+              "required": true
+            },
+            {
+              "name": "to",
+              "type": "string",
+              "description": "Hex Aptos fungible-asset metadata address to receive.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_aptosReceipt",
+          "description": "Resolve the original Aptos transaction hash. Supply the prepared ticket ID when checking Bitpont’s actual received fee. Keyless when enabled.",
+          "input": [
+            {
+              "name": "hash",
+              "type": "string",
+              "description": "Original 0x-prefixed Aptos transaction hash to look up.",
+              "required": true
+            },
+            {
+              "name": "ticketId",
+              "type": "string",
+              "description": "Identifier from the original preparation for this signed action.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_aptosSignedSubmit",
+          "description": "Relay only the original prepared Aptos message signed by its owner’s Ed25519 wallet. Use the original hash to resume after a timeout. Keyless when enabled.",
+          "input": [
+            {
+              "name": "publicKey",
+              "type": "string",
+              "description": "Owner’s 32-byte Ed25519 public key, as 0x-prefixed hex.",
+              "required": true
+            },
+            {
+              "name": "signature",
+              "type": "string",
+              "description": "64-byte Ed25519 signature over the original prepared Aptos signing message, as 0x-prefixed hex.",
+              "required": true
+            },
+            {
+              "name": "ticketId",
+              "type": "string",
+              "description": "Identifier from the original preparation for this signed action.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_assetPrepare",
+          "description": "Prepare an exact wallet transfer, registered native wrap or unwrap, or a zero-allowance revocation on a supported EVM network. Keyless when enabled.",
+          "input": [
+            {
+              "name": "action",
+              "type": "string",
+              "description": "Operation to perform with the selected adapter.",
+              "required": true
+            },
+            {
+              "name": "amount",
+              "type": "string",
+              "description": "Quantity of the selected asset in integer base units, encoded as a decimal string.",
+              "required": true
+            },
+            {
+              "name": "asset",
+              "type": "string",
+              "description": "Identity of the asset to use on the selected network.",
+              "required": true
+            },
+            {
+              "name": "decimals",
+              "type": "integer",
+              "description": "Number of decimal places used by this token.",
+              "required": true
+            },
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": true
+            },
+            {
+              "name": "recipient",
+              "type": "string",
+              "description": "Address that should receive the assets on the destination network.",
+              "required": false
+            },
+            {
+              "name": "spender",
+              "type": "string",
+              "description": "Address allowed to spend the selected token.",
+              "required": false
+            },
+            {
+              "name": "wallet",
+              "type": "string",
+              "description": "Public wallet address on the selected network.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_baseFundingGoal",
+          "description": "Use to measure a USDC shortfall before selecting a funding source. Compare an exact Base USDC target with wallet funds, an optional exact ETH swap and an optional Morpho Blue USDC supply withdrawal. Read-only, amounts in base units. Keyless when enabled.",
+          "input": [
+            {
+              "name": "marketId",
+              "type": "string",
+              "description": "Identifier of the specific market on the selected protocol.",
+              "required": false
+            },
+            {
+              "name": "networkFeeBudgetWei",
+              "type": "string",
+              "description": "Maximum network fee in wei for a guarded Base ticket. Supply with reserveWei.",
+              "required": false
+            },
+            {
+              "name": "reserveWei",
+              "type": "string",
+              "description": "Native ETH to keep available on Base, in wei. Supply with networkFeeBudgetWei for a guarded ticket.",
+              "required": false
+            },
+            {
+              "name": "slippageBps",
+              "type": "integer",
+              "description": "Maximum price slippage in basis points (100 = 1%).",
+              "required": false
+            },
+            {
+              "name": "swapInputWei",
+              "type": "string",
+              "description": "Native ETH input to the proposed swap, in wei.",
+              "required": false
+            },
+            {
+              "name": "targetUsdc",
+              "type": "string",
+              "description": "Funding target in USDC base units (six decimals).",
+              "required": true
+            },
+            {
+              "name": "wallet",
+              "type": "string",
+              "description": "Public wallet address on the selected network.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_batchTools",
+          "description": "Discover wallet-free agent reads eligible for a batch, their live input contracts and published output bindings. Keyless when enabled.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximum number of records to return.",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "description": "Number of matching records to skip before returning results.",
+              "required": false
+            },
+            {
+              "name": "product",
+              "type": "string",
+              "description": "Product identifier used to select the relevant catalogue entries.",
+              "required": false
+            },
+            {
+              "name": "q",
+              "type": "string",
+              "description": "Search text used to filter matching catalogue entries.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_borosPrepare",
+          "description": "Prepare Boros collateral, funding-rate orders, settlement or liquidity actions for the selected Arbitrum account. Keyless when enabled.",
+          "input": [
+            {
+              "name": "action",
+              "type": "string",
+              "description": "Operation to perform with the selected adapter.",
+              "required": true
+            },
+            {
+              "name": "ammId",
+              "type": "integer",
+              "description": "Boros AMM identifier from the market directory.",
+              "required": false
+            },
+            {
+              "name": "amount",
+              "type": "string",
+              "description": "Quantity of the selected asset in integer base units, encoded as a decimal string.",
+              "required": false
+            },
+            {
+              "name": "asset",
+              "type": "string",
+              "description": "Identity of the asset to use on the selected network.",
+              "required": true
+            },
+            {
+              "name": "cancelAll",
+              "type": "boolean",
+              "description": "Whether to cancel all applicable orders for this market.",
+              "required": false
+            },
+            {
+              "name": "cross",
+              "type": "boolean",
+              "description": "Whether this Boros position uses cross margin.",
+              "required": true
+            },
+            {
+              "name": "marketId",
+              "type": "integer",
+              "description": "Identifier of the specific market on the selected protocol.",
+              "required": true
+            },
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": true
+            },
+            {
+              "name": "orderIds",
+              "type": "array",
+              "description": "Venue order identifiers affected by this request.",
+              "required": false
+            },
+            {
+              "name": "positionSize",
+              "type": "string",
+              "description": "Current raw position size used to build the Boros action.",
+              "required": false
+            },
+            {
+              "name": "rate",
+              "type": "string",
+              "description": "Signed funding rate in the raw units expected by Boros.",
+              "required": false
+            },
+            {
+              "name": "side",
+              "type": "integer",
+              "description": "Direction of the order on the selected venue.",
+              "required": false
+            },
+            {
+              "name": "slippageBps",
+              "type": "integer",
+              "description": "Maximum price slippage in basis points (100 = 1%).",
+              "required": false
+            },
+            {
+              "name": "tif",
+              "type": "integer",
+              "description": "Time-in-force code of the Boros order.",
+              "required": false
+            },
+            {
+              "name": "tokenId",
+              "type": "integer",
+              "description": "Token or position identifier used by the selected protocol.",
+              "required": true
+            },
+            {
+              "name": "wallet",
+              "type": "string",
+              "description": "Public wallet address on the selected network.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_bridgeFeeBalance",
+          "description": "Read the finalized deferred EVM fee balance. Use the zero address for a native asset. Partner scope positions:read.",
+          "input": [
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": true
+            },
+            {
+              "name": "token",
+              "type": "string",
+              "description": "Exact token identity on the selected network.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_bridgeFeeFollow",
+          "description": "Follow one source order from its ID to collection evidence and the next required action. Keyless when enabled.",
+          "input": [
+            {
+              "name": "claimHash",
+              "type": "string",
+              "description": "Transaction hash for the fee claim being verified.",
+              "required": false
+            },
+            {
+              "name": "creationHash",
+              "type": "string",
+              "description": "Source transaction hash that created the bridge order.",
+              "required": false
+            },
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": true
+            },
+            {
+              "name": "orderId",
+              "type": "string",
+              "description": "Existing venue or bridge order identifier.",
+              "required": true
+            },
+            {
+              "name": "withdrawalSignature",
+              "type": "string",
+              "description": "Base58 transaction signature of the finalized Solana fee withdrawal.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_bridgeFeeOrders",
+          "description": "Find source-unlocked deBridge orders by the configured beneficiary and referral. Provider results are discovery evidence. Partner scope positions:read.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximum number of records to return.",
+              "required": false
+            },
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": true
+            },
+            {
+              "name": "skip",
+              "type": "integer",
+              "description": "Number of entries to skip at the start of the result set.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_bridgeFeePolicy",
+          "description": "List affiliate terms, source-chain recipients and collection methods. Keyless when enabled.",
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_bridgeFeeReceipt",
+          "description": "Verify source order creation and affiliate settlement on EVM. Native fees need matching transfer traces. Keyless when enabled.",
+          "input": [
+            {
+              "name": "claimHash",
+              "type": "string",
+              "description": "Transaction hash for the fee claim being verified.",
+              "required": false
+            },
+            {
+              "name": "creationHash",
+              "type": "string",
+              "description": "Source transaction hash that created the bridge order.",
+              "required": true
+            },
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": true
+            },
+            {
+              "name": "orderId",
+              "type": "string",
+              "description": "Existing venue or bridge order identifier.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_bridgeFeeWithdraw",
+          "description": "Prepare an exact EVM withdrawal of deferred fees to the fixed Bitpont recipient. Partner scope transactions:prepare.",
+          "input": [
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": true
+            },
+            {
+              "name": "token",
+              "type": "string",
+              "description": "Exact token identity on the selected network.",
+              "required": true
+            },
+            {
+              "name": "wallet",
+              "type": "string",
+              "description": "Public wallet address on the selected network.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_bridgeFeeWithdrawalReceipt",
+          "description": "Prove an aggregate EVM fee withdrawal separately from individual orders. Partner scope positions:read.",
+          "input": [
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": true
+            },
+            {
+              "name": "token",
+              "type": "string",
+              "description": "Exact token identity on the selected network.",
+              "required": true
+            },
+            {
+              "name": "withdrawalHash",
+              "type": "string",
+              "description": "Original EVM transaction hash of the fee withdrawal.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_bridgePrepare",
+          "description": "Prepare the wallet-bound, unexpired direct route. Acknowledge any quoted warning after review. Keyless when enabled.",
+          "input": [
+            {
+              "name": "quoteId",
+              "type": "string",
+              "description": "Exact quote identifier returned by the preceding quote request.",
+              "required": true
+            },
+            {
+              "name": "recipient",
+              "type": "string",
+              "description": "Address that should receive the assets on the destination network.",
+              "required": true
+            },
+            {
+              "name": "sourceWallet",
+              "type": "string",
+              "description": "Public wallet address that supplies the source assets.",
+              "required": true
+            },
+            {
+              "name": "warningAccepted",
+              "type": "boolean",
+              "description": "Whether the caller acknowledged the reviewed bridge route warning.",
+              "required": false
+            },
+            {
+              "name": "workspace",
+              "type": "string",
+              "description": "Private workspace from openWorkspace. Omit when the client already sends the workspace header.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_bridgeQuote",
+          "description": "Quote a direct deBridge transfer. Include both public wallet addresses for preparation. Keyless when enabled.",
+          "input": [
+            {
+              "name": "amount",
+              "type": "string",
+              "description": "Quantity of the selected asset in integer base units, encoded as a decimal string.",
+              "required": true
+            },
+            {
+              "name": "destinationChain",
+              "type": "string",
+              "description": "Receiving chain’s exact identifier from the network catalogue.",
+              "required": true
+            },
+            {
+              "name": "from",
+              "type": "string",
+              "description": "Source token identity on the sending network.",
+              "required": true
+            },
+            {
+              "name": "recipient",
+              "type": "string",
+              "description": "Address that should receive the assets on the destination network.",
+              "required": false
+            },
+            {
+              "name": "slippageBps",
+              "type": "integer",
+              "description": "Maximum price slippage in basis points (100 = 1%).",
+              "required": true
+            },
+            {
+              "name": "sourceChain",
+              "type": "string",
+              "description": "Sending chain’s exact identifier from the network catalogue.",
+              "required": true
+            },
+            {
+              "name": "sourceWallet",
+              "type": "string",
+              "description": "Public wallet address that supplies the source assets.",
+              "required": false
+            },
+            {
+              "name": "to",
+              "type": "string",
+              "description": "Destination token identity on the receiving network.",
+              "required": true
+            },
+            {
+              "name": "workspace",
+              "type": "string",
+              "description": "Private workspace from openWorkspace. Omit when the client already sends the workspace header.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_bridgeRouteSearch",
+          "description": "Find exact directed cross-chain routes in the published bridge matrix by network and token. Route membership alone does not establish provider availability or fees. Keyless when enabled.",
+          "input": [
+            {
+              "name": "destinationNetwork",
+              "type": "string",
+              "description": "Network on which the recipient receives the output.",
+              "required": false
+            },
+            {
+              "name": "from",
+              "type": "string",
+              "description": "Source token identity on the sending network.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximum number of records to return.",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "description": "Number of matching records to skip before returning results.",
+              "required": false
+            },
+            {
+              "name": "sourceNetwork",
+              "type": "string",
+              "description": "Identifier of the originating network.",
+              "required": false
+            },
+            {
+              "name": "to",
+              "type": "string",
+              "description": "Destination token identity on the receiving network.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_bridgeStatus",
+          "description": "Check delivery for a direct deBridge order and its source transaction. Keyless when enabled.",
+          "input": [
+            {
+              "name": "destinationChain",
+              "type": "string",
+              "description": "Receiving chain’s exact identifier from the network catalogue.",
+              "required": true
+            },
+            {
+              "name": "orderId",
+              "type": "string",
+              "description": "Existing venue or bridge order identifier.",
+              "required": true
+            },
+            {
+              "name": "sourceChain",
+              "type": "string",
+              "description": "Sending chain’s exact identifier from the network catalogue.",
+              "required": true
+            },
+            {
+              "name": "sourceTxHash",
+              "type": "string",
+              "description": "Original source transaction signature or hash used for bridge tracking.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_businessEvents",
+          "description": "Replay private workspace receipt changes in ascending order for a webhook relay. Advance after only after your receiver durably accepts an event. Keyless when enabled.",
+          "input": [
+            {
+              "name": "after",
+              "type": "integer",
+              "description": "Continuation value for retrieving entries following the previous batch.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximum number of records to return.",
+              "required": false
+            },
+            {
+              "name": "workspace",
+              "type": "string",
+              "description": "Private workspace from openWorkspace. Omit when the client already sends the workspace header.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_businessExceptions",
+          "description": "Find unresolved or failed settlement receipts in one UTC tracking month. Each item lists all matching exceptions. Keyless when enabled.",
+          "input": [
+            {
+              "name": "before",
+              "type": "integer",
+              "description": "Continue with the previous response’s cursor to retrieve older entries.",
+              "required": false
+            },
+            {
+              "name": "category",
+              "type": "string",
+              "description": "Category used to narrow matching records.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximum number of records to return.",
+              "required": false
+            },
+            {
+              "name": "month",
+              "type": "string",
+              "description": "Reporting month in YYYY-MM format.",
+              "required": true
+            },
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": false
+            },
+            {
+              "name": "workspace",
+              "type": "string",
+              "description": "Private workspace from openWorkspace. Omit when the client already sends the workspace header.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_businessFeeTotals",
+          "description": "Sum stored fees by network and token in exact base units for one UTC tracking month. Deduplicate payment evidence and withhold conflicting amount groups. Keyless when enabled.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximum number of records to return.",
+              "required": false
+            },
+            {
+              "name": "month",
+              "type": "string",
+              "description": "Reporting month in YYYY-MM format.",
+              "required": true
+            },
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": false
+            },
+            {
+              "name": "offset",
+              "type": "integer",
+              "description": "Number of matching records to skip before returning results.",
+              "required": false
+            },
+            {
+              "name": "token",
+              "type": "string",
+              "description": "Exact token identity on the selected network.",
+              "required": false
+            },
+            {
+              "name": "workspace",
+              "type": "string",
+              "description": "Private workspace from openWorkspace. Omit when the client already sends the workspace header.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_businessFindReceipt",
+          "description": "Look up an exact execution ID, source transaction or fee payment transaction within this workspace. Amounts and states are the last recorded values. Keyless when enabled.",
+          "input": [
+            {
+              "name": "before",
+              "type": "integer",
+              "description": "Continue with the previous response’s cursor to retrieve older entries.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximum number of records to return.",
+              "required": false
+            },
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": false
+            },
+            {
+              "name": "reference",
+              "type": "string",
+              "description": "Original transaction, order or receipt reference to find.",
+              "required": true
+            },
+            {
+              "name": "workspace",
+              "type": "string",
+              "description": "Private workspace from openWorkspace. Omit when the client already sends the workspace header.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_businessIntegrations",
+          "description": "List integration paths for businesses, partners and AI platforms, including documentation and API limit contacts. Keyless when enabled.",
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_businessReceiptHistory",
+          "description": "Read the recorded changes for one private settlement receipt in ascending order, without contacting providers. Keyless when enabled.",
+          "input": [
+            {
+              "name": "after",
+              "type": "integer",
+              "description": "Continuation value for retrieving entries following the previous batch.",
+              "required": false
+            },
+            {
+              "name": "executionId",
+              "type": "string",
+              "description": "Execution ticket ID returned by preparation in the original workspace.",
+              "required": true
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximum number of records to return.",
+              "required": false
+            },
+            {
+              "name": "workspace",
+              "type": "string",
+              "description": "Private workspace from openWorkspace. Omit when the client already sends the workspace header.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_businessReport",
+          "description": "Read a private workspace’s monthly settlement and fee records in base units. Use the UTC month of first submission and paginate with before. Keyless when enabled.",
+          "input": [
+            {
+              "name": "before",
+              "type": "integer",
+              "description": "Continue with the previous response’s cursor to retrieve older entries.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "Maximum number of records to return.",
+              "required": false
+            },
+            {
+              "name": "month",
+              "type": "string",
+              "description": "Reporting month in YYYY-MM format.",
+              "required": false
+            },
+            {
+              "name": "workspace",
+              "type": "string",
+              "description": "Private workspace from openWorkspace. Omit when the client already sends the workspace header.",
+              "required": false
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_capabilities",
+          "description": "Discover supported networks, products and execution boundaries before choosing a protocol. Keyless when enabled.",
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_checkInputs",
+          "description": "Check a tool request locally against its published input schema. Receive field-by-field correction hints without calling its provider. Keyless when enabled.",
+          "input": [
+            {
+              "name": "arguments",
+              "type": "object",
+              "description": "JSON object containing the inputs to validate against the selected tool.",
+              "required": true
+            },
+            {
+              "name": "tool",
+              "type": "string",
+              "description": "Exact tool ID or MCP name to look up or invoke.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_checkReadBatch",
+          "description": "Validate a public read batch, including ordered bindings, without calling any of its tools. Keyless when enabled.",
+          "input": [
+            {
+              "name": "calls",
+              "type": "array",
+              "description": "Ordered calls with arguments for each step.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_checkWorkflow",
+          "description": "Validate up to twelve proposed calls against the tool catalogue before using a provider or signing. No calls are executed. Keyless when enabled.",
+          "input": [
+            {
+              "name": "calls",
+              "type": "array",
+              "description": "Ordered calls with arguments for each step.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_circleBurn",
+          "description": "Prepare a native USDC approval or Circle CCTP burn using the selected fee cap. Native route has zero Bitpont fee. Keyless when enabled.",
+          "input": [
+            {
+              "name": "amount",
+              "type": "string",
+              "description": "Quantity of the selected asset in integer base units, encoded as a decimal string.",
+              "required": true
+            },
+            {
+              "name": "destination",
+              "type": "string",
+              "description": "Network or destination selected for the receiving leg.",
+              "required": true
+            },
+            {
+              "name": "maxFee",
+              "type": "string",
+              "description": "Highest fee the caller accepts for this operation.",
+              "required": true
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "description": "Source of the funds, records or workflow leg.",
+              "required": true
+            },
+            {
+              "name": "wallet",
+              "type": "string",
+              "description": "Public wallet address on the selected network.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_circleMint",
+          "description": "Prepare a Circle CCTP mint after verifying the source burn and Circle attestation. Keyless when enabled.",
+          "input": [
+            {
+              "name": "amount",
+              "type": "string",
+              "description": "Quantity of the selected asset in integer base units, encoded as a decimal string.",
+              "required": true
+            },
+            {
+              "name": "destination",
+              "type": "string",
+              "description": "Network or destination selected for the receiving leg.",
+              "required": true
+            },
+            {
+              "name": "destinationHash",
+              "type": "string",
+              "description": "Original destination-chain transaction hash to check.",
+              "required": false
+            },
+            {
+              "name": "maxFee",
+              "type": "string",
+              "description": "Highest fee the caller accepts for this operation.",
+              "required": true
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "description": "Source of the funds, records or workflow leg.",
+              "required": true
+            },
+            {
+              "name": "sourceHash",
+              "type": "string",
+              "description": "Original source-chain transaction hash to verify.",
+              "required": true
+            },
+            {
+              "name": "wallet",
+              "type": "string",
+              "description": "Public wallet address on the selected network.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_circleStatus",
+          "description": "Check a Circle transfer with its original networks, wallet, amount, fee cap and burn hash. Keyless when enabled.",
+          "input": [
+            {
+              "name": "amount",
+              "type": "string",
+              "description": "Quantity of the selected asset in integer base units, encoded as a decimal string.",
+              "required": true
+            },
+            {
+              "name": "destination",
+              "type": "string",
+              "description": "Network or destination selected for the receiving leg.",
+              "required": true
+            },
+            {
+              "name": "destinationHash",
+              "type": "string",
+              "description": "Original destination-chain transaction hash to check.",
+              "required": false
+            },
+            {
+              "name": "maxFee",
+              "type": "string",
+              "description": "Highest fee the caller accepts for this operation.",
+              "required": true
+            },
+            {
+              "name": "source",
+              "type": "string",
+              "description": "Source of the funds, records or workflow leg.",
+              "required": true
+            },
+            {
+              "name": "sourceHash",
+              "type": "string",
+              "description": "Original source-chain transaction hash to verify.",
+              "required": true
+            },
+            {
+              "name": "wallet",
+              "type": "string",
+              "description": "Public wallet address on the selected network.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_convertAmount",
+          "description": "Convert display amounts and base-unit strings using the decimals of an exact network and asset address, with no floating-point rounding. Keyless when enabled.",
+          "input": [
+            {
+              "name": "address",
+              "type": "string",
+              "description": "Exact asset address or mint on chainId for resolving decimals.",
+              "required": true
+            },
+            {
+              "name": "chainId",
+              "type": "string",
+              "description": "Bitpont network ID such as solana:mainnet or evm:1.",
+              "required": true
+            },
+            {
+              "name": "unit",
+              "type": "string",
+              "description": "Whether the input is in display units or integer token base units.",
+              "required": true
+            },
+            {
+              "name": "value",
+              "type": "string",
+              "description": "Amount to convert, encoded as a decimal string in the selected unit.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_cowApproval",
+          "description": "Prepare and verify an exact CoW token approval or reset before placing an order. Keyless when enabled.",
+          "input": [
+            {
+              "name": "amount",
+              "type": "string",
+              "description": "Quantity of the selected asset in integer base units, encoded as a decimal string.",
+              "required": true
+            },
+            {
+              "name": "buyToken",
+              "type": "string",
+              "description": "Contract address of the token the order should receive.",
+              "required": true
+            },
+            {
+              "name": "minimumBuyAmount",
+              "type": "string",
+              "description": "Minimum buy-token quantity accepted, in its base units.",
+              "required": false
+            },
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": true
+            },
+            {
+              "name": "sellToken",
+              "type": "string",
+              "description": "Contract address of the token to sell.",
+              "required": true
+            },
+            {
+              "name": "slippageBps",
+              "type": "integer",
+              "description": "Maximum price slippage in basis points (100 = 1%).",
+              "required": false
+            },
+            {
+              "name": "validFor",
+              "type": "integer",
+              "description": "Requested CoW order lifetime in seconds.",
+              "required": false
+            },
+            {
+              "name": "wallet",
+              "type": "string",
+              "description": "Public wallet address on the selected network.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        },
+        {
+          "name": "bitpont_cowCancelIntent",
+          "description": "Create a wallet-bound EIP-712 cancellation for one order UID. Return the native signed-cancellation endpoint. Keyless when enabled.",
+          "input": [
+            {
+              "name": "network",
+              "type": "string",
+              "description": "Network identifier used to resolve the asset, market or account.",
+              "required": true
+            },
+            {
+              "name": "uid",
+              "type": "string",
+              "description": "56-byte CoW order UID to cancel, as 0x-prefixed hex.",
+              "required": true
+            },
+            {
+              "name": "wallet",
+              "type": "string",
+              "description": "Public wallet address on the selected network.",
+              "required": true
+            }
+          ],
+          "outputSchema": true
+        }
+      ]
+    },
+    "resources": {
+      "status": "complete",
+      "observedCount": 56,
+      "retainedCount": 56,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "Approve and revoke a customer trading session",
+          "description": "Let a customer approve specific trading tickets, give an agent access to only those actions, and preserve a wallet-signed path to revoke unused tickets.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Batch dependent DeFi reads through the API or MCP",
+          "description": "Resolve a token and reuse its address in an amount conversion. Validate the calls, run the batch and handle an ambiguous or missing result.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Borrow against collateral and repay a DeFi loan",
+          "description": "Select the lending market for your collateral and debt assets, check the wallet’s borrowing capacity, then reconcile repayment and collateral release.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Bridge",
+          "description": "The source transaction and destination delivery have separate confirmations.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Build an agent portfolio view across wallets and positions",
+          "description": "Plan EVM and Solana wallet reads, follow resource cursors, and preserve partial results without double-counting receipt tokens or collateral.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Build Hyperliquid spot and perpetual orders for the right market",
+          "description": "Resolve an exact Hyperliquid instrument, inspect its order book, review the intended spot or perpetual order, and reconcile fills with account activity.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Business integrations",
+          "description": "Choose a partner integration, estimate peak request units and send the workload brief to support@bitpont.com.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Check a trading wallet before signing and verify its receipt",
+          "description": "Check gas, allowance, minimum output and borrowing capacity, then follow a Bitpont execution across Portfolio, REST and MCP.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Check an Aptos wallet and quote APT or USDC swaps",
+          "description": "Read same-ledger APT and USDC balances, request a Panora mainnet quote, review the Bitpont fee and follow the original Aptos transaction.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Check an EVM execution ticket before the wallet signs",
+          "description": "Read the wallet’s native and ERC-20 balances, verify token allowances and simulate the exact prepared ticket before submitting a transaction.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Check how much USDC a wallet can withdraw from lending",
+          "description": "Inspect the wallet’s fixed Aave and Morpho USDC positions on Base and Ethereum, then check an exact withdrawal amount before preparing it.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Compare DeFi liquidity protocols and plan a position exit",
+          "description": "Find the right liquidity adapter, compare the pool identities and live exit terms, and match a withdrawal to its position NFT or LP receipt.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Compare Earn opportunities after costs for a chosen holding period",
+          "description": "Match an opportunity to its underlying token, compare provider-reported yield components and model a 90-day return with entry and exit costs.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Connect an AI agent to Bitpont with MCP",
+          "description": "Connect a remote or local MCP client, load the tools for one product, and test the connection with a public request before adding a wallet.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Connect with fewer tools using Bitpont Adaptive",
+          "description": "Endpoint selection, setup and a read-only bridge search.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Earn and borrowing",
+          "description": "Review token permissions, then request a fresh preparation for the economic action.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Execute a DeFi trade from an agent wallet",
+          "description": "Sign and send a swap, bridge, lending transaction, perpetual order or rates trade using local MCP. Follow a Derive options order or volatility RFQ to its venue result.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Find a liquidity pool and manage its position",
+          "description": "Find Solana pools by mint pair, identify an EVM concentrated-liquidity pool, and track the position created by a liquidity operation.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Find a swap pair by network and token address",
+          "description": "Page through Bitpont swap markets with REST or MCP, open the matching trading workspace and request a live quote for that exact direction.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Find a trading pair and build an exact swap or bridge quote request",
+          "description": "Resolve token symbols on both networks, convert a display amount to base units and take the resulting request to a live quote provider.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Find lending markets, vaults and staking actions for an agent",
+          "description": "Read Earn opportunities by network, confirm the underlying asset and exit conditions, and prepare a supported deposit, withdrawal or claim.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Hyperliquid spot and perpetuals",
+          "description": "Inspect the exact protocol market, review live depth, then open the unsigned draft in the trading terminal.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Initialize a Solana perps account and recover an order",
+          "description": "Select a Solana perpetual market and subaccount, sign the native order intent, and handle a required initialization, an empty cancellation or a missing receipt.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Investigate a missing fee or settlement receipt",
+          "description": "Look up a workspace receipt by transaction ID, trace its recorded evidence and close a month using verified fees grouped by network and token.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Liquidity pools and positions",
+          "description": "Use the exact pool identity, fee tier and token order. Solana pool transactions use the native liquidity API.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Open and unwind a Solana Multiply position",
+          "description": "Check Jupiter Lend vault eligibility, size collateral and debt for a leveraged entry, and review the minimum swap proceeds needed to unwind.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Open, manage and reconcile an Ostium trade",
+          "description": "Select an Ostium pair on Arbitrum, review leverage and USDC collateral, protect the position and verify settlement using the original request hash.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Operations",
+          "description": "Choose a supported route or compose up to twelve steps. Wallet approvals and settlement are tracked per step.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Options",
+          "description": "Read live contracts for a listed underlying. Use the local Options MCP from the agent kit for authenticated account reads, single-leg orders and two-to-four-leg volatility RFQs with your own wallet. The web workspace also supports venue login and signing.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Perpetuals and rates",
+          "description": "Solana uses a wallet-signed native request. Hyperliquid orders use venue signing. GMX, Ostium and Boros rates use wallet transaction tickets. Submit with executionSubmit or the local walletExecute tool.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Plan Treasury payments and multi-step Operations",
+          "description": "Choose a Safe or Solana Treasury workflow, verify payment recipients, collect the right approvals and recover each payment or operation by its own receipt.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Portfolio",
+          "description": "Plan reads for selected wallets. Follow cursors and retain partially available positions.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Quote a cross-chain bridge and verify destination delivery",
+          "description": "Resolve a token on both chains, prepare a direct deBridge transfer and use the order ID to distinguish source confirmation from destination delivery.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Quote token swaps and manage limit orders with an AI agent",
+          "description": "Compare EVM, Solana, TRON, Sui and Aptos swap routes, inspect minimum output and fee collection, then follow a wallet-signed swap or a resting limit order.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Read the options chain and place Derive limit orders",
+          "description": "Find a Derive contract, fund its eligible subaccount with Ethereum USDC, and follow a signed option order through partial fills, cancellation or settlement.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Reconcile partner swap fees and settlement events",
+          "description": "Match monthly workspace activity to transaction IDs, read fee evidence and reconcile referral payouts against the signed member ledger.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Recover unfinished financial tasks after an agent restart",
+          "description": "Find outstanding tasks in the original workspace, refresh an individual task and resume a remaining step without repeating a settled transfer.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Referral programme",
+          "description": "Sign the exact referral intent with your Solana wallet to use invitations, receipts and payout requests.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Rehearse a position exit with Portfolio, REST or MCP",
+          "description": "Check a wallet-specific exit from lending, liquidity, derivatives, swaps, a bridge or a Safe. Save the plan, review signer requirements and recover its settlement evidence.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Request a swap quote on a specific network",
+          "description": "Build a quote request from exact token addresses and a decimal sell amount. Check the public wallet requirement and find the tools to prepare the swap and verify its receipt.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Resolve a swap market and recover an interrupted trade",
+          "description": "Find the exact sell and buy tokens, choose the matching signer and recover a submitted trade from its original identifier.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Resume a swap, vault or bridge task from Portfolio or MCP",
+          "description": "Plan a swap and vault deposit, preserve a gas reserve and resume the unfinished step after a browser close, agent restart or partial bridge delivery.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Search, markets and help",
+          "description": "Use exact asset addresses and paginate results.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Sign wallet actions and recover an agent order",
+          "description": "Keep one private workspace across restarts, authorize agent or customer funds, and recover a submitted trade when an HTTP response goes missing.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Swap and limit orders",
+          "description": "CoW order and cancellation signatures are submitted to their native endpoint. Market swaps return wallet transactions.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Swap supported SEGA pairs on Sonic SVM with an agent wallet",
+          "description": "Use the SEGA market on Sonic SVM to quote a swap, review its fee, sign locally and verify settlement from the original signature.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Swap TRX and TRC20 tokens with an agent wallet on TRON",
+          "description": "Discover TRON pairs, quote SUN swaps, check router allowances, sign with your own wallet and verify the Bitpont fee in the confirmed receipt.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Track referral earnings and request payouts through the API",
+          "description": "Prepare and sign a Solana referral invitation, read qualifying fee receipts by source and request a reviewed payout from an available token balance.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Trade and settle Boros funding rates on Arbitrum",
+          "description": "Choose a Boros rate market by collateral and maturity, inspect cross or isolated margin, and track orders, settlement and staged withdrawals.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Trade GMX V2 perpetuals on Arbitrum with an agent",
+          "description": "Find a GMX market, review USDC collateral and keeper fees, prepare an increase or decrease, and match the order key to the wallet’s position.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Trade Orca pools on Eclipse with an agent wallet",
+          "description": "Find the Eclipse Orca pair, check the fee and minimum output, sign locally, and track the original swap through settlement.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Trade perpetuals and inspect funding-rate markets",
+          "description": "Find Hyperliquid, Solana, GMX and Ostium markets, select the correct account and signing flow, and track orders, fills and funding exposure.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Treasury",
+          "description": "Safe owners collect approvals for one exact hash before execution. Solana payment batches require a separate wallet signature.",
+          "mimeType": "application/json"
+        },
+        {
+          "name": "Validate a multi-tool DeFi workflow before execution",
+          "description": "Check up to twelve proposed tool calls together, identify field errors and signing requirements, and decide which steps your agent can run.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Verify the tokens and fees from an agent swap",
+          "description": "Read one Jupiter or KyberSwap receipt from Portfolio or MCP. Check the transaction, the amount that reached the wallet and the fee Bitpont received.",
+          "mimeType": "text/markdown"
+        },
+        {
+          "name": "Verify trading fees and manage an agent’s API limits",
+          "description": "Check free API usage, prove a supported Bitpont fee was received, and recover quota access without replaying a trade or emailing for a standard key.",
+          "mimeType": "text/markdown"
+        }
+      ]
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "complete",
+      "observedCount": 33,
+      "retainedCount": 33,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "bitpont_check_funding",
+          "description": "Check the receiving network and native USDC identity before funding.",
+          "arguments": [
+            {
+              "name": "input",
+              "description": "Optional JSON string of minimal evidence. Omit for field guidance. Prefer offline checks for private records.",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "bitpont_compare_costs",
+          "description": "Review the minimum received, gas and disclosed fees on comparable quotes.",
+          "arguments": [
+            {
+              "name": "input",
+              "description": "Optional JSON string of minimal evidence. Omit for field guidance. Prefer offline checks for private records.",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "bitpont_payment_readiness",
+          "description": "Identify missing USDC or native gas before a payment.",
+          "arguments": [
+            {
+              "name": "input",
+              "description": "Optional JSON string of minimal evidence. Omit for field guidance. Prefer offline checks for private records.",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "bitpont_transaction_recovery",
+          "description": "Reconcile an existing attempt before another action.",
+          "arguments": [
+            {
+              "name": "input",
+              "description": "Optional JSON string of minimal evidence. Omit for field guidance. Prefer offline checks for private records.",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "bridge-asset-coverage",
+          "description": "Look up USDC on both chains in one metered request."
+        },
+        {
+          "name": "bridge-usdc",
+          "description": "Resolve the network pair, compare the quote and follow destination delivery."
+        },
+        {
+          "name": "budget-earn-costs",
+          "description": "Compare a supplied effective annual yield with a round-trip cost in the underlying asset."
+        },
+        {
+          "name": "check-batch-inputs",
+          "description": "Validate two steps that search for and open a field guide using its returned slug."
+        },
+        {
+          "name": "derivatives-venue-workflow",
+          "description": "Select a venue and task, fetch live market context, then check a named ticket before signing."
+        },
+        {
+          "name": "discover-multiply",
+          "description": "Find installed Jupiter Multiply workspaces by asset and inspect the supported risk and action tools."
+        },
+        {
+          "name": "earn-compare",
+          "description": "Discover markets on one network and inspect the selected reserve before reviewing a deposit."
+        },
+        {
+          "name": "evm-limit",
+          "description": "Look up typed preparation and read active orders for the exact maker."
+        },
+        {
+          "name": "evm-swap-balances",
+          "description": "Select the wallet and EVM network before preparing a swap or limit order."
+        },
+        {
+          "name": "hyperliquid-account",
+          "description": "Inspect the required account inputs and read history, fill and order state."
+        },
+        {
+          "name": "hyperliquid-spot",
+          "description": "Find WOW, take the market key from the exact row and inspect its book, history and order controls."
+        },
+        {
+          "name": "inspect-rate-markets",
+          "description": "Find a saved market identity and inspect its venue before requesting current order data."
+        },
+        {
+          "name": "integration-capacity",
+          "description": "Estimate the peak request units for an AI platform and open its matching partner guide."
+        },
+        {
+          "name": "integration-inventory",
+          "description": "Inspect the deployment manifest before choosing the tools for a partner project."
+        },
+        {
+          "name": "liquidity-position",
+          "description": "Find a position read for the chosen network, then review its exact pool and fee configuration."
+        },
+        {
+          "name": "market-desk",
+          "description": "Read the first page from three perpetual venues and preserve provider-specific results."
+        },
+        {
+          "name": "operations-move",
+          "description": "Draft an Aave-to-Morpho operation and inspect the steps and workspace handoff."
+        },
+        {
+          "name": "options-chain",
+          "description": "Read active ETH options and inspect one exact listed contract."
+        },
+        {
+          "name": "perp-review",
+          "description": "Find the venue market and examine current market data before preparing an order."
+        },
+        {
+          "name": "portfolio-inspect",
+          "description": "Prepare reads for selected wallets and networks. Batch compatible position reads and follow their cursors."
+        },
+        {
+          "name": "research-swap-pair",
+          "description": "Locate the exact token addresses, then resolve the amount and request a live quote."
+        },
+        {
+          "name": "safe-payments",
+          "description": "Identify the Safe, plan unique recipients, and prepare its next unpaid batch."
+        },
+        {
+          "name": "site-search",
+          "description": "Find workspaces and guides, then inspect their product tools."
+        },
+        {
+          "name": "solana-lp",
+          "description": "Inspect the pool search and then open the matching provider-specific position."
+        },
+        {
+          "name": "solana-payments",
+          "description": "Inspect the mint and plan a run with one exact amount per recipient."
+        },
+        {
+          "name": "solana-perps-collateral",
+          "description": "Look up a wallet and its collateral, then prepare the precise venue authorization."
+        },
+        {
+          "name": "solana-wallet-positions",
+          "description": "Discover the subaccounts and read lending, yield and staking positions."
+        },
+        {
+          "name": "swap-review",
+          "description": "Resolve both assets, convert the input amount, compare routes and review the minimum output and fee."
+        },
+        {
+          "name": "validate-actions",
+          "description": "Inspect the supported actions, validate the inputs and prepare each reviewed step."
+        }
+      ]
+    }
+  },
   "blen-clinicaltrials-explorer": {
     "version": 1,
     "observedAt": "2026-12-10T12:20:06.679Z",
