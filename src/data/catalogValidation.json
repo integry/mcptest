@@ -21431,5 +21431,20 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://globalreferenceframework.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://globalreferenceframework.com/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "gpyou",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-28T14:54:32.948Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://app.gpyou.ai/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://app.gpyou.ai/mcp",
+    "protocolVersion": "2025-11-25",
+    "authorizationServers": [
+      "https://app.gpyou.ai"
+    ]
   }
 ]
