@@ -75929,5 +75929,31 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "dextrading",
+    "name": "DexTrading",
+    "url": "https://dextrading.com/api/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Read-only data on on-chain meme coin traders: the best to copy on Solana, BNB Chain, Base and more, a report card for any wallet, comparisons, copy groups, what proven wallets are buying, and the narratives leading now. Seven tools, no sign-in or API key; it never trades.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://dextrading.com/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/dextrading.svg",
+    "logoSourceUrl": "https://dextrading.com/dextrading-logo.svg",
+    "logoSourceKind": "official-brand",
+    "logoRetrievedAt": "2026-12-29",
+    "logoLicenseNote": "DexTrading mark from the publisher's brand asset page on dextrading.com, as stated by the submitter; trademark rights remain with the publisher.",
+    "homepageUrl": "https://dextrading.com/mcp"
   }
 ]

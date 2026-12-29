@@ -58965,6 +58965,279 @@
       "items": []
     }
   },
+  "dextrading": {
+    "version": 1,
+    "observedAt": "2026-12-29T06:59:51.598Z",
+    "provenance": {
+      "testedEndpoint": "https://dextrading.com/api/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "partial",
+      "observedCount": 7,
+      "retainedCount": 7,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "build_copy_squad",
+          "description": "Build a copy squad: a group of proven traders who buy the same coins, copied as one, so a coin is bought only when several of them agree (for example 2 of 4 within an hour) and sold as they sell. Picks wallets from DexTrading's rankings and the proven wallets buying now, leaving out launchers and fake numbers, and favours wallets that bought the same coins lately. Returns the members and why each is in, the suggested rule (how many must agree, within how long), the coins they agreed on lately, and a link that opens DexTrading's group copy form with everything filled in. General information, no",
+          "input": [
+            {
+              "name": "agree",
+              "type": "integer",
+              "description": "How many must buy a coin before the squad buys it. Optional: suggested from how often they agree.",
+              "required": false
+            },
+            {
+              "name": "chain",
+              "type": "string",
+              "description": "Chain: solana (Solana), bsc (BNB Chain), base (Base), robinhood (Robinhood Chain). Default solana.",
+              "required": false
+            },
+            {
+              "name": "include",
+              "type": "array",
+              "description": "Wallets that must be in the squad (optional).",
+              "required": false
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "description": "Squad name (optional).",
+              "required": false
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "description": "Number of wallets (2-8). Default 4.",
+              "required": false
+            },
+            {
+              "name": "style",
+              "type": "string",
+              "description": "Only ranked traders of this style (scalper, dayTrader, swing, holder), or any.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "compare_traders",
+          "description": "Compare 2 to 5 wallets side by side: verdict, profit taken, all-in profit, win rate, hold time, style, coins gone to zero, red flags, which one is best at what, and the coins they bought in common. Tells whether they would make a good copy squad (they buy the same coins, so a group copy that waits for 2 of them would actually buy). General information, not personal investment advice; DexTrading is never paid to promote and holds no positions in what it covers.",
+          "input": [
+            {
+              "name": "chain",
+              "type": "string",
+              "description": "Chain of the wallets. Optional, as in trader_report_card.",
+              "required": false
+            },
+            {
+              "name": "wallets",
+              "type": "array",
+              "description": "2 to 5 wallet addresses of one chain.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "find_traders_to_copy",
+          "description": "Who should I copy? The best on-chain traders to copy right now on a chain, from DexTrading's ranking of every wallet it analyzes: launchers of their own coins, wallets that move in step with others, impossible numbers, inactive wallets and wallets with many coins gone to zero are left out, and profit that holds up after unsold coins counts most. Each trader comes with a report card (profit taken, all-in profit, win rate, hold time, best coin, red flags, verdict) and a link that opens DexTrading's copy form for that trader. General information, not personal investment advice; DexTrading is neve",
+          "input": [
+            {
+              "name": "chain",
+              "type": "string",
+              "description": "Chain: solana (Solana), bsc (BNB Chain), base (Base), robinhood (Robinhood Chain). Default solana.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "How many traders (1-10). Default 5.",
+              "required": false
+            },
+            {
+              "name": "period",
+              "type": "string",
+              "description": "Ranking period: 24h, 7d or 30d. Default 7d.",
+              "required": false
+            },
+            {
+              "name": "style",
+              "type": "string",
+              "description": "Trading style: scalper (seconds to minutes), dayTrader (minutes to hours), swing (hours to days), holder (days+), or any.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "narrative_traders_to_copy",
+          "description": "Who to copy in a meme coin narrative: the proven wallets (wallets with a profitable 30-day record on DexTrading) that bought a narrative's coins in the last 7 days, on Solana by default, each with the narrative's coins it bought, its 30-day profit and win rate, and a copy link; plus a copy group of them (bought only when several agree) with a link that opens DexTrading's group copy form filled in. Name a narrative (a theme such as AI, dogs, cats, frogs, politics, or a story from narratives_now) or leave it out for the narrative proven wallets bought most. Launchers of their own coins are left",
+          "input": [
+            {
+              "name": "chain",
+              "type": "string",
+              "description": "Chain: solana (Solana), bsc (BNB Chain), base (Base), robinhood (Robinhood Chain). Default solana.",
+              "required": false
+            },
+            {
+              "name": "narrative",
+              "type": "string",
+              "description": "A theme (AI, dogs, cats, frogs, animals, people, politics, gaming, defi, culture) or a story's name from narratives_now. Optional: default the narrative proven wallets bought most.",
+              "required": false
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "description": "How many wallets (2-5). Default 4.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "narratives_now",
+          "description": "Which meme coin narratives lead a chain right now (Solana by default): the themes leading its trending DEX tokens by 24-hour volume (AI, dog, cat, frog memes, politics, culture…), each with its top coins, why each coin trends now (the news or story behind it), how many proven wallets bought it and how many copycat coins launched; the biggest driver of the day; and the narratives that started in the last 24 hours with their main mover's full contract address. From the same answers DexTrading's /narratives and /hot-narratives pages show, dated. General information, not personal investment advice",
+          "input": [
+            {
+              "name": "chain",
+              "type": "string",
+              "description": "Chain: solana (Solana), bsc (BNB Chain), base (Base), eth (Ethereum), robinhood (Robinhood Chain). Default solana.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "How many narratives (1-8). Default 5.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "smart_money_buying_now",
+          "description": "The coins proven wallets (wallets with a profitable track record on DexTrading) are buying now on a chain: how many proven wallets bought, dollars in and out, how much they still hold, the price change since their entry, the signal (strong, building, early, taking profit) and the top buyers with their 30-day profit. Buys show as they happen. General information, not personal investment advice; DexTrading is never paid to promote and holds no positions in what it covers.",
+          "input": [
+            {
+              "name": "chain",
+              "type": "string",
+              "description": "Chain: solana (Solana), eth (Ethereum), bsc (BNB Chain), base (Base), arbitrum (Arbitrum), optimism (Optimism), robinhood (Robinhood Chain). Default solana.",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "description": "How many coins (1-15). Default 8.",
+              "required": false
+            },
+            {
+              "name": "period",
+              "type": "string",
+              "description": "Buys of the last 24h or 7d. Default 24h.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "trader_report_card",
+          "description": "Is this wallet worth copying? A report card for one wallet: where it ranks among DexTrading's top traders (24h, 7d, 30d), profit taken and all-in profit with unsold coins, win rate, hold time, best coin and how much of the profit it made, coins gone to zero, coins it is buying now, red flags (launches its own coins, moves in step with other wallets, one lucky coin, unsold bags, fake numbers, too fast to copy) and a verdict: good pick, copy with care or avoid. Includes the wallet page and copy links. General information, not personal investment advice; DexTrading is never paid to promote and ho",
+          "input": [
+            {
+              "name": "chain",
+              "type": "string",
+              "description": "Chain of the wallet: solana, eth, bsc, base, arbitrum, optimism, robinhood. Optional: Solana addresses are looked up on Solana, 0x addresses on BNB Chain, Base and Robinhood Chain.",
+              "required": false
+            },
+            {
+              "name": "wallet",
+              "type": "string",
+              "description": "A Solana or EVM (0x…) wallet address.",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "complete",
+      "observedCount": 4,
+      "retainedCount": 4,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "build_my_squad",
+          "description": "A squad of traders who buy the same coins, copied only when several agree.",
+          "arguments": [
+            {
+              "name": "chain",
+              "description": "solana, bsc, base or robinhood (default solana)",
+              "required": false
+            },
+            {
+              "name": "size",
+              "description": "how many wallets, 2-8 (default 4)",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "check_wallet",
+          "description": "A report card and a clear verdict for one wallet.",
+          "arguments": [
+            {
+              "name": "wallet",
+              "description": "the wallet address",
+              "required": true
+            }
+          ]
+        },
+        {
+          "name": "hot_on_solana",
+          "description": "The meme coin narratives leading Solana now and the proven wallets buying them, with a copy group link.",
+          "arguments": [
+            {
+              "name": "narrative",
+              "description": "a narrative to look at, e.g. AI, dogs, cats (default: the one proven wallets buy most)",
+              "required": false
+            }
+          ]
+        },
+        {
+          "name": "who_to_copy",
+          "description": "The best traders to copy this week, with report cards and copy links.",
+          "arguments": [
+            {
+              "name": "chain",
+              "description": "solana, bsc, base or robinhood (default solana)",
+              "required": false
+            }
+          ]
+        }
+      ]
+    }
+  },
   "dice": {
     "version": 1,
     "observedAt": "2026-12-07T19:42:25.003Z",
