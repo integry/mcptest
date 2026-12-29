@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "zumpo-docs",
+    "name": "Zumpo Docs",
+    "url": "https://docs.zumpo.io/api/mcp",
+    "browserAccess": "direct",
+    "description": "Search and read the public Zumpo API documentation from an MCP client. This read-only server needs no credentials and cannot access connected accounts or publish posts.",
+    "category": "Documentation",
+    "tags": [
+      "documentation",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://docs.zumpo.io/documentation-mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/zumpo-docs.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-29",
+    "logoLicenseNote": "Locally generated ZD monogram for a community submission; it is not an official Zumpo Docs mark.",
+    "homepageUrl": "https://docs.zumpo.io/documentation-mcp"
   }
 ]

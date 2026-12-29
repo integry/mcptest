@@ -40779,6 +40779,35 @@
       "items": []
     }
   },
+  "zumpo-docs": {
+    "observedAt": "2026-12-29T17:15:00.222Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "get_page"
+        },
+        {
+          "name": "list_pages"
+        },
+        {
+          "name": "search"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "zuplo-docs": {
     "observedAt": "2026-12-07T19:41:25.278Z",
     "authentication": "unauthenticated",
