@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "zumpo",
+    "name": "Zumpo",
+    "url": "https://api.zumpo.io/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Zumpo lets assistants read connected social accounts, prepare posts and check delivery status through OAuth 2.1. Users review and approve drafts before publishing.",
+    "category": "Automation",
+    "tags": [
+      "automation",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://docs.zumpo.io/mcp-server"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/zumpo.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-29",
+    "logoLicenseNote": "Locally generated ZU monogram for a community submission; it is not an official Zumpo mark.",
+    "homepageUrl": "https://docs.zumpo.io/mcp-server"
   }
 ]
