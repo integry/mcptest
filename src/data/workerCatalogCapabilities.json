@@ -40376,6 +40376,51 @@
       "items": []
     }
   },
+  "whatflieswhere": {
+    "observedAt": "2026-12-29T20:46:49.268Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "find_airports"
+        },
+        {
+          "name": "get_route"
+        },
+        {
+          "name": "list_airline_routes"
+        },
+        {
+          "name": "list_destinations"
+        },
+        {
+          "name": "list_route_changes"
+        },
+        {
+          "name": "report_missing_feature"
+        },
+        {
+          "name": "send_feedback"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "card"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "whatjobs": {
     "observedAt": "2026-12-07T19:45:17.703Z",
     "authentication": "unauthenticated",

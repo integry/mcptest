@@ -21431,5 +21431,17 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://globalreferenceframework.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://globalreferenceframework.com/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "whatflieswhere",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-29T20:46:49.435Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://mcp.whatflieswhere.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://mcp.whatflieswhere.com/mcp",
+    "protocolVersion": "2026-07-28"
   }
 ]
