@@ -75929,5 +75929,31 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "altworthy",
+    "name": "Altworthy",
+    "url": "https://altworthy.com/mcp",
+    "browserAccess": "direct",
+    "description": "Find alternatives to Big Tech apps and compare up to four products with dated sources for ownership, pricing and licensing. Ten lookup tools are free without credentials, while product submissions, corrections and status checks require OAuth 2.1.",
+    "category": "Search",
+    "tags": [
+      "search",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://altworthy.com/agents"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/altworthy.svg",
+    "logoSourceUrl": "https://altworthy.com/icon.svg",
+    "logoSourceKind": "official-brand",
+    "logoRetrievedAt": "2026-12-30",
+    "logoLicenseNote": "Altworthy mark from the publisher's brand asset page on altworthy.com, as stated by the submitter; trademark rights remain with the publisher.",
+    "homepageUrl": "https://altworthy.com/agents"
   }
 ]
