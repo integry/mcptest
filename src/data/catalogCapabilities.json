@@ -122583,6 +122583,160 @@
       "items": []
     }
   },
+  "kopi": {
+    "version": 1,
+    "observedAt": "2026-12-30T06:15:59.365Z",
+    "provenance": {
+      "testedEndpoint": "https://kopi.video/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 4,
+      "retainedCount": 4,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "check_ad_compliance",
+          "description": "Pre-flight audit of an ad script against 2026 TikTok Shop, Meta Ads, FTC 16 CFR Part 465, NY S.8420-A, and EU AI Act Article 50 guardrails (read-only, 0 credits).",
+          "input": [
+            {
+              "name": "platform",
+              "type": "string",
+              "description": "Target distribution platform.",
+              "required": false
+            },
+            {
+              "name": "script",
+              "type": "string",
+              "description": "Spoken ad script or hook copy to audit.",
+              "required": true
+            },
+            {
+              "name": "usesSyntheticActor",
+              "type": "boolean",
+              "description": "Whether a realistic AI-generated human presenter appears in the video.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "estimate_ad_credits",
+          "description": "Estimate Kopi Video credits and USD/CNY/HKD plan recommendations from live production pricing rules (read-only, 0 credits).",
+          "input": [
+            {
+              "name": "durationSeconds",
+              "type": "number",
+              "description": "Clip duration in seconds (nearest supported length for structure; 5–60 for 1:1 remake). Longer than 15s is an estimate until segment boundaries are known.",
+              "required": false
+            },
+            {
+              "name": "includeReferenceFrame",
+              "type": "boolean",
+              "description": "Include per-segment image credits for GPT Image 2 reference frame lock (structure mode).",
+              "required": false
+            },
+            {
+              "name": "mode",
+              "type": "string",
+              "description": "Pricing track: structure (10-30s), exact_remake_single, exact_remake_multi, exact_remake_product, or image.",
+              "required": true
+            },
+            {
+              "name": "variations",
+              "type": "number",
+              "description": "Number of clips or images to quote (1 to 200).",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_ad_formats",
+          "description": "List Kopi Video timed short-form ecommerce ad formats with durations, credit estimates, and shot beats (read-only, 0 credits).",
+          "input": [
+            {
+              "name": "category",
+              "type": "string",
+              "description": "Optional keyword filter such as skincare, food, unboxing, tutorial, or tiktok.",
+              "required": false
+            },
+            {
+              "name": "maxDurationSeconds",
+              "type": "number",
+              "description": "Optional maximum ad length in seconds (e.g. 15 or 30).",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "prepare_studio_brief",
+          "description": "Create a prefilled Kopi Studio URL and structured brief ready for human review and approval before any credits are spent (read-only, 0 credits).",
+          "input": [
+            {
+              "name": "coreBenefit",
+              "type": "string",
+              "description": "Verified, observable product benefit or customer pain solved.",
+              "required": true
+            },
+            {
+              "name": "formatId",
+              "type": "string",
+              "description": "Optional Kopi template id from list_ad_formats (defaults to product-in-hand).",
+              "required": false
+            },
+            {
+              "name": "platform",
+              "type": "string",
+              "description": "Target channel.",
+              "required": false
+            },
+            {
+              "name": "productName",
+              "type": "string",
+              "description": "Product or brand name.",
+              "required": true
+            },
+            {
+              "name": "referenceUrl",
+              "type": "string",
+              "description": "Optional authorized reference video URL to break down first.",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "kuotia": {
     "version": 1,
     "observedAt": "2026-12-07T19:45:54.484Z",

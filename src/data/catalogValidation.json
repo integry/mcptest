@@ -21431,5 +21431,17 @@
     "message": "Negotiated stateless MCP 2026-07-28 at https://globalreferenceframework.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://globalreferenceframework.com/mcp",
     "protocolVersion": "2026-07-28"
+  },
+  {
+    "serverId": "kopi",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-30T06:15:59.645Z",
+    "message": "Negotiated stateful MCP 2025-03-26 at https://kopi.video/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://kopi.video/mcp",
+    "protocolVersion": "2025-03-26"
   }
 ]

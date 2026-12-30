@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "kopi",
+    "name": "Kopi Video",
+    "url": "https://kopi.video/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Kopi Video offers four read-only tools without authentication to compare product ad formats, estimate credits, check a script and prepare a Studio brief. Rendering requires approval and credits in Studio.",
+    "category": "Design",
+    "tags": [
+      "design",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://kopi.video/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/kopi.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-30",
+    "logoLicenseNote": "Locally generated KV monogram for a community submission; it is not an official Kopi Video mark.",
+    "homepageUrl": "https://kopi.video/mcp"
   }
 ]
