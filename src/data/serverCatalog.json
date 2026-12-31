@@ -75929,5 +75929,30 @@
     "logoRetrievedAt": "2026-12-18",
     "logoLicenseNote": "Locally generated GR monogram for a community submission; it is not an official Global Reference Framework mark.",
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
+  },
+  {
+    "id": "myframework",
+    "name": "MyFramework",
+    "url": "https://www.myframework.net/api/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Search the MyFramework library for thinking frameworks and retrieve their prompts to support problem-solving, decision-making, and planning in your AI chat. Access requires OAuth through a MyFramework account.",
+    "category": "Productivity",
+    "tags": [
+      "productivity",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://www.myframework.net/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/myframework.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-31",
+    "logoLicenseNote": "Locally generated MY monogram for a community submission; it is not an official MyFramework mark.",
+    "homepageUrl": "https://www.myframework.net/mcp"
   }
 ]
