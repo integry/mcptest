@@ -12601,6 +12601,42 @@
       "items": []
     }
   },
+  "everynursejob": {
+    "observedAt": "2026-12-28T06:02:10.039Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "get_filters"
+        },
+        {
+          "name": "get_job"
+        },
+        {
+          "name": "search_jobs"
+        },
+        {
+          "name": "show_job_cards"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "job-cards"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "evlek": {
     "observedAt": "2026-12-07T19:45:26.234Z",
     "authentication": "unauthenticated",
