@@ -206,6 +206,7 @@ describe('catalog query params', () => {
       'Ratehub Mortgage',
       'Réassurez-Moi',
       'Seiche',
+      'SiftingIO Market Data',
       'Stock Analysis by ValuEdge',
       'Stock Market News & Data by ValuEdge',
       'Stock Screener by ValuEdge',
