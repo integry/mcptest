@@ -75935,12 +75935,11 @@
     "name": "GPYou",
     "url": "https://app.gpyou.ai/mcp",
     "browserAccess": "proxy-required",
-    "description": "Check GPU availability, compare rental prices and read price history without an account. The public Streamable HTTP endpoint requires no API key.",
+    "description": "Tools can be listed without authentication. GPYou documents GPU availability, price lookups and daily price changes as public read-only tools. Scoped OAuth is available for account-linked workflows.",
     "category": "Cloud",
     "tags": [
       "cloud",
-      "community-submission",
-      "no-auth"
+      "community-submission"
     ],
     "listingSource": {
       "kind": "community-submission",
