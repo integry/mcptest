@@ -192,6 +192,7 @@ describe('catalog query params', () => {
       'ExpenseOS',
       'Gemini',
       'Hookr',
+      'KampanyaBak',
       'Kuotia',
       'LiquiLens',
       'LiquiLens Undertow',
