@@ -75953,7 +75953,7 @@
     "requiresOAuth": true,
     "authType": "oauth",
     "oauthRegistration": {
-      "mode": "unknown",
+      "mode": "automatic",
       "clientId": {
         "required": false
       },
@@ -75964,13 +75964,16 @@
         "required": false,
         "redirectUrls": {}
       },
-      "setupSteps": [],
+      "setupSteps": [
+        "Add https://zipline.fast/mcp as a remote Streamable HTTP server. Compatible OAuth clients register dynamically, so you do not need a preconfigured client ID or secret.",
+        "Sign in with GitHub on zipline.fast using your Zipline account. Review the client and requested permissions, then approve the connection."
+      ],
       "settings": [],
-      "reviewedAt": "2026-12-28",
-      "evidenceUrl": "https://zipline.fast/.well-known/oauth-authorization-server"
+      "reviewedAt": "2026-12-31",
+      "evidenceUrl": "https://zipline.fast/docs/mcp"
     },
     "caveats": [
-      "The public endpoint returned HTTP 401 with an OAuth challenge. The signed-in handshake and tool list have not been verified."
+      "The public endpoint returned HTTP 401 with an OAuth challenge. Hosted mcptest has not verified client registration, sign-in or the tool list."
     ],
     "logoUrl": "/server-logos/zipline.svg",
     "logoSourceUrl": "https://zipline.fast/favicon.svg",
