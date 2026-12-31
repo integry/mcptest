@@ -75954,5 +75954,31 @@
     "logoRetrievedAt": "2026-12-24",
     "logoLicenseNote": "Locally generated RI monogram for a community submission; it is not an official Ringtrove mark.",
     "homepageUrl": "https://www.ringtrove.com/guides/mcp"
+  },
+  {
+    "id": "everynursejob",
+    "name": "EveryNurseJob",
+    "url": "https://everynursejob.com/mcp",
+    "browserAccess": "direct",
+    "description": "Search US nursing and healthcare jobs from employers' career sites by specialty, shift, distance, listed pay, license and new-graduate eligibility, and compare job details. This read-only server needs no authentication; opening an employer's application requires free EveryNurseJob registration.",
+    "category": "Search",
+    "tags": [
+      "search",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://everynursejob.com/api-docs/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/everynursejob.svg",
+    "logoSourceUrl": "https://everynursejob.com/mark.svg",
+    "logoSourceKind": "official-brand",
+    "logoRetrievedAt": "2026-12-28",
+    "logoLicenseNote": "EveryNurseJob mark from the publisher's brand asset page on everynursejob.com, as stated by the submitter; trademark rights remain with the publisher.",
+    "homepageUrl": "https://everynursejob.com/api-docs/"
   }
 ]
