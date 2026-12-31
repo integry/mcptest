@@ -75935,12 +75935,13 @@
     "name": "Altworthy",
     "url": "https://altworthy.com/mcp",
     "browserAccess": "direct",
-    "description": "Find alternatives to Big Tech apps and compare up to four products with dated sources for ownership, pricing and licensing. Ten lookup tools are free without credentials, while product submissions, corrections and status checks require OAuth 2.1.",
+    "description": "Without signing in, find alternatives, browse products, companies and filters, check ownership, compare up to four products and find missing or outdated facts. OAuth 2.1 is required to submit products, propose corrections or check submission status.",
     "category": "Search",
     "tags": [
       "search",
       "community-submission",
-      "no-auth"
+      "no-auth",
+      "oauth"
     ],
     "listingSource": {
       "kind": "community-submission",
