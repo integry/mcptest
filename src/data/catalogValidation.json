@@ -21433,6 +21433,18 @@
     "protocolVersion": "2026-07-28"
   },
   {
+    "serverId": "everynursejob",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-28T06:02:10.238Z",
+    "message": "Negotiated stateful MCP 2025-03-26 at https://everynursejob.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://everynursejob.com/mcp",
+    "protocolVersion": "2025-03-26"
+  },
+  {
     "serverId": "whatflieswhere",
     "status": "online",
     "transport": "streamable-http",
