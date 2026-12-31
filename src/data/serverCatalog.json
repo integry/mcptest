@@ -75935,7 +75935,7 @@
     "name": "Zipline",
     "url": "https://zipline.fast/mcp",
     "browserAccess": "proxy-required",
-    "description": "Lists the GitHub Actions runs of a Zipline account, reads job logs, runs jobs again or cancels them, and shows costs and caches. Needs a Zipline account; sign in with GitHub through OAuth.",
+    "description": "Lists the GitHub Actions runs of a Zipline account, reads job logs, runs jobs again, cancels runs, and shows costs and caches. Needs a Zipline account; sign in with GitHub through OAuth.",
     "category": "Developer Tools",
     "tags": [
       "official",
