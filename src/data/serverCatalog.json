@@ -67716,10 +67716,10 @@
   },
   {
     "id": "overdrivelab",
-    "name": "Overdrive Lab",
+    "name": "Overdrive Lab Agent",
     "url": "https://mcp.overdrivelab.com/mcp",
     "browserAccess": "direct",
-    "description": "Research, write, review, schedule and rotate social posts with Overdrive Lab. The server uses OAuth and requires an accepted Founding Beta account. Applicants join a waitlist and receive details, including any usage costs, if selected.",
+    "description": "Draft, review, schedule and publish social posts from an AI app and report on their performance. OAuth sign-in is required. The Agent plan is $24.99 per brand per month after a seven-day trial that requires a card.",
     "category": "Automation",
     "tags": [
       "automation",
@@ -67738,7 +67738,7 @@
     "logoSourceKind": "official-site",
     "logoRetrievedAt": "2026-12-04",
     "logoLicenseNote": "Overdrive Lab site icon served from overdrivelab.com; trademark rights remain with the publisher.",
-    "homepageUrl": "https://overdrivelab.com/"
+    "homepageUrl": "https://overdrivelab.com/agents"
   },
   {
     "id": "mimikflow",
