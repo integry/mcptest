@@ -21433,6 +21433,20 @@
     "protocolVersion": "2026-07-28"
   },
   {
+    "serverId": "zipline",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-28T12:15:18.201Z",
+    "message": "Authentication challenge at https://zipline.fast/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://zipline.fast/mcp",
+    "authorizationServers": [
+      "https://zipline.fast"
+    ]
+  },
+  {
     "serverId": "everynursejob",
     "status": "online",
     "transport": "streamable-http",

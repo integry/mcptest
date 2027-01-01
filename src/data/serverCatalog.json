@@ -75931,6 +75931,58 @@
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
   },
   {
+    "id": "zipline",
+    "name": "Zipline",
+    "url": "https://zipline.fast/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Lists the GitHub Actions runs of a Zipline account, reads job logs, runs jobs again, cancels runs, and shows costs and caches. Needs a Zipline account; sign in with GitHub through OAuth.",
+    "category": "Developer Tools",
+    "tags": [
+      "official",
+      "zipline",
+      "ci-cd",
+      "github-actions",
+      "logs",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "publisher",
+      "url": "https://zipline.fast/docs/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "oauthRegistration": {
+      "mode": "automatic",
+      "clientId": {
+        "required": false
+      },
+      "clientSecret": {
+        "required": false
+      },
+      "callback": {
+        "required": false,
+        "redirectUrls": {}
+      },
+      "setupSteps": [
+        "Add https://zipline.fast/mcp as a remote Streamable HTTP server. Compatible OAuth clients register dynamically, so you do not need a preconfigured client ID or secret.",
+        "Sign in with GitHub on zipline.fast using your Zipline account. Review the client and requested permissions, then approve the connection."
+      ],
+      "settings": [],
+      "reviewedAt": "2026-12-31",
+      "evidenceUrl": "https://zipline.fast/docs/mcp"
+    },
+    "caveats": [
+      "The public endpoint returned HTTP 401 with an OAuth challenge. Hosted mcptest has not verified client registration, sign-in or the tool list."
+    ],
+    "logoUrl": "/server-logos/zipline.svg",
+    "logoSourceUrl": "https://zipline.fast/favicon.svg",
+    "logoSourceKind": "official-site",
+    "logoRetrievedAt": "2026-12-28",
+    "logoLicenseNote": "Favicon from the official Zipline site; trademark rights remain with Zipline.",
+    "homepageUrl": "https://zipline.fast"
+  },
+  {
     "id": "everynursejob",
     "name": "EveryNurseJob",
     "url": "https://everynursejob.com/mcp",
