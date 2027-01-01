@@ -21443,5 +21443,16 @@
     "message": "Negotiated stateful MCP 2025-03-26 at https://everynursejob.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://everynursejob.com/mcp",
     "protocolVersion": "2025-03-26"
+  },
+  {
+    "serverId": "pullcontext",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "bearer-token",
+    "requiresOAuth": false,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-31T05:20:43.589Z",
+    "message": "Authentication challenge at https://pullcontext.com/app/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication bearer-token",
+    "validatedUrl": "https://pullcontext.com/app/api/mcp"
   }
 ]

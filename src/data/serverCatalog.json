@@ -75955,5 +75955,29 @@
     "logoRetrievedAt": "2026-12-28",
     "logoLicenseNote": "EveryNurseJob mark from the publisher's brand asset page on everynursejob.com, as stated by the submitter; trademark rights remain with the publisher.",
     "homepageUrl": "https://everynursejob.com/api-docs/"
+  },
+  {
+    "id": "pullcontext",
+    "name": "PullContext",
+    "url": "https://pullcontext.com/app/api/mcp",
+    "browserAccess": "proxy-required",
+    "description": "PullContext shows up to 20 recently updated GitHub pull requests and their checks in a compatible assistant. The hosted server requires a Pro or Teams subscription and a read-only bearer key scoped to one repository.",
+    "category": "Developer Tools",
+    "tags": [
+      "developer-tools",
+      "community-submission"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://pullcontext.com/docs/mcp/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "bearer-token",
+    "logoUrl": "/server-logos/pullcontext.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-31",
+    "logoLicenseNote": "Locally generated PU monogram for a community submission; it is not an official PullContext mark.",
+    "homepageUrl": "https://pullcontext.com/docs/mcp/"
   }
 ]
