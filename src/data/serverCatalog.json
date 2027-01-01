@@ -75955,5 +75955,30 @@
     "logoRetrievedAt": "2026-12-28",
     "logoLicenseNote": "EveryNurseJob mark from the publisher's brand asset page on everynursejob.com, as stated by the submitter; trademark rights remain with the publisher.",
     "homepageUrl": "https://everynursejob.com/api-docs/"
+  },
+  {
+    "id": "hitet",
+    "name": "Hitet MCP",
+    "url": "https://hitet.com/mcp",
+    "browserAccess": "direct",
+    "description": "Connects AI assistants to Hitet visual collaboration workspaces to discover, create, read and edit boards, mind maps, Kanban boards, documents and forms. OAuth authentication is required and actions follow the connected user’s workspace permissions.",
+    "category": "Productivity",
+    "tags": [
+      "productivity",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://hitet.com/docs/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/hitet.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2027-01-01",
+    "logoLicenseNote": "Locally generated HM monogram for a community submission; it is not an official Hitet MCP mark.",
+    "homepageUrl": "https://hitet.com/docs/mcp"
   }
 ]
