@@ -3,11 +3,14 @@ import {
   resolveEvaluationOutcome,
   type EvaluationReport,
 } from './evaluation';
+import type { ReleaseReadinessStatus } from './releaseReadiness';
 
 export interface TestedServerHistoryEntry {
   url: string;
   score: number | null;
   timestamp: number;
+  /** Status recorded when this evaluation ran; absent for older history. */
+  releaseStatus?: ReleaseReadinessStatus;
   outcome?: EvaluationReport['outcome'];
   authenticationRequirement?: EvaluationReport['authenticationRequirement'];
 }
@@ -26,15 +29,18 @@ const getServerUrlIdentity = (value: string): string => {
 
 export const createTestedServerHistoryEntry = (
   report: EvaluationReport,
-  timestamp = Date.now()
+  timestamp = Date.now(),
+  releaseStatus?: ReleaseReadinessStatus
 ): TestedServerHistoryEntry => {
   const outcome = resolveEvaluationOutcome(report);
+  const recordedVerdict = releaseStatus ? { releaseStatus } : {};
   if (outcome !== 'scored') {
     return {
       url: report.serverUrl,
       score: null,
       timestamp,
       outcome,
+      ...recordedVerdict,
       ...(report.authenticationRequirement
         ? { authenticationRequirement: report.authenticationRequirement }
         : {}),
@@ -46,6 +52,7 @@ export const createTestedServerHistoryEntry = (
     score: Math.round(getEvaluationPercentage(report)),
     timestamp,
     outcome: 'scored',
+    ...recordedVerdict,
   };
 };
 
@@ -60,7 +67,22 @@ export const getTestedServerResultLabel = (
   }
   if (server.outcome === 'partial') return 'Partial evaluation - not scored';
   if (server.outcome === 'failed') return 'Evaluation failed - not scored';
-  return typeof server.score === 'number' ? `Score: ${server.score}%` : 'Not scored';
+  return typeof server.score === 'number' ? `Evaluation score: ${server.score}%` : 'Not scored';
+};
+
+/**
+ * Describe the historical decision, not a new inference from its numeric score.
+ * 'Unknown' is a recorded verdict; 'not recorded' means evidence is absent.
+ */
+export const getReleaseVerdictLabel = (status?: ReleaseReadinessStatus): string => {
+  switch (status) {
+    case 'ready': return 'Release verdict: no release blockers found';
+    case 'review': return 'Release verdict: review before shipping';
+    case 'blocked': return 'Release verdict: blocked';
+    case 'authorization-required': return 'Release verdict: authorization required';
+    case 'unknown': return 'Release verdict: unknown';
+    default: return 'Release verdict: not recorded';
+  }
 };
 
 export const upsertTestedServerHistoryEntry = (

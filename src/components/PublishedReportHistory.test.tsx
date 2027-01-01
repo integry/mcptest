@@ -182,10 +182,14 @@ afterEach(() => {
 describe('PublishedReportHistory', () => {
   it('summarizes published runs', () => {
     expect(describePublishedSummary({ status: 'scored', releaseStatus: 'ready', scorePercentage: 87.4, generatedAt: '' }))
-      .toBe('Ready to ship · 87% score');
+      .toBe('Evaluation score: 87% · Release verdict: no release blockers found');
+    expect(describePublishedSummary({ status: 'scored', scorePercentage: 100, generatedAt: '' }))
+      .toBe('Evaluation score: 100% · Release verdict: not recorded');
+    expect(describePublishedSummary({ status: 'partial', releaseStatus: 'blocked', generatedAt: '' }))
+      .toBe('Partial, not scored · Release verdict: blocked');
     expect(describePublishedSummary({ status: 'authorization-required', generatedAt: '' }))
-      .toBe('Authorization required, not scored');
-    expect(describePublishedSummary({ status: 'failed', generatedAt: '' })).toBe('Failed, not scored');
+      .toBe('Authorization required, not scored · Release verdict: not recorded');
+    expect(describePublishedSummary({ status: 'failed', generatedAt: '' })).toBe('Failed, not scored · Release verdict: not recorded');
   });
 
   it('renders nothing when the worker URL is not configured', async () => {

@@ -177,6 +177,53 @@ describe('useToolsAndResources sent arguments', () => {
     expect(JSON.parse(toJsonRpcRequest(entry)).params.arguments).toEqual(sent);
   });
 
+  it('requests actual SDK-correlated progress and keeps the final tool response', async () => {
+    const endpoint = new URL('https://mcp.example.com/mcp');
+    const notified = deferred<void>();
+    let finish!: () => void;
+    let token: unknown;
+    const encoder = new TextEncoder();
+    const fetch = async (_input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
+      const request = JSON.parse(String(init?.body));
+      if (request.method === 'server/discover') {
+        return Response.json({ jsonrpc: '2.0', id: request.id, result: { supportedVersions: ['2026-07-28'], capabilities: { tools: {} } } });
+      }
+      if (request.method !== 'tools/call') throw new Error('Unexpected request');
+      token = request.params?._meta?.progressToken;
+      const body = new ReadableStream({
+        start(controller) {
+          const event = data => controller.enqueue(encoder.encode(`event: message\ndata: ${JSON.stringify(data)}\n\n`));
+          event({ jsonrpc: '2.0', method: 'notifications/progress', params: { progressToken: 'unrelated', progress: 99 } });
+          event({ jsonrpc: '2.0', method: 'notifications/progress', params: { progressToken: token, progress: 1, total: 3, message: 'Step 1' } });
+          finish = () => {
+            event({ jsonrpc: '2.0', id: request.id, result: { resultType: 'complete', content: [{ type: 'text', text: 'finished' }] } });
+            controller.close();
+          };
+        },
+      });
+      return new Response(body, { headers: { 'Content-Type': 'text/event-stream' } });
+    };
+    const client = createNegotiatingMcpClient('progress-fixture');
+    try {
+      await client.connect(new CorsAwareStreamableHTTPTransport(endpoint, { fetch }));
+      const view = renderHook(client);
+      act(() => view.hook.handleSelectTool({ name: 'fixture', inputSchema: { type: 'object' } }));
+      const onProgress = vi.fn(() => notified.resolve());
+      let call: Promise<any>;
+      await act(async () => {
+        call = view.hook.handleExecuteTool(undefined, onProgress);
+        await notified.promise;
+      });
+      expect(token).toBeDefined();
+      expect(onProgress).toHaveBeenCalledTimes(1);
+      expect(onProgress).toHaveBeenCalledWith(expect.objectContaining({ progress: 1, total: 3, message: 'Step 1' }));
+      let result: any;
+      await act(async () => { finish(); result = await call; });
+      expect(result?.type).toBe('tool_result');
+      expect(JSON.stringify(result)).toContain('finished');
+    } finally { await client.close(); }
+  });
+
   it('does not report a request that failed local validation', async () => {
     const { callTool, onRequestSent } = await executeWith({ options: '{not json' });
     expect(callTool).not.toHaveBeenCalled();

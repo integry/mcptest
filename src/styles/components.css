@@ -5230,24 +5230,6 @@ pre.bg-light code {
   padding: var(--space-5) var(--main-pad);
 }
 
-.next-steps-strip {
-  padding: var(--space-4) 0 !important;
-  border-bottom-color: var(--hairline) !important;
-  font-size: var(--text-sm);
-}
-
-.next-steps-strip strong {
-  font-size: var(--text-sm);
-}
-
-.next-steps-strip a,
-.next-steps-strip .btn-link {
-  font-size: var(--text-sm);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--accent-text) 30%, transparent);
-  text-underline-offset: 4px;
-}
-
 /* Advanced options stay below the URL row at every viewport width. */
 .connection-console .input-group .btn-primary {
   background-color: #0f766e;

@@ -703,19 +703,17 @@
   color: var(--text-color);
 }
 
-.next-steps-strip {
-  max-width: 28rem;
-  margin-top: var(--space-4);
-  padding: var(--space-3);
-  border: 1px solid var(--border-color);
-  border-radius: var(--border-radius-sm);
+.onboarding-more-options {
+  width: 100%;
+  margin-top: var(--space-1);
 }
-.next-steps-list { display: flex; flex-direction: column; gap: .625rem; margin-top: .5rem; }
-.next-steps-list li { display: flex; align-items: baseline; gap: .5rem; }
-.next-steps-list a, .next-steps-list .btn-link { color: var(--text-color); text-decoration: none; text-align: left; }
-.next-steps-list a:hover, .next-steps-list .btn-link:hover { text-decoration: underline; }
-.next-step-pending { color: var(--text-muted); }
-.next-step-completed { color: var(--success-color); }
+.onboarding-more-options summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.next-steps-list { display: grid; gap: .5rem; margin-top: .5rem; }
+.next-steps-list a { color: var(--text-color); text-decoration: underline; overflow-wrap: anywhere; }
 
 .result-empty-state > .btn { margin-bottom: var(--space-3); }
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   createTestedServerHistoryEntry,
+  getReleaseVerdictLabel,
   getTestedServerResultLabel,
   upsertTestedServerHistoryEntry,
 } from './reportPresentation';
@@ -67,10 +68,11 @@ describe('report presentation', () => {
           details: [],
         },
       },
-    }, 456);
+    }, 456, 'review');
 
-    expect(entry.score).toBe(50);
-    expect(getTestedServerResultLabel(entry)).toBe('Score: 50%');
+    expect(entry).toMatchObject({ score: 50, releaseStatus: 'review' });
+    expect(getTestedServerResultLabel(entry)).toBe('Evaluation score: 50%');
+    expect(getReleaseVerdictLabel(entry.releaseStatus)).toBe('Release verdict: review before shipping');
   });
 
   it.each([
@@ -158,6 +160,30 @@ describe('report presentation', () => {
       expect(getTestedServerResultLabel(entry)).toBe(label);
     }
   );
+
+  it('does not infer a release decision from an old perfect score', () => {
+    const entry = { url: 'https://legacy.example/mcp', score: 100, timestamp: 100 };
+    expect(getTestedServerResultLabel(entry)).toBe('Evaluation score: 100%');
+    expect(getReleaseVerdictLabel()).toBe('Release verdict: not recorded');
+  });
+
+  it.each([
+    ['ready', 'no release blockers found'],
+    ['review', 'review before shipping'],
+    ['blocked', 'blocked'],
+    ['authorization-required', 'authorization required'],
+    ['unknown', 'unknown'],
+  ] as const)('labels the recorded %s verdict independent of score', (status, label) => {
+    expect(getReleaseVerdictLabel(status)).toBe(`Release verdict: ${label}`);
+  });
+
+  it('retains the recorded verdict even for a failed unscored evaluation', () => {
+    const entry = createTestedServerHistoryEntry({
+      serverUrl: 'https://example.com/mcp', finalScore: 0, sections: {}, outcome: 'failed',
+    }, 1000, 'unknown');
+    expect(entry).toMatchObject({ score: null, releaseStatus: 'unknown' });
+    expect(getTestedServerResultLabel(entry)).toBe('Evaluation failed - not scored');
+  });
 
   it('replaces legacy raw URLs with the normalized authorization-required entry', () => {
     const legacyEntry = {

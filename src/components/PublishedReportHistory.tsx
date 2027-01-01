@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { getReleaseVerdictLabel } from '../utils/reportPresentation';
 import type { EvaluationReport } from '../utils/evaluation';
 import type { OAuthTraceV1 } from '../utils/oauthTrace';
 import type { PublicReport } from '../utils/reportArtifact';
@@ -43,23 +44,18 @@ interface PublishedReportHistoryProps {
   onPublishedStateChange?: (publishedEndpoint: string | null) => void;
 }
 
-const RELEASE_LABELS: Record<NonNullable<PublishedReportSummary['releaseStatus']>, string> = {
-  ready: 'Ready to ship',
-  blocked: 'Blocked',
-  review: 'Needs review',
-  'authorization-required': 'Authorization required',
-  unknown: 'Unknown',
-};
-
 export const describePublishedSummary = (summary: PublishedReportSummary): string => {
+  const verdict = getReleaseVerdictLabel(summary.releaseStatus);
   if (summary.status === 'scored') {
-    const release = summary.releaseStatus ? RELEASE_LABELS[summary.releaseStatus] : 'Scored';
-    return typeof summary.scorePercentage === 'number'
-      ? `${release} · ${Math.round(summary.scorePercentage)}% score`
-      : release;
+    const score = typeof summary.scorePercentage === 'number'
+      ? `Evaluation score: ${Math.round(summary.scorePercentage)}%`
+      : 'Evaluation completed, score not recorded';
+    return `${score} · ${verdict}`;
   }
-  if (summary.status === 'authorization-required') return 'Authorization required, not scored';
-  return `${summary.status.charAt(0).toUpperCase()}${summary.status.slice(1)}, not scored`;
+  const outcome = summary.status === 'authorization-required'
+    ? 'Authorization required'
+    : summary.status.charAt(0).toUpperCase() + summary.status.slice(1);
+  return `${outcome}, not scored · ${verdict}`;
 };
 
 const formatDate = (value: string): string => {

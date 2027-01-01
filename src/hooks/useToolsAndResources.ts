@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { LogEntry, Resource, ResourceTemplate, SelectedTool, Prompt, SelectedPrompt } from '../types';
 import { ListPromptsResultSchema, GetPromptResultSchema } from "@modelcontextprotocol/core";
-import { Client } from "@modelcontextprotocol/client";
+import { Client, type RequestOptions } from "@modelcontextprotocol/client";
 import { formatErrorForDisplay } from '../utils/errorHandling';
 import { trackEvent } from '../utils/analytics';
 import { normalizeCapabilityParams } from '../utils/capabilityParams';
@@ -156,7 +156,8 @@ export const useToolsAndResources = (
   // `onRequestSent` receives the normalized arguments of a request that reached
   // the transport; local validation failures never call it.
   const handleExecuteTool = useCallback(async (
-    onRequestSent?: (args: Record<string, unknown>) => void
+    onRequestSent?: (args: Record<string, unknown>) => void,
+    onProgress?: RequestOptions['onprogress']
   ): Promise<LogEntry | null> => {
     if (!client || !selectedTool || connectionStatus !== 'Connected') {
       const warningLog: LogEntry = { type: 'warning', data: 'Cannot execute tool: Client not connected or no tool selected.', timestamp: new Date().toLocaleTimeString() };
@@ -191,7 +192,7 @@ export const useToolsAndResources = (
       const result = await client.callTool({
         name: selectedTool.name,
         arguments: normalizedParams,
-      }, { toolDefinition: withoutOutputSchema(selectedTool) });
+      }, { toolDefinition: withoutOutputSchema(selectedTool), ...(onProgress ? { onprogress: onProgress } : {}) });
       console.log(`[DEBUG] SDK Client: Tool "${selectedTool.name}" execution result:`, result);
 
       // Process and log the content array from the tool result
