@@ -75955,5 +75955,30 @@
     "logoRetrievedAt": "2026-12-28",
     "logoLicenseNote": "EveryNurseJob mark from the publisher's brand asset page on everynursejob.com, as stated by the submitter; trademark rights remain with the publisher.",
     "homepageUrl": "https://everynursejob.com/api-docs/"
+  },
+  {
+    "id": "whatflieswhere",
+    "name": "WhatFliesWhere",
+    "url": "https://mcp.whatflieswhere.com/mcp",
+    "browserAccess": "direct",
+    "description": "Answers which airlines fly between two places, with days, times and aircraft, and lists an airport's destinations, an airline's routes, and routes that start or end soon. No sign-in.",
+    "category": "Reference",
+    "tags": [
+      "reference",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://whatflieswhere.com/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/whatflieswhere.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-29",
+    "logoLicenseNote": "Locally generated WH monogram for a community submission; it is not an official WhatFliesWhere mark.",
+    "homepageUrl": "https://whatflieswhere.com/mcp"
   }
 ]
