@@ -1,0 +1,21 @@
+{
+  "$schema": "https://mcptest.io/schemas/test-plan/v1.schema.json",
+  "version": "1.0.0",
+  "name": "Echo returns the supplied text",
+  "serverUrl": "https://mcptest.io/fixtures/echo-stateless/mcp",
+  "generatedAt": "2026-12-24T00:00:00Z",
+  "tools": [{
+    "toolName": "echo",
+    "safety": { "writeCapable": false, "destructive": false, "reasons": [] },
+    "cases": [{
+      "id": "echo-hello",
+      "toolName": "echo",
+      "name": "Echo a short message",
+      "kind": "happy-path",
+      "selected": true,
+      "arguments": { "message": "Hello!" },
+      "assertions": [{ "path": "$.content[0].text", "operator": "equals", "value": "Hello!" }],
+      "timeoutMs": 5000
+    }]
+  }]
+}

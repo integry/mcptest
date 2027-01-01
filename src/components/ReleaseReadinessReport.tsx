@@ -39,6 +39,7 @@ import { createConnectorDirectoryPreflight } from '../utils/connectorDirectoryPr
 import ToolListConsistencyPanel from './ToolListConsistencyPanel';
 import { toolListConsistencyFromSections } from '../utils/toolListConsistencyReport';
 import { isToolContextCost } from '../utils/toolTokenCost';
+import { describeInputSchemaDescriptionCoverage, effectiveInputSchemaDescriptionCoverage } from '../types/toolSurfaceAnalysis';
 import { ToolContextCostPanel } from './ToolContextCost';
 
 interface ReleaseReadinessReportProps {
@@ -444,6 +445,7 @@ const ReleaseReadinessReport: React.FC<ReleaseReadinessReportProps> = ({
           </div>
         ) : (
           <>
+            <p className="text-muted">Input-schema description scan: {describeInputSchemaDescriptionCoverage(effectiveInputSchemaDescriptionCoverage(toolSurface))}</p>
             <div className="tool-metrics">
               <div><strong>{toolSurface.metrics.toolCount}</strong><span>Tools</span></div>
               <div><strong>{toolSurface.metrics.estimatedContextTokens.toLocaleString()}</strong><span>{!isToolContextCost(toolSurface.contextCost)

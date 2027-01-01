@@ -34,6 +34,76 @@ caches npm downloads, and installs and runs from its own action directory.
 Report artifacts are written into the caller's workspace, including on gate
 failure. Linux runners are recommended.
 
+## Validate a Playground test plan offline
+
+Export a deterministic test plan as JSON from the Playground. From a checkout
+with the project dependencies installed, check the file before committing it:
+
+```sh
+npm run mcptest -- plan validate docs/examples/echo-plan.json
+```
+
+Replace the [sample echo plan](examples/echo-plan.json) with your own JSON file.
+This checks the [v1 format](../public/schemas/test-plan/v1.schema.json) and
+Playground rules (including unique case IDs and matching tool names). It counts
+tools, cases, selection, saved/inferred write risks and redaction placeholders.
+Counts can overlap. Empty plans and plans with no selected cases are valid, but
+prove nothing about a server. Exit `0` means the file is valid; `3` means
+invalid input or usage. Input must be a regular UTF-8 JSON file, at most 1 MiB.
+
+No network, authentication, report publication or tool calls are involved.
+The plan's URL and schema references are not followed. Plan contents and tool
+names are not printed. A passing check does **not** establish that the current
+server implements the tools, that they are safe to call, or that assertions pass.
+The endpoint release gate below remains a separate command.
+
+## Run a selected read-only plan in a trusted test environment
+
+After validating and reviewing the plan, explicitly opt in to executing it against
+your own or otherwise trusted endpoint. For example, the sample uses the
+mcptest stateless echo fixture:
+
+```sh
+npm run mcptest -- plan run docs/examples/echo-plan.json --endpoint https://mcptest.io/fixtures/echo-stateless/mcp --confirm-read-only
+```
+
+This separate command really calls tools. Do not execute an unreviewed plan
+from a pull request against a production endpoint. The URL must match the
+operator-supplied endpoint after standard normalization, with no userinfo, query
+or fragment. This first version supports HTTPS (or literal loopback HTTP:
+`127.0.0.1` or `[::1]`), stateless MCP 2026-07-28 with JSON responses;
+no credentials, OAuth, stateful/SSE servers, redirects, header mirroring,
+task execution, or inferred/alternative endpoints. References in plan/schema
+data are never followed.
+
+The runner requests a fresh, complete, bounded tool inventory and refuses **all**
+tool calls if any selected case is unsafe or unsupported. It requires live
+`readOnlyHint: true`, `openWorldHint: false`, no conflicting write or destructive
+inference and arguments valid under the live input schema. These annotations
+are the server's self-reported hints, not proof of actual safety or read-only
+behavior. Explicitly confirm only when you trust the server and fixture data.
+Saved safety flags cannot overrule the live checks. Redacted and recognized
+credential-shaped arguments (including values the saved-plan redactor would
+change), missing tools, missing required live output schemas, references, regex
+constraints, pairwise array uniqueness checks (`uniqueItems: true`), and
+unsupported schemas are blocked. Only
+selected happy-path, empty-result and output-shape cases with assertions run;
+unselected cases never run. Error/cancellation/timeout probes are not supported.
+
+Limits: one endpoint, up to 20 selected cases executed sequentially, 30 seconds
+per tool request and a 120-second connection/discovery/execution deadline,
+10 discovery pages and 200 discovered tools, 40 HTTP requests, 512 KiB per JSON
+response, 64 KiB per schema, 16 KiB per fixture argument object, and 50 assertions
+per selected case (larger cases are refused, never truncated). Each selected case
+can send at most one tool request. A transport violation stops execution.
+Output reports only ordinal case results and assertion counts; no raw requests,
+responses, tool names, argument values, error bodies or plan artifacts are
+exported or published. Exit `0` means every selected case passed, `1` means a
+preflight block or failed case, `2` means authorization required, `3` means
+invalid configuration or plan, and `4` means infrastructure, unsupported
+transport, incomplete discovery or deadline failure. The default metadata report
+and GitHub Action remain unchanged and never invoke plan cases.
+
 ## Inputs
 
 | Input | Default | Meaning |
@@ -97,9 +167,20 @@ Removed tools, new required inputs and narrowed schemas block the gate.
 Risky description or behavior changes require review; safe additions do not.
 Changes are grouped by tool in the job summary and PR comment, with links to the
 [breaking changes reference](https://mcptest.io/learn/which-mcp-tool-changes-break-clients).
-Report snapshots currently omit output schemas and annotations, so the summary
-explicitly lists those comparison limitations. Incomplete tool lists produce an
-unknown result rather than an assertion that nothing broke.
+Recent v2 JSON reports may include optional `toolSurfaceAnalysis.toolContractEvidence`
+(version 1), a bounded structural observation of supported output schemas and
+the four declared behavioral hints. It contains only exact, safe tool and
+property names, types, declared required fields, item shapes, boolean
+`additionalProperties`, and the boolean hints. It never retains descriptions,
+titles, examples, defaults, literal values, references, or unsupported validation
+assertions. Unsupported or redacted shapes are `unknown`; bounded-out shapes are
+`truncated`; only observed omission is `absent`. A well-formed observation that
+contradicts the recorded tool counts or names is read as partial, without
+losing the existing name inventory. Missing or partial evidence
+must not establish compatibility. The gate does not yet compare this optional
+evidence and still lists output-schema and annotation comparison limitations.
+Incomplete tool lists produce an unknown result rather than an assertion that
+nothing broke.
 
 The job summary and sticky PR comment include the release decision, a client
 compatibility table, grouped tool changes, and top findings with reference

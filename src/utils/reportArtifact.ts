@@ -1,9 +1,14 @@
 import { canonicalKey, isSensitiveQueryKey } from './urlUtils';
+import { REDACTED_VALUE } from './redactionMarker';
 import { z } from 'zod';
 import packageJson from '../../package.json';
 import type { CompatibilityMatrixV1 } from '../compatibility';
-import type { ToolSurfaceAnalysisV1 } from '../types/toolSurfaceAnalysis';
+import {
+  describeInputSchemaDescriptionCoverage, effectiveInputSchemaDescriptionCoverage,
+  type ToolSurfaceAnalysisV1, type ToolContractEvidenceV1,
+} from '../types/toolSurfaceAnalysis';
 import { contextCostSummaryLines, isToolContextCost } from './toolTokenCost';
+import { isToolContractEvidence, outputShapeAsSchema, reconcileToolContractEvidence, redactToolContractEvidence } from './toolContractEvidence';
 import type { CapabilityInventoryV1 } from '../types/capabilityInventory';
 import { validateCapabilityInventory } from './capabilityInventory';
 import {
@@ -23,7 +28,7 @@ import { documentedEvidenceIdFor, isCanonicalReferenceUrl, referenceUrlFor, tool
 
 export const REPORT_SCHEMA_VERSION = '2.0.0' as const;
 export const REPORT_SCHEMA_URL = 'https://mcptest.io/schemas/report/v2.schema.json' as const;
-export const REDACTED_VALUE = '[REDACTED]' as const;
+export { REDACTED_VALUE } from './redactionMarker';
 
 const SCORE_PERCENTAGE_TOLERANCE = 1e-9;
 const MAX_REDACTION_PASSES = 8;
@@ -184,6 +189,10 @@ const ToolSurfaceArtifactSchema = z.object({
     algorithm: z.string().min(1),
     value: z.string().min(1),
   }).passthrough(),
+  inputSchemaDescriptionCoverage: z.object({
+    version: z.literal(1),
+    status: z.enum(['complete', 'partial', 'unavailable']),
+  }).strict().optional(),
   toolDefinitions: z.object({
     status: z.enum(['complete', 'partial', 'unavailable']),
     namesComplete: z.boolean().optional(),
@@ -193,6 +202,7 @@ const ToolSurfaceArtifactSchema = z.object({
       inputSchema: JsonValueSchema,
     }).strict()),
   }).strict().optional(),
+  toolContractEvidence: z.custom<ToolContractEvidenceV1>(isToolContractEvidence, 'Invalid bounded tool contract evidence.').optional(),
   contextCost: ToolContextCostArtifactSchema.optional(),
   findings: z.object({
     critical: z.array(ToolSurfaceFindingArtifactSchema),
@@ -203,7 +213,17 @@ const ToolSurfaceArtifactSchema = z.object({
   }).strict(),
   findingCount: z.number().nonnegative(),
   interpretation: z.string(),
-}).passthrough();
+}).passthrough().transform(surface => {
+  // The optional observation is independently bounded/validated above. If it
+  // disagrees with existing report evidence, withhold only its completeness,
+  // just as the export/Worker redactors do. Older names-complete snapshots can
+  // still prove a removal even when structural or input-schema evidence cannot.
+  if (surface.toolContractEvidence?.status !== 'complete') return surface;
+  return {
+    ...surface,
+    toolContractEvidence: reconcileToolContractEvidence(surface.toolContractEvidence, surface.metrics, surface.toolDefinitions),
+  };
+});
 
 const CapabilityInventoryArgumentSchema = z.object({
   name: z.string().min(1).max(128),
@@ -1675,6 +1695,16 @@ const redactReportValueAtPath = (
   schemaReferencesRedacted = false,
   inputSchemaSanitized = false
 ): unknown => {
+  if (key === 'toolContractEvidence' && path.length === 2 && path[0] === 'toolSurfaceAnalysis') {
+    return redactToolContractEvidence(
+      value,
+      name => redactReportString(name) === name,
+      shape => {
+        const schema = outputShapeAsSchema(shape);
+        return sameReportValue(schema, redactReportValueAtPath(schema, 'inputSchema', ['toolDefinitions', 'inputSchema']));
+      },
+    );
+  }
   if (key && isToolInputSchemaRedactedValue(key, path)) return REDACTED_VALUE;
   if (key
       && isSensitiveQueryKey(key)
@@ -1771,6 +1801,11 @@ const redactReportValueAtPath = (
           redactedObject
         ),
       };
+    }
+    if (key === 'toolSurfaceAnalysis' && path.length === 1 && redactedObject.toolContractEvidence !== undefined) {
+      redactedObject.toolContractEvidence = reconcileToolContractEvidence(
+        redactedObject.toolContractEvidence, redactedObject.metrics, redactedObject.toolDefinitions,
+      );
     }
     const redactedDefinitions = redactedObject.toolDefinitions;
     const redactedFingerprint = redactedObject.fingerprint;
@@ -2376,6 +2411,7 @@ export const serializePublicReportMarkdown = (report: PublicReport): string => {
       `- Prompts: ${analysis.metrics.promptCount}`,
       `- Estimated context tokens: ${analysis.metrics.estimatedContextTokens}${isToolContextCost(analysis.contextCost) ? '' : ' (bytes / 4)'}`,
       `- Fingerprint: ${markdownInline(analysis.fingerprint.algorithm)}:${markdownInline(analysis.fingerprint.value)}`,
+      `- Input-schema description scan: ${describeInputSchemaDescriptionCoverage(effectiveInputSchemaDescriptionCoverage(analysis))}`,
       ''
     );
     if (isToolContextCost(analysis.contextCost)) {

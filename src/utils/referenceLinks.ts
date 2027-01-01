@@ -10,7 +10,7 @@
  */
 
 import { SITE_URL } from '../content/contentModel';
-import { TOOL_ANNOTATION_FINDING_IDS, type ToolAnnotationFindingId } from '../types/toolSurfaceAnalysis';
+import { SCHEMA_PROMPT_LIKE_FINDING_ID, TOOL_ANNOTATION_FINDING_IDS, type ToolAnnotationFindingId } from '../types/toolSurfaceAnalysis';
 import { TRANSPORT_DIAGNOSTIC_IDS } from '../types/transportDiagnostics';
 import { OUTPUT_CONTRACT_FINDING_ID } from './outputContract';
 
@@ -30,6 +30,7 @@ const TOOL_ANNOTATION_REFERENCE_IDS = TOOL_ANNOTATION_FINDING_IDS.map(
 export const REFERENCED_FINDING_IDS = [
   ...TRANSPORT_DIAGNOSTIC_IDS,
   OUTPUT_CONTRACT_FINDING_ID,
+  toolSurfaceReferenceId(SCHEMA_PROMPT_LIKE_FINDING_ID),
   ...TOOL_ANNOTATION_REFERENCE_IDS,
 ] as const;
 

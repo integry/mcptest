@@ -4,7 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { classifyActionTarget, parseActionInputs, renderActionSummary, runGitHubAction, updatePullRequestComment } from './githubAction';
-import type { PublicReport } from '../utils/reportArtifact';
+import { createPublicReport, parsePublicReportJson, type PublicReport } from '../utils/reportArtifact';
+import { analyzeToolSurface } from '../utils/toolSurfaceAnalysis';
 
 const env = { MCPTEST_ACTION_ENDPOINTS: 'https://example.com/mcp\r\nhttps://example.com/sse' };
 const report = (tools: string[] = []): PublicReport => ({
@@ -97,6 +98,32 @@ describe('GitHub Action inputs and release policy', () => {
     before.toolSurfaceAnalysis!.toolDefinitions.namesComplete = false;
     expect(classifyActionTarget(after, before, [])).toMatchObject({ decision: 'unknown', comparison: 'unavailable', changes: undefined });
   });
+  it('preserves known name removals when imported optional contract evidence disagrees with the baseline', () => {
+    const evaluated = createPublicReport({
+      serverUrl: 'https://example.com/mcp', outcome: 'scored', finalScore: 15,
+      sections: { protocol: { name: 'Protocol', description: 'Negotiation', score: 15, maxScore: 15,
+        details: [{ text: 'Negotiated', metadata: { protocolEra: 'modern', protocolVersion: '2026-07-28', endpoint: 'https://example.com/mcp', route: 'direct' } }] } },
+      toolSurfaceAnalysis: analyzeToolSurface([{ name: 'retained', inputSchema: { type: 'object' } }]),
+    }, { generatedAt: '2026-10-25T00:00:00Z' });
+    expect(evaluated.toolSurfaceAnalysis?.toolContractEvidence?.status).toBe('complete');
+    Object.assign(evaluated.toolSurfaceAnalysis!.toolDefinitions!, { status: 'partial', namesComplete: true });
+    const baseline = structuredClone(evaluated);
+    baseline.toolSurfaceAnalysis!.toolDefinitions!.tools.push({ name: 'old_tool', inputSchema: { type: 'object' } });
+    const current = parsePublicReportJson(JSON.stringify(evaluated));
+    const before = parsePublicReportJson(JSON.stringify(baseline));
+    expect(before.toolSurfaceAnalysis?.toolContractEvidence?.status).toBe('partial');
+    expect(before.toolSurfaceAnalysis?.toolDefinitions).toEqual(baseline.toolSurfaceAnalysis?.toolDefinitions);
+    expect(current.toolSurfaceAnalysis?.toolContractEvidence?.status).toBe('complete');
+    const target = classifyActionTarget(current, before, []);
+    expect(target).toMatchObject({ decision: 'blocked', comparison: 'partial' });
+    expect(target.changes?.counts.breaking).toBe(1);
+    expect(renderActionSummary([target], target.decision)).toContain('Schema comparison could not run');
+    baseline.toolSurfaceAnalysis!.toolDefinitions!.namesComplete = false;
+    expect(classifyActionTarget(current, parsePublicReportJson(JSON.stringify(baseline)), [])).toMatchObject({
+      decision: 'unknown', comparison: 'unavailable', changes: undefined,
+    });
+  });
+
   it('reports an unknown breaking count when action configuration or baseline loading fails', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'mcptest-failed-action-'));
     const stderr = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
