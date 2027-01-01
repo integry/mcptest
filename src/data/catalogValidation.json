@@ -21433,6 +21433,20 @@
     "protocolVersion": "2026-07-28"
   },
   {
+    "serverId": "zumpo",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-29T17:14:14.780Z",
+    "message": "Authentication challenge at https://api.zumpo.io/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.zumpo.io/mcp",
+    "authorizationServers": [
+      "https://api.zumpo.io"
+    ]
+  },
+  {
     "serverId": "everynursejob",
     "status": "online",
     "transport": "streamable-http",
