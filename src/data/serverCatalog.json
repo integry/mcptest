@@ -75955,5 +75955,30 @@
     "logoRetrievedAt": "2026-12-28",
     "logoLicenseNote": "EveryNurseJob mark from the publisher's brand asset page on everynursejob.com, as stated by the submitter; trademark rights remain with the publisher.",
     "homepageUrl": "https://everynursejob.com/api-docs/"
+  },
+  {
+    "id": "kopi",
+    "name": "Kopi Video",
+    "url": "https://kopi.video/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Kopi Video offers four read-only tools without authentication to compare product ad formats, estimate credits, check a script and prepare a Studio brief. Rendering requires approval and credits in Studio.",
+    "category": "Design",
+    "tags": [
+      "design",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://kopi.video/mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/kopi.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-30",
+    "logoLicenseNote": "Locally generated KV monogram for a community submission; it is not an official Kopi Video mark.",
+    "homepageUrl": "https://kopi.video/mcp"
   }
 ]

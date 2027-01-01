@@ -21794,6 +21794,38 @@
       "items": []
     }
   },
+  "kopi": {
+    "observedAt": "2026-12-30T06:15:59.365Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "check_ad_compliance"
+        },
+        {
+          "name": "estimate_ad_credits"
+        },
+        {
+          "name": "list_ad_formats"
+        },
+        {
+          "name": "prepare_studio_brief"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "kuotia": {
     "observedAt": "2026-12-07T19:45:54.484Z",
     "authentication": "unauthenticated",
