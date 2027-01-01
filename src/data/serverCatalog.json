@@ -75955,5 +75955,30 @@
     "logoRetrievedAt": "2026-12-28",
     "logoLicenseNote": "EveryNurseJob mark from the publisher's brand asset page on everynursejob.com, as stated by the submitter; trademark rights remain with the publisher.",
     "homepageUrl": "https://everynursejob.com/api-docs/"
+  },
+  {
+    "id": "noota",
+    "name": "Noota",
+    "url": "https://mcp.noota.io/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Official Noota MCP server: gives AI assistants access to your Noota meeting notes, transcripts and summaries. Requires a Noota account and OAuth sign-in.",
+    "category": "Communication",
+    "tags": [
+      "communication",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://www.noota.io"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/noota.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2027-01-01",
+    "logoLicenseNote": "Locally generated NO monogram for a community submission; it is not an official Noota mark.",
+    "homepageUrl": "https://www.noota.io"
   }
 ]
