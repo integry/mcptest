@@ -21443,5 +21443,17 @@
     "message": "Negotiated stateful MCP 2025-03-26 at https://everynursejob.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://everynursejob.com/mcp",
     "protocolVersion": "2025-03-26"
+  },
+  {
+    "serverId": "loopmew",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-30T19:21:46.857Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://loopmew.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://loopmew.com/mcp",
+    "protocolVersion": "2026-07-28"
   }
 ]

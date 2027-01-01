@@ -134160,6 +134160,155 @@
       "items": []
     }
   },
+  "loopmew": {
+    "version": 1,
+    "observedAt": "2026-12-30T19:21:46.389Z",
+    "provenance": {
+      "testedEndpoint": "https://loopmew.com/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 4,
+      "retainedCount": 4,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "loopmew_embed",
+          "description": "Generate an HTML, React or responsive image snippet for a free animation. Uses the official CDN and respects reduced motion.",
+          "input": [
+            {
+              "name": "color",
+              "type": "string",
+              "description": "Accent for vector art in the player. Soft 3D uses its original palette.",
+              "required": false
+            },
+            {
+              "name": "decorative",
+              "type": "boolean",
+              "description": "Hide from screen readers when adjacent text describes the state.",
+              "required": false
+            },
+            {
+              "name": "format",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Exact ID returned by loopmew_search",
+              "required": true
+            },
+            {
+              "name": "size",
+              "type": "integer",
+              "description": "Width in pixels",
+              "required": false
+            },
+            {
+              "name": "trigger",
+              "type": "string",
+              "description": "Player only",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "loopmew_get",
+          "description": "Look up a catalog ID, its pack, preview, license and free file links. Paid results contain preview and store links only.",
+          "input": [
+            {
+              "name": "id",
+              "type": "string",
+              "description": "Exact ID returned by loopmew_search",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "loopmew_packs",
+          "description": "Find packs by subject. Returns pack slugs, free counts and store links. Leave query empty for the full list.",
+          "input": [
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Short scene, object, pack or UI state in English or Russian",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "loopmew_search",
+          "description": "Search animated icons and illustrations. Defaults to free results. Use access=all to include paid previews. Never send sensitive information.",
+          "input": [
+            {
+              "name": "access",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "kind",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "pack",
+              "type": "string",
+              "description": "Optional slug from loopmew_packs",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "description": "Short scene, object, pack or UI state in English or Russian",
+              "required": true
+            },
+            {
+              "name": "style",
+              "type": "string",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "lorikeet-ai-support-roi": {
     "version": 1,
     "observedAt": "2026-12-07T19:48:51.582Z",

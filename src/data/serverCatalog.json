@@ -75955,5 +75955,30 @@
     "logoRetrievedAt": "2026-12-28",
     "logoLicenseNote": "EveryNurseJob mark from the publisher's brand asset page on everynursejob.com, as stated by the submitter; trademark rights remain with the publisher.",
     "homepageUrl": "https://everynursejob.com/api-docs/"
+  },
+  {
+    "id": "loopmew",
+    "name": "LoopMew",
+    "url": "https://loopmew.com/mcp/",
+    "browserAccess": "proxy-required",
+    "description": "Search animated SVG icons and illustrations by UI state, inspect packs, and get HTML or React embed code for free assets. This read-only server requires no account or API key.",
+    "category": "Design",
+    "tags": [
+      "design",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://loopmew.com/ai/?utm_source=lm01_mcptest&utm_medium=directory&utm_campaign=lm_launch&utm_content=svg"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/loopmew.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-30",
+    "logoLicenseNote": "Locally generated LO monogram for a community submission; it is not an official LoopMew mark.",
+    "homepageUrl": "https://loopmew.com/ai/?utm_source=lm01_mcptest&utm_medium=directory&utm_campaign=lm_launch&utm_content=svg"
   }
 ]
