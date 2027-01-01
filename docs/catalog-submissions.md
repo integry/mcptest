@@ -1661,3 +1661,23 @@ Descriptions were checked against the publisher pages. Each govbot description n
 | `tableau-cloud` | `tableau.com` returned HTTP 403. Simple Icons has no `tableau.svg` at 16.38.0 or 15.0.0, and Tableau is a Salesforce brand. |
 | `healthvietnam` | Not on master (still in open PR #864). |
 | Earlier rejects (`axiom`, `greptile`, `beehiiv`, `motherduck`, `alpha-vantage`, `descope`, `feedhive`, `octolens`, `octoparse`, `zeroheight`, `telerivet`, `jitsu`, `unstoppabledomains`, `elfsight`, `gitmcp`, `unlayer`, `salesforce`) | Not retried. No new official asset was found. |
+
+## FullSMM review evidence (PR #910)
+
+On 2026-12-31, an unauthenticated `tools/list` request to [FullSMM](https://fullsmm.space/mcp/) over Streamable HTTP (MCP `2026-07-28`) returned five tools and no next cursor. This excerpt retains only tool names and the two relevant annotations.
+
+```json
+{
+  "result": {
+    "tools": [
+      { "name": "fullsmm_list_service_categories", "annotations": { "readOnlyHint": true, "destructiveHint": false } },
+      { "name": "fullsmm_search_services", "annotations": { "readOnlyHint": true, "destructiveHint": false } },
+      { "name": "fullsmm_get_service", "annotations": { "readOnlyHint": true, "destructiveHint": false } },
+      { "name": "fullsmm_estimate_order_quote", "annotations": { "readOnlyHint": true, "destructiveHint": false } },
+      { "name": "fullsmm_list_guides", "annotations": { "readOnlyHint": true, "destructiveHint": false } }
+    ]
+  }
+}
+```
+
+FullSMM marks category browsing, service search, service lookup by ID, quote estimation and guide listing as read-only. The quote description explicitly rules out reserving funds or creating an order. No listed tool advertises a write operation. This check covers the server's declarations only. No tool was invoked.
