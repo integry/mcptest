@@ -21433,6 +21433,20 @@
     "protocolVersion": "2026-07-28"
   },
   {
+    "serverId": "mint",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-21T00:29:26.281Z",
+    "message": "Authentication challenge at https://mcp.mint.gg/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://mcp.mint.gg/mcp",
+    "authorizationServers": [
+      "https://mcp.mint.gg"
+    ]
+  },
+  {
     "serverId": "everynursejob",
     "status": "online",
     "transport": "streamable-http",
