@@ -75931,6 +75931,31 @@
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
   },
   {
+    "id": "tagshop",
+    "name": "Tagshop AI",
+    "url": "https://tagshop.ai/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Generates AI images, videos, talking avatar videos and voiceovers with 27+ models, and lists models, avatars, voices and credit costs. Authenticates with OAuth 2.1 (dynamic client registration) against a Tagshop AI account.",
+    "category": "Design",
+    "tags": [
+      "design",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://tagshop.ai/ai-mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/tagshop.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-30",
+    "logoLicenseNote": "Locally generated TA monogram for a community submission; it is not an official Tagshop AI mark.",
+    "homepageUrl": "https://tagshop.ai/ai-mcp"
+  },
+  {
     "id": "everynursejob",
     "name": "EveryNurseJob",
     "url": "https://everynursejob.com/mcp",
