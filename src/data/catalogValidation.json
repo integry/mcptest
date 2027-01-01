@@ -21443,5 +21443,17 @@
     "message": "Negotiated stateful MCP 2025-03-26 at https://everynursejob.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://everynursejob.com/mcp",
     "protocolVersion": "2025-03-26"
+  },
+  {
+    "serverId": "callerrating",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2027-01-01T18:42:37.292Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://callerrating.com/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://callerrating.com/mcp",
+    "protocolVersion": "2025-11-25"
   }
 ]

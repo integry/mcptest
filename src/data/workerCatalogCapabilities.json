@@ -6176,6 +6176,44 @@
       "items": []
     }
   },
+  "callerrating": {
+    "observedAt": "2027-01-01T18:42:35.811Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 6,
+      "retainedCount": 6,
+      "items": [
+        {
+          "name": "get_reviews"
+        },
+        {
+          "name": "latest_reviews"
+        },
+        {
+          "name": "list_place_numbers"
+        },
+        {
+          "name": "list_places"
+        },
+        {
+          "name": "lookup_number"
+        },
+        {
+          "name": "most_searched_numbers"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "canvs": {
     "observedAt": "2026-12-16T12:13:39.407Z",
     "authentication": "unauthenticated",
