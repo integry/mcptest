@@ -11,7 +11,6 @@ import { isSiteAssistantPath } from '../siteAssistant/config.mts';
 const loadWithFlag = async (enabled: boolean) => {
   vi.resetModules();
   vi.doMock('./buildFlag', () => ({
-    SERVICE_PAGE: { enabled, serviceApi: null, quoteAssistant: null },
     SERVICE_PAGE_ENABLED: enabled,
     APP_ROUTE_OPTIONS: { servicePage: enabled },
   }));

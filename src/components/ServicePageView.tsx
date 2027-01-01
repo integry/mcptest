@@ -18,7 +18,7 @@ import {
   maintenancePrice,
   taxNote,
 } from '../content/servicePageCopy';
-import { SERVICE_PAGE } from '../servicePage/buildFlag';
+import { SERVICE_PAGE } from '../servicePage/runtimeConfig';
 import type { ServicePageConfig } from '../servicePage/config.mts';
 import { fetchServiceOffer, formatPrice, type ServiceOffer } from '../servicePage/offer';
 import { createQuoteAssistant, type QuoteAssistant } from '../servicePage/quoteAssistant';

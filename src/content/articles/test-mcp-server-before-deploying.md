@@ -12,6 +12,7 @@ metaTitle: Test MCP Server Before Deploy | mcptest.io
 metaDescription: How to test an MCP server before deploy. The connect sequence a client runs, what mcptest checks in which order, how to read the report, and how to gate releases in CI.
 relatedSlugs:
   - testing-guide
+  - release-handoff
   - deploy-remote-mcp-server
   - build-mcp-server-with-claude-code-or-codex
   - troubleshooting
@@ -142,3 +143,5 @@ A Node process is not a browser, so the CLI never claims browser access: CORS ev
 ## Add the gate to CI
 
 Put `npm run mcptest -- --endpoints-env MCPTEST_ENDPOINTS` in the deploy pipeline between "staging is up" and "promote to production", with the endpoint list in `MCPTEST_ENDPOINTS` and the report directory uploaded as an artifact. Start with the default thresholds, and tighten to `--fail-on-result blocked,unknown,review` once the first reports are clean.
+
+To hand over two releases without sharing raw report contents, [build a private release handoff](/learn/release-handoff) from their exported JSON artifacts.
