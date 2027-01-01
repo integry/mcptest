@@ -75955,5 +75955,32 @@
     "logoRetrievedAt": "2026-12-28",
     "logoLicenseNote": "EveryNurseJob mark from the publisher's brand asset page on everynursejob.com, as stated by the submitter; trademark rights remain with the publisher.",
     "homepageUrl": "https://everynursejob.com/api-docs/"
+  },
+  {
+    "id": "altworthy",
+    "name": "Altworthy",
+    "url": "https://altworthy.com/mcp",
+    "browserAccess": "direct",
+    "description": "Without signing in, find alternatives, browse products, companies and filters, check ownership, compare up to four products and find missing or outdated facts. OAuth 2.1 is required to submit products, propose corrections or check submission status.",
+    "category": "Search",
+    "tags": [
+      "search",
+      "community-submission",
+      "no-auth",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://altworthy.com/agents"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/altworthy.svg",
+    "logoSourceUrl": "https://altworthy.com/icon.svg",
+    "logoSourceKind": "official-brand",
+    "logoRetrievedAt": "2026-12-30",
+    "logoLicenseNote": "Altworthy mark from the publisher's brand asset page on altworthy.com, as stated by the submitter; trademark rights remain with the publisher.",
+    "homepageUrl": "https://altworthy.com/agents"
   }
 ]

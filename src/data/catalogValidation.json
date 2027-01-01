@@ -21443,5 +21443,20 @@
     "message": "Negotiated stateful MCP 2025-03-26 at https://everynursejob.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://everynursejob.com/mcp",
     "protocolVersion": "2025-03-26"
+  },
+  {
+    "serverId": "altworthy",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateless",
+    "checkedAt": "2026-12-30T00:24:42.938Z",
+    "message": "Negotiated stateless MCP 2026-07-28 at https://altworthy.com/mcp; detected transport streamable-http; authentication none; WARNING: OAuth authorization servers advertised; an anonymous MCP handshake does not establish anonymous tool access",
+    "validatedUrl": "https://altworthy.com/mcp",
+    "protocolVersion": "2026-07-28",
+    "authorizationServers": [
+      "https://altworthy.com"
+    ]
   }
 ]
