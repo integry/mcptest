@@ -21433,6 +21433,20 @@
     "protocolVersion": "2026-07-28"
   },
   {
+    "serverId": "scrapeatlas",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-29T16:04:33.391Z",
+    "message": "Authentication challenge at https://api.scrapeatlas.com/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://api.scrapeatlas.com/mcp",
+    "authorizationServers": [
+      "https://api.scrapeatlas.com"
+    ]
+  },
+  {
     "serverId": "everynursejob",
     "status": "online",
     "transport": "streamable-http",

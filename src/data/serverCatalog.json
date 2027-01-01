@@ -75931,6 +75931,31 @@
     "homepageUrl": "https://globalreferenceframework.com/developers/#mcp"
   },
   {
+    "id": "scrapeatlas",
+    "name": "ScrapeAtlas",
+    "url": "https://api.scrapeatlas.com/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Look up public social profile metrics, search public posts and discussions, read reviews, product listings and ads, and summarize video transcripts. Uses OAuth to connect to a ScrapeAtlas account.",
+    "category": "Analytics",
+    "tags": [
+      "analytics",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://scrapeatlas.com/mcp/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/scrapeatlas.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-29",
+    "logoLicenseNote": "Locally generated SC monogram for a community submission; it is not an official ScrapeAtlas mark.",
+    "homepageUrl": "https://scrapeatlas.com/mcp/"
+  },
+  {
     "id": "everynursejob",
     "name": "EveryNurseJob",
     "url": "https://everynursejob.com/mcp",
