@@ -73,8 +73,14 @@ new_sqlite_classes = ["FixtureState"]
 [triggers]
 crons = ["23 * * * *"]
 
+# Requests can carry private endpoint URLs or client-supplied headers. Keep
+# application diagnostics and aggregate Workers metrics, not invocation records.
+[observability]
+redact_query_string = true
+
 [observability.logs]
 enabled = true
+invocation_logs = false
 
 [alias]
 # The submissions route bundles src/utils/catalogSubmissionSchema.ts from the app tree,

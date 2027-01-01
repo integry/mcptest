@@ -120,8 +120,8 @@ const releaseRateLimit = async (env, key) => {
   try {
     const stub = env.SUBMISSION_RATE_LIMITER.get(env.SUBMISSION_RATE_LIMITER.idFromName(key));
     await stub.fetch("https://rate-limiter/release", { method: "POST" });
-  } catch (error) {
-    console.error(`[submissions] could not release rate-limit slot ${key}: ${error}`);
+  } catch {
+    console.error('[submissions] could not release rate-limit slot');
   }
 };
 
@@ -248,9 +248,9 @@ export async function handleSubmissionRequest(request, env) {
   }
   try {
     return await handleSubmission(request, env);
-  } catch (error) {
+  } catch {
     // A Durable Object or network failure must still answer with CORS headers and a readable message.
-    console.error(`[submissions] unexpected failure: ${error}`);
+    console.error('[submissions] unexpected failure');
     return failure(request, 500, "submission_failed", "The submission could not be processed right now. Try again in a minute.");
   }
 }

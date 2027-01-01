@@ -252,11 +252,11 @@ export async function handleDiscoveryRequest(
       status: response.status,
       headers,
     });
-  } catch (error) {
+  } catch {
     if (controller.signal.aborted) {
       return refusal(504, 'timeout', 'The target did not answer in time.');
     }
-    console.error('[Discovery] Upstream fetch failed.', error instanceof Error ? error.name : 'error');
+    console.error('[Discovery] Upstream fetch failed.');
     return refusal(502, 'upstream_unreachable', 'The target could not be reached.');
   } finally {
     clearTimeout(timer);

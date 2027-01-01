@@ -66,5 +66,11 @@ new_sqlite_classes = ["SubmissionRateLimiter"]
 tag = "v4"
 new_sqlite_classes = ["FixtureState"]
 
+# Requests can carry private endpoint URLs or client-supplied headers. Keep
+# application diagnostics and aggregate Workers metrics, not invocation records.
+[observability]
+redact_query_string = true
+
 [observability.logs]
 enabled = true
+invocation_logs = false

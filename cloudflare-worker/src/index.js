@@ -48,18 +48,14 @@ export default {
 
     // Handle preflight OPTIONS requests
     if (request.method === "OPTIONS") {
-      console.log("[DEBUG] Handling OPTIONS preflight request");
       return new Response(null, {
         status: 200,
         headers: corsHeaders
       });
     }
 
-    console.log(`[DEBUG] Handling ${request.method} request`);
-
     const authHeader = request.headers.get("Authorization");
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-        console.log("[DEBUG] Missing or invalid Authorization header");
         return new Response(JSON.stringify({ error: "Unauthorized" }), { 
           status: 401,
           headers: { ...corsHeaders, "Content-Type": "application/json" } 
@@ -68,23 +64,20 @@ export default {
     const token = authHeader.substring(7, authHeader.length);
     
     // Verify the JWT token
-    console.log("[DEBUG] Verifying Firebase JWT token");
     const verificationResult = await verifyFirebaseToken(token, env.FIREBASE_PROJECT_ID);
     
     if (!verificationResult.valid) {
-      console.log(`[DEBUG] Token verification failed: ${verificationResult.error}`);
+      console.warn('[auth] credential rejected');
       return new Response(JSON.stringify({ error: verificationResult.error || "Unauthorized" }), { 
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" } 
       });
     }
 
-    console.log(`[DEBUG] Token verified successfully for user: ${verificationResult.userId}`);
     const userId = verificationResult.userId;
     const id = env.USER_STATE.idFromName(userId);
     const stub = env.USER_STATE.get(id);
 
-    console.log("[DEBUG] Forwarding request to Durable Object");
     const response = await stub.fetch(request);
     
     // Clone the response to add CORS headers
@@ -100,20 +93,15 @@ export default {
 // Verify Firebase JWT token
 async function verifyFirebaseToken(token, projectId) {
   try {
-    console.log("[DEBUG] Starting JWT token verification");
-    
     // Parse the token
     const parts = token.split('.');
     if (parts.length !== 3) {
-      console.log("[DEBUG] Token has invalid format - expected 3 parts, got", parts.length);
       return { valid: false, error: "Invalid token format" };
     }
 
     // Decode header and payload
     const header = JSON.parse(atob(parts[0]));
     const payload = JSON.parse(atob(parts[1]));
-    console.log("[DEBUG] Token header:", JSON.stringify(header));
-    console.log("[DEBUG] Token payload (user ID):", payload.sub || payload.user_id);
     
     // Check token expiration
     const now = Math.floor(Date.now() / 1000);
@@ -139,15 +127,11 @@ async function verifyFirebaseToken(token, projectId) {
     
     // Get the signing key
     const publicKeys = await getFirebasePublicKeys();
-    console.log('[DEBUG] Available key IDs:', Object.keys(publicKeys));
-    console.log('[DEBUG] Looking for key ID:', header.kid);
     
     const key = publicKeys[header.kid];
     if (!key) {
-      console.log('[DEBUG] Key not found! Available keys:', Object.keys(publicKeys));
       return { valid: false, error: "Invalid key ID" };
     }
-    console.log('[DEBUG] Found key for ID:', header.kid);
     
     // Verify the signature
     const isValid = await verifySignature(token, key);
@@ -162,8 +146,7 @@ async function verifyFirebaseToken(token, projectId) {
     }
     
     return { valid: true, userId, payload };
-  } catch (error) {
-    console.error('Token verification error:', error);
+  } catch {
     return { valid: false, error: "Token verification failed" };
   }
 }
@@ -201,16 +184,12 @@ async function verifySignature(token, publicKeyPem) {
   try {
     const [headerB64, payloadB64, signatureB64] = token.split('.');
     const message = `${headerB64}.${payloadB64}`;
-    
-    console.log('[DEBUG] Verifying signature for token with header:', headerB64);
-    
+
     // Convert base64url to base64
     const signature = Uint8Array.from(atob(signatureB64.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
-    console.log('[DEBUG] Signature length:', signature.length);
     
     // Convert PEM to crypto key
     const publicKey = await importPublicKey(publicKeyPem);
-    console.log('[DEBUG] Successfully imported public key');
     
     // Verify the signature
     const encoder = new TextEncoder();
@@ -226,11 +205,8 @@ async function verifySignature(token, publicKeyPem) {
       data
     );
     
-    console.log('[DEBUG] Signature verification result:', isValid);
     return isValid;
-  } catch (error) {
-    console.error('Signature verification error:', error);
-    console.error('[DEBUG] Error stack:', error.stack);
+  } catch {
     return false;
   }
 }
@@ -264,8 +240,7 @@ async function importPublicKey(pem) {
     );
     
     return publicKey;
-  } catch (error) {
-    console.error('Failed to import public key:', error);
+  } catch {
     throw new Error('Failed to import public key from certificate');
   }
 }
