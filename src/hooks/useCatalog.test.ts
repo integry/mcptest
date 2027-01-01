@@ -181,6 +181,7 @@ describe('catalog query params', () => {
       'ARAG Spain Insurance Products',
       'Blockscout',
       'Broker Sync by ValuEdge',
+      'BTCMox Research',
       'Clarity AI SFDR 2.0',
       'CoinGecko',
       'CoinGecko (MCP app)',

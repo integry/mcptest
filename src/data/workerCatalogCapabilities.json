@@ -6110,6 +6110,459 @@
       "items": []
     }
   },
+  "btcmox": {
+    "observedAt": "2026-12-21T11:59:58.078Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 162,
+      "retainedCount": 44,
+      "items": [
+        {
+          "name": "aave-health-factor-calculator"
+        },
+        {
+          "name": "amm-price-impact-calculator"
+        },
+        {
+          "name": "annualized-return-calculator"
+        },
+        {
+          "name": "arbitrage-break-even-spread-calculator"
+        },
+        {
+          "name": "atr-stop-target-planner"
+        },
+        {
+          "name": "autocorrelation-effective-sample-size"
+        },
+        {
+          "name": "bear-put-spread-payoff-calculator"
+        },
+        {
+          "name": "benchmark-beta-alpha-calculator"
+        },
+        {
+          "name": "bitcoin-arbitrage-calculator"
+        },
+        {
+          "name": "bitcoin-dca-average-price-calculator"
+        },
+        {
+          "name": "bitcoin-difficulty-hashrate-dashboard"
+        },
+        {
+          "name": "bitcoin-ethereum-correlation-analyzer"
+        },
+        {
+          "name": "bitcoin-exchange-spread-monitor"
+        },
+        {
+          "name": "bitcoin-fee-calculator"
+        },
+        {
+          "name": "bitcoin-mempool-fee-dashboard"
+        },
+        {
+          "name": "bitcoin-mining-profitability-calculator"
+        },
+        {
+          "name": "bitcoin-open-interest-history"
+        },
+        {
+          "name": "bitcoin-position-size-calculator"
+        },
+        {
+          "name": "bitcoin-profit-calculator"
+        },
+        {
+          "name": "bitcoin-satoshi-converter"
+        },
+        {
+          "name": "bitcoin-spot-trade-tape"
+        },
+        {
+          "name": "borrow-capacity-calculator"
+        },
+        {
+          "name": "borrow-rate-break-even-calculator"
+        },
+        {
+          "name": "bridge-cost-comparison"
+        },
+        {
+          "name": "bull-call-spread-payoff-calculator"
+        },
+        {
+          "name": "calmar-ratio-calculator"
+        },
+        {
+          "name": "cash-and-carry-basis-calculator"
+        },
+        {
+          "name": "collar-payoff-calculator"
+        },
+        {
+          "name": "collateral-liquidation-price-calculator"
+        },
+        {
+          "name": "collateral-top-up-calculator"
+        },
+        {
+          "name": "concentrated-liquidity-inventory-calculator"
+        },
+        {
+          "name": "constant-product-swap-calculator"
+        },
+        {
+          "name": "covariance-risk-contribution"
+        },
+        {
+          "name": "covered-call-payoff-calculator"
+        },
+        {
+          "name": "cross-exchange-funding-arbitrage-calculator"
+        },
+        {
+          "name": "crypto-funding-rate-comparison"
+        },
+        {
+          "name": "debt-compounding-sensitivity-calculator"
+        },
+        {
+          "name": "defi-category-concentration"
+        },
+        {
+          "name": "defi-chain-history"
+        },
+        {
+          "name": "defi-chain-market-share"
+        },
+        {
+          "name": "defi-chain-tvl"
+        },
+        {
+          "name": "defi-chain-tvl-momentum"
+        },
+        {
+          "name": "defi-fee-rankings"
+        },
+        {
+          "name": "defi-fees-to-tvl"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 260,
+      "retainedCount": 100,
+      "items": [
+        {
+          "name": "158 Crypto and DeFi Tools: Research, Risk & Execution | BTCMox"
+        },
+        {
+          "name": "1h, 4h and 8h Funding Rates: Compare Intervals and Signs | BTCMox"
+        },
+        {
+          "name": "34 Crypto and DeFi Research Guides | BTCMox"
+        },
+        {
+          "name": "50/50 Impermanent Loss Calculator | BTCMox"
+        },
+        {
+          "name": "Aave Health Factor Calculator"
+        },
+        {
+          "name": "About BTCMox | Crypto Research Organization"
+        },
+        {
+          "name": "AMM Price Impact Calculator"
+        },
+        {
+          "name": "AMM price impact versus slippage tolerance | BTCMox"
+        },
+        {
+          "name": "Arbitrage Break-Even Spread Calculator | BTCMox"
+        },
+        {
+          "name": "Arithmetic Upside and Downside Capture Calculator"
+        },
+        {
+          "name": "ATR Stop and Target Planner for Long or Short Trades | BTCMox"
+        },
+        {
+          "name": "Autocorrelation and Effective Sample Size Calculator"
+        },
+        {
+          "name": "Avalanche Candlestick Chart with Order Book Depth"
+        },
+        {
+          "name": "Base APY versus reward APY in DeFi pools | BTCMox"
+        },
+        {
+          "name": "Bear Put Spread Expiry Payoff Calculator"
+        },
+        {
+          "name": "Benchmark Beta and Alpha Calculator"
+        },
+        {
+          "name": "Bitcoin Address Balance and Transaction Activity Lookup | BTCMox"
+        },
+        {
+          "name": "Bitcoin and Cash Portfolio Rebalancing Calculator | BTCMox"
+        },
+        {
+          "name": "Bitcoin Arbitrage Calculator: Profit After Fees | BTCMox"
+        },
+        {
+          "name": "Bitcoin Backtesting Without Look-Ahead Bias: Timing and Fills | BTCMox"
+        },
+        {
+          "name": "Bitcoin Candlestick Chart with Order Book Depth"
+        },
+        {
+          "name": "Bitcoin Cash-and-Carry Basis Calculator | BTCMox"
+        },
+        {
+          "name": "Bitcoin Cross-Exchange Arbitrage Matrix with Depth and Costs | BTCMox"
+        },
+        {
+          "name": "Bitcoin DCA Average Price Calculator With Fees | BTCMox"
+        },
+        {
+          "name": "Bitcoin DCA Average Price: A Worked Example With Fees | BTCMox"
+        },
+        {
+          "name": "Bitcoin Difficulty Dashboard and Implied Hashrate Calculator | BTCMox"
+        },
+        {
+          "name": "Bitcoin Exchange Spread Monitor: Kraken vs Coinbase BTC/USD | BTCMox"
+        },
+        {
+          "name": "Bitcoin Long Position Size with Stop, Fees and Slippage | BTCMox"
+        },
+        {
+          "name": "Bitcoin Market Data: Fees, Funding, Depth & Network | BTCMox"
+        },
+        {
+          "name": "Bitcoin Mempool Fee Dashboard and Transaction Cost Estimator | BTCMox"
+        },
+        {
+          "name": "Bitcoin Mining Break-Even Electricity Calculator | BTCMox"
+        },
+        {
+          "name": "Bitcoin Mining Hardware Payback Calculator | BTCMox"
+        },
+        {
+          "name": "Bitcoin Mining Profitability Calculator | BTCMox"
+        },
+        {
+          "name": "Bitcoin Open Interest History: Bybit BTCUSDT Monitor | BTCMox"
+        },
+        {
+          "name": "Bitcoin Options, DVOL and Open Interest Research | BTCMox"
+        },
+        {
+          "name": "Bitcoin Order Book Depth, Walls and Pressure Charts | BTCMox"
+        },
+        {
+          "name": "Bitcoin Position Size Calculator With Fees | BTCMox"
+        },
+        {
+          "name": "Bitcoin Profit Calculator After Buy and Sell Fees | BTCMox"
+        },
+        {
+          "name": "Bitcoin SMA Strategy Backtest with Fees and Slippage | BTCMox"
+        },
+        {
+          "name": "Bitcoin Spot vs Perpetual vs Dated Futures | BTCMox"
+        },
+        {
+          "name": "Bitcoin Trade Tape, Cumulative Delta and Executed Volume Profile | BTCMox"
+        },
+        {
+          "name": "Bitcoin Transaction Fee Calculator: sat/vB to USD | BTCMox"
+        },
+        {
+          "name": "Bitcoin UTXO Consolidation Fee Calculator | BTCMox"
+        },
+        {
+          "name": "Bitcoin Virtual Bytes vs Bytes: Fee Units Explained | BTCMox"
+        },
+        {
+          "name": "Bitcoin, Satoshi and mBTC Converter | BTCMox"
+        },
+        {
+          "name": "BNB Candlestick Chart with Order Book Depth"
+        },
+        {
+          "name": "Borrow Capacity Calculator"
+        },
+        {
+          "name": "Borrow Rate Break-Even Calculator"
+        },
+        {
+          "name": "Borrowing Debt Compounding Sensitivity"
+        },
+        {
+          "name": "Bridge Cost Comparison Calculator"
+        },
+        {
+          "name": "Bridge costs, finality and destination liquidity | BTCMox"
+        },
+        {
+          "name": "Browser Price Alerts for BTC ETH and SOL | BTCMox"
+        },
+        {
+          "name": "BTC ETH Correlation and Realized Volatility Analyzer | BTCMox"
+        },
+        {
+          "name": "BTC ETH SOL Return Correlation and Market Regime | BTCMox"
+        },
+        {
+          "name": "BTCMox | Crypto Charts, Market Research & Risk Tools"
+        },
+        {
+          "name": "BTCMox API Acceptable Use: Keys, Quotas and Data Rights"
+        },
+        {
+          "name": "BTCMox API Access: Manual Quotes, Quotas and Renewal"
+        },
+        {
+          "name": "BTCMox API Data Methodology: Quotes, Candles and Assumptions"
+        },
+        {
+          "name": "BTCMox API Documentation: Authentication, JSON and Endpoints"
+        },
+        {
+          "name": "BTCMox API Privacy: Credentials, Usage Counters and Inputs"
+        },
+        {
+          "name": "BTCMox API Status: Check This Deployment"
+        },
+        {
+          "name": "BTCMox API: Crypto Calculations and Controlled Data Access"
+        },
+        {
+          "name": "BTCMox Calculation Methodology & Assumptions"
+        },
+        {
+          "name": "BTCMox Data Sources, Providers & Access Limitations"
+        },
+        {
+          "name": "BTCMox developer resources | BTCMox"
+        },
+        {
+          "name": "BTCMox Research Capabilities and Tool Directory | BTCMox"
+        },
+        {
+          "name": "BTCMox Sitemap: Tools, Charts, Guides & Policies"
+        },
+        {
+          "name": "BTCMox Workspace Settings, Backups and Data Controls"
+        },
+        {
+          "name": "Bull Call Spread Expiry Payoff Calculator"
+        },
+        {
+          "name": "Calmar Ratio Calculator"
+        },
+        {
+          "name": "Candle-derived VWAP versus trade-level VWAP | BTCMox"
+        },
+        {
+          "name": "Cardano Candlestick Chart with Order Book Depth"
+        },
+        {
+          "name": "Cash-and-carry basis and convergence assumptions | BTCMox"
+        },
+        {
+          "name": "Chain TVL Momentum: Compare 30, 90 and 365-Day Changes"
+        },
+        {
+          "name": "Chart timeframes and indicator warm-up | BTCMox"
+        },
+        {
+          "name": "Charts & market depth | BTCMox"
+        },
+        {
+          "name": "Collateral Liquidation Price Calculator"
+        },
+        {
+          "name": "Collateral Top-Up Calculator"
+        },
+        {
+          "name": "Comparing funding rates with different intervals | BTCMox"
+        },
+        {
+          "name": "Concentrated Liquidity Inventory Calculator"
+        },
+        {
+          "name": "Constant Product Swap Calculator"
+        },
+        {
+          "name": "Correlation alignment with missing crypto candles | BTCMox"
+        },
+        {
+          "name": "Covariance Portfolio Risk Contribution Calculator"
+        },
+        {
+          "name": "Covered Call Expiry Payoff Calculator"
+        },
+        {
+          "name": "Cross-Exchange Funding Arbitrage Calculator | BTCMox"
+        },
+        {
+          "name": "Crypto Bollinger Bands and Liquidity Chart"
+        },
+        {
+          "name": "Crypto Candle Volume Profile Chart"
+        },
+        {
+          "name": "Crypto Funding Rate Comparison: BTC, ETH and SOL Intervals | BTCMox"
+        },
+        {
+          "name": "Crypto Grid Spacing and Trading Fee Calculator | BTCMox"
+        },
+        {
+          "name": "Crypto Liquidity Wall Persistence Tracker"
+        },
+        {
+          "name": "Crypto MACD Histogram and Price Chart"
+        },
+        {
+          "name": "Crypto Opportunity Screener with Fees and Depth Filters | BTCMox"
+        },
+        {
+          "name": "Crypto Research Risk Disclosure | BTCMox"
+        },
+        {
+          "name": "Crypto Resting Order Pressure Chart"
+        },
+        {
+          "name": "Crypto RSI and Market Depth Chart"
+        },
+        {
+          "name": "Crypto Session VWAP Chart"
+        },
+        {
+          "name": "DeFi Category Concentration: Leader Share and TVL HHI"
+        },
+        {
+          "name": "DeFi Chain Market Share and TVL Concentration Calculator"
+        },
+        {
+          "name": "DeFi Chain TVL History and Observed Maximum Drawdown"
+        },
+        {
+          "name": "DeFi Chain TVL Monitor: Compare Capital Across Blockchains"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "business-model-canvas": {
     "observedAt": "2026-12-07T19:49:06.087Z",
     "authentication": "unauthenticated",
