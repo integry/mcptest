@@ -227208,6 +227208,99 @@
       "items": []
     }
   },
+  "zumpo-docs": {
+    "version": 1,
+    "observedAt": "2026-12-29T17:15:00.222Z",
+    "provenance": {
+      "testedEndpoint": "https://docs.zumpo.io/api/mcp",
+      "route": "direct"
+    },
+    "authentication": "unauthenticated",
+    "tools": {
+      "status": "complete",
+      "observedCount": 3,
+      "retainedCount": 3,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "get_page",
+          "description": "Get the Markdown content of a docs page by its pathname (URL), e.g. /posts or /reference/<operationId>. Endpoint pages include parameters, request body and response schemas. Long pages are split; pass offset to continue.",
+          "input": [
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "url",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "list_pages",
+          "description": "List all documentation pages and API reference endpoints with their pathnames (URLs). Long output is split; pass offset to continue.",
+          "input": [
+            {
+              "name": "offset",
+              "type": "integer",
+              "required": false
+            }
+          ],
+          "outputSchema": false
+        },
+        {
+          "name": "search",
+          "description": "Search documentation pages and API reference endpoints with a query. Returns matching pages and sections as JSON; pass a result url to get_page.",
+          "input": [
+            {
+              "name": "limit",
+              "type": "integer",
+              "required": false
+            },
+            {
+              "name": "locale",
+              "type": "string",
+              "required": false
+            },
+            {
+              "name": "query",
+              "type": "string",
+              "required": true
+            }
+          ],
+          "outputSchema": false
+        }
+      ]
+    },
+    "resources": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "resourceTemplates": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    },
+    "prompts": {
+      "status": "unsupported",
+      "observedCount": 0,
+      "retainedCount": 0,
+      "omittedCount": 0,
+      "paginationComplete": true,
+      "items": []
+    }
+  },
   "zuplo-docs": {
     "version": 1,
     "observedAt": "2026-12-07T19:41:25.278Z",
