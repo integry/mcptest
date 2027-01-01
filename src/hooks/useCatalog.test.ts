@@ -186,6 +186,7 @@ describe('catalog query params', () => {
       'CoinGecko (MCP app)',
       'Congress & Insider Stock Tracker by ValuEdge',
       'Crypto.com Market Data',
+      'DexTrading',
       'DoubleTaxation',
       'EOR Scope',
       'Equibles',

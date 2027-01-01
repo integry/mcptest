@@ -10903,6 +10903,60 @@
       "items": []
     }
   },
+  "dextrading": {
+    "observedAt": "2026-12-29T06:59:51.598Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 7,
+      "retainedCount": 7,
+      "items": [
+        {
+          "name": "build_copy_squad"
+        },
+        {
+          "name": "compare_traders"
+        },
+        {
+          "name": "find_traders_to_copy"
+        },
+        {
+          "name": "narrative_traders_to_copy"
+        },
+        {
+          "name": "narratives_now"
+        },
+        {
+          "name": "smart_money_buying_now"
+        },
+        {
+          "name": "trader_report_card"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "build_my_squad"
+        },
+        {
+          "name": "check_wallet"
+        },
+        {
+          "name": "hot_on_solana"
+        },
+        {
+          "name": "who_to_copy"
+        }
+      ]
+    }
+  },
   "dice": {
     "observedAt": "2026-12-07T19:42:25.003Z",
     "authentication": "unauthenticated",

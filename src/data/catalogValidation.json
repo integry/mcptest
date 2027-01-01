@@ -21443,5 +21443,17 @@
     "message": "Negotiated stateful MCP 2025-03-26 at https://everynursejob.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://everynursejob.com/mcp",
     "protocolVersion": "2025-03-26"
+  },
+  {
+    "serverId": "dextrading",
+    "status": "online",
+    "transport": "streamable-http",
+    "authType": "none",
+    "requiresOAuth": false,
+    "protocolEra": "stateful",
+    "checkedAt": "2026-12-29T06:59:52.300Z",
+    "message": "Negotiated stateful MCP 2025-11-25 at https://dextrading.com/api/mcp; detected transport streamable-http; authentication none",
+    "validatedUrl": "https://dextrading.com/api/mcp",
+    "protocolVersion": "2025-11-25"
   }
 ]
