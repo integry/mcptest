@@ -11261,6 +11261,43 @@
       "items": []
     }
   },
+  "domains-public": {
+    "observedAt": "2026-12-24T22:48:42.726Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 3,
+      "retainedCount": 3,
+      "items": [
+        {
+          "name": "appraise_domain"
+        },
+        {
+          "name": "buyer_ideas"
+        },
+        {
+          "name": "find_listings"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "Domain appraisal"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 1,
+      "retainedCount": 1,
+      "items": [
+        {
+          "name": "try_domain_research"
+        }
+      ]
+    }
+  },
   "domus-aedes": {
     "observedAt": "2026-12-07T19:44:41.534Z",
     "authentication": "unauthenticated",
