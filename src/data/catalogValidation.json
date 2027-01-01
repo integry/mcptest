@@ -21443,5 +21443,19 @@
     "message": "Negotiated stateful MCP 2025-03-26 at https://everynursejob.com/mcp; detected transport streamable-http; authentication none",
     "validatedUrl": "https://everynursejob.com/mcp",
     "protocolVersion": "2025-03-26"
+  },
+  {
+    "serverId": "rookzo-accounting",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2027-01-01T16:44:42.377Z",
+    "message": "Authentication challenge at https://accounting.rookzo.com/mcp/account returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://accounting.rookzo.com/mcp/account",
+    "authorizationServers": [
+      "https://accounting.rookzo.com/oauth"
+    ]
   }
 ]

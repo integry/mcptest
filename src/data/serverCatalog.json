@@ -75955,5 +75955,30 @@
     "logoRetrievedAt": "2026-12-28",
     "logoLicenseNote": "EveryNurseJob mark from the publisher's brand asset page on everynursejob.com, as stated by the submitter; trademark rights remain with the publisher.",
     "homepageUrl": "https://everynursejob.com/api-docs/"
+  },
+  {
+    "id": "rookzo-accounting",
+    "name": "Rookzo Accounting",
+    "url": "https://accounting.rookzo.com/mcp/account",
+    "browserAccess": "proxy-required",
+    "description": "AI bookkeeping with US bank sync and month-close from chat, with OAuth authentication. Disclosure: I, Kfir Aharon, built Rookzo Accounting.",
+    "category": "Finance",
+    "tags": [
+      "finance",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://accounting.rookzo.com"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/rookzo-accounting.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2027-01-01",
+    "logoLicenseNote": "Locally generated RA monogram for a community submission; it is not an official Rookzo Accounting mark.",
+    "homepageUrl": "https://accounting.rookzo.com"
   }
 ]
