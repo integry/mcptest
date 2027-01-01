@@ -3,7 +3,6 @@ import { getLoadedFirebase, isFirebaseLoading, onFirebaseLoaded, type FirebaseRu
 import type { ProtocolEra } from '@modelcontextprotocol/client';
 import type { TransportType } from '../types';
 import type { BadgeSnippets } from './badges';
-import { getOAuthProviderPolicy } from './oauthProviderPolicy';
 import { isAnalyticsAllowed } from './privacySignals';
 import type { ReleaseReadinessStatus } from './releaseReadiness';
 
@@ -252,12 +251,6 @@ export function trackEvent<K extends AnalyticsEventName>(name: K, ...args: Analy
     console.log(`[Analytics Disabled] Event: ${name}`, params);
   });
 }
-
-/** `oauth_flow` with the provider policy id when the endpoint has a known policy. */
-export const trackOAuthFlow = (stage: OAuthFlowStage, serverUrl?: string): void => {
-  const providerPolicyId = serverUrl ? getOAuthProviderPolicy(serverUrl)?.id : undefined;
-  trackEvent('oauth_flow', providerPolicyId ? { stage, provider_policy_id: providerPolicyId } : { stage });
-};
 
 /** The report grade for a scored percentage, matching the report's grade label. */
 export const getScoreBand = (percentage: number | null): ScoreBand => {

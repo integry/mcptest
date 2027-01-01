@@ -21,6 +21,3 @@ export const getCatalogSearchText = (server: CatalogServer): string => (
     ...server.tags,
   ].join(' ').toLowerCase()
 );
-
-export const matchesCatalogSearch = (text: string, query: string): boolean =>
-  text.includes(query) || text.replace(/-/g, ' ').includes(query);

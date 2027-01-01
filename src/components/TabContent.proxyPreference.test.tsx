@@ -3,7 +3,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { ConnectionTab } from '../types';
-import { getCatalogServers } from '../utils/catalogUtils';
+import { getCatalogServers } from '../utils/catalogMetadata';
 import { getPreferredCatalogEndpoint } from '../utils/clientSetup';
 
 const connectionMocks = vi.hoisted(() => ({ attempt: vi.fn() }));
@@ -14,8 +14,8 @@ vi.mock('../utils/transportDetection', async (importOriginal) => {
   return { ...actual, attemptParallelConnections: connectionMocks.attempt };
 });
 
-vi.mock('../utils/catalogUtils', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('../utils/catalogUtils')>();
+vi.mock('../utils/catalogMetadata', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../utils/catalogMetadata')>();
   return {
     ...actual,
     getCatalogServers: () => actual.getCatalogServers().map((server) => (

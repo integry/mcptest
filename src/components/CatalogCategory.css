@@ -184,3 +184,14 @@ a.badge.catalog-metadata-badge--category:focus-visible {
     gap: var(--space-2);
   }
 }
+
+.catalog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-bottom: .75rem;
+}
+.catalog-pagination[hidden] { display: none; }
+.catalog-pagination [data-catalog-page-label] { font-size: .875rem; }

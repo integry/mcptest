@@ -5,7 +5,7 @@ import { getCatalogServers } from '../utils/catalogUtils';
 import { enhanceEngagement } from '../utils/pageEngagement';
 import { handleCopyFromClick } from '../utils/codeCopy';
 import React, { Suspense, useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import type { CatalogServer } from '../types/catalog';
 import { trackEvent } from '../utils/analytics';
 import {
@@ -24,10 +24,13 @@ import BadgeEmbed from './BadgeEmbed';
 import {
   createCatalogBadgeSnippets,
   getBadgeTitle,
-  getCatalogBadgeVariant,
+  getCatalogBadgePresentation,
+  getCatalogBadgeDescription,
   getServerProfileUrl,
   getStaticBadgeUrl,
 } from '../utils/badges';
+
+const ServerComparisonPanel = React.lazy(() => import('./ServerComparisonPanel'));
 
 interface ServerProfileViewProps {
   server?: CatalogServer;
@@ -42,6 +45,18 @@ const browserAccessLabel = (server: CatalogServer) => {
 
 const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestServer: openInPlayground }) => {
   const pageRef = useRef<HTMLElement>(null);
+  const comparing = new URLSearchParams(useLocation().search).has('compare');
+  const previousComparison = useRef({ id: server?.id, comparing });
+  useEffect(() => {
+    const previous = previousComparison.current;
+    previousComparison.current = { id: server?.id, comparing };
+    // Closing a query-only panel does not change pathname, so route scroll
+    // restoration will not restore its keyboard focus. Return it to the
+    // original launch control, but not when navigating to a different profile.
+    if (server && previous.id === server.id && previous.comparing && !comparing) {
+      pageRef.current?.querySelector<HTMLElement>('#server-compare-launch')?.focus();
+    }
+  }, [comparing, server?.id]);
   useEffect(() => pageRef.current ? enhanceEngagement(pageRef.current) : undefined, [server?.id]);
   useEffect(() => pageRef.current ? enableRelatedLogos(pageRef.current) : undefined, [server?.id]);
   const onTestServer = (selected: CatalogServer) => {
@@ -68,8 +83,8 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
   const preferredEndpoint = getPreferredCatalogEndpoint(server);
   const authorizationGuidance = createAuthorizationGuidance(server);
   const auth = getCatalogAuthAnswer(server);
-  // Servers without a recorded validation run get the neutral badge, as the worker serves.
-  const catalogBadgeVariant = getCatalogBadgeVariant(server.checkedAt ? server : undefined);
+  const catalogBadge = getCatalogBadgePresentation(server);
+  const catalogBadgeVariant = catalogBadge.variant;
 
   return (
     <article className="server-profile" data-server-id={server.id} ref={pageRef}>
@@ -122,6 +137,9 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
         <div className="server-hero-actions" dangerouslySetInnerHTML={{ __html: renderServerActions(server) }} />
       </header>
 
+      {comparing && <Suspense fallback={<ViewFallback label="Loading server comparison" />}>
+        <ServerComparisonPanel key={server.id} server={server} />
+      </Suspense>}
       <div dangerouslySetInnerHTML={{ __html: renderServerOutline(server) }} />
       <section className="server-fact-section" id="server-validation"
         onClick={event => {
@@ -150,7 +168,7 @@ const ServerProfileView: React.FC<ServerProfileViewProps> = ({ server, onTestSer
         <BadgeEmbed
           titleId="server-badge-embed-title"
           titleLevel={2}
-          description={<>Maintain {server.name}? Embed this badge in your README. It follows the latest catalog validation result and links to this server profile.</>}
+          description={<>Maintain {server.name}? Embed this badge in your README. {getCatalogBadgeDescription(catalogBadge)}</>}
           previewSrc={getStaticBadgeUrl(catalogBadgeVariant, '')}
           previewAlt={getBadgeTitle(catalogBadgeVariant)}
           linkUrl={getServerProfileUrl(server.id)}

@@ -16,7 +16,7 @@ import { createDiscoveryFetch } from '../utils/discoveryFetch';
 import { describeResponseEvidence, RESPONSE_CLASS_CONTENT } from '../utils/responseClassification';
 import { SERVER_CARD_SCHEMA_SOURCE } from '../utils/serverCardValidation';
 import { getPreferredCatalogEndpoint, resolveCatalogEndpointTransport } from '../utils/clientSetup';
-import { getCatalogServers } from '../utils/catalogUtils';
+import { getCatalogServers } from '../utils/catalogMetadata';
 import { getCatalogServerPath } from '../utils/catalogSeo';
 import { DISCOVERY_COPY, DISCOVERY_GUIDE_PATH } from '../content/discoveryCopy';
 import './DiscoveryCheckerView.css';

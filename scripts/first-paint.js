@@ -276,6 +276,7 @@ const SAMPLE_EXPRESSION = `(() => {
     connect: has('.landing-connect'),
     catalog: has('.catalog-view'),
     catalogRows: root ? root.querySelectorAll('.catalog-server-row').length : 0,
+    catalogMatches: Number(root?.querySelector('.catalog-results-count strong')?.textContent ?? 0),
     catalogSearch: root?.querySelector('.catalog-search-field input')?.value,
     catalogAuth: root?.querySelector('#catalog-auth')?.value,
     catalogSort: root?.querySelector('#catalog-sort')?.value,

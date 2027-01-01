@@ -95,7 +95,7 @@ const { writeOgImages } = require('./og/ogImages.js');
 const { inlineCriticalCss, restoreStylesheetLinks } = require('./critical-css.js');
 const { SITE_ASSISTANT_META_NAME } = require('../src/siteAssistant/config.mts');
 const { downscalePng, readPngSize } = require('./raster-images.js');
-const { orderByRelevance, renderCatalogFallback, renderCategoryFallback, renderServerConnect, renderToolInventory } = require('./content/catalogPages.js');
+const { buildCatalogRowIndex, orderByRelevance, renderCatalogFallback, renderCategoryFallback, renderServerConnect, renderToolInventory } = require('./content/catalogPages.js');
 const { renderServerOutline, renderServerValidation, renderServerSources, validationStatusLabel, validationDetail } = require('../src/utils/serverProfileDetails.ts');
 const { getServerPageMetaDescription, getServerSetupStructuredData } = require('../src/utils/serverConnect.ts');
 const {
@@ -198,6 +198,7 @@ function protocolLabel(era, version) {
 }
 
 function mergeCatalogServers(seeds, validationResults, capabilitySnapshots = {}) {
+  const { getCatalogProbeOutcome } = require('../src/utils/badges.ts');
   const validationByServerId = new Map(
     validationResults.map((result) => [result.serverId, result])
   );
@@ -225,6 +226,7 @@ function mergeCatalogServers(seeds, validationResults, capabilitySnapshots = {})
       protocolVersion: validation?.protocolVersion,
       validatedUrl: validation?.validatedUrl,
       authorizationServers: validation?.authorizationServers,
+      catalogProbeOutcome: getCatalogProbeOutcome(validation),
       checkedAt: validation?.checkedAt,
       validationMessage: validation?.message,
       capabilityInventory: capabilitySnapshots[seed.id],
@@ -389,10 +391,12 @@ function renderServerFallback(server) {
     createCatalogBadgeSnippets,
     getBadgeTitle,
     getBadgeWidth,
-    getCatalogBadgeVariant,
+    getCatalogBadgePresentation,
+    getCatalogBadgeDescription,
     getStaticBadgeUrl,
   } = require('../src/utils/badges.ts');
-  const badgeVariant = getCatalogBadgeVariant(server.checkedAt ? server : undefined);
+  const badge = getCatalogBadgePresentation(server);
+  const badgeVariant = badge.variant;
   const badgeSnippets = createCatalogBadgeSnippets(server.id);
   const badgeFormats = [
     ['markdown', 'Markdown'],
@@ -425,7 +429,7 @@ function renderServerFallback(server) {
     '    <section class="badge-embed" aria-labelledby="server-badge-embed-title">',
     '      <div class="badge-embed-heading">',
     '        <h2 id="server-badge-embed-title">Share and embed</h2>',
-    `        <p>Maintain ${escapeHtml(server.name)}? Embed this badge in your README. It follows the latest catalog validation result and links to this server profile.</p>`,
+    `        <p>Maintain ${escapeHtml(server.name)}? Embed this badge in your README. ${escapeHtml(getCatalogBadgeDescription(badge))}</p>`,
     '      </div>',
     `      <a class="badge-embed-preview" href="${escapeHtml(serverPath(server.id))}"><img src="${escapeHtml(getStaticBadgeUrl(badgeVariant, ''))}" alt="${escapeHtml(getBadgeTitle(badgeVariant))}" width="${getBadgeWidth(badgeVariant)}" height="20"></a>`,
     '      <div class="badge-embed-snippets">',
@@ -1505,7 +1509,7 @@ function readServicePageConfig(mode = 'production') {
   });
 }
 
-function renderCatalogHtml(indexHtml, catalogMetadata, { servers = [], shell = {} } = {}) {
+function renderCatalogHtml(indexHtml, catalogMetadata, { servers = [], shell = {}, rowIndexHref = buildCatalogRowIndex(servers).href } = {}) {
   return renderStaticPageHtml(indexHtml, '/catalog', catalogMetadata, {
     structuredData: {
       '@context': 'https://schema.org',
@@ -1517,7 +1521,7 @@ function renderCatalogHtml(indexHtml, catalogMetadata, { servers = [], shell = {
       })),
     },
     fallbackHtml: renderContentShell(renderCatalogFallback({
-      servers, summaries: summarizeCatalogCategories(servers),
+      servers, summaries: summarizeCatalogCategories(servers), rowIndexHref,
     }), { view: 'catalog', pathname: '/catalog', pageViewTitle: catalogMetadata.title, shell }),
   });
 }
@@ -2013,7 +2017,9 @@ function writeCiPage(indexHtml) {
 function writeHomeAndCatalogPages(indexHtml, pageMetadata, servers, shellOptions) {
   // catalog.html, not catalog/index.html: hosts serve /catalog from it without
   // a trailing-slash redirect, and the app matches /catalog exactly.
-  fs.writeFileSync(path.join(distRoot, 'catalog.html'), renderCatalogHtml(indexHtml, pageMetadata.catalog, { servers, shell: shellOptions }), 'utf8');
+  const rowIndex = buildCatalogRowIndex(servers);
+  fs.writeFileSync(path.join(distRoot, rowIndex.href.slice(1)), rowIndex.json, 'utf8');
+  fs.writeFileSync(path.join(distRoot, 'catalog.html'), renderCatalogHtml(indexHtml, pageMetadata.catalog, { servers, shell: shellOptions, rowIndexHref: rowIndex.href }), 'utf8');
   fs.writeFileSync(indexPath, renderHomeHtml(indexHtml, pageMetadata.home, servers.length, shellOptions), 'utf8');
 }
 
@@ -2427,6 +2433,7 @@ module.exports = {
   mergeCatalogServers,
   renderArticleMarkdown,
   renderCatalogHtml,
+  buildCatalogRowIndex,
   renderCategoryHtml,
   renderDiscoveryHtml,
   renderKeywordLandingHtml,

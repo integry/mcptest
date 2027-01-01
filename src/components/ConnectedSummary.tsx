@@ -6,7 +6,7 @@ import { listOutcome, STAGE_LABELS, stageStatusWord, type CapabilitySection, typ
 import type { DiscoveryStatus } from '../hooks/useToolsAndResources';
 import './ConnectedGuide.css';
 import { CatalogServerLogo } from './CatalogServerLogo';
-import { getCatalogServerByEndpoint } from '../utils/catalogUtils';
+import { getCatalogServerByEndpoint } from '../utils/catalogMetadata';
 
 export type ConnectedAuthMode = 'oauth' | 'api-key' | 'bearer-token' | 'none';
 export type ConnectedNextAction = 'call-tool' | 'share-report' | 'run-report' | 'retry-lists';

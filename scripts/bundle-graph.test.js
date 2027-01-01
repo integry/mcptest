@@ -29,6 +29,7 @@ const INSPECTOR_ONLY = [
   /\/node_modules\/ajv\/|\/node_modules\/@cfworker\//,
   /\/src\/utils\/evaluation\.ts$/,
   /\/src\/utils\/oauthFlow\.ts$/,
+  /(?:^|[\\/])src[\\/]utils[\\/]oauth(?:Analytics|ProviderPolicy)\.ts$/,
   /\/src\/utils\/transportDetection\.ts$/,
   /\/src\/utils\/deterministicTests\.ts$/,
   /\/src\/utils\/reportArtifact\.ts$/,
@@ -73,6 +74,8 @@ const MARKDOWN = [
 /** Views that must be their own chunks, loaded on demand. */
 const LAZY_VIEWS = [
   'src/components/TabContent.tsx',
+  'src/components/CatalogView.tsx',
+  'src/components/ServerProfileRoute.tsx',
   'src/components/DashboardsView.tsx',
   'src/components/ReportView.tsx',
   'src/components/SubmitServerView.tsx',
@@ -154,6 +157,27 @@ describe.skipIf(!process.env.BUNDLE_GRAPH)('chunk graph of the built site', () =
     expect(offenders, offenders.map(item => `${item.module} (in ${item.chunk})`).join('\n')).toEqual([]);
   });
 
+  it('fetches observed catalog inventories on catalog/profile routes, not app launch or inspection', () => {
+    const graph = manifest();
+    const buildStats = stats();
+    const inventory = [/\/src\/data\/catalogCapabilities\.json$/];
+    // Like the SEO preloader, resolve the actual app dynamic target even when
+    // Rolldown gives a shared entry chunk a synthetic manifest key.
+    const bootstrap = graph['index.html'].dynamicImports?.find(key =>
+      graph[key]?.src === 'src/bootstrapApp.tsx' || graph[key]?.name === 'bootstrapApp'
+    );
+    expect(bootstrap, 'app bootstrap is a dynamic entry').toBeDefined();
+    for (const entry of ['index.html', bootstrap, 'src/components/TabContent.tsx', 'src/components/ReportView.tsx']) {
+      const offenders = forbiddenInitialModules(graph, buildStats, inventory, entry);
+      expect(offenders, `${entry}: ${offenders.map(item => item.module).join(', ')}`).toEqual([]);
+    }
+    for (const entry of ['src/components/CatalogView.tsx', 'src/components/ServerProfileRoute.tsx']) {
+      // A vacuous exclusion is not enough: both real inventory consumers
+      // must still include the generated snapshot in their static closure.
+      expect(forbiddenInitialModules(graph, buildStats, inventory, entry).length, entry).toBeGreaterThan(0);
+    }
+  });
+
   it('mounts a prerendered guide without the Markdown parser or highlight.js', () => {
     // LearnArticlePage and everything it imports statically; MarkdownLearnArticle stays behind a dynamic import.
     const offenders = forbiddenInitialModules(manifest(), stats(), MARKDOWN, 'src/components/learn/LearnArticlePage.tsx');
@@ -171,6 +195,17 @@ describe.skipIf(!process.env.BUNDLE_GRAPH)('chunk graph of the built site', () =
     for (const view of LAZY_VIEWS) expect(dynamicTargets.has(view), `${view} is imported dynamically`).toBe(true);
     const initial = new Set(staticClosure(graph));
     for (const view of LAZY_VIEWS) expect(initial.has(graph[view].file), `${view} is not in the initial graph`).toBe(false);
+  });
+
+  it('keeps the catalog comparison panel behind its opt-in lazy boundary', () => {
+    const graph = manifest();
+    const compare = graph['src/components/ServerComparisonPanel.tsx'];
+    expect(compare?.isDynamicEntry).toBe(true);
+    for (const entry of ['index.html', 'src/bootstrapApp.tsx']) {
+      expect(staticClosure(graph, entry)).not.toContain(compare.file);
+      const offenders = forbiddenInitialModules(graph, stats(), [/ServerComparisonPanel\.tsx$/, /catalogComparison\.ts$/], entry);
+      expect(offenders).toEqual([]);
+    }
   });
 
   it('loads every guide body on demand, never with the initial graph', () => {
@@ -194,6 +229,14 @@ describe.skipIf(!process.env.BUNDLE_GRAPH)('chunk graph of the built site', () =
     for (const entry of ['index.html', 'src/components/TabContent.tsx', 'src/components/ReportView.tsx']) {
       expect(staticClosure(graph, entry)).not.toContain(probe.file);
     }
+  });
+
+  it('loads the static DOM handoff snapshot only when preparing the app', () => {
+    const graph = manifest();
+    const handoff = graph['src/staticPage/snapshotState.ts'];
+    expect(handoff?.isDynamicEntry).toBe(true);
+    expect(staticClosure(graph)).not.toContain(handoff.file);
+    expect(forbiddenInitialModules(graph, stats(), [/snapshotState\.ts$/])).toEqual([]);
   });
 
   it('keeps the initial JavaScript under budget', () => {

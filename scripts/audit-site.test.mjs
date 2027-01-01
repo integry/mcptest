@@ -1,5 +1,6 @@
 // @vitest-environment node
 import fs from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -153,14 +154,28 @@ describe.skipIf(!process.env.SITE_AUDIT)('sitemap, robots and canonical audit of
     }
   });
 
-  it('prerenders every catalog server link, critical styles and the server ItemList', () => {
+  it('bounds the initial catalog and preserves every detail link through its native category pages and lazy index', () => {
     const html = fs.readFileSync(path.join(distDir, 'catalog.html'), 'utf8');
     const servers = readJson('src/data/serverCatalog.json');
-    console.log(`Catalog HTML: ${Buffer.byteLength(html)} bytes for ${servers.length} rows (including critical CSS and JSON-LD).`);
+    const wire = gzipSync(html).length;
+    console.log(`Catalog HTML: ${Buffer.byteLength(html)} bytes decoded, ${wire} gzip bytes for ${servers.length} servers.`);
+    expect(html.match(/class="catalog-server-row"/g)).toHaveLength(Math.min(50, servers.length));
+    expect(Buffer.byteLength(html)).toBeLessThan(800_000);
+    expect(wire).toBeLessThan(120_000);
+    const indexHref = html.match(/data-catalog-row-index="(\/catalog-row-index-[a-f0-9]{16}\.json)"/)[1];
+    const rows = JSON.parse(fs.readFileSync(path.join(distDir, indexHref.slice(1)), 'utf8'));
+    expect(rows.map(row => row.id).sort()).toEqual(servers.map(server => server.id).sort());
+    const categoryLinks = new Set(rows.map(row => row.category));
+    const linked = new Set();
+    for (const category of categoryLinks) {
+      expect(html).toContain(`href="${category}"`);
+      const page = fs.readFileSync(path.join(distDir, `${category.slice(1)}.html`), 'utf8');
+      for (const match of page.matchAll(/href="\/servers\/([^/"?]+)\/"/g)) linked.add(decodeURIComponent(match[1]));
+    }
     for (const { id } of servers) {
+      expect(linked.has(id), id).toBe(true);
       expect(html, id).toContain(`href="/servers/${encodeURIComponent(id)}/"`);
     }
-    expect(html.match(/class="catalog-server-row"/g)).toHaveLength(servers.length);
     expect(html).toContain('<style data-critical-css>');
     expect(html).toContain('data-deferred-mount');
     const data = JSON.parse(html.match(/<script id="server-structured-data" type="application\/ld\+json">(.*?)<\/script>/)[1]);

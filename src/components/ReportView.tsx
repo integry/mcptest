@@ -37,9 +37,10 @@ import {
 import { getStoredOAuthTrace, type OAuthTraceV1 } from '../utils/oauthTrace';
 import { createObservedServerFacts } from '../utils/releaseReadiness';
 import { SERVICE_PAGE_ENABLED } from '../servicePage/buildFlag';
-import { trackEvent, trackOAuthFlow } from '../utils/analytics';
+import { trackEvent } from '../utils/analytics';
+import { trackOAuthFlow } from '../utils/oauthAnalytics';
 import { getReportGeneratedParams } from '../utils/reportAnalytics';
-import { getCatalogServerByEndpoint } from '../utils/catalogUtils';
+import { getCatalogServerByEndpoint } from '../utils/catalogMetadata';
 import { getAuthorizationGuidanceForEndpoint } from '../utils/authorizationGuidanceLookup';
 import { publishedEndpointIdentity } from '../utils/publishedReports';
 import {

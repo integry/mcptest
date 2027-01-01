@@ -3,7 +3,7 @@ import {
   createUnknownAuthorizationGuidance,
   type AuthorizationGuidanceViewModel,
 } from './authorizationGuidance';
-import { getCatalogServerByEndpoint } from './catalogUtils';
+import { getCatalogServerByEndpoint } from './catalogMetadata';
 
 /** Safe exact-endpoint lookup for interactive reports and OAuth panels. */
 export const getAuthorizationGuidanceForEndpoint = (

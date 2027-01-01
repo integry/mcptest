@@ -28,7 +28,12 @@ test('report: generates a release-readiness report with the badge embed', async 
 test('catalog: lists servers and opens a server profile', async ({ page }) => {
   await page.goto('/catalog');
   await expect(page.getByRole('heading', { name: 'Remote MCP server catalog' })).toBeVisible();
-  await expect(page.getByText(/^Showing \d+ of \d+ servers$/)).toBeVisible();
+  const count = page.locator('.catalog-results-count');
+  await expect(count).toHaveText(/^Matching (\d+) of \1 servers$/);
+  const total = Number(await count.locator('strong').textContent());
+  expect(total).toBeGreaterThan(50);
+  await expect(page.locator('.catalog-server-list > li')).toHaveCount(50);
+  await expect(page.locator('[data-catalog-page-label]')).toHaveText(`Results 1–50 · Page 1 of ${Math.ceil(total / 50)}`);
 
   await page.getByRole('main').locator('a[href="/servers/context7/"]').first().click();
   await expect(page).toHaveURL('/servers/context7/');

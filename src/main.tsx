@@ -9,9 +9,10 @@ import './components/LandingHero.css'
 import './components/ConnectionConsole.css'
 import { loadFirebase, scheduleAnalyticsLoad, shouldRestoreAuthSession } from './firebase'
 import { deferMountUntilInput } from './staticPage/deferredMount'
-import { enhanceStaticPage, getDeferredStaticPage, isHandledByStaticPage, snapshotStaticPageState } from './staticPage/staticPage'
+import { enhanceStaticPage, getDeferredStaticPage, isHandledByStaticPage } from './staticPage/staticPage'
 import { capturePrerenderedCatalog, STATIC_CATALOG_SEARCH_ATTRIBUTE } from './staticPage/prerenderedCatalog'
 import { canonicalAliasPath } from './utils/appRoutes'
+import { hasCatalogAppFilters } from './utils/catalogPagination'
 import { startSiteAssistant } from './siteAssistant/siteAssistant'
 import { APP_ROUTE_OPTIONS } from './servicePage/buildFlag'
 
@@ -21,7 +22,8 @@ import { APP_ROUTE_OPTIONS } from './servicePage/buildFlag'
  * content pages (guides, the Learn index, server profiles) are complete
  * without React, so they wait for an interaction that needs the app.
  */
-const prepareApp = () => import('./bootstrapApp').then(module => module.prepareApp())
+const prepareApp = (preserveStaticPage = false) => import('./bootstrapApp')
+  .then(module => module.prepareApp(preserveStaticPage))
 
 // A served alias of a page (/catalog.html, /learn/index.html) takes the
 // page's canonical URL before anything reads the path, so the app renders the
@@ -73,18 +75,34 @@ const catalogParams = new URLSearchParams(window.location.search)
 const isCatalog = window.location.pathname === '/catalog' || window.location.pathname.startsWith('/catalog/')
 const hasCatalogFilters = isCatalog
   && (Boolean(catalogParams.get('q')?.trim())
-    || ['auth', 'category', 'sort'].some(key => {
-      const value = catalogParams.get(key)
-      const defaultValue = key === 'sort' ? 'catalog-order' : 'all'
-      return Boolean(value) && value !== defaultValue
-    }))
+    || Number(catalogParams.get('page')) > 1
+    || hasCatalogAppFilters(catalogParams))
+const hasProfileComparison = /^\/servers\/[^/]+\/?$/.test(window.location.pathname) && catalogParams.has('compare')
 if (staticPage) {
+  // The synchronous snapshot is only needed at commit. Fetch its code in
+  // parallel with the app, before taking the snapshot of the still-live DOM.
+  const catalogView = hasCatalogFilters ? staticPage.querySelector<HTMLElement>('[data-catalog-mount]') : null
+  catalogView?.setAttribute('data-catalog-mount', 'loading')
+  let snapshotState: typeof import('./staticPage/snapshotState')['snapshotStaticPageState']
+  const prepareDeferredApp = async () => {
+    try {
+      const [render, handoff] = await Promise.all([prepareApp(true), import('./staticPage/snapshotState')])
+      snapshotState = handoff.snapshotStaticPageState
+      return render
+    } catch (error) {
+      if (catalogView?.isConnected && catalogView.getAttribute('data-catalog-mount') === 'loading') {
+        catalogView.setAttribute('data-catalog-mount', 'failed')
+        catalogView.dispatchEvent(new Event('catalog-mount-failed'))
+      }
+      throw error
+    }
+  }
   capturePrerenderedCatalog(root, window.location.pathname)
   const mountNow = deferMountUntilInput({
     root,
-    prepare: prepareApp,
+    prepare: prepareDeferredApp,
     isHandled: isHandledByStaticPage,
-    snapshotState: snapshotStaticPageState,
+    snapshotState: root => snapshotState(root),
     // The catalog search and links already work on the prerendered page.
     // Tab can move from search into the app's other filter controls.
     shouldStartOnInput: event => {
@@ -100,16 +118,16 @@ if (staticPage) {
       if (target.closest(`[${STATIC_CATALOG_SEARCH_ATTRIBUTE}]`)) {
         return event instanceof KeyboardEvent && event.key === 'Tab'
       }
-      if (target.closest('[data-static-catalog-clear]')) return false
+      if (target.closest('[data-static-catalog-clear], [data-static-catalog-pager]')) return false
       return event.type !== 'pointerdown' || Boolean(target.closest('.catalog-filters, button, input, select, textarea'))
     },
   })
-  enhanceStaticPage(staticPage)
+  enhanceStaticPage(staticPage, mountNow, hasCatalogFilters)
   // The header shows the signed-in user, which only the app knows.
   // Returning workspaces and connection deep links still restore immediately.
   const restoringWorkspace = window.location.pathname === '/'
     && document.documentElement.getAttribute('data-returning-visitor') === 'true'
-  if (restoringSession || restoringWorkspace || hasCatalogFilters) mountNow()
+  if (restoringSession || restoringWorkspace || hasCatalogFilters || hasProfileComparison) mountNow()
 } else {
   prepareApp()
     .then(render => render())

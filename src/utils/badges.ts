@@ -7,14 +7,18 @@ import type { CatalogServerStatus } from '../types/catalog';
 
 export const BADGE_SITE_URL = 'https://mcptest.io';
 
-/**
- * A badge names a release result from the evaluator, is the neutral brand
- * badge, or (live report badges only) reports a breaking interface change the
- * weekly watch found after the newest published run. `payment-required` marks a
- * server that answered HTTP 402: reachable and deliberate, so neither blocked
- * nor unknown.
- */
-export type BadgeVariant = ReleaseReadinessStatus | 'neutral' | 'breaking-change' | 'payment-required';
+/** An observed catalog connection-probe outcome, not a release decision. */
+export type CatalogProbeOutcome =
+  | 'catalog-negotiated'
+  | 'catalog-auth-challenge'
+  | 'catalog-payment-required'
+  | 'catalog-probe-failed'
+  | 'catalog-inconclusive'
+  | 'catalog-not-checked';
+export type CatalogBadgeVariant = CatalogProbeOutcome | 'catalog-stale';
+
+/** Release, neutral, published-report watch and distinct catalog badge variants. */
+export type BadgeVariant = ReleaseReadinessStatus | 'neutral' | 'breaking-change' | 'payment-required' | CatalogBadgeVariant;
 
 interface BadgeDefinition {
   label: string;
@@ -41,46 +45,102 @@ export const BADGE_DEFINITIONS: Record<BadgeVariant, BadgeDefinition> = {
   unknown: { label: 'mcptest.io', message: 'unknown', color: '#6b746f', file: 'unknown' },
   'breaking-change': { label: 'mcptest.io', message: 'breaking change', color: '#c42b2b', file: 'breaking-change' },
   'payment-required': { label: 'mcptest.io', message: 'payment required', color: '#0b6f8a', file: 'payment-required' },
+  'catalog-negotiated': { label: 'mcptest.io catalog', message: 'MCP negotiated', color: '#0b6f8a', file: 'catalog-negotiated' },
+  'catalog-auth-challenge': { label: 'mcptest.io catalog', message: 'auth challenge', color: '#975300', file: 'catalog-auth-challenge' },
+  'catalog-payment-required': { label: 'mcptest.io catalog', message: 'payment required', color: '#0b6f8a', file: 'catalog-payment-required' },
+  'catalog-probe-failed': { label: 'mcptest.io catalog', message: 'probe failed', color: '#c42b2b', file: 'catalog-probe-failed' },
+  'catalog-inconclusive': { label: 'mcptest.io catalog', message: 'inconclusive', color: '#6b746f', file: 'catalog-inconclusive' },
+  'catalog-not-checked': { label: 'mcptest.io catalog', message: 'no dated probe', color: '#6b746f', file: 'catalog-not-checked' },
+  'catalog-stale': { label: 'mcptest.io catalog', message: 'stale probe', color: '#6b746f', file: 'catalog-stale' },
 };
 
 export const BADGE_VARIANTS = Object.keys(BADGE_DEFINITIONS) as BadgeVariant[];
 
-const isBadgeVariant = (value: unknown): value is BadgeVariant => (
-  typeof value === 'string' && Object.prototype.hasOwnProperty.call(BADGE_DEFINITIONS, value)
-);
-
-/** Selects the badge for a release decision status; anything unrecognized gets the neutral badge. */
+/** Selects only a release decision. A catalog result is never a release result. */
 export const getBadgeVariantForResult = (status: ReleaseReadinessStatus | undefined): BadgeVariant => (
-  isBadgeVariant(status) ? status : 'neutral'
+  status === 'ready' || status === 'review' || status === 'blocked'
+    || status === 'unknown' || status === 'authorization-required' ? status : 'neutral'
 );
 
-/** The subset of a catalog validation result the badge mapping reads. */
+/** The bounded fields read from an actual catalog validation result, not a seed. */
 export interface CatalogBadgeEvidence {
   status: CatalogServerStatus;
+  checkedAt?: string;
   requiresOAuth?: boolean;
   authType?: string;
   protocolVersion?: string;
   responseClass?: string;
+  /** Preserves the raw probe outcome when merging a result with publisher data. */
+  catalogProbeOutcome?: CatalogProbeOutcome;
 }
 
-/**
- * Maps the latest catalog validation run onto the evaluator's result vocabulary.
- * Catalog validation is a connection probe, so it can only claim what it observed:
- * an offline endpoint is blocked, a negotiated MCP session without credentials is
- * ready, an authentication challenge is authorization-required, an HTTP 402 is
- * payment-required, and anything else (including bot protection) is unknown.
- */
-export const getCatalogBadgeVariant = (evidence: CatalogBadgeEvidence | undefined): BadgeVariant => {
-  if (!evidence) return 'neutral';
-  if (evidence.status === 'offline') return 'blocked';
-  if (evidence.responseClass === 'payment-required' && !evidence.protocolVersion) return 'payment-required';
-  if (evidence.status !== 'online') return 'unknown';
-  if (evidence.protocolVersion) return 'ready';
-  if (evidence.requiresOAuth || (evidence.authType && evidence.authType !== 'none')) {
-    return 'authorization-required';
+/** Classify the observed connection probe independently of time and presentation. */
+export const getCatalogProbeOutcome = (evidence: CatalogBadgeEvidence | undefined): CatalogProbeOutcome => {
+  if (!evidence) return 'catalog-not-checked';
+  if (evidence.responseClass === 'bot-protection' || evidence.responseClass === 'rate-limited') {
+    return 'catalog-inconclusive';
   }
-  return 'unknown';
+  if (evidence.status === 'offline') return 'catalog-probe-failed';
+  if (evidence.status !== 'online') return 'catalog-inconclusive';
+  if (evidence.protocolVersion) return 'catalog-negotiated';
+  if (evidence.responseClass === 'payment-required') return 'catalog-payment-required';
+  if (evidence.requiresOAuth || ['oauth', 'bearer-token', 'api-token', 'api-key'].includes(evidence.authType ?? '')) {
+    return 'catalog-auth-challenge';
+  }
+  return 'catalog-inconclusive';
 };
+
+// The catalog's scheduled revalidation runs weekly. Treat two missed weekly
+// windows as stale, rather than representing old evidence as current health.
+export const CATALOG_BADGE_FRESHNESS_MS = 14 * 24 * 60 * 60 * 1000;
+
+export interface CatalogBadgePresentation {
+  variant: CatalogBadgeVariant;
+  /** Canonical UTC timestamp; missing, malformed and future dates are unverified. */
+  checkedAt?: string;
+  /** Time before fresh evidence must expire from caches. */
+  freshForMs: number;
+}
+
+export const getCatalogBadgePresentation = (
+  evidence: CatalogBadgeEvidence | undefined,
+  now = Date.now(),
+): CatalogBadgePresentation => {
+  const raw = evidence?.checkedAt;
+  // The validator emits ISO UTC timestamps. Reject invalid/normalized calendar
+  // dates, and never render arbitrary date strings from source data as SVG.
+  if (!raw || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/.test(raw)) {
+    return { variant: 'catalog-not-checked', freshForMs: 0 };
+  }
+  const timestamp = Date.parse(raw);
+  if (!Number.isFinite(timestamp) || timestamp > now) {
+    return { variant: 'catalog-not-checked', freshForMs: 0 };
+  }
+  const checkedAt = new Date(timestamp).toISOString();
+  if (raw !== checkedAt && raw !== checkedAt.replace('.000Z', 'Z')) {
+    return { variant: 'catalog-not-checked', freshForMs: 0 };
+  }
+  const freshForMs = Math.max(0, CATALOG_BADGE_FRESHNESS_MS - (now - timestamp));
+  const recordedOutcome = evidence?.catalogProbeOutcome;
+  const outcome = typeof recordedOutcome === 'string' && recordedOutcome !== 'catalog-not-checked'
+    && recordedOutcome.startsWith('catalog-') && Object.prototype.hasOwnProperty.call(BADGE_DEFINITIONS, recordedOutcome)
+    ? recordedOutcome : getCatalogProbeOutcome(evidence);
+  const variant = freshForMs === 0 ? 'catalog-stale' : outcome;
+  return { variant, checkedAt, freshForMs };
+};
+
+export const getCatalogBadgeVariant = (evidence: CatalogBadgeEvidence | undefined, now = Date.now()): CatalogBadgeVariant => (
+  getCatalogBadgePresentation(evidence, now).variant
+);
+
+/** Shared React and prerender copy: the preview is a snapshot, not an SLA or live check. */
+export const getCatalogBadgeDescription = (presentation: CatalogBadgePresentation): string => (
+  'This badge follows mcptest.io’s bundled catalog connection probe, not a release-readiness report. '
+  + (presentation.checkedAt
+    ? `Preview based on the probe recorded at ${presentation.checkedAt} (UTC). `
+    : 'No dated connection probe is available for this preview. ')
+  + 'Embedded badges show the check date and flag results as stale after 14 days. Negotiation alone does not establish tool access, correctness or client compatibility.'
+);
 
 // Approximate Verdana 11px advance widths, matching the font shields.io uses.
 const CHARACTER_WIDTHS: Record<string, number> = {
@@ -120,14 +180,25 @@ export const getStaticBadgeWidth = (src: string): number | undefined => {
 };
 
 /** Renders a flat shields.io-style badge using system fonts and a <title> for screen readers. */
-export const renderBadgeSvg = (variant: BadgeVariant): string => {
-  const { label, message, color } = BADGE_DEFINITIONS[variant];
+export const renderBadgeSvg = (variant: BadgeVariant): string => renderBadge(BADGE_DEFINITIONS[variant]);
+
+/** Dynamic catalog embeddings include the date on the image itself. The
+ * profile preview uses the same outcome, with its exact timestamp in text. */
+export const renderCatalogBadgeSvg = ({ variant, checkedAt }: CatalogBadgePresentation): string => {
+  const definition = BADGE_DEFINITIONS[variant];
+  return renderBadge({
+    ...definition,
+    message: checkedAt ? `${definition.message} · ${checkedAt.slice(0, 10)}` : definition.message,
+  });
+};
+
+const renderBadge = ({ label, message, color }: BadgeDefinition): string => {
   const labelTextWidth = textWidth(label);
   const messageTextWidth = textWidth(message);
   const labelWidth = labelTextWidth + 10;
   const messageWidth = messageTextWidth + 10;
-  const width = getBadgeWidth(variant);
-  const title = escapeXml(getBadgeTitle(variant));
+  const width = labelWidth + messageWidth;
+  const title = escapeXml(`${label}: ${message}`);
   const labelX = labelWidth / 2;
   const messageX = labelWidth + messageWidth / 2;
   const text = (value: string, x: number, length: number) => (
@@ -224,5 +295,5 @@ export const createPublishedReportBadgeSnippets = (endpoint: string) => createBa
 export const createCatalogBadgeSnippets = (serverId: string) => createBadgeSnippets({
   imageUrl: getCatalogBadgeUrl(serverId),
   linkUrl: getServerProfileUrl(serverId),
-  alt: 'Tested on mcptest.io',
+  alt: 'Catalog connection probe on mcptest.io',
 });
