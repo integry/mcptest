@@ -1614,6 +1614,43 @@ ChatGPT listings were added for Runway Dev, Beautiful.ai, Helena, Copilot Money,
 
 Scores use the Claude ranking snapshot of December 17, 2026 (22,392 rows) and `Math.round(100 * (22392 - rank) / 22392)`. No existing score changed. The Zoho CRM and Zoho Books shared routes are left for a separate follow-up.
 
+## Batch 42 import
+
+[Issue #885](https://github.com/integry/mcptest/issues/885) adds 30 servers to the 1,578 records on master at `5e800de4`, for 1,608 in total. All 30 are internal additions with transport `streamable-http`. Checking Claude and ChatGPT directory IDs first, then normalized primary and alternative URLs, found no duplicates. Each record has a Claude listing `{ directory: "claude", id: "connector.<UUID>", url: "https://claude.ai/directory/<UUID>" }` and a locally generated monogram.
+
+### Substitution
+
+On December 18, 2026, Melio (`https://mcp.melio.com/mcp`) again returned an HTML HTTP 403, which the validator classified as bot protection (`unknown`, `bot_protection`). Melio was dropped and replaced by reserve 1, MuleSoft (rank 1,157 → 95, publisher source). No other reserve was needed.
+
+### Endpoint validation
+
+`npm run validate-catalog -- --only <id>` reported all 30 primaries online on December 18, 2026:
+
+| Records | Observation |
+| --- | --- |
+| `paperoffice` | Negotiated stateless MCP `2026-07-28` without credentials and advertised OAuth protected-resource metadata (authorization server `https://mcp.paperoffice.ai`). |
+| The other 29 | HTTP 401 with OAuth protected-resource metadata. Signed-in handshakes and tool lists are unverified. |
+
+No capability snapshot was stored, so `catalogCapabilities.json` and `workerCatalogCapabilities.json` are unchanged. Every alternative endpoint returned HTTP 401 with OAuth protected-resource metadata when probed directly:
+
+- Catalyst by Zoho `catalyst.zohomcp.com` (the documented route) and the seven regional hosts (eu, in, com.au, jp, sa, ca, ae).
+- ShipHero `mcp2.shiphero.com/mcp`, declared only by its ChatGPT release.
+- PaperOffice `/claude` and `/mcp` (slim IDE subset).
+- Titan `api-euc1.titan.email/mcp`, Definely `mcp.us.definely.com` and Check `/anthropic/mcp` (separate issuer).
+- Zoho CRM `crm.zohomcp.com/mcp/message` and Zoho Books `books.zohomcp.com/mcp/message`.
+
+### Sources and listings
+
+Twenty records use a publisher source. Each publisher page names the primary endpoint. The Titan article was read through the Zendesk Help Center API because the page returns HTTP 403. The Grasshopper page also returned HTTP 403 to direct requests, so it was read through a text proxy; it names the endpoint and calls the server a read-only beta. The other 10 records (Zoho People, LeanData, Zoho Analytics, Questrade, Embat, Verisk XactRestore, Zoho Invoice, JupiterOne, Definely and SuperLawyer) use a `client-directory` source. The Questrade technical reference returned HTTP 403, so Questrade keeps the Claude source.
+
+ChatGPT listings were added for TaskAid, ShipHero, Zoom Docs Canvas, Tiller, Embat, Restream, Allo, Subtotal for Shoppers, Titan Email and Definely. Each URL was checked against the public release record at `https://chatgpt.com/backend-anon/ps/plugins/<listing-id>`. The LeanData ChatGPT app was not attached because its release declares no URL.
+
+### Existing records
+
+Zoho CRM and Zoho Books gain a second Claude listing and the shared unprefixed route as an alternative, following the Zoho Desk precedent. Their primaries, sources and scores are unchanged.
+
+Scores use the Claude ranking of December 18, 2026 (MCPTop, 23,228 rows) and `Math.round(100 * (23228 - rank) / 23228)`. Sixteen existing scores changed, and each old value matched master: Bitdefender (50 → 87), Customer.io (81 → 99), Klaviyo (93 → 100), Merch Maker (81 → 92), AdvisorWorld reference data (64 → 77), Rula (70 → 83), Bota (69 → 79), Fundraise Up for donors (73 → 80), Lightbringer (86 → 91), CiteLLM (86 → 91), Paybooc (79 → 84), Countersignatory (77 → 82), NOS (81 → 86), ARAG Spain (83 → 88), Community Funding NZ (82 → 87) and Tracy AI Interviewer (83 → 88).
+
 ## Logo backfill batch 2
 
 GitHub issue [#878](https://github.com/integry/mcptest/issues/878) tracks this backfill. Batch 1 ([#834](https://github.com/integry/mcptest/pull/834)) replaced the `mercury`, `valyu`, `logrocket` and `qrcodekit` monograms. This batch replaces 27 more `generated-fallback` monograms with official marks retrieved on December 18, 2026. Only logo files, the logo fields of these records and a few descriptions changed; endpoints and auth fields are unchanged.
