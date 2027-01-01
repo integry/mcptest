@@ -75955,5 +75955,30 @@
     "logoRetrievedAt": "2026-12-28",
     "logoLicenseNote": "EveryNurseJob mark from the publisher's brand asset page on everynursejob.com, as stated by the submitter; trademark rights remain with the publisher.",
     "homepageUrl": "https://everynursejob.com/api-docs/"
+  },
+  {
+    "id": "octer-ads-mcp",
+    "name": "OCTER Ads MCP",
+    "url": "https://ads-mcp.octer.ai/mcp",
+    "browserAccess": "proxy-required",
+    "description": "Compare spend and conversions across connected ad accounts and manage campaigns with separate write permission. The hosted server uses Streamable HTTP and OCTER OAuth with PKCE.",
+    "category": "Analytics",
+    "tags": [
+      "analytics",
+      "community-submission",
+      "oauth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://ads-mcp.octer.ai/en/ads-mcp"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": true,
+    "authType": "oauth",
+    "logoUrl": "/server-logos/octer-ads-mcp.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2026-12-30",
+    "logoLicenseNote": "Locally generated OA monogram for a community submission; it is not an official OCTER Ads MCP mark.",
+    "homepageUrl": "https://ads-mcp.octer.ai/en/ads-mcp"
   }
 ]
