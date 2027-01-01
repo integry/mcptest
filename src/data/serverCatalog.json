@@ -75955,5 +75955,30 @@
     "logoRetrievedAt": "2026-12-28",
     "logoLicenseNote": "EveryNurseJob mark from the publisher's brand asset page on everynursejob.com, as stated by the submitter; trademark rights remain with the publisher.",
     "homepageUrl": "https://everynursejob.com/api-docs/"
+  },
+  {
+    "id": "callerrating",
+    "name": "CallerRating",
+    "url": "https://callerrating.com/mcp",
+    "browserAccess": "direct",
+    "description": "Look up an unknown phone number: country, number type, carrier, the business behind it, and ratings from people who got the same call. Read-only, no account or key.",
+    "category": "Communication",
+    "tags": [
+      "communication",
+      "community-submission",
+      "no-auth"
+    ],
+    "listingSource": {
+      "kind": "community-submission",
+      "url": "https://callerrating.com/"
+    },
+    "transport": "streamable-http",
+    "requiresOAuth": false,
+    "authType": "none",
+    "logoUrl": "/server-logos/callerrating.svg",
+    "logoSourceKind": "generated-fallback",
+    "logoRetrievedAt": "2027-01-01",
+    "logoLicenseNote": "Locally generated CA monogram for a community submission; it is not an official CallerRating mark.",
+    "homepageUrl": "https://callerrating.com/"
   }
 ]
