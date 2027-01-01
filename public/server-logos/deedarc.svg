@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">DeedArc Crown Arch app icon</title>
+  <rect width="256" height="256" fill="#191A1C"/>
+  <g transform="translate(32 32) scale(3)">
+    <path fill="#F6F2E9" d="M9 52V34c0-10.8 6.7-19.2 16-22l1.7 7.9C21 22.4 17.5 27.5 17.5 34v18Zm46 0h-8.5V34c0-6.5-3.5-11.6-9.2-14.1l1.7-7.9c9.3 2.8 16 11.2 16 22Z"/>
+    <path fill="#E0BC72" d="M25.8 9h12.4l-2.6 12h-7.2Z"/>
+  </g>
+</svg>
