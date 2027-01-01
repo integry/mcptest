@@ -17030,6 +17030,38 @@
       "items": []
     }
   },
+  "gpyou": {
+    "observedAt": "2026-12-28T14:54:32.221Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 4,
+      "retainedCount": 4,
+      "items": [
+        {
+          "name": "find_gpus"
+        },
+        {
+          "name": "find_prices"
+        },
+        {
+          "name": "list_services"
+        },
+        {
+          "name": "price_changes"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    },
+    "prompts": {
+      "observedCount": 0,
+      "retainedCount": 0,
+      "items": []
+    }
+  },
   "graffiticode": {
     "observedAt": "2026-12-07T19:44:53.875Z",
     "authentication": "unauthenticated",
