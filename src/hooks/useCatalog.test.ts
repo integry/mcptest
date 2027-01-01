@@ -179,6 +179,7 @@ describe('catalog query params', () => {
     expect(view.catalog.filteredServers.map(({ name }) => name)).toEqual([
       'Aiwyn Tax',
       'ARAG Spain Insurance Products',
+      'Bitpont MCP',
       'Blockscout',
       'Broker Sync by ValuEdge',
       'Clarity AI SFDR 2.0',

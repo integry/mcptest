@@ -5472,6 +5472,421 @@
       "items": []
     }
   },
+  "bitpont": {
+    "observedAt": "2026-12-27T09:49:47.831Z",
+    "authentication": "unauthenticated",
+    "tools": {
+      "observedCount": 1253,
+      "retainedCount": 42,
+      "items": [
+        {
+          "name": "bitpont_aavePrepare"
+        },
+        {
+          "name": "bitpont_acrossPrepare"
+        },
+        {
+          "name": "bitpont_acrossQuote"
+        },
+        {
+          "name": "bitpont_actionCoverage"
+        },
+        {
+          "name": "bitpont_apiUsage"
+        },
+        {
+          "name": "bitpont_aptosPreflight"
+        },
+        {
+          "name": "bitpont_aptosPrepare"
+        },
+        {
+          "name": "bitpont_aptosQuote"
+        },
+        {
+          "name": "bitpont_aptosReceipt"
+        },
+        {
+          "name": "bitpont_aptosSignedSubmit"
+        },
+        {
+          "name": "bitpont_assetPrepare"
+        },
+        {
+          "name": "bitpont_baseFundingGoal"
+        },
+        {
+          "name": "bitpont_batchTools"
+        },
+        {
+          "name": "bitpont_borosPrepare"
+        },
+        {
+          "name": "bitpont_bridgeFeeBalance"
+        },
+        {
+          "name": "bitpont_bridgeFeeFollow"
+        },
+        {
+          "name": "bitpont_bridgeFeeOrders"
+        },
+        {
+          "name": "bitpont_bridgeFeePolicy"
+        },
+        {
+          "name": "bitpont_bridgeFeeReceipt"
+        },
+        {
+          "name": "bitpont_bridgeFeeWithdraw"
+        },
+        {
+          "name": "bitpont_bridgeFeeWithdrawalReceipt"
+        },
+        {
+          "name": "bitpont_bridgePrepare"
+        },
+        {
+          "name": "bitpont_bridgeQuote"
+        },
+        {
+          "name": "bitpont_bridgeRouteSearch"
+        },
+        {
+          "name": "bitpont_bridgeStatus"
+        },
+        {
+          "name": "bitpont_businessEvents"
+        },
+        {
+          "name": "bitpont_businessExceptions"
+        },
+        {
+          "name": "bitpont_businessFeeTotals"
+        },
+        {
+          "name": "bitpont_businessFindReceipt"
+        },
+        {
+          "name": "bitpont_businessIntegrations"
+        },
+        {
+          "name": "bitpont_businessReceiptHistory"
+        },
+        {
+          "name": "bitpont_businessReport"
+        },
+        {
+          "name": "bitpont_capabilities"
+        },
+        {
+          "name": "bitpont_checkInputs"
+        },
+        {
+          "name": "bitpont_checkReadBatch"
+        },
+        {
+          "name": "bitpont_checkWorkflow"
+        },
+        {
+          "name": "bitpont_circleBurn"
+        },
+        {
+          "name": "bitpont_circleMint"
+        },
+        {
+          "name": "bitpont_circleStatus"
+        },
+        {
+          "name": "bitpont_convertAmount"
+        },
+        {
+          "name": "bitpont_cowApproval"
+        },
+        {
+          "name": "bitpont_cowCancelIntent"
+        }
+      ]
+    },
+    "resources": {
+      "observedCount": 56,
+      "retainedCount": 56,
+      "items": [
+        {
+          "name": "Approve and revoke a customer trading session"
+        },
+        {
+          "name": "Batch dependent DeFi reads through the API or MCP"
+        },
+        {
+          "name": "Borrow against collateral and repay a DeFi loan"
+        },
+        {
+          "name": "Bridge"
+        },
+        {
+          "name": "Build an agent portfolio view across wallets and positions"
+        },
+        {
+          "name": "Build Hyperliquid spot and perpetual orders for the right market"
+        },
+        {
+          "name": "Business integrations"
+        },
+        {
+          "name": "Check a trading wallet before signing and verify its receipt"
+        },
+        {
+          "name": "Check an Aptos wallet and quote APT or USDC swaps"
+        },
+        {
+          "name": "Check an EVM execution ticket before the wallet signs"
+        },
+        {
+          "name": "Check how much USDC a wallet can withdraw from lending"
+        },
+        {
+          "name": "Compare DeFi liquidity protocols and plan a position exit"
+        },
+        {
+          "name": "Compare Earn opportunities after costs for a chosen holding period"
+        },
+        {
+          "name": "Connect an AI agent to Bitpont with MCP"
+        },
+        {
+          "name": "Connect with fewer tools using Bitpont Adaptive"
+        },
+        {
+          "name": "Earn and borrowing"
+        },
+        {
+          "name": "Execute a DeFi trade from an agent wallet"
+        },
+        {
+          "name": "Find a liquidity pool and manage its position"
+        },
+        {
+          "name": "Find a swap pair by network and token address"
+        },
+        {
+          "name": "Find a trading pair and build an exact swap or bridge quote request"
+        },
+        {
+          "name": "Find lending markets, vaults and staking actions for an agent"
+        },
+        {
+          "name": "Hyperliquid spot and perpetuals"
+        },
+        {
+          "name": "Initialize a Solana perps account and recover an order"
+        },
+        {
+          "name": "Investigate a missing fee or settlement receipt"
+        },
+        {
+          "name": "Liquidity pools and positions"
+        },
+        {
+          "name": "Open and unwind a Solana Multiply position"
+        },
+        {
+          "name": "Open, manage and reconcile an Ostium trade"
+        },
+        {
+          "name": "Operations"
+        },
+        {
+          "name": "Options"
+        },
+        {
+          "name": "Perpetuals and rates"
+        },
+        {
+          "name": "Plan Treasury payments and multi-step Operations"
+        },
+        {
+          "name": "Portfolio"
+        },
+        {
+          "name": "Quote a cross-chain bridge and verify destination delivery"
+        },
+        {
+          "name": "Quote token swaps and manage limit orders with an AI agent"
+        },
+        {
+          "name": "Read the options chain and place Derive limit orders"
+        },
+        {
+          "name": "Reconcile partner swap fees and settlement events"
+        },
+        {
+          "name": "Recover unfinished financial tasks after an agent restart"
+        },
+        {
+          "name": "Referral programme"
+        },
+        {
+          "name": "Rehearse a position exit with Portfolio, REST or MCP"
+        },
+        {
+          "name": "Request a swap quote on a specific network"
+        },
+        {
+          "name": "Resolve a swap market and recover an interrupted trade"
+        },
+        {
+          "name": "Resume a swap, vault or bridge task from Portfolio or MCP"
+        },
+        {
+          "name": "Search, markets and help"
+        },
+        {
+          "name": "Sign wallet actions and recover an agent order"
+        },
+        {
+          "name": "Swap and limit orders"
+        },
+        {
+          "name": "Swap supported SEGA pairs on Sonic SVM with an agent wallet"
+        },
+        {
+          "name": "Swap TRX and TRC20 tokens with an agent wallet on TRON"
+        },
+        {
+          "name": "Track referral earnings and request payouts through the API"
+        },
+        {
+          "name": "Trade and settle Boros funding rates on Arbitrum"
+        },
+        {
+          "name": "Trade GMX V2 perpetuals on Arbitrum with an agent"
+        },
+        {
+          "name": "Trade Orca pools on Eclipse with an agent wallet"
+        },
+        {
+          "name": "Trade perpetuals and inspect funding-rate markets"
+        },
+        {
+          "name": "Treasury"
+        },
+        {
+          "name": "Validate a multi-tool DeFi workflow before execution"
+        },
+        {
+          "name": "Verify the tokens and fees from an agent swap"
+        },
+        {
+          "name": "Verify trading fees and manage an agent’s API limits"
+        }
+      ]
+    },
+    "prompts": {
+      "observedCount": 33,
+      "retainedCount": 33,
+      "items": [
+        {
+          "name": "bitpont_check_funding"
+        },
+        {
+          "name": "bitpont_compare_costs"
+        },
+        {
+          "name": "bitpont_payment_readiness"
+        },
+        {
+          "name": "bitpont_transaction_recovery"
+        },
+        {
+          "name": "bridge-asset-coverage"
+        },
+        {
+          "name": "bridge-usdc"
+        },
+        {
+          "name": "budget-earn-costs"
+        },
+        {
+          "name": "check-batch-inputs"
+        },
+        {
+          "name": "derivatives-venue-workflow"
+        },
+        {
+          "name": "discover-multiply"
+        },
+        {
+          "name": "earn-compare"
+        },
+        {
+          "name": "evm-limit"
+        },
+        {
+          "name": "evm-swap-balances"
+        },
+        {
+          "name": "hyperliquid-account"
+        },
+        {
+          "name": "hyperliquid-spot"
+        },
+        {
+          "name": "inspect-rate-markets"
+        },
+        {
+          "name": "integration-capacity"
+        },
+        {
+          "name": "integration-inventory"
+        },
+        {
+          "name": "liquidity-position"
+        },
+        {
+          "name": "market-desk"
+        },
+        {
+          "name": "operations-move"
+        },
+        {
+          "name": "options-chain"
+        },
+        {
+          "name": "perp-review"
+        },
+        {
+          "name": "portfolio-inspect"
+        },
+        {
+          "name": "research-swap-pair"
+        },
+        {
+          "name": "safe-payments"
+        },
+        {
+          "name": "site-search"
+        },
+        {
+          "name": "solana-lp"
+        },
+        {
+          "name": "solana-payments"
+        },
+        {
+          "name": "solana-perps-collateral"
+        },
+        {
+          "name": "solana-wallet-positions"
+        },
+        {
+          "name": "swap-review"
+        },
+        {
+          "name": "validate-actions"
+        }
+      ]
+    }
+  },
   "blen-clinicaltrials-explorer": {
     "observedAt": "2026-12-10T12:20:06.679Z",
     "authentication": "unauthenticated",
