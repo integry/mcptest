@@ -21433,6 +21433,20 @@
     "protocolVersion": "2026-07-28"
   },
   {
+    "serverId": "extensionranker",
+    "status": "online",
+    "transport": "unknown",
+    "authType": "oauth",
+    "requiresOAuth": true,
+    "protocolEra": "unknown",
+    "checkedAt": "2026-12-23T07:22:33.236Z",
+    "message": "Authentication challenge at https://extensionranker.com/api/mcp returned HTTP 401; endpoint was reachable but did not complete an MCP probe; authentication oauth",
+    "validatedUrl": "https://extensionranker.com/api/mcp",
+    "authorizationServers": [
+      "https://extensionranker.com"
+    ]
+  },
+  {
     "serverId": "everynursejob",
     "status": "online",
     "transport": "streamable-http",
