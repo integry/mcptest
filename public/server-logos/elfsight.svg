@@ -1,5 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title id="title">Elfsight AI Chatbot generated fallback monogram</title>
-  <rect width="128" height="128" rx="24" fill="#334155"/>
-  <text x="64" y="75" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" text-anchor="middle">EA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="10" fill="#F93262"/>
+  <g transform="translate(0 -1.73)">
+    <path
+      fill="#FAFAFA"
+      fill-rule="evenodd"
+      d="M22.2 18.15c0 2.31-1.92 4.19-4.27 4.19h-3.33l-2.71 2.66c-.09.09-.21.14-.33.14a.55.55 0 0 1-.18-.03.5.5 0 0 1-.29-.43v-2.34h-.6c-2.35 0-4.27-1.88-4.27-4.19v-3.66c0-2.31 1.92-4.19 4.27-4.19h7.44c2.35 0 4.27 1.88 4.27 4.19v3.66Zm-8.08-5.45c.03-.16.26-.16.3 0l.32 1.58c.17.86.87 1.53 1.76 1.68l1.67.28c.17.03.17.26 0 .29l-1.67.28c-.89.14-1.59.81-1.76 1.68l-.32 1.58c-.04.16-.27.16-.3 0l-.32-1.58c-.17-.87-.87-1.54-1.76-1.68l-1.67-.28c-.17-.03-.17-.26 0-.29l1.67-.28c.89-.15 1.59-.82 1.76-1.68l.32-1.58Z"
+    />
+    <path
+      fill="#FAFAFA"
+      fill-opacity="0.85"
+      d="M23.2 14.88c1.73.18 3.08 1.62 3.08 3.36v2.96c0 1.87-1.55 3.39-3.45 3.39h-.48v1.88c0 .15-.09.29-.24.35a.5.5 0 0 1-.15.03.48.48 0 0 1-.27-.11l-2.19-2.15h-2.69c-.91 0-1.74-.35-2.36-.92l.34-.33h3.49c2.72 0 4.93-2.37 4.93-5.04v-3.42Z"
+    />
+  </g>
 </svg>
